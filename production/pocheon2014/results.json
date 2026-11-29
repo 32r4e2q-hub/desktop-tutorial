@@ -1317,7 +1317,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1364,11 +1364,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-11-29T04:13:00Z",
   "run_id": "46216901061",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/pocheon2014/clips/抱川红胶桶案_消失的丈夫，守口如瓶的儿子_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/pocheon2014/clips/抱川红胶桶案_消失的丈夫，守口如瓶的儿子_Cover.jpg",
+    "delivered": {
+      "抱川红胶桶案_消失的丈夫，守口如瓶的儿子_三分钟_带声音.mp4": {
+        "bytes": 61109187,
+        "sha256": "50c38c5531f616f4b04f44b3c320d577d6e7d4a122482beb146e0ec889d917b7"
+      },
+      "抱川红胶桶案_消失的丈夫，守口如瓶的儿子_Cover.jpg": {
+        "bytes": 219417,
+        "sha256": "a1e441a8d2569b16b8fd8b554d74b875cd10d6461eeec22c101499100bae8749"
+      },
+      "抱川红胶桶案_消失的丈夫，守口如瓶的儿子_Subtitles.srt": {
+        "bytes": 3224,
+        "sha256": "409a112a4ccc33bafd482371c92487e63514f4b223de76567443206a835cd569"
+      },
+      "抱川红胶桶案_消失的丈夫，守口如瓶的儿子_Technical_Report.json": {
+        "bytes": 11204,
+        "sha256": "1a8fd513b72aaf9e085ce90d5da2262fab8b36ab773e441779a0d197e2bdcc54"
+      }
+    }
+  }
 }
