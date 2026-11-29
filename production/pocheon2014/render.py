@@ -21,6 +21,10 @@ RATE = 48_000
 # 结尾渐黑（本片专属，可按需增删）：镜头号 -> (在结束前多少秒开始淡出, 淡出时长秒)。
 # 默认只给最后一镜 S30（片尾标题在渐黑中压暗收场）；别的镜头的情绪停顿靠剪辑与音效做。
 END_FADES = {"S30": (0.8, 0.8)}
+# 首轮成片实测均值 -22.9 dB / 峰值 -4.4 dB，不达主创硬指标（均值 ≈-14 dB、峰值 -3～-6 dB）。
+# 与第二十九期同参数：总线 +10 dB 增益，limiter 0.98 兜顶。
+MASTER_GAIN_DB = 10.0
+MASTER_LIMIT_LINEAR = 0.98
 # Agnes 2.5 Flash 最长只接受 12 秒来源；镜头窗口超过 12 秒时，渲染会以克隆最后一帧补齐（最多 2 秒），
 # 并在日志里打印 SHORT-SOURCE 警告。超过 2 秒的不足仍然直接报错，绝不静默拉伸/变格。
 SOURCE_SHORTFALL_TOLERANCE = 2.0
@@ -270,7 +274,12 @@ def main() -> int:
          "-maxrate", "3200k", "-bufsize", "6400k", "-pix_fmt", "yuv420p",
          "-movflags", "+faststart", picture])
     audio_bus = args.work / "audio-bus.m4a"
-    run(["ffmpeg", "-y", "-v", "error", "-i", audio_mix, "-af", "apad", "-t", "180",
+    master_filter = (
+        "apad,"
+        f"volume={MASTER_GAIN_DB:g}dB,"
+        f"alimiter=limit={MASTER_LIMIT_LINEAR:g}:level=false:attack=5:release=50"
+    )
+    run(["ffmpeg", "-y", "-v", "error", "-i", audio_mix, "-af", master_filter, "-t", "180",
          "-c:a", "aac", "-b:a", "192k", "-ar", RATE, "-ac", 2, audio_bus])
     run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", audio_bus,
          "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-t", "180",
