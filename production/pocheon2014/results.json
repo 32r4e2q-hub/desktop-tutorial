@@ -247,9 +247,24 @@
     "S10": {
       "id": "S10",
       "request_hash": "421b1827e7edfdc487adab4f34b86784f963dcf01b5e5e34826a3c124c378fe1",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-11-29T02:42:12Z"
+      "updated_at": "2026-11-29T02:50:01Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】照片级写实真人电影画面，二零一四年韩国京畿道抱川市的老旧别墅区；35毫米胶片质感与轻微颗粒、浅景深、旧墙皮与塑料桶的磨损纹理、纪录片式克制推轨与手持微晃，室内发绿的日光灯管对窗外阴天冷光，真实电影摄影曝光与低饱和色彩，单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, documentary crime thriller grade. 人物一律虚构演员式背影或侧脸，不还原任何真实人物肖像；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n【C02锚点】虚构演员式韩国男性背影与柔和侧影四十一岁，短发、旧夹克，站在牧场院子与公寓阳台，不还原真实人物肖像\n\n牧场院子，围栏锈住，泥地上留着干硬的车辙，一个穿旧夹克的背影站在院门口望着空路，始终没有回头。 真实连续运动贯穿全镜，镜头运镜：从他背后缓慢跟拍，停在院门口；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】anime, cartoon, illustration, painting, 3D render, CG render, stylized, comic book, doll-like skin, plastic skin, oversaturated, no readable text, no subtitles, no watermark, no blood, no gore, no corpse, no skeleton, no body, no body parts, no drug, no pill, no weapon, no strangling, no violence, no struggle, no child in distress, no deformed hands, no extra limbs, no face distortion, no flicker, no collage, no split screen, no montage, no static image",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 20041001,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/f03c39ecc23d2966b8a6e704fca77c6e47d14e52/production/pocheon2014/reference/C02.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/f03c39ecc23d2966b8a6e704fca77c6e47d14e52/production/pocheon2014/reference/S07.png"
+        ]
+      },
+      "error": null
     },
     "S11": {
       "id": "S11",
@@ -444,7 +459,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-11-29T02:50:00Z",
+  "updated_at": "2026-11-29T02:50:01Z",
   "run_id": "46216901061",
   "previous_results": {}
 }
