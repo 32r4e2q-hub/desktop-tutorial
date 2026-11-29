@@ -31,9 +31,9 @@
     "S02": {
       "id": "S02",
       "request_hash": "706266d45c4266ebb286ebb2c7c5d0f057de3e9127e02788587c528a4bb41568",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-11-29T04:07:07Z",
+      "updated_at": "2026-11-29T04:07:08Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，二零一四年韩国京畿道抱川市的老旧别墅区；35毫米胶片质感与轻微颗粒、浅景深、旧墙皮与塑料桶的磨损纹理、纪录片式克制推轨与手持微晃，室内发绿的日光灯管对窗外阴天冷光，真实电影摄影曝光与低饱和色彩，单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, documentary crime thriller grade. 人物一律虚构演员式背影或侧脸，不还原任何真实人物肖像；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n楼道墙上那部老式对讲机，塑料外壳裂了口，一只男人的手按下通话键，指示灯亮起，画面不见人脸。 真实连续运动贯穿全镜，镜头运镜：手部特写，镜头随手指微推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】anime, cartoon, illustration, painting, 3D render, CG render, stylized, comic book, doll-like skin, plastic skin, oversaturated, no readable text, no subtitles, no watermark, no blood, no gore, no corpse, no skeleton, no body, no body parts, no drug, no pill, no weapon, no strangling, no violence, no struggle, no child in distress, no deformed hands, no extra limbs, no face distortion, no flicker, no collage, no split screen, no montage, no static image",
@@ -57,7 +57,18 @@
       "bytes": 1272047,
       "sha256": "46e7788b48fbd8e3dad03475add663a7cbbd4816523caa2eae9ba5f7ea7a0cd0",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1272047,
+        "decoded_ok": true,
+        "contact_sheet": "production/pocheon2014/qa/S02.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S03": {
       "id": "S03",
@@ -893,7 +904,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-11-29T04:07:07Z",
+  "updated_at": "2026-11-29T04:07:08Z",
   "run_id": "46216901061",
   "previous_results": {}
 }
