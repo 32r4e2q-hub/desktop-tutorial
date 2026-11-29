@@ -229,9 +229,9 @@
     "S09": {
       "id": "S09",
       "request_hash": "7f3fe4bb7a056956379a04298e61962a41980ebee3f34a4fa7b9ede78e52c31e",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-11-29T07:02:48Z",
+      "updated_at": "2026-11-29T07:07:38Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，二零一二年美国西弗吉尼亚州摩根敦与宾州边界的矿区小镇；35毫米胶片质感与明显颗粒、浅景深、木结构外墙与沥青路面的旧纹理、纪录片式克制推轨与手持轻晃，钠灯橙光对夜林冷蓝，真实电影摄影曝光与低饱和色彩，单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, teenage-girl drama thriller grade. 人物一律虚构演员式背影或侧脸，不还原任何真实人物肖像；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n【C02锚点】虚构演员式美国白人少女背影与柔和侧影十六岁，深褐长卷发、深色外套，握方向盘或站在法院台阶上，不还原真实人物肖像\n\n警局走廊的长椅上，一个深褐长发的背影坐着，双手撑着膝盖，墙上的通缉栏虚焦。 真实连续运动贯穿全镜，镜头运镜：从走廊尽头长焦压缩，静止后微推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】anime, cartoon, illustration, painting, 3D render, CG render, stylized, comic book, doll-like skin, plastic skin, oversaturated, no readable text, no subtitles, no watermark, no blood, no gore, no corpse, no body, no weapon, no knife, no wound, no violence, no struggle, no crying child, no deformed hands, no extra limbs, no face distortion, no flicker, no collage, no split screen, no montage, no static image",
@@ -246,10 +246,14 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/e607ae8ae3b3c763ef2a0727e2bdca50910367d7/production/skylar2012/reference/S02.png"
         ]
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 07:07:36. (request id: 20261129070248819110750U7clCB9m) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0
+      "applied_cooldown_seconds": 288.0,
+      "video_id": "task_Y0OThNVQIeVzMTKUZNsXLi4IjCzxT5Im",
+      "task_id": "task_Y0OThNVQIeVzMTKUZNsXLi4IjCzxT5Im",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S10": {
       "id": "S10",
@@ -451,15 +455,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-11-29T07:02:48Z",
+  "updated_at": "2026-11-29T07:07:38Z",
   "run_id": "46233447404",
-  "previous_results": {},
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 07:07:36. (request id: 20261129070248819110750U7clCB9m) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 288.0,
-    "last_seen": "2026-11-29T07:02:48Z"
-  }
+  "previous_results": {}
 }
