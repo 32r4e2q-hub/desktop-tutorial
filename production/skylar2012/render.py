@@ -51,8 +51,8 @@ def normalized_video_filter(shot_id: str, shot_start: float,
     return vf
 
 
-# 母版音量：+9 dB 实测均值 −17.0 dB / 峰值 −4.1 dB，离 −14 dB 目标差 3 dB，改 +12 dB 复渲。
-MASTER_GAIN_DB = 12.0
+# 母版音量：+9 dB→−17.0 dB、+12 dB→−16.0 dB（limiter 压峰，增益换不来等量均值），改 +18 dB 收敛到 −14 dB。
+MASTER_GAIN_DB = 18.0
 MASTER_LIMIT_LINEAR = 0.62
 
 
