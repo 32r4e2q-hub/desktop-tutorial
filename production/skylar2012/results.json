@@ -1327,7 +1327,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "selected_sources_ready",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1374,9 +1374,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-11-29T11:42:14Z",
   "run_id": "46258216431",
@@ -1438,8 +1438,8 @@
     "cover": "work/skylar2012/clips/致命闺蜜_斯凯勒案_Cover.jpg",
     "delivered": {
       "致命闺蜜_斯凯勒案_三分钟_带声音.mp4": {
-        "bytes": 63947926,
-        "sha256": "f0f672d355b55b15793d11693eb216147f970e100755c8b9f97f0d565b155254"
+        "bytes": 63687140,
+        "sha256": "127c421d8e7b41d436a0d229d49b1845ef361d4d8201bb254dfef44a19ae0b70"
       },
       "致命闺蜜_斯凯勒案_Cover.jpg": {
         "bytes": 227721,
@@ -1451,7 +1451,7 @@
       },
       "致命闺蜜_斯凯勒案_Technical_Report.json": {
         "bytes": 11085,
-        "sha256": "be1a4512fddb7be3be1953be8c24c54a2eca31363fd85f9d1b8b8b5a4b7b8c48"
+        "sha256": "6138e20c1c13abca7be5395d0ea164cb87016903392c2ee6738a86be848bdc75"
       }
     }
   }
