@@ -1329,7 +1329,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1376,11 +1376,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-11-29T08:59:15Z",
   "run_id": "46233447404",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/skylar2012/clips/致命闺蜜_斯凯勒案_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/skylar2012/clips/致命闺蜜_斯凯勒案_Cover.jpg",
+    "delivered": {
+      "致命闺蜜_斯凯勒案_三分钟_带声音.mp4": {
+        "bytes": 63857867,
+        "sha256": "60b321074cbfdeda6927016d35eae922d7a93892a57822604aa358b71d8c07e9"
+      },
+      "致命闺蜜_斯凯勒案_Cover.jpg": {
+        "bytes": 227721,
+        "sha256": "18e6e17aa6655f145c6fab463a9e9268e13d61532028b70063d6361887665341"
+      },
+      "致命闺蜜_斯凯勒案_Subtitles.srt": {
+        "bytes": 2996,
+        "sha256": "efdf7a8599b70e2e5e6ab5cdda8d441f2aa10c919af4a764df5ed01dc6802d4d"
+      },
+      "致命闺蜜_斯凯勒案_Technical_Report.json": {
+        "bytes": 11085,
+        "sha256": "be1a4512fddb7be3be1953be8c24c54a2eca31363fd85f9d1b8b8b5a4b7b8c48"
+      }
+    }
+  }
 }
