@@ -1214,9 +1214,9 @@
     "S29": {
       "id": "S29",
       "request_hash": "a841bdd484a919b686b4d0887a0c857ba816e95a89209fd0c285d05b38e141b1",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-11-29T04:12:34Z",
+      "updated_at": "2026-11-29T04:12:36Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，二零一四年韩国京畿道抱川市的老旧别墅区；35毫米胶片质感与轻微颗粒、浅景深、旧墙皮与塑料桶的磨损纹理、纪录片式克制推轨与手持微晃，室内发绿的日光灯管对窗外阴天冷光，真实电影摄影曝光与低饱和色彩，单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, documentary crime thriller grade. 人物一律虚构演员式背影或侧脸，不还原任何真实人物肖像；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n法院外立面，石阶被雨水打湿，一个撑黑伞的背影走上台阶；镜头停在他身后，旗杆上的旗被风扯直。 真实连续运动贯穿全镜，镜头运镜：低机位缓慢上摇，跟到台阶尽头；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】anime, cartoon, illustration, painting, 3D render, CG render, stylized, comic book, doll-like skin, plastic skin, oversaturated, no readable text, no subtitles, no watermark, no blood, no gore, no corpse, no skeleton, no body, no body parts, no drug, no pill, no weapon, no strangling, no violence, no struggle, no child in distress, no deformed hands, no extra limbs, no face distortion, no flicker, no collage, no split screen, no montage, no static image",
@@ -1242,7 +1242,18 @@
       "bytes": 3597969,
       "sha256": "a8a134da7cd7f9b18c537f0722eac4266c513fa6a78c8927db15623dd4d97af9",
       "reported_size": "720P",
-      "reported_seconds": "8"
+      "reported_seconds": "8",
+      "inspection": {
+        "duration_seconds": 8.0,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 3597969,
+        "decoded_ok": true,
+        "contact_sheet": "production/pocheon2014/qa/S29.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S30": {
       "id": "S30",
@@ -1325,7 +1336,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-11-29T04:12:34Z",
+  "updated_at": "2026-11-29T04:12:36Z",
   "run_id": "46216901061",
   "previous_results": {}
 }
