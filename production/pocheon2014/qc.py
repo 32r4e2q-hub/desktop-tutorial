@@ -94,6 +94,16 @@ def decode_check(path: Path) -> None:
     subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "null", "-"], check=True)
 
 
+def srt_sidecar(film: Path) -> Path:
+    """成片名是 `<片名>_三分钟_带声音.mp4`，字幕按交付约定叫 `<片名>_Subtitles.srt`。"""
+    direct = film.with_suffix(".srt")
+    if direct.is_file():
+        return direct
+    suffix = "_三分钟_带声音"
+    stem = film.stem[: -len(suffix)] if film.stem.endswith(suffix) else film.stem
+    return film.with_name(stem + "_Subtitles.srt")
+
+
 def read_srt_cues(path: Path) -> list[tuple[float, float]]:
     import re
     if not path.is_file():
@@ -150,10 +160,19 @@ def main() -> int:
         raise SystemExit(f"Final film is missing: {film}")
     hard_failures = []
     rows = []
+    # 源片由生成工作流以 Actions artifact 形式保留，不进仓库；QC 工作流默认只签出代码。
+    # 因此这里区分两种情况：源片在（能抽样就抽样）与源片不在（只核成片，并在报告里写明未做源片抽样），
+    # 绝不把「源片没随仓库下来」写成 30 条镜头失败。
+    sources_present = sources.is_dir() and any(sources.glob("S*.mp4"))
+    notes = []
+    if not sources_present:
+        notes.append("源片未随工作流签出（生成产物以 Actions artifact 保留），本次未做逐镜源片抽样；成片技术指标已完整核对。")
     for shot in story["shots"]:
         sid = shot["id"]
         path = sources / f"{sid}.mp4"
         record = results.get("shots", {}).get(sid, {})
+        if not sources_present:
+            continue
         if record.get("status") != "completed" or not path.is_file():
             hard_failures.append(f"{sid}: missing completed source")
             continue
@@ -208,7 +227,7 @@ def main() -> int:
                     hard_failures.append(
                         f"Final audio stream is {audio_seconds:.3f}s, expected {DURATION}s (narration clipped)")
                 # Subtitle timing gate: one cue per shot, inside its own shot window and over real speech.
-                cues = read_srt_cues(film.with_suffix(".srt"))
+                cues = read_srt_cues(srt_sidecar(film))
                 meta["subtitle_cues"] = len(cues)
                 if len(cues) != len(story["shots"]):
                     hard_failures.append(
@@ -227,15 +246,17 @@ def main() -> int:
                 meta["cues_without_speech"] = missed
                 if missed:
                     hard_failures.append(f"Subtitle cues with no speech energy: {missed}")
-        if not film.with_suffix(".srt").is_file():
+        if not srt_sidecar(film).is_file():
             hard_failures.append("Subtitle sidecar is missing")
         if meta is not None:
             pass  # no shot-specific exposure guards in this film
 
+    scope = ("sources_only" if args.sources_only else "sources_and_final") if sources_present else "final_only"
     report = {"status": "FAIL" if hard_failures else "TECHNICAL_PASS_VISUAL_REVIEW_PENDING",
-              "scope": "sources_only" if args.sources_only else "sources_and_final", "final": meta,
+              "scope": scope, "final": meta,
               "source_shots": rows,
               "hard_failures": hard_failures,
+              "notes": notes,
               "limitations": ["Sampled grayscale freeze/exposure metrics do not detect anatomical distortions reliably.",
                               "Human full-playback signoff is required for faces, hands, scene continuity, and temporal artifacts."]}
     qa = HERE / "qa"
@@ -251,6 +272,8 @@ def main() -> int:
         summary.append("未检出超过阈值的持续近黑/近白/近静止采样窗（不代表不存在面部或手部形变）。")
     if hard_failures:
         summary += ["", "## 必须修复", ""] + [f"- {item}" for item in hard_failures]
+    if notes:
+        summary += [""] + [f"- {n}" for n in notes]
     summary += ["", "自动采样不能代替逐镜完整播放和人工畸变签核。"]
     (qa / "qc-summary.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
     print("\n".join(hard_failures) if hard_failures else "TECHNICAL QC PASS; human visual review remains required")
