@@ -247,7 +247,7 @@ def build() -> dict:
             "prompt": prompt, "purpose": visual, "characters": roles,
             "seed": SEED_OVERRIDES.get(index, 20260101 + index),
             "camera": camera, "sound_design": sound,
-            "color_grade": grade, "reference_ids": refs,
+            "color_grade": grade, "reference_ids": "+".join(refs),
             "transition_in": "按本片色调方案执行的短促电影转场，不改变事实内容",
             "transition_out": "以悬念句与短暂停顿收束，环境保持微动",
         })
