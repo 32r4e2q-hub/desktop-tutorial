@@ -552,9 +552,9 @@
     "S14": {
       "id": "S14",
       "request_hash": "233426acf8e130f52e26cfd5cdfe5ba9f728cd839fc70dc0f48dc4cc93308d6d",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-11-29T04:09:32Z",
+      "updated_at": "2026-11-29T04:09:33Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，二零一四年韩国京畿道抱川市的老旧别墅区；35毫米胶片质感与轻微颗粒、浅景深、旧墙皮与塑料桶的磨损纹理、纪录片式克制推轨与手持微晃，室内发绿的日光灯管对窗外阴天冷光，真实电影摄影曝光与低饱和色彩，单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, documentary crime thriller grade. 人物一律虚构演员式背影或侧脸，不还原任何真实人物肖像；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n药房柜台，抽屉被拉开一半，里面是一板一板剪开的空药板，铝箔撕开，硬光从上方压下来。 真实连续运动贯穿全镜，镜头运镜：从抽屉缝隙横移，焦点落在空药板；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】anime, cartoon, illustration, painting, 3D render, CG render, stylized, comic book, doll-like skin, plastic skin, oversaturated, no readable text, no subtitles, no watermark, no blood, no gore, no corpse, no skeleton, no body, no body parts, no drug, no pill, no weapon, no strangling, no violence, no struggle, no child in distress, no deformed hands, no extra limbs, no face distortion, no flicker, no collage, no split screen, no montage, no static image",
@@ -580,7 +580,18 @@
       "bytes": 2142918,
       "sha256": "2c4b124ad39d30f61088a590231e9a7223a93b90279352057420f9220829c226",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 2142918,
+        "decoded_ok": true,
+        "contact_sheet": "production/pocheon2014/qa/S14.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S15": {
       "id": "S15",
@@ -1085,7 +1096,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-11-29T04:09:32Z",
+  "updated_at": "2026-11-29T04:09:33Z",
   "run_id": "46216901061",
   "previous_results": {}
 }
