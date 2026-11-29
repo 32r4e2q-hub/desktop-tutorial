@@ -63,7 +63,7 @@ CHARACTER_REFERENCE_IDS: dict[str, str] = {
 # duration, narration, visual beat, design references, character roles, camera, sound, color
 ROWS = [
     # ---------------- 第一章 午夜那扇窗（0–30）----------------
-    (6, "二零一二年七月六日，凌晨零点三十，西弗吉尼亚州斯塔城。",
+    (6, "二零一二年七月六日，西弗吉尼亚州斯塔城。",
      "夜里的两层木结构公寓楼，二楼一扇窗的纱窗被顶开一条缝，楼下停车位上停着一辆深色轿车，车灯没开，排气在灯下泛白。",
      ["S01"], [], "从街对面低机位缓慢横移，停在二楼窗口", "蝉声、远处州际公路的车流与怠速的引擎", "钠灯橙光对夜色冷蓝"),
     (6, "十六岁的斯凯勒从窗户翻出去，直接上了那辆车。",
@@ -174,7 +174,7 @@ SEED_OVERRIDES: dict[int, int] = {
 }
 
 HOOKS = [
-    {"id": "H1", "start": 0.4, "end": 2.4, "text": "凌晨，她翻窗上了朋友的车", "style": "big_white_black_outline"},
+    {"id": "H1", "start": 0.4, "end": 2.4, "text": "凌晨零点三十，她翻窗上了车", "style": "big_white_black_outline"},
     {"id": "H2", "start": 12.4, "end": 14.4, "text": "开车的是她最好的朋友", "style": "big_white_black_outline"},
     {"id": "H3", "start": 24.4, "end": 26.4, "text": "那晚，家里只知道她不见了", "style": "big_white_black_outline"},
     {"id": "H4", "start": 36.4, "end": 38.4, "text": "警方先当成离家出走", "style": "big_white_black_outline"},
@@ -195,7 +195,7 @@ HOOKS = [
 ]
 
 EXPLAINERS = [
-    {"id": "E1", "start": 2.6, "end": 5.8, "text": "斯凯勒·尼斯，16 岁，西弗吉尼亚州斯塔城，案发时刚读完高二", "color": "gold"},
+    {"id": "E1", "start": 2.6, "end": 5.8, "text": "斯凯勒·尼斯，16 岁，刚读完高二；三人同校，家住斯塔城", "color": "gold"},
     {"id": "E2", "start": 53.6, "end": 56.8, "text": "宾州韦恩镇一带的林地，距她家约三十英里", "color": "gold"},
     {"id": "E3", "start": 112.6, "end": 115.8, "text": "2013 年 1 月 3 日，蕾切尔·肖夫在律师办公室向警方供述", "color": "gold"},
     {"id": "E4", "start": 148.6, "end": 151.8, "text": "2014 年 2 月 26 日判 30 年；谢莉娅 2014 年 1 月认罪，终身、15 年后可申请假释", "color": "gold"},

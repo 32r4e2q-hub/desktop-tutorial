@@ -51,6 +51,11 @@ def normalized_video_filter(shot_id: str, shot_start: float,
     return vf
 
 
+# 母版音量：首轮成片先按 +9 dB 增益、limiter 0.62 兜顶试跑，渲染后按 volumedetect 实测微调。
+MASTER_GAIN_DB = 9.0
+MASTER_LIMIT_LINEAR = 0.62
+
+
 def run(args: list[object], capture: bool = False) -> subprocess.CompletedProcess:
     return subprocess.run([str(x) for x in args], check=True, text=capture, capture_output=capture)
 
@@ -270,7 +275,12 @@ def main() -> int:
          "-maxrate", "3200k", "-bufsize", "6400k", "-pix_fmt", "yuv420p",
          "-movflags", "+faststart", picture])
     audio_bus = args.work / "audio-bus.m4a"
-    run(["ffmpeg", "-y", "-v", "error", "-i", audio_mix, "-af", "apad", "-t", "180",
+    master_filter = (
+        "apad,"
+        f"volume={MASTER_GAIN_DB:g}dB,"
+        f"alimiter=limit={MASTER_LIMIT_LINEAR:g}:level=false:attack=5:release=50"
+    )
+    run(["ffmpeg", "-y", "-v", "error", "-i", audio_mix, "-af", master_filter, "-t", "180",
          "-c:a", "aac", "-b:a", "192k", "-ar", RATE, "-ac", 2, audio_bus])
     run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", audio_bus,
          "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-t", "180",
