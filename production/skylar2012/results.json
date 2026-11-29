@@ -313,9 +313,9 @@
     "S08": {
       "id": "S08",
       "request_hash": "b07829eb2043d352ed88acd7990589b52e6f0c95d30fbb9ba99428bfad467234",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-11-29T08:55:11Z",
+      "updated_at": "2026-11-29T08:55:12Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，二零一二年美国西弗吉尼亚州摩根敦与宾州边界的矿区小镇；35毫米胶片质感与明显颗粒、浅景深、木结构外墙与沥青路面的旧纹理、纪录片式克制推轨与手持轻晃，钠灯橙光对夜林冷蓝，真实电影摄影曝光与低饱和色彩，单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, teenage-girl drama thriller grade. 人物一律虚构演员式背影或侧脸，不还原任何真实人物肖像；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n夜间加油站停车场，监控质感的画面：一辆深色轿车缓缓滑过油泵，车身反着顶灯的白光。 真实连续运动贯穿全镜，镜头运镜：固定高位机位，模拟监控视角；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】anime, cartoon, illustration, painting, 3D render, CG render, stylized, comic book, doll-like skin, plastic skin, oversaturated, no readable text, no subtitles, no watermark, no blood, no gore, no corpse, no body, no weapon, no knife, no wound, no violence, no struggle, no crying child, no deformed hands, no extra limbs, no face distortion, no flicker, no collage, no split screen, no montage, no static image",
@@ -341,7 +341,18 @@
       "bytes": 1286514,
       "sha256": "14692abb75a3cb1bdc1c7545a0f595a2dfba3c6000fde392dc10c3dffaeb84b8",
       "reported_size": "720P",
-      "reported_seconds": "5"
+      "reported_seconds": "5",
+      "inspection": {
+        "duration_seconds": 5.184,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1286514,
+        "decoded_ok": true,
+        "contact_sheet": "production/skylar2012/qa/S08.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S09": {
       "id": "S09",
@@ -1049,7 +1060,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-11-29T08:55:11Z",
+  "updated_at": "2026-11-29T08:55:12Z",
   "run_id": "46233447404",
   "previous_results": {}
 }
