@@ -556,9 +556,9 @@
     "S21": {
       "id": "S21",
       "request_hash": "25c50b9db79a7034b7d7a03bff106409863110705cfa70309c97033cd80c819f",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-11-29T03:16:51Z",
+      "updated_at": "2026-11-29T03:21:41Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，二零一四年韩国京畿道抱川市的老旧别墅区；35毫米胶片质感与轻微颗粒、浅景深、旧墙皮与塑料桶的磨损纹理、纪录片式克制推轨与手持微晃，室内发绿的日光灯管对窗外阴天冷光，真实电影摄影曝光与低饱和色彩，单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, documentary crime thriller grade. 人物一律虚构演员式背影或侧脸，不还原任何真实人物肖像；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n【C01锚点】虚构演员式韩国女性背影与四分之三侧脸五十一岁，齐耳短发染得发干、深红短袖上衣与深色长裤，站在公寓楼梯拐角，不还原真实人物肖像\n\n楼梯间的转角，一个短发的背影扶着铁栏杆站着，没有上去也没有下来，墙面涂料成片剥落，灯管闪了一下。 真实连续运动贯穿全镜，镜头运镜：从楼下半层仰拍，手持轻晃；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】anime, cartoon, illustration, painting, 3D render, CG render, stylized, comic book, doll-like skin, plastic skin, oversaturated, no readable text, no subtitles, no watermark, no blood, no gore, no corpse, no skeleton, no body, no body parts, no drug, no pill, no weapon, no strangling, no violence, no struggle, no child in distress, no deformed hands, no extra limbs, no face distortion, no flicker, no collage, no split screen, no montage, no static image",
@@ -573,10 +573,14 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/f03c39ecc23d2966b8a6e704fca77c6e47d14e52/production/pocheon2014/reference/S02.png"
         ]
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 03:21:39. (request id: 20261129031651762744280vUGRBNkx) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0
+      "applied_cooldown_seconds": 288.0,
+      "video_id": "task_iHw94gAXI4kagXrB6sk08JTTGdrZHS0M",
+      "task_id": "task_iHw94gAXI4kagXrB6sk08JTTGdrZHS0M",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S22": {
       "id": "S22",
@@ -694,15 +698,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-11-29T03:16:51Z",
+  "updated_at": "2026-11-29T03:21:41Z",
   "run_id": "46216901061",
-  "previous_results": {},
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 03:21:39. (request id: 20261129031651762744280vUGRBNkx) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 288.0,
-    "last_seen": "2026-11-29T03:16:51Z"
-  }
+  "previous_results": {}
 }
