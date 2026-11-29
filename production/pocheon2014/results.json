@@ -167,9 +167,9 @@
     "S07": {
       "id": "S07",
       "request_hash": "c0948d0cd32fb8f8effb0fb508cbfbaa9fbe507e7ba7a7c60787db88f059e993",
-      "status": "submitting",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-11-29T02:48:23Z",
+      "updated_at": "2026-11-29T02:48:34Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，二零一四年韩国京畿道抱川市的老旧别墅区；35毫米胶片质感与轻微颗粒、浅景深、旧墙皮与塑料桶的磨损纹理、纪录片式克制推轨与手持微晃，室内发绿的日光灯管对窗外阴天冷光，真实电影摄影曝光与低饱和色彩，单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, documentary crime thriller grade. 人物一律虚构演员式背影或侧脸，不还原任何真实人物肖像；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n桶盖特写，盐袋压在正中，袋口用胶带缠了几圈，边缘结着白色盐霜，镜头停在桶沿，不下探。 真实连续运动贯穿全镜，镜头运镜：垂直俯拍，缓慢下降至盐袋；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】anime, cartoon, illustration, painting, 3D render, CG render, stylized, comic book, doll-like skin, plastic skin, oversaturated, no readable text, no subtitles, no watermark, no blood, no gore, no corpse, no skeleton, no body, no body parts, no drug, no pill, no weapon, no strangling, no violence, no struggle, no child in distress, no deformed hands, no extra limbs, no face distortion, no flicker, no collage, no split screen, no montage, no static image",
@@ -183,7 +183,12 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/f03c39ecc23d2966b8a6e704fca77c6e47d14e52/production/pocheon2014/reference/S04.png"
         ]
       },
-      "error": null
+      "error": null,
+      "create_attempts": 1,
+      "video_id": "task_UErCF4xymVpdn7YD4oxUd0YayJCdflt0",
+      "task_id": "task_UErCF4xymVpdn7YD4oxUd0YayJCdflt0",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S08": {
       "id": "S08",
@@ -399,7 +404,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-11-29T02:48:23Z",
+  "updated_at": "2026-11-29T02:48:34Z",
   "run_id": "46216901061",
   "previous_results": {}
 }
