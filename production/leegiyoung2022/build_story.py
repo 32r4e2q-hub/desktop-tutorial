@@ -1,0 +1,414 @@
+#!/usr/bin/env python3
+"""《衣柜里的五天：李基英案》—— 唯一内容源：解说词、30 镜分镜、参考图、钩子/注释、发布文案。
+
+这是这部片子**唯一需要动脑写的文件**（模板来自 production/templates/build_story.py，
+流水线出处是 production/shanghai_freezer_case/build_story.py —— 一部出片、换声、重渲都跑完的成片）。
+
+用法::
+
+    python3 production/leegiyoung2022/build_story.py            # 写 story.json + screenplay.md + 抖音脚本.md + 抖音发布文案.md
+
+写法规则（都是前作踩出来的，别省）：
+
+- 30 镜 × 6 秒规划网格，时间轴由本文件的 ROWS 顺序自动累加，合计必须正好 180 秒（结尾校验会卡）；
+  时长只能是 2–13 秒的整数。每镜一句解说，TTS 一镜一条，字幕与音频逐字一致。
+- 解说要有电影感：前 3 秒 = 反常事实 + 强视觉画面（禁静态 UI/波形/纯文字开场、禁绕弯设问）；
+  中段每 20–30 秒一个信息钩子；结尾 8 秒 = 金句 → 互动提问 → 落版；记忆锚点数字 ≥ 5 次强调；
+  单句 ≤ 屏显一行（≤16 字），关键词加粗放大。详见 `新题目开工手册.md` §3.1 / §10。
+- 数字一律写成中文读法（"二零一六年十月十七日""年仅三十二岁"），TTS 和字幕才一致。
+- 不写血腥/侵害过程的具体描写（TTS 审核会拒，红线也不允许）。
+- STYLE 在每个提示词最前、NEGATIVE 在最后，generate.py 自动拼接；角色锚点原文插入对应镜头。
+  提示词钉死"唯一场景"（去 AI 味：纪实感场景/背影侧脸/无唯美空镜），否定词对视频模型基本没用，
+  想去掉某样东西就别给它出现的空间。画面按纪实感写法补手法：强明暗对比/浅景深/升格/暖冷对立。
+- 参考图：每镜 __ 张（Agnes 2.5 Flash reference 模式 1–5 张），按 reference/approvals.json 登记；
+  没有批准参考图，--validate 直接报错（这是设计：先开造型/场景参考，再烧视频额度）。
+- 钩子 H1..Hn：白字黑边、居中偏下（MarginV=275）、每条严格 2 秒；金色注释 MarginV=200，只补可核实事实。
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+TITLE = "衣柜里的五天：李基英案"
+BRANCH = "arena/0dca6842-desktop-tutorial"
+FILM_NAME = "衣柜里的五天_李基英案_三分钟_带声音.mp4"
+
+# 全片统一的画面风格前缀（第 1 位拼接）。TODO：把「世界描述」换成本片的地点/年代/道具；
+# 后半句（人物只给虚构演员形象、无可读文字、连续运动、16:9、底部字幕安全区）是流水线规则，别删。
+# 注意：style_prefix 参与全部 Agnes 镜头的 request_hash，开工后改一个字 = 30 镜全部重做。
+STYLE = (
+    "【STYLE】照片级写实真人电影画面，二零二二年韩国京畿道坡州与高阳的冬季市郊："
+    "零下的干冷空气、结霜的沥青与斑驳的公寓外墙、楼道声控灯的黄白光、河堤的冷灰与法院石阶的阴白；"
+    "35毫米胶片质感与明显颗粒、浅景深、纪录片式克制推轨与手持轻晃，真实电影摄影曝光与低饱和色彩；"
+    "冷调为主，只有圣诞彩灯与室内暖光作为暖色孤岛，冷暖对立明确；单一连续镜头，"
+    "photorealistic live-action cinematic film, 35mm, natural skin texture, Korean true-crime drama grade. "
+    "人物一律虚构演员式背影或侧脸，不还原任何真实人物肖像；"
+    "画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。"
+)
+NEGATIVE = (
+    "【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，文字，水印，字幕，可读文字，真实姓名，真实肖像，"
+    "血腥，伤口，遗体，尸体，衣柜里的尸体，钝器击打，挣扎，绑缚，性相关内容，武器，畸形手指，多余肢体，"
+    "人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌。"
+)
+
+# 角色锚点：generate.py 会把锚点原文拼到对应镜头的提示词中。TODO：按本片实际角色增删。
+# 命名建议：ROLE / ROLE_BACK / ROLE_SIDE…… 每个角色一个 seed（character_seeds）。
+CHARACTERS: dict[str, str] = {
+    "SUSPECT_BACK": "【C01锚点】虚构演员式韩国男性背影与柔化侧影三十一岁，中等身高、黑色短羽绒外套、深色长裤与运动鞋，肩膀略含，站在公寓电梯厅与法院走廊，不还原真实人物肖像",
+    "GIRLFRIEND_BACK": "【C02锚点】虚构演员式韩国女性背影二十余岁，深褐色中长发、米白色短款羽绒服，手里拎着一只塑料袋，站在公寓门口与衣柜前，不还原真实人物肖像",
+    "SUSPECT_HANDS": "【C03锚点】虚构演员式成年人双手局部，指节干净、无饰品，握着方向盘与电梯按键，只见手部不见面孔，不还原真实人物肖像",
+}
+CHARACTER_SEEDS = {
+    "SUSPECT_BACK": 20221220,
+    "GIRLFRIEND_BACK": 20221225,
+    "SUSPECT_HANDS": 20220803,
+}
+
+CHARACTER_REFERENCE_IDS: dict[str, str] = {
+    "SUSPECT_BACK": "C01",
+    "GIRLFRIEND_BACK": "C02",
+    "SUSPECT_HANDS": "C03",
+}
+
+
+
+
+# duration, narration, visual beat, design references, character roles, camera, sound, color
+# TODO：把下面 30 行改成本片内容。reference ids 对应 reference/approvals.json 里 approved 的条目；
+# characters[] 里的角色名必须在 CHARACTERS 里登记；duration 为整数秒、2–13、合计必须正好 180。
+ROWS = [
+    # ---------------- 第一章 十二月二十日（0–30）----------------
+    (6, "二零二二年十二月二十日夜里，坡州零下八度。",
+     "冬夜的市郊双车道，路面结着薄霜，一辆黑色轿车的前保险杠凹进去一块，车灯照出的光在寒气里发白，远处一辆出租车的顶灯还亮着。",
+     ["S01"], [], "贴地低机位横移，扫过两车的接触点", "远处的车流、怠速引擎与风", "钠灯橙光对夜色冷蓝"),
+    (6, "他喝了酒，在路口撞上了一辆出租车。",
+     "撞击后的路面特写：散落的塑料碎片、刹车痕、出租车后保险杠的裂纹，指尖大小的一滴液体在沥青上反着光。",
+     ["S01"], [], "微距贴近地面缓慢横移", "塑料碎片被风刮动、远处的喇叭", "冷蓝夜色、暖橙反光"),
+    (6, "司机五十九岁，这场事故，从头到尾是他的全责。",
+     "出租车驾驶室里，一只手搭在方向盘上，仪表盘的微光打在袖口；副驾座位上放着一份折起的报纸。镜头只看手与座椅。",
+     ["S02"], [], "从副驾一侧固定机位，浅景深", "引擎低鸣、计价器的轻响", "仪表盘微光对窗外橙黄"),
+    (6, "他跟司机说，跟我回家拿钱，我们私了。",
+     "公寓地下停车场入口，卷帘门半开，暖黄的灯光从里面漏出来，两辆车一前一后驶入，车头灯在坡道上拉出长影。",
+     ["S03"], [], "从坡道上方俯拍，缓慢下压", "轮胎压过减速带、卷帘门回声", "暖黄车库光对夜色"),
+    (6, "电梯门合上，两个人一起上了楼，再没一起下来。",
+     "电梯轿厢内的楼层按键面板特写，一只手指按下一个数字，金属面板上反着模糊的人影，轿厢顶灯是惨白的。",
+     ["S04"], ["SUSPECT_HANDS"], "固定机位，焦点落在手指与按键", "电梯运行的闷响、轿厢的电流声", "惨白顶光、金属冷调"),
+
+    # ---------------- 第二章 二十一点四十七分（30–60）----------------
+    (6, "公寓监控里，一个小时后只有他一个人下楼。",
+     "公寓大堂的监控质感画面：走廊尽头只有一个人的背影快步走向大门，手里拎着一只深色塑料袋，画面带轻微噪点与高位俯角的畸变。",
+     ["S05"], ["SUSPECT_BACK"], "高位固定，模拟监控视角，轻微变焦", "日光灯电流、门轴", "冷白、低饱和"),
+    (6, "司机的出租车被他开走，丢在一公里外的空地。",
+     "冬夜的空地，一辆出租车孤零零停着，顶灯不亮，车门没锁，路边的杂草从雪里露出来，远处是公路的橙色灯带。",
+     ["S06"], [], "长焦压缩，从车尾缓慢横移到车头", "风穿过枯草、远处车流", "冷蓝夜色、远处橙光"),
+    (6, "那五天，家里点着香薰，还喷掉了整罐清新剂。",
+     "公寓客厅的茶几，上面并排放着空气清新剂喷雾罐与一支点着的香薰蜡烛，火苗在镜头里轻微抖动，窗帘后是夜。",
+     ["S07"], [], "桌面高度固定，浅景深，火苗微动", "喷雾的嘶声、蜡烛的轻爆", "暖烛光对冷夜色"),
+    (6, "角落里的圣诞树还亮着，树下的礼物没拆。",
+     "客厅角落的小圣诞树，彩灯一闪一闪，树下堆着几只包装好的礼盒，包装纸的反光在墙上跳动。",
+     ["S07"], [], "从树顶缓慢下摇到礼盒", "彩灯的电流声、暖气管的滴答", "圣诞暖彩对室内暗部"),
+    (6, "卧室衣柜的门，被一床被子挡住了半边。",
+     "卧室的木质衣柜，门缝里塞着一角被褥，门把手垂着一条围巾；地板上有一条被拖鞋蹭出的浅痕，镜头只停在门与地面。",
+     ["S08"], [], "贴地缓慢推近衣柜门缝，浅景深", "暖气管、屋外的风声", "低照度冷白与木质暖褐"),
+
+    # ---------------- 第三章 圣诞节（60–90）----------------
+    (6, "五天后的圣诞节上午，女友上门来喂猫。",
+     "公寓门口，一个米白色羽绒服的女性背影正在掏钥匙，脚边放着一只装着猫粮的塑料袋，门上的春联式装饰已经卷边。",
+     ["S09"], ["GIRLFRIEND_BACK"], "从背后固定机位，随开门动作微推", "钥匙串的碰撞、远处教堂的钟", "楼道冷白对门内暖光"),
+    (6, "猫粮找不到，她顺手拉开了那只衣柜的门。",
+     "厨房上方橱柜被拉开一半，里面只有罐头与塑料袋；镜头快速甩向卧室方向，走廊的光把地面切成一条条。",
+     ["S10"], [], "手持快速甩镜，跟随视线向卧室推进", "橱柜门的弹簧、猫叫", "冷白日光灯"),
+    (6, "十一点二十一分，她拨通了报警电话。",
+     "卧室里一只打翻的猫粮袋，颗粒洒在地毯上，旁边是一条拖到门口的电话线；窗外的雪光把房间照得很白。",
+     ["S10"], [], "俯拍固定，焦点从猫粮袋移到电话线", "电话按键音、急促的呼吸", "雪光冷白"),
+    (6, "警车停在楼下，雪地被靴子踩成一片泥水。",
+     "公寓楼下的雪地，警车顶灯在雪面上转出红蓝光斑，几名警员的靴子从画面边缘走过，警戒带系在楼道口。",
+     ["S11"], [], "低机位固定，红蓝光扫过雪面", "警用无线电、靴子踩雪", "红蓝警灯对雪白"),
+    (6, "也就在这一天，另一个家庭正在报警找人。",
+     "另一处住宅的门廊，一名中年女性的背影站着打电话，手里攥着一张写满数字的便签，门内的灯亮着，雪落在她的肩上。",
+     ["S12"], [], "从门廊外侧长焦拍，静止", "风声、电话里的忙音", "门廊暖光对夜色冷蓝"),
+
+    # ---------------- 第四章 房主不见了（90–120）----------------
+    (6, "警方去查公寓产权，发现房主已经失踪。",
+     "不动产登记簿质感的桌面特写：一叠文件、一枚公章、一支钢笔，文件上的字迹全部虚化，只有纸上的一处指纹油光清晰。",
+     ["S13"], [], "俯拍固定，缓慢推近公章", "纸张翻动、钢笔落桌", "冷白台灯"),
+    (6, "她五十岁，和他同居过；八月三号之后，再没出现。",
+     "公寓玄关的鞋柜，一双女式短靴还摆在原位，鞋面上落了一层薄灰；墙上挂钥匙的钩子空着，只剩一圈浅色印子。",
+     ["S13"], [], "低角度横移，焦点落在短靴与空钩", "屋内的静、暖气管的滴答", "玄关冷光、木质暖褐"),
+    (6, "这半年，他一直在用她的手机和信用卡。",
+     "餐桌上并排放着两部手机与几张银行卡，其中一部的屏幕亮着，通知不断弹出但内容全部虚化；桌角有一张当票。",
+     ["S14"], [], "桌面高度固定，浅景深，屏幕光打在卡片上", "手机震动、卡片摩擦桌面", "屏幕冷光对暖木"),
+    (6, "八月三号下午，他朝她的头部砸了十余次。",
+     "客厅地板上的一块地毯被卷起一半，露出下面颜色更浅的一块方形痕迹；镜头只在地毯与地板之间移动。",
+     ["S14"], [], "贴地缓慢横移，浅景深", "地毯纤维摩擦、远处车声", "低照度冷白"),
+    (5, "她的遗体被运到坡州孔陵川边的河堤。",
+     "冬季的河堤，枯黄的芦苇压着积雪，河水是铅灰色的，堤坝上有一道被车轮压出的泥痕伸向水边。",
+     ["S15"], [], "从堤坝上方缓慢下摇到水边", "河水、风穿过芦苇", "铅灰河面、阴天冷白"),
+
+    # ---------------- 第五章 求刑死刑（120–150）----------------
+    (5, "警方在河堤挖了几天，他指认过抛尸位置。",
+     "河堤边的挖掘现场，黄色警戒带、几把插在泥里的铁锹、被翻开的深色泥土，远处有穿防护服的人影，全部失焦。",
+     ["S15"], [], "从远处长焦压缩，缓慢横移", "铁锹入土、对讲机杂音", "阴天冷白、泥土褐"),
+    (6, "十二月二十九日，警方公开了他的姓名和照片。",
+     "警察厅新闻发布厅的一角，桌上并排摆着几支话筒，背景板前空无一人，闪光灯在镜头外连闪，墙面上没有任何文字。",
+     ["S16"], [], "固定机位，闪光灯节奏性打亮画面", "快门连响、闪光灯充电", "冷白、频闪"),
+    (6, "四月的结审庭上，检方给出的求刑意见是死刑。",
+     "法院走廊尽头的一扇门，门缝下透出光，门前的地砖被磨得发亮，一名穿西装的人影从画面边缘走过，只剩半个肩膀。",
+     ["S17"], [], "长焦固定，等人影掠过", "走廊回响、远处门轴", "冷白长影"),
+    (6, "二零二三年五月十九日，一审判处无期徒刑。",
+     "法院外立面的石阶，台阶上化开的雪水映着阴白的天，一名记者模样的人蹲在台阶边缘整理器材，只见背影与设备。",
+     ["S17"], [], "低机位缓慢上摇到屋檐", "风声、远处车流", "阴天冷白"),
+    (6, "法官说：如果法律允许，本应判不得假释的无期。",
+     "法庭内的木质审判台与麦克风，旁听席虚焦，一名被告背影在栏杆前站着，肩膀一动不动。",
+     ["S18"], ["SUSPECT_BACK"], "从旁听席越过人群长焦拍，静止", "法庭空调、翻页声", "冷灰法庭光"),
+
+    # ---------------- 第六章 二十年（150–180）----------------
+    (6, "韩国法律仍保留死刑，但一九九七年之后再没执行过。",
+     "法务部大楼外的一道铁门，门上的漆起了皮，锁链垂着，门内的院子空无一人，只有一棵落了叶的树。",
+     ["S19"], [], "隔着街道长焦压缩，缓慢横移", "风声、远处车流", "阴天冷白"),
+    (6, "按韩国刑法，无期服满二十年就能申请假释。",
+     "日历质感的墙面特写，一页页被风翻起又落下，最后停在一页空白上，钉子处的纸角已经卷起。",
+     ["S19"], [], "固定机位，等风翻页", "纸页拍打、风声", "冷白"),
+    (6, "同年十月二审维持无期，另加三十年电子脚链。",
+     "法院走廊的另一端，窗格把光切成方块铺在地上，一名背影走出画面，只剩光斑与自己的影子。",
+     ["S18"], [], "固定机位，等人走出画后停留三秒", "脚步声渐远、门合上", "冷白长影"),
+    (8, "两名被害人，一个五十九岁，一个五十岁，都和他无冤无仇。", 
+     "同一条河堤的另一个角度，芦苇在风里整片倒向一侧，河面没有船，天色压在水平线上。",
+     ["S15"], [], "固定机位，长焦压缩，芦苇摆动", "风穿芦苇、远处水声", "铅灰、低饱和"),
+    (6, "如果他真的在二零四三年申请假释，谁会去说不同意？",
+     "夜里的公寓楼，那间屋子的窗是黑的，楼下停着车，路灯把停车位照成一块暖黄，雪已经化了大半。",
+     ["S20"], [], "与开场同机位，缓慢后拉", "风声、远处车流", "钠灯橙光对夜色冷蓝"),
+ ]
+
+# 章节边界（start 秒, end 秒, 章名）。TODO：按解说节奏重切；章内镜头自动归章。
+CHAPTER_BOUNDS = [
+    (0, 30, "第一章 十二月二十日"),
+    (30, 60, "第二章 一个人下楼"),
+    (60, 90, "第三章 圣诞节"),
+    (90, 120, "第四章 房主不见了"),
+    (120, 150, "第五章 求刑死刑"),
+    (150, 180, "第六章 二十年"),
+]
+
+SEED_OVERRIDES: dict[int, int] = {
+    # 个别镜头对种子重新抽样时登记：3: 20261020,
+}
+
+# 钩子大字（白字黑边、居中偏下 MarginV=275、每条严格 2 秒）。TODO：按本片填写；没有钩子就留 []。
+HOOKS = [
+    {"id": "H1", "start": 0.4, "end": 2.4, "text": "衣柜里，藏了五天", "style": "big_white_black_outline"},
+    {"id": "H2", "start": 12.4, "end": 14.4, "text": "五十九岁的出租车司机", "style": "big_white_black_outline"},
+    {"id": "H3", "start": 24.4, "end": 26.4, "text": "两个人上楼，一个人下楼", "style": "big_white_black_outline"},
+    {"id": "H4", "start": 30.4, "end": 32.4, "text": "监控里没有第三个人", "style": "big_white_black_outline"},
+    {"id": "H5", "start": 42.4, "end": 44.4, "text": "点着香薰，喷了清新剂", "style": "big_white_black_outline"},
+    {"id": "H6", "start": 54.4, "end": 56.4, "text": "衣柜门被一床被子挡住", "style": "big_white_black_outline"},
+    {"id": "H7", "start": 60.4, "end": 62.4, "text": "圣诞节上午，她来喂猫", "style": "big_white_black_outline"},
+    {"id": "H8", "start": 72.4, "end": 74.4, "text": "十一点二十一分，报警", "style": "big_white_black_outline"},
+    {"id": "H9", "start": 84.4, "end": 86.4, "text": "同一天，另一个家庭也在找人", "style": "big_white_black_outline"},
+    {"id": "H10", "start": 90.4, "end": 92.4, "text": "房主，已经失踪半年", "style": "big_white_black_outline"},
+    {"id": "H11", "start": 102.4, "end": 104.4, "text": "她的手机，一直是他在用", "style": "big_white_black_outline"},
+    {"id": "H12", "start": 114.4, "end": 116.4, "text": "遗体运到了河堤", "style": "big_white_black_outline"},
+    {"id": "H13", "start": 124.4, "end": 126.4, "text": "姓名和照片，全部公开", "style": "big_white_black_outline"},
+    {"id": "H14", "start": 130.4, "end": 132.4, "text": "检方求刑：死刑", "style": "big_white_black_outline"},
+    {"id": "H15", "start": 136.4, "end": 138.4, "text": "一审判了无期", "style": "big_white_black_outline"},
+    {"id": "H16", "start": 142.4, "end": 144.4, "text": "本应判不得假释的无期", "style": "big_white_black_outline"},
+    {"id": "H17", "start": 154.4, "end": 156.4, "text": "二十年，可以申请假释", "style": "big_white_black_outline"},
+    {"id": "H18", "start": 166.4, "end": 168.4, "text": "两个都是五十几岁的人", "style": "big_white_black_outline"},
+    {"id": "H19", "start": 174.4, "end": 176.4, "text": "谁会去说不同意", "style": "big_white_black_outline"},
+    {"id": "H1b", "start": 6.4, "end": 8.4, "text": "零下八度，路面结霜", "style": "big_white_black_outline"},
+    {"id": "H3b", "start": 18.4, "end": 20.4, "text": "跟我回家拿钱", "style": "big_white_black_outline"},
+    {"id": "H6b", "start": 36.4, "end": 38.4, "text": "出租车丢在一公里外", "style": "big_white_black_outline"},
+    {"id": "H9b", "start": 48.4, "end": 50.4, "text": "礼物还没拆", "style": "big_white_black_outline"},
+    {"id": "H11b", "start": 66.4, "end": 68.4, "text": "找不到猫粮", "style": "big_white_black_outline"},
+    {"id": "H13b", "start": 78.4, "end": 80.4, "text": "雪地被踩成泥水", "style": "big_white_black_outline"},
+    {"id": "H15b", "start": 96.4, "end": 98.4, "text": "五十岁，同居过", "style": "big_white_black_outline"},
+    {"id": "H17b", "start": 119.4, "end": 121.4, "text": "他在河边指认过位置", "style": "big_white_black_outline"},
+    {"id": "H16b", "start": 108.4, "end": 110.4, "text": "砸了十余次", "style": "big_white_black_outline"},
+    {"id": "H18b", "start": 148.4, "end": 150.4, "text": "九七年后再没执行过", "style": "big_white_black_outline"},
+    {"id": "H19b", "start": 160.4, "end": 162.4, "text": "二审维持原判", "style": "big_white_black_outline"},
+]
+
+EXPLAINERS = [
+    {"id": "E1", "start": 2.6, "end": 5.8, "text": "2022 年 12 月 20 日夜，京畿道坡州，零下八度", "color": "gold"},
+    {"id": "E2", "start": 26.6, "end": 29.8, "text": "韩国《特定重大犯罪者身份公开法》：警方可公开嫌犯姓名与照片", "color": "gold"},
+    {"id": "E3", "start": 108.6, "end": 111.8, "text": "2022 年 8 月 3 日，坡州住处；判决认定击打头部十余次", "color": "gold"},
+    {"id": "E4", "start": 136.6, "end": 139.8, "text": "2023 年 5 月 19 日，议政府地法高阳支院一审判无期 + 30 年电子脚链", "color": "gold"},
+    {"id": "E5", "start": 154.6, "end": 157.8, "text": "韩国刑法第 72 条：无期刑服满 20 年可申请假释", "color": "gold"},
+]
+
+HOOKS.sort(key=lambda h: h["start"])
+
+HIGHLIGHT_PHRASES = [
+    "二零二二年十二月二十日", "五十九岁", "衣柜", "五天", "圣诞节",
+    "八月三号", "孔陵川", "死刑", "无期", "二十年",
+]
+
+
+def digest(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def build() -> dict:
+    cursor = 0.0
+    shots = []
+    for index, row in enumerate(ROWS, 1):
+        duration, narration, visual, refs, roles, camera, sound, grade = row
+        sid = f"S{index:02d}"
+        start = cursor
+        cursor += duration
+        chapter = next(
+            f"N{i:02d}" for i, (lo, hi, _) in enumerate(CHAPTER_BOUNDS, 1)
+            if lo <= start < hi
+        )
+        prompt = (
+            f"{visual} 真实连续运动贯穿全镜，镜头运镜：{camera}；构图保持16:9横屏，"
+            "主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。"
+        )
+        shots.append({
+            "id": sid, "kind": "agnes", "start": start, "duration": duration,
+            "seconds": duration, "aspect": "16:9", "source_size": "720P",
+            "narration_id": chapter, "narration": narration,
+            "prompt": prompt, "purpose": visual, "characters": roles,
+            "seed": SEED_OVERRIDES.get(index, 20260101 + index),
+            "camera": camera, "sound_design": sound,
+            "color_grade": grade, "reference_ids": refs,
+            "transition_in": "按本片色调方案执行的短促电影转场，不改变事实内容",
+            "transition_out": "以悬念句与短暂停顿收束，环境保持微动",
+        })
+    if len(shots) != 30 or abs(cursor - 180) > 1e-6:
+        raise AssertionError(f"Expected 30 shots / 180s, got {len(shots)} / {cursor}s")
+
+    chapters = []
+    for i, (start, end, name) in enumerate(CHAPTER_BOUNDS, 1):
+        text = "".join(s["narration"] for s in shots if start <= s["start"] < end)
+        chapters.append({"id": f"N{i:02d}", "title": name, "start": start,
+                         "duration": end - start, "text": text})
+
+    approvals_path = HERE / "reference" / "approvals.json"
+    approvals = json.loads(approvals_path.read_text(encoding="utf-8")) if approvals_path.exists() else {"assets": {}}
+    ref_images = []
+    for asset_id, record in approvals.get("assets", {}).items():
+        path = HERE / record.get("file", "")
+        if record.get("status") == "approved" and path.is_file() and digest(path) == record.get("sha256"):
+            ref_images.append({"id": asset_id, **record})
+    revision_path = HERE / "reference" / "revision.txt"
+    revision = revision_path.read_text(encoding="utf-8").strip() if revision_path.exists() else ""
+    voice_path = HERE / "audio" / "voice.json"
+    voice = json.loads(voice_path.read_text(encoding="utf-8")) if voice_path.exists() else {}
+    voice_id = voice.get("voice_id") or "pending_voice_selection"
+
+    presentation = {
+        "onscreen_label": "AI动画情景重现 · 非真实影像",
+        "highlight_phrases": HIGHLIGHT_PHRASES,
+        "hooks": HOOKS,
+        "explainers": EXPLAINERS,
+        "end_title": "衣柜里的五天：李基英案",
+        "end_subtitle": "2022 – 2023 · 五天，两条命",
+        "title_start": 174.4,
+        "title_end": 179.2,
+        "cover_text": "衣柜里藏了五天",
+        "cover_concept": "封面只从本片已生成的视频帧截取，禁止用参考图或另造图冒充本期视频帧。",
+        "publish_title": "衣柜里的五天：圣诞上午，她打开男友的衣柜",
+        "publish_caption": "二零二二年十二月二十日深夜，京畿道坡州，他酒驾撞上一辆出租车，说「跟我回家拿钱」，把五十九岁的司机带上了楼。五天后是圣诞节，女友上门喂猫，找不到猫粮，顺手拉开了卧室衣柜。警方顺着这栋公寓的产权查下去，发现真正的房主——那个五十岁的女人，八月三号之后就没再出现过。AI动画情景重现，非真实影像。",
+        "publish_question": "一审判了无期，法官说「如果法律允许，本应判不得假释的无期」。按韩国刑法，无期服满二十年就能申请假释。到那一天，谁会去说不同意？",
+        "hashtags": ["#李基英案", "#坡州衣柜藏尸案", "#韩国真实案件", "#真实案件", "#案件解说", "#迷案解码人"],
+        "caption_policy": {
+            "regular": "白字黑边，底部居中安全区（MarginV=62），逐镜与旁白逐句同步；关键词金色高亮并放大",
+            "hook": "白字黑边，大号字幕，居中偏下（MarginV=275），每条停留2秒，不挡主体",
+            "explainer": "金色小字，画面中间偏下（MarginV=200），只补充可核实事实，帮助读者看懂",
+            "end_title": "只在最后一镜由后期添加标题文字，AI源片禁止自绘文字",
+        },
+    }
+
+    fact_check = {
+        "status": "韩国主流媒体一手报道交叉核对（首尔新闻一审/二审、MBC、KBS、韩国日报）",
+        "as_of": "2026-11-29",
+        "legal_note": "李基英（1991 年生）2022-12-25 被捕，2023-01-19 以抢劫杀人、报复杀人、弃尸等 9 项罪名起诉；2023-05-19 一审判无期 + 30 年电子脚链，2023-10-19 二审驳回检方上诉维持原判，本人放弃上诉。检方曾求刑死刑。韩国法律保留死刑但 1997-12-30 后未再执行，不得写「韩国没有死刑」。",
+        "sources": [
+            {"publisher": "首尔新闻", "date": "2023-05-19", "url": "https://www.seoul.co.kr/news/society/2023/05/19/20230519500062", "supports": "一审无期、检方求刑死刑、法官量刑原话"},
+            {"publisher": "首尔新闻", "date": "2023-10-19", "url": "https://www.seoul.co.kr/news/society/law/2023/10/19/20231019500080", "supports": "二审维持、放弃上诉、两起作案细节"},
+            {"publisher": "MBC", "date": "2023-05-19", "url": "https://imnews.imbc.com/news/2023/society/article/6485269_36126.html", "supports": "30 年电子脚链、判决理由"},
+            {"publisher": "韩国日报", "date": "2023-06-03", "url": "https://m.hankookilbo.com/News/Read/A2023053018470005826", "supports": "刑法第 72 条、无期 20 年可申请假释"},
+            {"publisher": "KBS", "date": "2023-05-19", "url": "https://www.youtube.com/watch?v=L6Wb9LkjN5U", "supports": "一审判决电视报道"},
+        ],
+        "editorial_cautions": [
+            "只按法院认定的两名被害人写；中文稿里的「三条人命」属渲染，本片不用。",
+            "遗体去向只写「弃于坡州孔陵川一带」，不写「找到」也不写「至今未寻获」。",
+            "现女友职业（KTV 陪酒）只见于中文二手稿，本片不写职业。",
+            "不写「因废死才逃过死刑」：法院给的理由是死刑属极端例外刑罚。",
+            "不采用「精神变态」「软饭男」等媒体标签与学者评论。",
+            "不展示遗体、衣柜内画面、钝器击打与弃尸过程；不复述求饶与挣扎。",
+        ],
+    }
+
+    project = {
+        "title": TITLE,
+        "film_name": FILM_NAME,
+        "target_duration": 180, "width": 1920, "height": 1080, "fps": 24,
+        "model": "agnes-video-2.5-flash", "source_size": "720P", "branch": BRANCH,
+        "style_prefix": STYLE, "negative_prompt": NEGATIVE, "style_rumor_prefix": STYLE,
+        "characters": CHARACTERS, "character_seeds": CHARACTER_SEEDS,
+        "character_reference_ids": CHARACTER_REFERENCE_IDS,
+        "narration_spec": {
+            "voice_id": voice_id,
+            "description": voice.get("description", "TODO 试音选定后的音色描述"),
+            "language": "zh-CN", "target_characters_per_second": 4.2,
+            "alignment": "一镜一句，一镜一条TTS与一条字幕；只在确有必要时加速，不慢放",
+        },
+        "chapters": chapters, "shots": shots,
+        "reference_images": ref_images,
+        "reference_revision": revision,
+        "reference_designs": {
+            "characters": ["C01", "C02", "C03"],
+            "scenes": ["S%02d" % i for i in range(1, 21)],
+            "props": [],
+            "note": "C01-C03 为虚构演员式人物参考；S01-S20 为2022年京畿道坡州/高阳冬季市郊的照片级写实场景参考。",
+        },
+        "presentation": presentation,
+        "sfx_only": True,
+        "fact_check": fact_check,
+        "production_rules": [
+            "全片1920x1080、16:9、24fps、180秒，30段连续运动视频；源片720P，后期高质量放大到1080P。",
+            "所有Agnes提示词由generate.py自动组合：STYLE在最前，角色锚点逐字插入，NEGATIVE在末尾；文字全部禁止AI自绘，由后期烧录。",
+            "镜头每5条抽查一次人物脸和服装漂移；出现漂移则以同一批准参考图只重生成对应镜头。",
+            "全片无BGM；旁白与字幕逐句锁定，音效/环境声只做轻量辅助，不盖住解说。",
+        ],
+    }
+    (HERE / "story.json").write_text(json.dumps(project, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    rows = [
+        f"# {TITLE}", "",
+        "抖音横屏｜1920×1080｜16:9｜24fps｜180秒｜30个Agnes Video 2.5 Flash动画片段｜无BGM。",
+        "", "| 镜头 / 时间 | 旁白 | 画面与运镜 | 参考图 | 音效/环境声备注 |", "|---|---|---|---|---|",
+    ]
+    for shot, row in zip(shots, ROWS):
+        _, narration, visual, refs, roles, camera, sound, grade = row
+        end = shot["start"] + shot["duration"]
+        ts = lambda sec: f"{int(sec) // 60:02d}:{int(sec) % 60:02d}"
+        rows.append(f"| {shot['id']} / {ts(shot['start'])}–{ts(end)} | {narration} | {visual}（{camera}；{grade}） | {refs} + {','.join(roles) or '无角色'} | {sound} |")
+    screenplay = "\n".join(rows) + "\n"
+    (HERE / "screenplay.md").write_text(screenplay, encoding="utf-8")
+    (HERE / "抖音脚本.md").write_text(screenplay, encoding="utf-8")
+
+    publish = "\n".join([
+        f"# {presentation['publish_title']}", "",
+        "## 抖音标题", "", presentation["publish_title"], "",
+        "## 简短介绍", "",
+        "TODO：两三句话讲清案件与判决口径，末尾注明“AI动画情景重现，非真实影像；事实依据见 FACT_CHECK.md”。",
+        "", "## 提问读者一句话", "", "TODO：一句把读者拽进评论区的提问。", "",
+        "## 话题", "", " ".join(presentation["hashtags"]), "",
+        "## 片尾", f"{presentation['end_title']}｜{presentation['end_subtitle']}",
+    ]) + "\n"
+    (HERE / "抖音发布文案.md").write_text(publish, encoding="utf-8")
+    print(f"WROTE {len(shots)} shots / {cursor}s / {len(chapters)} chapters / narration chars={sum(len(s['narration']) for s in shots)}")
+    return project
+
+
+if __name__ == "__main__":
+    build()
