@@ -27,8 +27,8 @@
     "SUSPECT_HANDS": "C03"
   },
   "narration_spec": {
-    "voice_id": "pending_voice_selection",
-    "description": "TODO 试音选定后的音色描述",
+    "voice_id": "voice-04",
+    "description": "低沉克制的普通话男声，叙事纪录片口吻（2026-11-25 试音选定）",
     "language": "zh-CN",
     "target_characters_per_second": 4.2,
     "alignment": "一镜一句，一镜一条TTS与一条字幕；只在确有必要时加速，不慢放"
@@ -777,7 +777,118 @@
       "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
     }
   ],
-  "reference_images": [],
+  "reference_images": [
+    {
+      "id": "C01",
+      "file": "reference/C01.png",
+      "sha256": "fdf66b8905b92b7ba887e4d6fe875ff4181ff2b55b5d4bffb9c0d6d46e87f83a",
+      "status": "approved",
+      "dimensions": [
+        1537,
+        1023
+      ],
+      "note": "本片AI生成的照片级写实电影感参考图；虚构演员式男性背影/侧身；黑羽绒外套；无面部、无可读文字；无遗体、无伤口、无可读文字"
+    },
+    {
+      "id": "C02",
+      "file": "reference/C02.png",
+      "sha256": "e7602d9323bb2e02a8b4e0bed514b06ceec59ba599ba271d6afa5d32a0b39ba4",
+      "status": "approved",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "note": "本片AI生成的照片级写实电影感参考图；虚构演员式女性背影；米白羽绒、拎猫粮袋；无面部；无遗体、无伤口、无可读文字"
+    },
+    {
+      "id": "C03",
+      "file": "reference/C03.png",
+      "sha256": "24a3b8dce64685188d5d581b738b5ec0a5ac2de1c17708ffd8519f34bf72ddf9",
+      "status": "approved",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "note": "本片AI生成的照片级写实电影感参考图；虚构演员式手部局部，按电梯按键；无面部；无遗体、无伤口、无可读文字"
+    },
+    {
+      "id": "S01",
+      "file": "reference/S01.png",
+      "sha256": "f03fe5e42e0bfd4d69c40a8542708c4ddf69687bc7ef0b55a9aac6454ebe5511",
+      "status": "approved",
+      "dimensions": [
+        1533,
+        1026
+      ],
+      "note": "本片AI生成的照片级写实电影感参考图；坡州冬夜双车道路面，受损轿车+出租车，无人；无遗体、无伤口、无可读文字"
+    },
+    {
+      "id": "S02",
+      "file": "reference/S02.png",
+      "sha256": "cddc90f33f40e602ebb8524abfc5e19faf0a6312807a919d0d2e394e3952fe2e",
+      "status": "approved",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "note": "本片AI生成的照片级写实电影感参考图；地面碎片与刹车痕微距，无血迹、无人；无遗体、无伤口、无可读文字"
+    },
+    {
+      "id": "S03",
+      "file": "reference/S03.png",
+      "sha256": "8e45b319f3d0799434fd760f4f36eb086a1aa0af9fb9af441a21503e219af4ee",
+      "status": "approved",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "note": "本片AI生成的照片级写实电影感参考图；旧出租车驾驶室，司机手部与方向盘，无面部；无遗体、无伤口、无可读文字"
+    },
+    {
+      "id": "S04",
+      "file": "reference/S04.png",
+      "sha256": "1fa6fd3f4d3f7f262e87e68c684485ec6df1ff26fb886d67d91a45977edccae7",
+      "status": "approved",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "note": "本片AI生成的照片级写实电影感参考图；老公寓地下车库坡道，暖黄车库光对夜色；无遗体、无伤口、无可读文字"
+    },
+    {
+      "id": "S05",
+      "file": "reference/S05.png",
+      "sha256": "099dff0fc08a291cf6bf3a53bd6c857098f6c27e9d84ffba68880b9ef521926c",
+      "status": "approved",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "note": "本片AI生成的照片级写实电影感参考图；电梯按键面板与两名虚焦背影，电梯轿厢；无遗体、无伤口、无可读文字"
+    },
+    {
+      "id": "S06",
+      "file": "reference/S06.png",
+      "sha256": "d9411371b247a234b6bdd909d926e4e53cb77948204746e22aa4249acebb53b6",
+      "status": "approved",
+      "dimensions": [
+        1534,
+        1025
+      ],
+      "note": "本片AI生成的照片级写实电影感参考图；监控视角公寓走廊，单人背影提塑料袋，无文字；无遗体、无伤口、无可读文字"
+    },
+    {
+      "id": "S07",
+      "file": "reference/S07.png",
+      "sha256": "59c53cb66b61375f89516cbf396c013f362231c886d980bef4e459d272c11122",
+      "status": "approved",
+      "dimensions": [
+        1857,
+        847
+      ],
+      "note": "本片AI生成的照片级写实电影感参考图；空地孤立出租车与远处公路灯带，无人；无遗体、无伤口、无可读文字"
+    }
+  ],
   "reference_revision": "",
   "reference_designs": {
     "characters": [

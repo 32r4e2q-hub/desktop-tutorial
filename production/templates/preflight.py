@@ -70,6 +70,55 @@ def generated_sources_consistency() -> list[str]:
     return problems
 
 
+
+RHYTHM_MIN_HOOKS = 24          # §3.3 规则 1：钩子密度下限（30 镜片子）
+RHYTHM_MAX_GAP_SECONDS = 8.0   # §3.3 规则 1：相邻钩子最大空档
+RHYTHM_MIN_TOTAL_CHARS = 600   # §3.3 规则 2：180 秒片子的解说字数下限
+RHYTHM_MIN_CHARS_PER_SEC = 2.6 # §3.3 规则 2：逐镜密度下限
+
+
+def check_rhythm(story: dict) -> tuple[list[str], list[str]]:
+    """§3.3 节奏硬指标（2026-11-25 主创确认写入）。
+
+    返回 (hard_errors, warnings)。硬错误直接让 preflight BLOCKED；
+    中段反转点无法自动判定性质，只做位置量测并给出提示。
+    """
+    hard: list[str] = []
+    warn: list[str] = []
+    hooks = sorted(story["presentation"].get("hooks", []), key=lambda h: float(h["start"]))
+    shots = story["shots"]
+
+    if len(hooks) < RHYTHM_MIN_HOOKS:
+        hard.append(f"hooks: {len(hooks)} < {RHYTHM_MIN_HOOKS} (§3.3 规则 1)")
+    starts = [float(h["start"]) for h in hooks]
+    gaps = [round(b - a, 2) for a, b in zip(starts, starts[1:])]
+    if gaps and max(gaps) > RHYTHM_MAX_GAP_SECONDS:
+        idx = gaps.index(max(gaps))
+        hard.append(f"hooks: max gap {max(gaps)}s at {starts[idx]:.1f}s > "
+                    f"{RHYTHM_MAX_GAP_SECONDS}s (§3.3 规则 1)")
+    # 结尾必须也有钩子，否则最后 6 秒是裸的
+    if starts and starts[-1] < sum(s["duration"] for s in shots) - 8:
+        hard.append("hooks: no hook in the final 8 seconds (§3.3 规则 1)")
+
+    total = sum(len(s["narration"]) for s in shots)
+    if total < RHYTHM_MIN_TOTAL_CHARS:
+        hard.append(f"narration: {total} chars < {RHYTHM_MIN_TOTAL_CHARS} (§3.3 规则 2)")
+    thin = [f"{s['id']}({len(s['narration'])/s['duration']:.2f})"
+            for s in shots if len(s["narration"]) / s["duration"] < RHYTHM_MIN_CHARS_PER_SEC]
+    if thin:
+        hard.append(f"narration density < {RHYTHM_MIN_CHARS_PER_SEC}/s: {', '.join(thin)} (§3.3 规则 2)")
+
+    # 规则 3：中段结构反转点只报位置，不判性质（性质要人工确认）
+    mid = [s for s in shots if 80 <= s["start"] <= 100]
+    if not mid:
+        warn.append("shots covering 80–100s not found; verify the mid-film reversal point by hand (§3.3 规则 3)")
+    # 规则 4：结尾三镜的岗位注释
+    tail = shots[-3:]
+    if not all(s.get("beat") for s in tail):
+        warn.append("final 3 shots lack beat labels (fact / institution / question) (§3.3 规则 4)")
+    return hard, warn
+
+
 def main() -> int:
     consistency = generated_sources_consistency()
     story = json.loads((HERE / "story.json").read_text(encoding="utf-8"))
@@ -167,6 +216,10 @@ def main() -> int:
     for hook in hooks:
         if abs((float(hook["end"]) - float(hook["start"])) - 2.0) > 1e-6:
             errors.append(f"{hook.get('id')}: hook must be exactly 2 seconds")
+
+    rhythm_hard, rhythm_warn = check_rhythm(story)
+    errors.extend(rhythm_hard)
+    incomplete.extend(rhythm_warn)
 
     role_map = story.get("character_reference_ids", {})
     if set(story["characters"]) != set(role_map):
