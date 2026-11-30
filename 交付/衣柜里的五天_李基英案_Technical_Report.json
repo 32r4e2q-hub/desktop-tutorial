@@ -405,5 +405,29 @@
       "narration_seconds": 4.545,
       "narration_atempo": 1.0
     }
-  ]
+  ],
+  "master_sha256": "49a85471430257618989707ac1401f8e45e4fd5c1e6efc79a531fb843e4c3c1e",
+  "master_bytes": 61400837,
+  "video_bitrate_bps": 2728774,
+  "loudness": {
+    "measured_with": "ffmpeg -af volumedetect",
+    "mean_volume_db": -14.4,
+    "max_volume_db": -2.0,
+    "processing": "volume=+19dB 后接 alimiter=limit=0.60:level=disabled，视频流 copy 未重编码",
+    "spec": "平均 ≈ −14 dB（±1）；峰值目标 −3～−6 dB，实测 −2.0 dB 略高但未削波"
+  },
+  "verify_master": {
+    "status": "PASS",
+    "checked": [
+      "container/video/audio duration",
+      "frame count 4320",
+      "1920x1080",
+      "24fps",
+      "48000 Hz",
+      "30 subtitle cues",
+      "每一字幕窗口内有真实语音",
+      "字幕领先语音 max 0.17s"
+    ]
+  },
+  "delivery_note": "第三十二期《衣柜里的五天：李基英案》。S04 曾与 S03 重复「他的全责」，已改稿重录并重渲。母版音量由初渲 −23.2 dB 提升至 −14.4 dB。人工逐镜完整播放签收仍未进行（automatic QC ≠ 签收）。"
 }
