@@ -1314,7 +1314,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1361,11 +1361,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-11-30T12:47:14Z",
   "run_id": "46407875458",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/leegiyoung2022/clips/衣柜里的五天_李基英案_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/leegiyoung2022/clips/衣柜里的五天_李基英案_Cover.jpg",
+    "delivered": {
+      "衣柜里的五天_李基英案_三分钟_带声音.mp4": {
+        "bytes": 61228323,
+        "sha256": "adabe983bf7be8209017a01226a2b24ad1a7b656e18ddef72c56aa0b99b0288e"
+      },
+      "衣柜里的五天_李基英案_Cover.jpg": {
+        "bytes": 185268,
+        "sha256": "b2e2a8a84cee162a554433f3e9bc1c14ececa69408b76a7aa3913171ac602b82"
+      },
+      "衣柜里的五天_李基英案_Subtitles.srt": {
+        "bytes": 3011,
+        "sha256": "def5c212210fea4009b533a8aa97b3e99d96618ef7db1867f13da2c5466f24f6"
+      },
+      "衣柜里的五天_李基英案_Technical_Report.json": {
+        "bytes": 11122,
+        "sha256": "cb12d2b32cd3568dd41950efcec15c3ac8b17d5e14ddd2e2fb4cd154d4edc51e"
+      }
+    }
+  }
 }
