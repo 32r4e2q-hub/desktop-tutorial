@@ -140,9 +140,24 @@
     "S06": {
       "id": "S06",
       "request_hash": "14f577e3da0fc15b85d35ce77fc37ac98b0dfee8c75ca934b938e243ce16f2fe",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-11-30T11:18:49Z"
+      "updated_at": "2026-11-30T11:21:46Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】照片级写实真人电影画面，二零二二年韩国京畿道坡州与高阳的冬季市郊：零下的干冷空气、结霜的沥青与斑驳的公寓外墙、楼道声控灯的黄白光、河堤的冷灰与法院石阶的阴白；35毫米胶片质感与明显颗粒、浅景深、纪录片式克制推轨与手持轻晃，真实电影摄影曝光与低饱和色彩；冷调为主，只有圣诞彩灯与室内暖光作为暖色孤岛，冷暖对立明确；单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, Korean true-crime drama grade. 人物一律虚构演员式背影或侧脸，不还原任何真实人物肖像；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n【C01锚点】虚构演员式韩国男性背影与柔化侧影三十一岁，中等身高、黑色短羽绒外套、深色长裤与运动鞋，肩膀略含，站在公寓电梯厅与法院走廊，不还原真实人物肖像\n\n监控画质、高位俯角、明显噪点与广角畸变：老公寓大堂的水磨石走廊，尽头是玻璃大门。一个黑羽绒外套的男人背对镜头走向门口，手里拎着一只深色塑料袋，地面拖出一道长影。 真实连续运动贯穿全镜，镜头运镜：高位固定，模拟监控视角，轻微变焦；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，衣柜里的尸体，钝器击打，挣扎，绑缚，性相关内容，武器，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌。",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 20221220,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/15648d7b0c35c75faf7921841d58aa8062e7d46a/production/leegiyoung2022/reference/C01.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/15648d7b0c35c75faf7921841d58aa8062e7d46a/production/leegiyoung2022/reference/S06.png"
+        ]
+      },
+      "error": null
     },
     "S07": {
       "id": "S07",
@@ -365,7 +380,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-11-30T11:21:45Z",
+  "updated_at": "2026-11-30T11:21:46Z",
   "run_id": "46407875458",
   "previous_results": {}
 }
