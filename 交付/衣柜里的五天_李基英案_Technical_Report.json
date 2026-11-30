@@ -405,5 +405,21 @@
       "narration_seconds": 5.146,
       "narration_atempo": 1.0
     }
-  ]
+  ],
+  "master_sha256": "3187ebbb84b43b444cd8d67162d8b00a9c0af3e382cd0a70bfb453c3d13b97c1",
+  "master_bytes": 61533290,
+  "loudness": {
+    "measured_with": "ffmpeg -af volumedetect",
+    "mean_volume_db": -14.5,
+    "max_volume_db": -2.6,
+    "processing": "volume=+19dB 后接 alimiter=limit=0.60:level=disabled，视频流 copy 未重编码"
+  },
+  "revision_notes": [
+    "S03/S04 曾连镜重复「他的全责」，已改稿重录。",
+    "按主创意见全片去代词：解说中「他」由 12 处降为 1 处（S25 法官原话保留），关键节点直接点名李基英。",
+    "新增 4 张人物名牌（金色，各挂在角色首次出现的镜头内，均避开钩子）：李基英 / 出租车司机 / 女友 / 女房东。",
+    "解说由 659 字扩写至 682 字；30 条配音全部重录，max atempo 1.000x。",
+    "片尾落版由 MarginV 330 上移至 430 并延后至 178.0s，消除与钩子、解说的叠字。"
+  ],
+  "delivery_note": "第三十二期《衣柜里的五天：李基英案》第二版。人工逐镜完整播放签收仍未进行；automatic QC ≠ 签收。"
 }
