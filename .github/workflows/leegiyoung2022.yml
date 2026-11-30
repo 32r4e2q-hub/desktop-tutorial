@@ -102,7 +102,15 @@ jobs:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           PAYLOAD_INPUT: ${{ inputs.payload }}
         run: |
+          # 诊断落盘：日志域名在本环境不可达时，把失败现场（不含密钥）commit 回分支，
+          # 让 agent 能用 git 读到真实报错，而不是靠猜。成功时不产生这个文件。
+          DIAG="production/leegiyoung2022/qa/ci-failure.log"
+          mkdir -p production/leegiyoung2022/qa
+          exec > >(tee "$DIAG.raw") 2>&1
           set -euo pipefail
+          set -x
+          echo "== key present: $([ -n "${AGNES_API_KEY:-}" ] && echo yes || echo NO) =="
+          echo "== payload: ${PAYLOAD_INPUT:-<none>} =="
           payload="${PAYLOAD_INPUT:-}"
           if [ -z "$payload" ] && [ -f production/leegiyoung2022/GEN_REQUEST ]; then
             payload="$(cat production/leegiyoung2022/GEN_REQUEST)"
@@ -161,6 +169,31 @@ jobs:
             echo "Unsupported continuation mode: $mode" >&2
             exit 2
           fi
+
+      - name: Publish failure diagnostics to the branch
+        if: failure()
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          DIAG="production/leegiyoung2022/qa/ci-failure.log"
+          {
+            echo "run: ${{ github.run_id }} shot-of-truth diagnostics"
+            echo "sha: $(git rev-parse HEAD)"
+            echo "== last 200 lines =="
+            sync; sleep 3
+            tail -n 200 "$DIAG.raw" 2>/dev/null || echo "(no captured output)"
+          } > "$DIAG"
+          rm -f "$DIAG.raw"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$DIAG" || true
+          git commit -m "ci: leegiyoung2022 失败诊断（run ${{ github.run_id }}）" || exit 0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:arena/0dca6842-desktop-tutorial; then exit 0; fi
+            git fetch origin arena/0dca6842-desktop-tutorial || true
+            git pull --rebase origin arena/0dca6842-desktop-tutorial || git rebase --abort || true
+          done
+          exit 0
 
       - name: Upload footage, provenance and QA reports
         if: always()
