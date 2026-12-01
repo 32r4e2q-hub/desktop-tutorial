@@ -306,9 +306,9 @@
     "S12": {
       "id": "S12",
       "request_hash": "4f93cf056372168a098d54776c94e7e34841d698d9d538b8baf4c89424d87665",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-01T04:00:32Z",
+      "updated_at": "2026-12-01T04:01:34Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，美国德州奥斯汀，跨越一九九一年到二零二六年的同一片街区：九十年代的水泥商场停车场、钠灯橙黄的光斑、冬夜潮湿的沥青、薄荷绿瓷砖的小店后厨、成排的档案纸箱与荧光灯、深色木质的法院与法庭、阴天的铁丝网高墙、南方的闷热与逆光；35毫米胶片质感与明显颗粒、浅景深、纪录片式克制推轨与手持轻晃，真实电影摄影曝光与低饱和色彩；冷暖对立明确——室内的荧光冷白对店外钠灯的橙黄；单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, American true-crime drama grade. 人物一律虚构演员式背影或侧脸或手部局部，不还原任何真实人物肖像；被害的未成年人绝不以人像出现；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n上诉法院的走廊：深色木饰面墙、黄铜壁灯、磨亮的水磨石地面，一辆装满卷宗的金属推车正被推过，车上的文件夹堆得歪斜，走廊尽头是高大的窗，光在墙上排成斜格。 真实连续运动贯穿全镜，镜头运镜：跟随推车横移，浅景深；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，烧焦痕迹，绑缚，胶带封口，性相关内容，未成年人的面部，武器，枪，血迹，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌。",
@@ -322,10 +322,14 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4ef400f3f75d5ea500acc16f14135607082c9209/production/yogurt1991/reference/P10.png"
         ]
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 20261201040031952370914lfpv9Zti) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 3,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0
+      "applied_cooldown_seconds": 30.0,
+      "video_id": "task_S3GrQIHdunMq9CFlMpAyPoIQ0fufgjCk",
+      "task_id": "task_S3GrQIHdunMq9CFlMpAyPoIQ0fufgjCk",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S13": {
       "id": "S13",
@@ -506,15 +510,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-01T04:00:32Z",
+  "updated_at": "2026-12-01T04:01:34Z",
   "run_id": "46571171074",
-  "previous_results": {},
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 20261201040031952370914lfpv9Zti) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 30.0,
-    "last_seen": "2026-12-01T04:00:32Z"
-  }
+  "previous_results": {}
 }
