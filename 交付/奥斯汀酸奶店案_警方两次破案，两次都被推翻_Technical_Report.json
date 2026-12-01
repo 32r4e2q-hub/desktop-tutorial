@@ -1,5 +1,5 @@
 {
-  "film": "/home/runner/work/desktop-tutorial/desktop-tutorial/work/yogurt1991/clips/奥斯汀酸奶店案_警方两次破案，两次都被推翻_三分钟_带声音.mp4",
+  "film": "交付/奥斯汀酸奶店案_警方两次破案，两次都被推翻_三分钟_带声音.mp4",
   "duration_seconds": 180,
   "width": 1920,
   "height": 1080,
@@ -10,10 +10,10 @@
   "anti_flicker": "all shots: deflicker=size=61:mode=am,hqdn3d=3:2:9:9,eq=contrast=0.97:brightness=0.018:saturation=0.94; no legacy frame gamma/blend spikes; no strobe/flash transitions",
   "audio": "shot-locked Mandarin narration plus scripted procedural SFX only; no BGM",
   "sfx_manifest": "work/yogurt1991/edit/sfx/manifest.json",
-  "cover": "/home/runner/work/desktop-tutorial/desktop-tutorial/work/yogurt1991/clips/奥斯汀酸奶店案_警方两次破案，两次都被推翻_Cover.jpg",
+  "cover": "交付/奥斯汀酸奶店案_警方两次破案，两次都被推翻_Cover.jpg",
   "cover_sha256": "e483da322ebb05bcd3f015af93691bf77e88781ab1ac15ff5033c0879352cc03",
   "cover_source": "frame at 2 seconds from the rendered picture-only film; ASS title overlay",
-  "subtitle_file": "/home/runner/work/desktop-tutorial/desktop-tutorial/work/yogurt1991/clips/奥斯汀酸奶店案_警方两次破案，两次都被推翻_三分钟_带声音.srt",
+  "subtitle_file": "交付/奥斯汀酸奶店案_警方两次破案，两次都被推翻_三分钟_带声音.srt",
   "shots": [
     {
       "id": "S01",
@@ -405,5 +405,13 @@
       "narration_seconds": 4.18,
       "narration_atempo": 1.0
     }
-  ]
+  ],
+  "film_bytes": 61765438,
+  "film_sha256": "2d1548c6fdcd297c2a9b31c3d5c07b023a93b00e71b0459bcee8fe55e872f32b",
+  "loudness": {
+    "measured_with": "ffmpeg -af volumedetect",
+    "mean_volume_db": -14.4,
+    "max_volume_db": -2.1,
+    "processing": "volume=+19dB 后接 alimiter=limit=0.60:level=disabled，视频流 copy 未重编码（在 61,640,959 B 母版上执行，音轨从 -22.8 dB 抬到 -14.4 dB）"
+  }
 }
