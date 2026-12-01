@@ -438,9 +438,9 @@
     "S11": {
       "id": "S11",
       "request_hash": "9355a18a18d20def9dd7556acdbef1c9a15ddea0bf15ce19682d3fedca2f148f",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-01T05:17:57Z",
+      "updated_at": "2026-12-01T05:18:00Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，美国德州奥斯汀，跨越一九九一年到二零二六年的同一片街区：九十年代的水泥商场停车场、钠灯橙黄的光斑、冬夜潮湿的沥青、薄荷绿瓷砖的小店后厨、成排的档案纸箱与荧光灯、深色木质的法院与法庭、阴天的铁丝网高墙、南方的闷热与逆光；35毫米胶片质感与明显颗粒、浅景深、纪录片式克制推轨与手持轻晃，真实电影摄影曝光与低饱和色彩；冷暖对立明确——室内的荧光冷白对店外钠灯的橙黄；单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, American true-crime drama grade. 人物一律虚构演员式背影或侧脸或手部局部，不还原任何真实人物肖像；被害的未成年人绝不以人像出现；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n证物与卷宗的特写：一张铺开的白纸上是放大的弹壳照片与划痕图样，旁边并排放着三个封好的透明证物袋，袋子上的标签全部空白，桌上有一支笔与一副白手套。 真实连续运动贯穿全镜，镜头运镜：俯拍固定，缓慢推近证物袋；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，烧焦痕迹，绑缚，胶带封口，性相关内容，未成年人的面部，武器，枪，血迹，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌。",
@@ -466,7 +466,18 @@
       "bytes": 2666870,
       "sha256": "95d3e629981348af87c2bf7ad68aa345bf8371adc1849e1da4311505c23e95cc",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 2666870,
+        "decoded_ok": true,
+        "contact_sheet": "production/yogurt1991/qa/S11.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S12": {
       "id": "S12",
@@ -1119,7 +1130,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-01T05:17:57Z",
+  "updated_at": "2026-12-01T05:18:00Z",
   "run_id": "46571171074",
   "previous_results": {}
 }
