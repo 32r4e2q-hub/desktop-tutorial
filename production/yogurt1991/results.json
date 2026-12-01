@@ -216,9 +216,9 @@
     "S08": {
       "id": "S08",
       "request_hash": "25d4621a9205c480d7ac93fc73a442f4b751338a4090da98058e65d475cb92b1",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-01T06:20:05Z",
+      "updated_at": "2026-12-01T06:24:54Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，美国德州奥斯汀，跨越一九九一年到二零二六年的同一片街区：九十年代的水泥商场停车场、钠灯橙黄的光斑、冬夜潮湿的沥青、薄荷绿瓷砖的小店后厨、成排的档案纸箱与荧光灯、深色木质的法院与法庭、阴天的铁丝网高墙、南方的闷热与逆光；35毫米胶片质感与明显颗粒、浅景深、纪录片式克制推轨与手持轻晃，真实电影摄影曝光与低饱和色彩；冷暖对立明确——室内的荧光冷白对店外钠灯的橙黄；单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, American true-crime drama grade. 人物一律虚构演员式背影或侧脸或手部局部，不还原任何真实人物肖像；被害的未成年人绝不以人像出现；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n【C03锚点】虚构演员式美国青年男性背影与侧影，一九九九年样貌二十岁上下，深色短袖T恤、工装裤，短发，站在审讯室、法庭与监狱大门，不还原真实人物肖像\n\n一条笔直走廊的中段，长焦压缩：水磨石地面刚被拖过、留着一道水痕，一个穿深色短袖的年轻男性背影从画面前方沿走廊走向尽头那扇双开门，只见肩膀与短发；镜头始终停在走廊这一头，画面里不出现任何车辆、法庭或球场。 真实连续运动贯穿全镜，镜头运镜：固定机位长焦，等人影走到走廊尽头后停住；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，烧焦痕迹，绑缚，胶带封口，性相关内容，未成年人的面部，武器，枪，血迹，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌。",
@@ -233,10 +233,14 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4ef400f3f75d5ea500acc16f14135607082c9209/production/yogurt1991/reference/P07.png"
         ]
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 06:24:53. (request id: 20261201062005157617502xfp2yQJh) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0
+      "applied_cooldown_seconds": 288.0,
+      "video_id": "task_6AMEtBmt4mSMgUVQ4xsksGNe7n02a2rN",
+      "task_id": "task_6AMEtBmt4mSMgUVQ4xsksGNe7n02a2rN",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S09": {
       "id": "S09",
@@ -1188,7 +1192,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-01T06:20:05Z",
+  "updated_at": "2026-12-01T06:24:54Z",
   "run_id": "46586166236",
   "previous_results": {
     "S01": [
@@ -1597,13 +1601,5 @@
         "visual_review": "pending"
       }
     ]
-  },
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 06:24:53. (request id: 20261201062005157617502xfp2yQJh) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 288.0,
-    "last_seen": "2026-12-01T06:20:05Z"
   }
 }
