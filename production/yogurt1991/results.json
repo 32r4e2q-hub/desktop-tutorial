@@ -1325,7 +1325,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "selected_sources_ready",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1372,9 +1372,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-01T06:49:34Z",
   "run_id": "46592604462",
@@ -1829,5 +1829,31 @@
         "visual_review": "pending"
       }
     ]
+  },
+  "delivery": {
+    "film": "work/yogurt1991/clips/奥斯汀酸奶店案_警方两次破案，两次都被推翻_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/yogurt1991/clips/奥斯汀酸奶店案_警方两次破案，两次都被推翻_Cover.jpg",
+    "delivered": {
+      "奥斯汀酸奶店案_警方两次破案，两次都被推翻_三分钟_带声音.mp4": {
+        "bytes": 61640959,
+        "sha256": "e4546eed5a839c3e408a28473a6d61732204975173dc428641a583873dbfea04"
+      },
+      "奥斯汀酸奶店案_警方两次破案，两次都被推翻_Cover.jpg": {
+        "bytes": 318951,
+        "sha256": "e483da322ebb05bcd3f015af93691bf77e88781ab1ac15ff5033c0879352cc03"
+      },
+      "奥斯汀酸奶店案_警方两次破案，两次都被推翻_Subtitles.srt": {
+        "bytes": 3062,
+        "sha256": "23a65afe0e6bb2aa644e948eeeb40fffba3104377a1af646f92228a5d00483b5"
+      },
+      "奥斯汀酸奶店案_警方两次破案，两次都被推翻_Technical_Report.json": {
+        "bytes": 11202,
+        "sha256": "49dc42ac0e6ab084a6a9c8e518c75cca575bfecc9ab922aed9bbc39d82ca74a0"
+      }
+    }
   }
 }
