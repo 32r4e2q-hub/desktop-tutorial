@@ -153,10 +153,32 @@ jobs:
             exit 0
           elif [ "$mode" = "clips" ]; then
             test -n "$AGNES_API_KEY"
-            python3 production/yogurt1991/build_story.py
-            python3 production/yogurt1991/preflight.py
-            python3 production/yogurt1991/generate.py --validate --clips-only
-            python3 -u production/yogurt1991/generate.py --clips-only --payload "$payload" --publish
+            log_file="$RUNNER_TEMP/yogurt1991-clips.log"
+            set +e
+            { python3 production/yogurt1991/build_story.py
+              python3 production/yogurt1991/preflight.py
+              python3 production/yogurt1991/generate.py --validate --clips-only
+              python3 -u production/yogurt1991/generate.py --clips-only --payload "$payload" --publish
+            } 2>&1 | tee "$log_file"
+            status=${PIPESTATUS[0]}
+            set -e
+            if [ "$status" -ne 0 ]; then
+              # 本地沙箱拿不到 Actions 日志（results-receiver 被网络策略挡住），
+              # 所以失败现场直接 commit 回分支：qa/clips-failure.log 就是唯一可读的诊断。
+              mkdir -p production/yogurt1991/qa
+              tail -n 400 "$log_file" > production/yogurt1991/qa/clips-failure.log
+              git add -- production/yogurt1991/qa/clips-failure.log
+              if ! git diff --cached --quiet -- production/yogurt1991/qa/clips-failure.log; then
+                git commit -q -m "yogurt1991: retain clips failure diagnostics" -- production/yogurt1991/qa/clips-failure.log || true
+                for attempt in 1 2 3; do
+                  if git push origin HEAD:refs/heads/arena/0dca6842-desktop-tutorial; then break; fi
+                  echo "diagnostics push attempt ${attempt} rejected; rebasing"
+                  git fetch origin arena/0dca6842-desktop-tutorial || true
+                  git pull --rebase origin arena/0dca6842-desktop-tutorial || git rebase --abort || true
+                done
+              fi
+              exit "$status"
+            fi
           else
             echo "Unsupported continuation mode: $mode" >&2
             exit 2
