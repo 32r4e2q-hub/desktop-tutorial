@@ -47,6 +47,7 @@ production/
 ├── mystery-cover-template/   # 「迷案解码人」系列竖版封面工具（1080×1440）
 ├── gwangju_style.py          # 共享画面文字层（字幕/金色注释/钩子大字；所有新片默认）
 ├── agnes_video.py            # Agnes 2.5 Flash 客户端共享引擎
+├── agnes_reenact.py          # Agnes 2.5 reference 换人重演（照片 + 原视频 → 新短片；Flash 不支持传视频）
 ├── verify_master.py          # 成片硬校验（退出码非 0 不许交付）
 ├── preflight.py              # 生成物一致性闸门（BLOCKED = 先跑 build_story.py）
 ├── review_film.py            # 成片接触表/抽帧复核辅助（人工复核用）
