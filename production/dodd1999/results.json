@@ -1313,7 +1313,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1360,11 +1360,33 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-04T09:05:18Z",
   "run_id": "47289802898",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/dodd1999/clips/澳洲海莉案_一枚耳环，二十二年_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/dodd1999/clips/澳洲海莉案_一枚耳环，十八年悬案告破_Cover.jpg",
+    "delivered": {
+      "澳洲海莉案_一枚耳环，十八年悬案告破_三分钟_带声音.mp4": {
+        "bytes": 60407615,
+        "sha256": "23e243c690c469fa77649b2679eba39788c233ba252f78811f8143fc673d0180"
+      },
+      "澳洲海莉案_一枚耳环，十八年悬案告破_Subtitles.srt": {
+        "bytes": 3002,
+        "sha256": "7bc2baed14ec800408d2531e7ffb12674a51029400504c062b864a73c2e9905c"
+      },
+      "澳洲海莉案_一枚耳环，十八年悬案告破_Technical_Report.json": {
+        "bytes": 11157,
+        "sha256": "be8a2f38853ade903bdf5810c4643d7e28fdd39f270b7f06d74b2a8456b4a245"
+      }
+    }
+  }
 }
