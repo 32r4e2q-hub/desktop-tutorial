@@ -1360,9 +1360,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "visual_review_signed_off",
-    "visual_review_required": false,
-    "note": "30 张接触表 + 成片关键帧已逐镜人工审片，红线复核见 production/dodd1999/qa/VISUAL_REVIEW.md。"
+    "status": "technical_pass_visual_review_pending",
+    "visual_review_required": true,
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-04T09:05:18Z",
   "run_id": "47289802898",
@@ -1376,22 +1376,21 @@
     "cover": "work/dodd1999/clips/澳洲海莉案_一枚耳环，二十二年_Cover.jpg",
     "delivered": {
       "澳洲海莉案_一枚耳环，二十二年_三分钟_带声音.mp4": {
-        "bytes": 60598127,
-        "sha256": "ebb7e51fd164db602050b8d07d4b3ea1c9328ba31d46fa468611f742f4cab746"
+        "bytes": 60366890,
+        "sha256": "5e5499ba42dead3f4269dc3836ecfdf95ea2b2d1d2053ac1622e4677dfb3d647"
       },
       "澳洲海莉案_一枚耳环，二十二年_Cover.jpg": {
-        "bytes": 495543,
-        "sha256": "b1bb6168e502feab23d2aa98f32a634647a1411dd9a1afb7b3748c1339f0c6ae"
+        "bytes": 494893,
+        "sha256": "23c6bb138a294d43e904a738209ffa41b72cbcb2621c8619711abaffed98b215"
       },
       "澳洲海莉案_一枚耳环，二十二年_Subtitles.srt": {
-        "bytes": 3002,
-        "sha256": "7bc2baed14ec800408d2531e7ffb12674a51029400504c062b864a73c2e9905c"
+        "bytes": 2873,
+        "sha256": "24216673daada8b9a0c7570b65bdd1ff66e086ba1bd4e641b2ec1a556eb7bc87"
       },
       "澳洲海莉案_一枚耳环，二十二年_Technical_Report.json": {
-        "bytes": 11395,
-        "sha256": "be97f83bd370350b393eadfd33a468a89262ff080fec0a25e55e17bfa1cbf8d5"
+        "bytes": 11368,
+        "sha256": "e8d75e9bcc7a63fd4cac593f3ceca9bec889169bf3d11b2035ebdbfc68ad031e"
       }
-    },
-    "signed_off_at": "2026-12-04T10:00:00Z"
+    }
   }
 }
