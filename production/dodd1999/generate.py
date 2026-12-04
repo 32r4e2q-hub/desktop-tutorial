@@ -413,7 +413,7 @@ def request_hash(project: dict, shot: dict) -> str:
 
 
 DELIVERY_DIR = ROOT / "交付"
-DELIVERY_FILM = "澳洲海莉案_一枚耳环，十八年悬案告破_三分钟_带声音.mp4"
+DELIVERY_FILM = "澳洲海莉案_一枚耳环，二十二年_三分钟_带声音.mp4"
 
 
 def publish_delivery(film: Path) -> dict:
@@ -422,9 +422,9 @@ def publish_delivery(film: Path) -> dict:
     work = ROOT / "work" / "dodd1999" / "edit"
     sources = [
         (film, DELIVERY_FILM),
-        (film.parent / "澳洲海莉案_一枚耳环，十八年悬案告破_Cover.jpg", "澳洲海莉案_一枚耳环，十八年悬案告破_Cover.jpg"),
-        (film.with_suffix(".srt"), "澳洲海莉案_一枚耳环，十八年悬案告破_Subtitles.srt"),
-        (work / "technical-report.json", "澳洲海莉案_一枚耳环，十八年悬案告破_Technical_Report.json"),
+        (film.parent / "澳洲海莉案_一枚耳环，二十二年_Cover.jpg", "澳洲海莉案_一枚耳环，二十二年_Cover.jpg"),
+        (film.with_suffix(".srt"), "澳洲海莉案_一枚耳环，二十二年_Subtitles.srt"),
+        (work / "technical-report.json", "澳洲海莉案_一枚耳环，二十二年_Technical_Report.json"),
     ]
     copied = {}
     for source, name in sources:
@@ -694,9 +694,9 @@ def main() -> int:
         # QC-only run: verify the plan and the delivered film, refresh qa/ (contact sheets,
         # full-resolution stills, qc-report.json, qc-summary.md), never regenerate footage.
         validate(project, require_audio=True)
-        film = DELIVERY_DIR / "澳洲海莉案_一枚耳环，十八年悬案告破_三分钟_带声音.mp4"
+        film = DELIVERY_DIR / DELIVERY_FILM
         if not film.is_file():
-            raise RuntimeError("QC requested but 交付/澳洲海莉案_一枚耳环，十八年悬案告破_三分钟_带声音.mp4 不存在")
+            raise RuntimeError("QC requested but 交付/澳洲海莉案_一枚耳环，二十二年_三分钟_带声音.mp4 不存在")
         if os.getenv("GITHUB_ACTIONS") == "true":
             git("config", "user.name", "github-actions[bot]")
             git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
@@ -769,7 +769,7 @@ def main() -> int:
                          "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."}
         doc["delivery"] = {"film": str(output.relative_to(ROOT)), "duration_seconds": 180,
                            "width": 1920, "height": 1080, "fps": 24,
-                           "cover": str((output.parent / "澳洲海莉案_一枚耳环，十八年悬案告破_Cover.jpg").relative_to(ROOT)),
+                           "cover": str((output.parent / "澳洲海莉案_一枚耳环，二十二年_Cover.jpg").relative_to(ROOT)),
                            "delivered": delivered}
         RESULTS.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if args.publish:
@@ -1161,7 +1161,7 @@ def main() -> int:
                      "note": "First cut rendered; a human must inspect all 30 contact sheets and final playback."}
     doc["delivery"] = {"film": str(output.relative_to(ROOT)), "duration_seconds": 180,
                        "width": 1920, "height": 1080, "fps": 24,
-                       "cover": str((output.parent / "澳洲海莉案_一枚耳环，十八年悬案告破_Cover.jpg").relative_to(ROOT)),
+                       "cover": str((output.parent / "澳洲海莉案_一枚耳环，二十二年_Cover.jpg").relative_to(ROOT)),
                        "delivered": publish_delivery(output)}
     checkpoint("dodd1999 180-second first cut ready", publish=False)
     if args.publish:
@@ -1169,7 +1169,7 @@ def main() -> int:
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as stream:
-            stream.write("## 澳洲海莉案_一枚耳环，十八年悬案告破：她死了105天，丈夫用她的微信聊了105天\n\n")
+            stream.write("## 澳洲海莉案_一枚耳环，二十二年：十四年没人看见的褶皱里，卡着一枚耳环\n\n")
             stream.write("30个Agnes Video 2.5 Flash动态镜头（720P源片后期放大）；1920×1080；16:9；24fps；180秒。\n\n")
             stream.write("初版已渲染。逐镜接触表和成片仍需人工视觉/听觉复核。\n")
     return 0
