@@ -10,7 +10,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -18,6 +20,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FPS = 24
 RATE = 48_000
+# 响度：第三十三期实测 −22.8 dB 太轻（用户可听感差异明显），交付版是在混音后统一加 +19 dB
+# 再压一道限幅修好的。这里把同一道处理放回渲染流程（第三十四期起），免得每次出片后再手工补，
+# 也免得技术报告与实际响度不一致。
+LOUDNESS_GAIN_DB = 19
+LOUDNESS_LIMIT = 0.60
 # 结尾渐黑（本片专属，可按需增删）：镜头号 -> (在结束前多少秒开始淡出, 淡出时长秒)。
 # 默认只给最后一镜 S30（片尾标题在渐黑中压暗收场）；别的镜头的情绪停顿靠剪辑与音效做。
 END_FADES = {"S30": (0.8, 0.8)}
@@ -270,7 +277,8 @@ def main() -> int:
          "-maxrate", "3200k", "-bufsize", "6400k", "-pix_fmt", "yuv420p",
          "-movflags", "+faststart", picture])
     audio_bus = args.work / "audio-bus.m4a"
-    run(["ffmpeg", "-y", "-v", "error", "-i", audio_mix, "-af", "apad", "-t", "180",
+    run(["ffmpeg", "-y", "-v", "error", "-i", audio_mix, "-af",
+         f"apad,volume={LOUDNESS_GAIN_DB}dB,alimiter=limit={LOUDNESS_LIMIT}:level=disabled", "-t", "180",
          "-c:a", "aac", "-b:a", "192k", "-ar", RATE, "-ac", 2, audio_bus])
     run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", audio_bus,
          "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-t", "180",
@@ -305,11 +313,23 @@ def main() -> int:
     if not cover.is_file() or cover.stat().st_size < 10_000:
         raise RuntimeError("Cover must be a real 1080p frame from the rendered film with the post-production title")
 
+    def measure_loudness(path: Path) -> dict:
+        output = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
+                                 "-map", "0:a", "-af", "volumedetect", "-f", "null", os.devnull],
+                                capture_output=True, text=True).stderr
+        values = {}
+        for key, name in (("mean_volume_db", "mean_volume"), ("max_volume_db", "max_volume")):
+            match = re.search(rf"{name}: (-?\d+(?:\.\d+)?) dB", output)
+            values[key] = float(match.group(1)) if match else None
+        return values
+
     report = {"film": str(args.output), "duration_seconds": 180, "width": 1920, "height": 1080,
               "audio_mix_seconds": round(audio_mix_seconds, 3), "audio_stream_seconds": round(audio_seconds, 3),
               "fps": FPS, "frames": 180 * FPS,
               "anti_flicker": "all shots: deflicker=size=61:mode=am,hqdn3d=3:2:9:9,eq=contrast=0.97:brightness=0.018:saturation=0.94; no legacy frame gamma/blend spikes; no strobe/flash transitions",
               "audio": "shot-locked Mandarin narration plus scripted procedural SFX only; no BGM",
+              "loudness": {"measured_with": "ffmpeg -map 0:a -af volumedetect", **measure_loudness(args.output),
+                           "processing": f"volume=+{LOUDNESS_GAIN_DB}dB 后接 alimiter=limit={LOUDNESS_LIMIT}:level=disabled，视频流 copy 未重编码"},
               "sfx_manifest": str((sfx_dir / "manifest.json").relative_to(ROOT)),
               "cover": str(cover), "cover_sha256": digest(cover),
               "cover_source": "frame at 2 seconds from the rendered picture-only film; ASS title overlay",
