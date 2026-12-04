@@ -399,7 +399,7 @@ def build() -> dict:
         "end_subtitle": "1999 – 2023 · 谋杀不成立，误杀罪成，遗体至今未找到",
         "title_start": 178.0,
         "title_end": 179.95,
-        "cover_text": "一枚耳环，二十年悬案",
+        "cover_text": "一枚耳环，二十二年悬案",
         "cover_concept": "封面只从本片已生成的视频帧截取，禁止用参考图或另造图冒充本期视频帧。",
         "publish_title": "一枚耳环告破的悬案：她搭上那辆车之后，再也没有回家",
         "publish_caption": (
