@@ -9,6 +9,12 @@
   "frames": 4320,
   "anti_flicker": "all shots: deflicker=size=61:mode=am,hqdn3d=3:2:9:9,eq=contrast=0.97:brightness=0.018:saturation=0.94; no legacy frame gamma/blend spikes; no strobe/flash transitions",
   "audio": "shot-locked Mandarin narration plus scripted procedural SFX only; no BGM",
+  "loudness": {
+    "measured_with": "ffmpeg -map 0:a -af volumedetect",
+    "mean_volume_db": -14.7,
+    "max_volume_db": -4.3,
+    "processing": "volume=+19dB 后接 alimiter=limit=0.6:level=disabled，视频流 copy 未重编码"
+  },
   "sfx_manifest": "work/dodd1999/edit/sfx/manifest.json",
   "cover": "/home/runner/work/desktop-tutorial/desktop-tutorial/work/dodd1999/clips/澳洲海莉案_一枚耳环，二十二年_Cover.jpg",
   "cover_sha256": "b1bb6168e502feab23d2aa98f32a634647a1411dd9a1afb7b3748c1339f0c6ae",
