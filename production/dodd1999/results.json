@@ -57,9 +57,9 @@
     "S03": {
       "id": "S03",
       "request_hash": "f8842544ddf9405cf2a5a0aada293f921cd20619781ea260596c34cc7fe65e79",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-04T07:35:58Z",
+      "updated_at": "2026-12-04T07:36:08Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】照片级写实真人电影画面，澳洲西澳大利亚州小麦带：一望无际的干燥麦茬地、赭红色土路肩、被太阳晒白的柏油路、路边成排枯瘦的桉树、铁丝网围栏与锈掉的邮箱、木结构农舍与铁皮棚屋、小得只有一根加油枪的路边加油站、珀斯市区灰白的法院石材、实验室里冷白的化验台与封存纸袋；九〇年代末的澳洲乡村与二〇一〇年代的鉴定室两种质感并存；35毫米胶片质感与明显颗粒、浅景深、纪录片式克制推轨与手持轻晃，真实电影摄影曝光，色彩低饱和偏土黄与冷灰；正午的硬光与屋内荧光的冷白对立；单一连续镜头，photorealistic live-action cinematic film, 35mm, natural skin texture, Australian true-crime drama grade. 人物一律虚构演员式背影、侧影或手部局部，不还原任何真实人物肖像；未成年人绝不以人像出现；画面内无任何可读文字或招牌，16:9横屏，底部预留干净字幕安全区。\n\n乡道的中远景：一条笔直的双车道延伸出去，路面被晒出油亮的光，两侧是铁丝网与干草，远处一小片树丛，路的尽头在热浪里化开。全镜只看这条路，没有车、没有人物。 真实连续运动贯穿全镜，镜头运镜：长焦压缩，路面在热浪里缓慢晃动；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，白骨，烧焦痕迹，绑缚，胶带封口，性相关内容，未成年人的面部，武器，刀，枪，血迹，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，澳洲原住民旗帜。",
@@ -73,7 +73,10 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/15eec47d50d9c372b7c1f6dc4b2bbac33a6d9bf6/production/dodd1999/reference/P02.png"
         ]
       },
-      "error": null
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 20261204073608341037661dCQXhv2D) (code=rate_limit_exceeded)",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 30.0
     },
     "S04": {
       "id": "S04",
@@ -317,7 +320,15 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-04T07:35:58Z",
+  "updated_at": "2026-12-04T07:36:08Z",
   "run_id": "47289802898",
-  "previous_results": {}
+  "previous_results": {},
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 20261204073608341037661dCQXhv2D) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 30.0,
+    "last_seen": "2026-12-04T07:36:08Z"
+  }
 }
