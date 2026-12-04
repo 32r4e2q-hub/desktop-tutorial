@@ -1360,9 +1360,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "technical_pass_visual_review_pending",
-    "visual_review_required": true,
-    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
+    "status": "visual_review_signed_off",
+    "visual_review_required": false,
+    "note": "30 张接触表 + 成片关键帧已逐镜人工审片，红线复核见 production/dodd1999/qa/VISUAL_REVIEW.md。"
   },
   "updated_at": "2026-12-04T09:05:18Z",
   "run_id": "47289802898",
@@ -1391,6 +1391,7 @@
         "bytes": 11395,
         "sha256": "be97f83bd370350b393eadfd33a468a89262ff080fec0a25e55e17bfa1cbf8d5"
       }
-    }
+    },
+    "signed_off_at": "2026-12-04T10:00:00Z"
   }
 }
