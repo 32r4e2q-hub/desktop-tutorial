@@ -1320,7 +1320,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "selected_sources_ready",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1367,9 +1367,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-05T07:50:37Z",
   "run_id": "47495684257",
@@ -1546,5 +1546,31 @@
         "visual_review": "pending"
       }
     ]
+  },
+  "delivery": {
+    "film": "work/jeju_lawyer_case/clips/济州律师案_二十年冷案_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/jeju_lawyer_case/clips/济州律师案_二十年冷案_Cover.jpg",
+    "delivered": {
+      "济州律师案_二十年冷案_三分钟_带声音.mp4": {
+        "bytes": 73978255,
+        "sha256": "406d81c1c694541b680fdfa26296a48bda3808c46cc7dd89b08eb54fb486a5bb"
+      },
+      "济州律师案_二十年冷案_Cover.jpg": {
+        "bytes": 250131,
+        "sha256": "dc8080be81651f5bbff7d5ce73c7002228501d4e64a8fbb16f229957d3f08444"
+      },
+      "济州律师案_二十年冷案_Subtitles.srt": {
+        "bytes": 2750,
+        "sha256": "28e17f34a0b0a625eb5c9a908b1caf241e1065110bbb3d1f05353bcee3b74fbf"
+      },
+      "济州律师案_二十年冷案_Technical_Report.json": {
+        "bytes": 11133,
+        "sha256": "4663c6d368ab80e5b30b12ef43e99c19c49fb290e01fa75ad3a15d27f06a02f5"
+      }
+    }
   }
 }
