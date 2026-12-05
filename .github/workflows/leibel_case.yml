@@ -120,7 +120,32 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$mode" = "probe_image" ]; then
+          if [ "$mode" = "references" ]; then
+            # 40 张参考图：POST /v1/images/generations + agnes-image-2.5-flash
+            test -n "$AGNES_API_KEY"
+            python3 production/leibel_case/build_story.py
+            batch="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("batch", 0))' <<< "$payload")"
+            only="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("only", ""))' <<< "$payload")"
+            if [ -n "$only" ]; then
+              python3 -u production/leibel_case/build_reference.py --generate --only "$only" || true
+            elif [ "$batch" != "0" ]; then
+              python3 -u production/leibel_case/build_reference.py --generate --batch "$batch" || true
+            else
+              python3 -u production/leibel_case/build_reference.py --generate || true
+            fi
+            n=$(ls production/leibel_case/reference/*.png 2>/dev/null | wc -l)
+            echo "参考图产物 $n 张"
+            git add -f -- production/leibel_case/reference/ || true
+            if ! git diff --cached --quiet; then
+              git commit -m "leibel_case: reference images $n/40" || true
+              for attempt in 1 2 3; do
+                git push origin HEAD:refs/heads/arena/e09bbf89-desktop-tutorial && break || {
+                  git fetch origin arena/e09bbf89-desktop-tutorial || true
+                  git pull --rebase origin arena/e09bbf89-desktop-tutorial || true
+                }
+              done
+            fi
+          elif [ "$mode" = "probe_image" ]; then
             # 探测 Agnes 生图端点（文档称支持 text-to-image，但仓库现有代码只对接了视频）
             test -n "$AGNES_API_KEY"
             python3 -u production/leibel_case/probe_image_api.py 2>&1 | tee -a production/leibel_case/IMAGE_API_PROBE.log || true
