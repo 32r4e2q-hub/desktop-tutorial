@@ -13,6 +13,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 BASE = "https://apihub.agnes-ai.com"
 
@@ -60,15 +61,18 @@ def main() -> int:
     if not key:
         raise SystemExit("缺少 AGNES_API_KEY")
 
+    log = []
     print("=== 1. 探测端点（不带 model 字段）===", flush=True)
     working = []
     for path, payload in ENDPOINTS:
         code, body = call(path, payload, key)
-        snippet = " ".join(body.split())[:220]
+        snippet = " ".join(body.split())[:400]
         print(f"{path:32s} HTTP {code}  {snippet}", flush=True)
+        log.append(f"[{path}] HTTP {code}\n{snippet}\n")
         # 404/405 = 路径不存在；401/403 = 认证；400 = 路径对但参数不对
         if code not in (404, 405):
             working.append(path)
+    Path("production/leibel_case/IMAGE_API_PROBE.log").write_text("\n".join(log), encoding="utf-8")
 
     if not working:
         print("\n所有候选端点都不存在。", flush=True)
@@ -85,6 +89,8 @@ def main() -> int:
             snippet = " ".join(body.split())[:200]
             label = model or "(无 model 字段)"
             print(f"  {path:30s} {label:18s} HTTP {code}  {snippet}", flush=True)
+            log.append(f"[{path} model={model}] HTTP {code}\n{snippet}\n")
+            Path("production/leibel_case/IMAGE_API_PROBE.log").write_text("\n".join(log), encoding="utf-8")
             if code == 200:
                 try:
                     doc = json.loads(body)
