@@ -370,7 +370,9 @@ def build() -> dict:
         "explainers": EXPLAINERS,
         "end_title": PRESENTATION_TEXTS["end_title"],
         "end_subtitle": PRESENTATION_TEXTS["end_subtitle"],
-        "title_start": 174.6,
+        # CTA 钩子占 174.0–176.0，标题卡必须等它退场。
+        # 原值 174.6 会让「二十四年，你怎么看？」直接压在「济州律师案」上（实测 175.0/175.6 两帧撞车）。
+        "title_start": 176.4,
         "title_end": 179.5,
         "cover_text": PRESENTATION_TEXTS["cover_text"],
         "cover_concept": "封面只用本片已生成视频截图；禁止用参考图或另造图冒充本期视频帧。",

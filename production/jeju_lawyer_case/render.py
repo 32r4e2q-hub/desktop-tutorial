@@ -277,8 +277,19 @@ def main() -> int:
              "-maxrate", maxrate, "-bufsize", bufsize, "-b:v", target,
              "-pix_fmt", "yuv420p", "-movflags", "+faststart", dest])
 
-    # 母版：稳稳压在 15 Mbps 以上。
-    encode_picture(picture_master, "20M", "40M", "17M", "17")
+    # 母版：必须稳稳压在 15 Mbps 以上。
+    # 只给 CRF 是不够的——本片是暗调低运动画面，CRF 17 实测只到 ~13 Mbps。
+    # 改成两遍 ABR：先分析整条画轨把码率精确分配到复杂段，再按 17M 目标编码。
+    run(["ffmpeg", "-y", "-v", "error", "-threads", "2", "-i", silent,
+         "-vf", picture_filter, "-an", "-t", "180", "-frames:v", 180 * FPS,
+         "-c:v", "libx264", "-preset", "slow", "-b:v", "17M",
+         "-pass", "1", "-passlogfile", str(args.work / "x264pass"), "-f", "null", "-"])
+    run(["ffmpeg", "-y", "-v", "error", "-threads", "2", "-i", silent,
+         "-vf", picture_filter, "-an", "-t", "180", "-frames:v", 180 * FPS,
+         "-r", FPS, "-vsync", "cfr", "-c:v", "libx264", "-preset", "slow",
+         "-b:v", "17M", "-minrate", "15M", "-maxrate", "20M", "-bufsize", "34M",
+         "-pass", "2", "-passlogfile", str(args.work / "x264pass"),
+         "-pix_fmt", "yuv420p", "-movflags", "+faststart", picture_master])
     # 审阅版：1080p/24，暗调横移片用 CRF 22 约 3–4 Mbps，给足 90 MB 余量。
     encode_picture(picture, "3800k", "7600k", "3200k", "22")
     audio_bus = args.work / "audio-bus.m4a"
@@ -325,9 +336,15 @@ def main() -> int:
          "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-t", "180",
          "-movflags", "+faststart", master_out])
     master_mb = master_out.stat().st_size / (1024 * 1024)
-    print(f"MASTER {master_out.name} {master_mb:.1f} MB", flush=True)
+    master_mbps = float(probe(master_out)["format"].get("bit_rate") or 0) / 1e6
+    print(f"MASTER {master_out.name} {master_mb:.1f} MB {master_mbps:.2f} Mbps", flush=True)
     if master_mb > 1900:
         raise RuntimeError(f"Master is {master_mb:.1f} MB; over the 2 GB release-asset cap")
+    # 交付硬指标 ≥15 Mbps。这是最后一道闸门：达不到就当场失败，绝不悄悄交出低码率成片。
+    if master_mbps < 15.0:
+        raise RuntimeError(f"Master is only {master_mbps:.2f} Mbps; delivery floor is 15 Mbps")
+    print(f"BITRATE_OK master={master_mbps:.2f} Mbps review={float(probe(args.output)['format'].get('bit_rate') or 0)/1e6:.2f} Mbps",
+          flush=True)
     print(f"PICTURE {duration(picture):.3f}s  AUDIO_MIX {audio_mix_seconds:.3f}s  MUXED {duration(args.output):.3f}s",
           flush=True)
     # GitHub rejects a single file over 100 MB; a 3-minute 1080p master must fit comfortably.
@@ -363,6 +380,8 @@ def main() -> int:
               "fps": FPS, "frames": 180 * FPS,
               # 交付硬指标直接写进报告，省得事后拿 ffprobe 反推。
               "video_bitrate_mbps": round(float(probe(args.output)["format"].get("bit_rate") or 0) / 1e6, 2),
+              "master_bitrate_mbps": round(float(probe(master_out)["format"].get("bit_rate") or 0) / 1e6, 2),
+              "delivery_floor_mbps": 15.0,
               "loudness_lufs_target": -14.0,
               "loudness_lufs_measured": measured_lufs,
               "master_15mbps": master_out.name,
