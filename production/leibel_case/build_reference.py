@@ -1,28 +1,36 @@
 #!/usr/bin/env python3
-"""第三十六期参考图生成：40 张（C01–C10 人物 + P01–P30 场景）。
+"""第三十六期参考图生成器（在 CI runner 上跑，沙箱无 AGNES_API_KEY）。
 
-用法：
-    python3 production/leibel_case/build_reference.py --plan     # 只打印提示词，不调 API
-    python3 production/leibel_case/build_reference.py --batch 1  # 生成第 1 批（10 张）
+走 generate.py 同样的 Agnes 图生接口（mode=reference, n=1），
+产出 40 张 PNG 到 reference/，并写 PROGRESS.md + CONTACT_SHEET.jpg。
 
-铁律（沿用济州案教训）：
-- 每张提示词先钉死唯一场景，再明确排除别的场景，人物锚点逐字复用保证一致性
-- **禁止任何文字**：参考图里出现文字 = 视频里会放大成招牌（S27 踩过 4 次坑）
-- **血腥红线**：不出现伤口/血迹/遗体/器官/刀刃/婴儿
+    python3 production/leibel_case/build_reference.py --generate --batch 1
+    python3 production/leibel_case/build_reference.py --generate --only C01,C05
+
+批准流程（必须先审图）：
+    python3 production/leibel_case/build_reference.py --approve C01,C02,...   # 人工审核通过后
 """
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
 import os
+import sys
 import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REF = HERE / "reference"
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "production"))
+import agnes_video as agnes  # noqa: E402
 
-# 与 build_story.py 的 STYLE 保持一致，但参考图不带「每镜两个动作节拍」（那是视频的事）
+MODEL = "agnes-video-2.5-flash"
+
 REF_STYLE = (
     "电影级写实3D动画情景复原参考图，非真实影像；35mm胶片质感、浅景深、长焦压缩，"
     "克制冷峻的犯罪纪实氛围；2016年洛杉矶西好莱坞与乌克兰基辅；"
@@ -37,23 +45,23 @@ NO_GORE = ("画面必须干净：不出现伤口、血迹、遗体、器官、�
 CHARACTER_PROMPTS = {
     "C01": "30岁东欧白人女性正面半身肖像，深褐色长卷发垂至肩下，灰绿色眼睛，浅色衬衫外搭米白针织开衫，"
            "淡妆，神情温柔但眼底有疲惫，乌克兰人特征，自然皮肤纹理与细纹，中性灰背景，柔和侧光",
-    "C02": "同一名白人女性正面半身，微笑，长发披肩，米白针织开衫，手里端着咖啡杯，"
+    "C02": "同一名东欧白人女性正面半身，微笑，深褐色长卷发披肩，米白针织开衫，手里端着咖啡杯，"
            "背景是失焦的洛杉矶街景（棕榈与粉墙），暖阳侧光",
-    "C03": "同一名白人女性侧脸特写，深褐色长卷发，米白开衫，视线望向画外，若有所思，"
+    "C03": "同一名东欧白人女性侧脸特写，深褐色长卷发，米白开衫，视线望向画外，若有所思，"
            "窗光从侧面切过，背景虚化的室内",
-    "C04": "同一名白人女性背影，深褐色长卷发，米白开衫与浅色长裙，瘦削的肩线，站在公寓门口，"
+    "C04": "同一名东欧白人女性背影，深褐色长卷发，米白开衫与浅色长裙，瘦削的肩线，站在公寓门口，"
            "走廊暖色壁灯，粉墙与暗红地毯",
     "C05": "35岁白人男性正面半身肖像，微胖、发际线略后移的深色短发，细框眼镜，浅蓝色衬衫袖子卷起，"
            "神态阴郁、下颌绷紧，眼下有明显眼袋，加拿大裔白人特征，中性灰背景，冷侧面光",
     "C06": "同一名白人男性，坐在凌乱书桌前的正面半身，细框眼镜，浅蓝衬衫，"
            "台灯从侧面打来，脸上半明半暗，眼神偏执，背景是堆满纸张的书房",
     "C07": "同一名白人男性背影，浅蓝衬衫，细框眼镜，站在落地窗前，"
-           "窗外是洛杉矶夜里的棕榈剪影与远处灯火，室内只有电视的冷蓝光",
+           "窗外是洛杉矶夜里的棕榈剪影与远处灯火，室内只有屏幕的冷蓝光",
     "C08": "同一名白人男性出庭形象，深藏青西装、白衬衫，比先前明显发福，细框眼镜，"
            "面无表情直视前方，法庭背景虚化，冷白顶光",
     "C09": "58岁东欧白人女性正面半身，灰金色短发，深色大衣配围巾，眼角深刻皱纹，眼睛红肿，"
            "神情焦急而倔强，手里攥着一部旧手机，公寓走廊背景",
-    "C10": "同一名白人女性，坐在法院长椅上，双手交握放在膝上，深色大衣，低头，肩线塌下去，"
+    "C10": "同一名东欧白人女性，坐在法院长椅上，双手交握放在膝上，深色大衣，低头，肩线塌下去，"
            "法院走廊背景，冷灰顶光",
 }
 
@@ -120,66 +128,188 @@ SCENE_PROMPTS = {
            "暖白纸面对冷灰背景",
 }
 
+ALL = {**CHARACTER_PROMPTS, **SCENE_PROMPTS}
 
-def build_prompt(asset_id: str, subject: str) -> str:
-    body = CHARACTER_PROMPTS.get(asset_id) or SCENE_PROMPTS.get(asset_id)
-    if not body:
-        raise SystemExit(f"{asset_id}: 没有对应的提示词（subject={subject}）")
+
+def build_prompt(asset_id: str) -> str:
+    body = ALL[asset_id]
+    # 人物同一个人要有同一段锚点描述，保证跨图一致性
     aspect = "竖版9:16人物肖像构图" if asset_id.startswith("C") else "16:9横版场景构图"
     return f"{body}。{aspect}。{REF_STYLE}{NO_TEXT}{NO_GORE}"
 
 
-def plan() -> list[dict]:
-    story = json.loads((HERE / "story.json").read_text(encoding="utf-8"))
-    designs = story["reference_designs"]
-    items = []
-    for group in ("characters", "scenes"):
-        for entry in designs.get(group, []):
-            asset_id = entry["id"] if isinstance(entry, dict) else entry
-            subject = entry.get("subject", "") if isinstance(entry, dict) else ""
-            items.append({"id": asset_id, "group": group, "subject": subject,
-                          "prompt": build_prompt(asset_id, subject)})
-    return items
+def digest_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="第三十六期参考图生成")
-    parser.add_argument("--plan", action="store_true", help="只打印提示词清单")
-    parser.add_argument("--batch", type=int, default=0, help="生成第 N 批（每批 10 张，从 1 开始）")
-    parser.add_argument("--only", default="", help="只生成指定 ID，逗号分隔，如 C01,P01")
-    args = parser.parse_args()
+def submit(api_key: str, base: str, prompt: str, seed: int) -> tuple[str, dict]:
+    """提交一次图生请求，返回 (video_id/task_id, 原始响应)。"""
+    payload = {
+        "model": MODEL, "prompt": prompt, "seconds": "6", "size": "720P",
+        "aspect_ratio": "9:16" if "竖版" in prompt else "16:9",
+        "mode": "reference", "n": 1, "images": [], "seed": seed,
+    }
+    url = base.rstrip("/") + "/v1/videos"
+    result = agnes.http_json("POST", url, api_key, payload)
+    if result.code >= 400:
+        raise RuntimeError(f"提交失败 HTTP {result.code}: {agnes.describe_error(result.body, result.text, result.code)}")
+    body = result.body or {}
+    vid = body.get("video_id") or body.get("task_id") or (body.get("data") or {}).get("video_id")
+    if not vid:
+        raise RuntimeError(f"响应里没有 video_id: {result.text[:300]}")
+    return str(vid), body
 
-    items = plan()
-    if args.plan or (not args.batch and not args.only):
-        for item in items:
-            print(f"\n[{item['id']}] {item['subject']}\n{canonicalize(item['prompt'])}")
-        print(f"\n共 {len(items)} 张（人物 {sum(1 for i in items if i['group']=='characters')} + "
-              f"场景 {sum(1 for i in items if i['group']=='scenes')}）")
-        return 0
 
-    if args.only:
-        wanted = {part.strip() for part in args.only.split(",") if part.strip()}
-        todo = [item for item in items if item["id"] in wanted]
-    else:
-        lo = (args.batch - 1) * 10
-        todo = items[lo:lo + 10]
-    if not todo:
-        raise SystemExit("没有要生成的项目，检查 --batch / --only")
+def poll(api_key: str, base: str, video_id: str, timeout: int = 900) -> dict:
+    """轮询直到完成，返回含 URL 的最终响应。"""
+    deadline = time.time() + timeout
+    query = base.rstrip("/") + "/agnesapi?" + urllib.parse.urlencode(
+        {"video_id": video_id, "model_name": MODEL})
+    last = {}
+    while time.time() < deadline:
+        time.sleep(15)
+        res = agnes.http_json("GET", query, api_key)
+        last = res.body or {}
+        state = str(last.get("status") or last.get("state") or "").lower()
+        if state in agnes.COMPLETED_STATES:
+            return last
+        if state in agnes.FAILED_STATES:
+            raise RuntimeError(f"任务失败: {last}")
+    raise RuntimeError(f"轮询超时，最后状态: {last}")
 
+
+def download(url: str) -> bytes:
+    with urllib.request.urlopen(url, timeout=120) as resp:
+        return resp.read()
+
+
+def generate(ids: list[str], api_key: str, base: str) -> int:
     REF.mkdir(parents=True, exist_ok=True)
-    api_key = os.environ.get("AGNES_API_KEY")
-    if not api_key:
-        raise SystemExit("缺少 AGNES_API_KEY。参考图生成必须在有额度的环境里跑（CI 或本机注入）。")
+    ok, failed = [], []
+    for asset_id in ids:
+        dest = REF / f"{asset_id}.png"
+        if dest.is_file() and dest.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n":
+            print(f"SKIP {asset_id}: 已存在", flush=True)
+            ok.append(asset_id)
+            continue
+        prompt = build_prompt(asset_id)
+        seed = 20160526 + int(asset_id[1:]) + (0 if asset_id.startswith("C") else 100)
+        try:
+            print(f"SUBMIT {asset_id} seed={seed}", flush=True)
+            vid, _ = submit(api_key, base, prompt, seed)
+            print(f"  queued video_id={vid}", flush=True)
+            final = poll(api_key, base, vid)
+            url = final.get("url") or final.get("video_url") or final.get("output")
+            if not url:
+                raise RuntimeError(f"完成但没有 URL: {str(final)[:300]}")
+            data = download(url)
+            if data[:8] != b"\x89PNG\r\n\x1a\n" and data[:2] != b"\xff\xd8":
+                raise RuntimeError(f"下载内容不是图片（{len(data)} 字节）")
+            if data[:2] == b"\xff\xd8":
+                from PIL import Image
+                import io
+                data_img = Image.open(io.BytesIO(data)).convert("RGB")
+                buf = io.BytesIO()
+                data_img.save(buf, "PNG")
+                data = buf.getvalue()
+            dest.write_bytes(data)
+            print(f"  SAVED {dest.name} {len(data)/1024:.0f} KB sha256={digest_bytes(data)[:16]}", flush=True)
+            ok.append(asset_id)
+        except Exception as exc:  # noqa: BLE001
+            print(f"FAIL {asset_id}: {exc}", flush=True)
+            failed.append(asset_id)
+        time.sleep(3)
+    print(f"\nDONE ok={len(ok)} failed={len(failed)}")
+    if failed:
+        print("失败：", ",".join(failed))
+    write_progress()
+    return 0 if not failed else 1
 
-    print(f"将生成 {len(todo)} 张：{[i['id'] for i in todo]}")
-    print("提示词已定稿。实际 API 调用走 generate.py 的 reference 模式（mode=reference, n=1）。")
-    for item in todo:
-        print(f"  {item['id']}.png  ←  {item['prompt'][:60]}...")
+
+def write_progress() -> None:
+    done = sorted(p.stem for p in REF.glob("*.png"))
+    lines = ["# 参考图进度", "",
+             f"已完成 **{len(done)}/40**（{time.strftime('%Y-%m-%d %H:%M')}）", ""]
+    for group, prefix in (("人物", "C"), ("场景", "P")):
+        ids = [i for i in ALL if i.startswith(prefix)]
+        lines.append(f"## {group}（{sum(1 for i in ids if i in done)}/{len(ids)}）")
+        lines.append("")
+        for i in ids:
+            lines.append(f"- {'✅' if i in done else '⬜'} {i}　{ALL[i][:34]}…")
+        lines.append("")
+    (REF / "PROGRESS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def approve(ids: list[str], note: str) -> int:
+    """人工审核通过后登记 sha256，写 approvals.json。"""
+    path = REF / "approvals.json"
+    doc = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"assets": {}}
+    from PIL import Image
+    n = 0
+    for asset_id in ids:
+        img = REF / f"{asset_id}.png"
+        if not img.is_file():
+            print(f"MISS {asset_id}: 没有 PNG", flush=True)
+            continue
+        with Image.open(img) as im:
+            w, h = im.size
+        doc["assets"][asset_id] = {
+            "file": f"reference/{asset_id}.png",
+            "sha256": hashlib.sha256(img.read_bytes()).hexdigest(),
+            "status": "approved",
+            "type": "character" if asset_id.startswith("C") else "scene",
+            "dimensions": [w, h],
+            "note": note,
+        }
+        n += 1
+        print(f"APPROVED {asset_id} {w}x{h}", flush=True)
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"\n共登记 {n} 张 → {path}")
     return 0
 
 
-def canonicalize(text: str) -> str:
-    return " ".join(text.split())
+def main() -> int:
+    parser = argparse.ArgumentParser(description="第三十六期参考图生成与批准")
+    parser.add_argument("--plan", action="store_true", help="打印全部提示词")
+    parser.add_argument("--generate", action="store_true", help="调用 Agnes 生成")
+    parser.add_argument("--batch", type=int, default=0, help="第 N 批（每批 10 张）")
+    parser.add_argument("--only", default="", help="指定 ID，逗号分隔")
+    parser.add_argument("--approve", default="", help="审核通过后登记这些 ID")
+    parser.add_argument("--note", default="人工审核通过", help="批准备注")
+    args = parser.parse_args()
+
+    if args.approve:
+        ids = [p.strip() for p in args.approve.split(",") if p.strip()]
+        return approve(ids, args.note)
+
+    if args.plan:
+        for asset_id in ALL:
+            print(f"\n[{asset_id}]\n{build_prompt(asset_id)}")
+        print(f"\n共 {len(ALL)} 张")
+        return 0
+
+    if not args.generate:
+        done = len(list(REF.glob("*.png")))
+        print(f"已完成 {done}/40。用 --generate 生成，--plan 看提示词，--approve 登记。")
+        write_progress()
+        return 0
+
+    api_key = os.environ.get("AGNES_API_KEY", "").strip()
+    if not api_key:
+        raise SystemExit("缺少 AGNES_API_KEY")
+    base = os.environ.get("AGNES_BASE_URL", agnes.DEFAULT_BASE_URL)
+
+    if args.only:
+        ids = [p.strip() for p in args.only.split(",") if p.strip() in ALL]
+    elif args.batch > 0:
+        lo = (args.batch - 1) * 10
+        ids = list(ALL)[lo:lo + 10]
+    else:
+        ids = [i for i in ALL if not (REF / f"{i}.png").is_file()]
+    if not ids:
+        raise SystemExit("没有要生成的项目")
+    print(f"将生成 {len(ids)} 张：{ids}", flush=True)
+    return generate(ids, api_key, base)
 
 
 if __name__ == "__main__":

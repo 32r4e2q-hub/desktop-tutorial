@@ -115,7 +115,21 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$mode" = "render" ]; then
+          if [ "$mode" = "references" ]; then
+            # 第三十六期：40 张参考图。分批发，每批 10 张，断了可续。
+            test -n "$AGNES_API_KEY"
+            python3 production/leibel_case/build_story.py
+            batch="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("batch", 0))' <<< "$payload")"
+            only="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("only", ""))' <<< "$payload")"
+            if [ -n "$only" ]; then
+              python3 -u production/leibel_case/build_reference.py --generate --only "$only"
+            elif [ "$batch" != "0" ]; then
+              python3 -u production/leibel_case/build_reference.py --generate --batch "$batch"
+            else
+              python3 -u production/leibel_case/build_reference.py --generate
+            fi
+            python3 production/leibel_case/commit_references.py
+          elif [ "$mode" = "render" ]; then
             log_file="$RUNNER_TEMP/leibel_case-render.log"
             set +e
             python3 production/leibel_case/build_audio_manifest.py 2>&1 | tee "$log_file"
