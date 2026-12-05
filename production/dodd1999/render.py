@@ -36,7 +36,7 @@ SOURCE_SHORTFALL_TOLERANCE = 2.0
 def normalized_video_filter(shot_id: str, shot_start: float,
                             target_seconds: float, frame_count: int,
                             shortfall: float = 0.0,
-                            crop_left: int = 0, crop_width: int = 0) -> str:
+                            crop: dict | None = None) -> str:
     """Build a shot's normalized picture filter (global anti-flicker grade only)."""
     if frame_count != round(target_seconds * FPS):
         raise ValueError(f"{shot_id}: frame count does not match its target duration")
@@ -45,8 +45,17 @@ def normalized_video_filter(shot_id: str, shot_start: float,
     # 先按源尺寸裁掉源片自带的黑边，再等比放大；直接对 720P 先放大后裁会把黑边的
     # 编码过渡带一起放大（2026-12-05：那样裁完仍残留 ~14px 灰带）。
     base = "deflicker=size=61:mode=am,hqdn3d=3:2:9:9,"
-    if crop_width > 0:
-        base += f"crop={crop_width}:ih:{crop_left}:0,"
+    if crop and crop.get("width"):
+        # 先按源尺寸裁掉源片自带的黑边（见 detect_black_bars），再从这块画面里居中
+        # 取一个 16:9 的窗口填满 1920×1080——全程等比，不拉伸、不留黑框。
+        cw, ch = int(crop["width"]), int(crop["height"])
+        fill_w = min(cw, int(round(ch * 16 / 9)))
+        fill_h = min(ch, int(round(cw * 9 / 16)))
+        fill_w -= fill_w % 2
+        fill_h -= fill_h % 2
+        x = int(crop["left"]) + (cw - fill_w) // 2
+        y = int(crop["top"]) + (ch - fill_h) // 2
+        base += f"crop={fill_w}:{fill_h}:{x}:{y},"
     base += (f"scale=1920:1080:flags=lanczos,fps={FPS},"
              "eq=contrast=0.97:brightness=0.018:saturation=0.94")
     if shortfall > 0:
@@ -63,52 +72,81 @@ def normalized_video_filter(shot_id: str, shot_start: float,
     return vf
 
 
-def detect_pillarbox(path: Path) -> tuple[int, int]:
-    """Return (left, width) of the real picture inside a pillarboxed source, else (0, 0).
+def detect_black_bars(path: Path) -> dict:
+    """Measure the real picture inside black bars, in source pixels.
 
-    2026-12-05：Agnes 偶尔把 4:3 画面塞进 16:9 输出，左右各留一条纯黑竖条，放大到 1080P
-    后就出现「横屏套竖框」。判定标准是**左右两侧都成片黑**（不是单列最暗），再要求中间
-    剩余画面 ≥4:3；这样夜戏（S29，全片内容列平均亮度只有 8–22）不会被误裁。
+    2026-12-05：Agnes 的源片有两种「画框里套画框」——4:3 塞进 16:9（左右竖黑条，
+    S04）和 2.35:1 塞进 16:9（上下横黑条，S24/S29）。放大到 1080P 后前者成了竖框、
+    后者成了上下 40/70 像素黑带，两种都必须裁掉再等比放大，否则就是「横屏套黑框」。
+
+    判据用**列/行标准差**而不是平均亮度：夜戏（S29 路面色块）平均只有 6–8，看着像黑，
+    但行内仍有 4 以上的起伏；真正的黑边 std ≈ 0。再要求成对出现（左右对称 / 上下对称），
+    单侧压暗的夜景不会被误裁。返回 {"left","top","width","height"}，无黑边则全 0。
     """
+    empty = {"left": 0, "top": 0, "width": 0, "height": 0}
     info = probe(path)
     stream = next((x for x in info["streams"] if x.get("codec_type") == "video"), None)
     if not stream:
-        return 0, 0
+        return empty
     width, height = int(stream["width"]), int(stream["height"])
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", "3", "-i", str(path), "-frames:v", "1",
+    # 取片长 40% 处的一帧：避开首尾的淡入淡出（淡出会把整帧压黑，误判成黑边）。
+    total = float(info["format"].get("duration") or 0.0)
+    stamp = f"{total * 0.4:.3f}" if total > 0.5 else "0.5"
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", stamp, "-i", str(path), "-frames:v", "1",
                           "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
     if len(raw) != width * height:
-        return 0, 0
-    dark = 7          # 内容列最暗的镜头（S29 夜路）也在 8 以上，纯黑边在 3–6
-    min_band = 8      # 少于 8 像素的暗条视为编码边缘，不算 pillarbox
+        return empty
+    px = memoryview(raw)
 
-    def column_mean(x: int) -> float:
-        return sum(raw[y * width + x] for y in range(0, height, 4)) / (height // 4)
+    def column_std(x: int) -> float:
+        vals = [px[y * width + x] for y in range(0, height, 4)]
+        mean = sum(vals) / len(vals)
+        return (sum((v - mean) ** 2 for v in vals) / len(vals)) ** 0.5
 
-    means = [column_mean(x) for x in range(width)]
+    def row_std(y: int) -> float:
+        vals = [px[y * width + x] for x in range(0, width, 4)]
+        mean = sum(vals) / len(vals)
+        return (sum((v - mean) ** 2 for v in vals) / len(vals)) ** 0.5
+
+    flat = 1.2        # 纯黑边的 std 在 0–0.5，最暗的夜路内容行也在 1.0 以上
+    min_band = 8      # 少于 8 像素的暗条是编码边缘，不算黑边
+
+    cols = [column_std(x) for x in range(width)]
     left = 0
-    while left < width // 4 and means[left] < dark:
+    while left < width // 4 and cols[left] < flat:
         left += 1
     right = width - 1
-    while right > width * 3 // 4 and means[right] < dark:
+    while right > width * 3 // 4 and cols[right] < flat:
         right -= 1
+    rows = [row_std(y) for y in range(height)]
+    top = 0
+    while top < height // 4 and rows[top] < flat:
+        top += 1
+    bottom = height - 1
+    while bottom > height * 3 // 4 and rows[bottom] < flat:
+        bottom -= 1
+
     right_band = width - 1 - right
-    if left < min_band or right_band < min_band:
-        return 0, 0
-    # pillarbox 一定左右对称；单侧暗（夜戏一边压暗）不能裁，否则会切掉真实画面。
-    if abs(left - right_band) > max(16, int(0.12 * max(left, right_band))):
-        return 0, 0
-    picture = right - left + 1
-    if picture / height < 4 / 3 - 0.06:
-        return 0, 0
-    # 黑边到画面的边界会糊一两像素（暗带 <阈值但其实仍是黑）：向内收 2 像素，
-    # 宁肯少 2 列边缘画面，也不要把黑边带进 1080P（放大近 2 倍，2px 就变 4px 灰条）。
-    left = left + 2
-    picture = picture - 4
-    if picture % 2:
-        left += 1
-        picture -= 2
-    return left, picture
+    bottom_band = height - 1 - bottom
+    # 成对出现：pillarbox 左右对称，letterbox 上下对称（TrueType 素材常带 2–3 像素误差）
+    pillarbox = left >= min_band and right_band >= min_band and \
+        abs(left - right_band) <= max(16, int(0.12 * max(left, right_band)))
+    letterbox = top >= min_band and bottom_band >= min_band and \
+        abs(top - bottom_band) <= max(16, int(0.12 * max(top, bottom_band)))
+    if not pillarbox and not letterbox:
+        return empty
+
+    crop_left = left + 2 if pillarbox else 0
+    crop_top = top + 2 if letterbox else 0
+    crop_width = (width - crop_left - (right_band + 2)) if pillarbox else width
+    crop_height = (height - crop_top - (bottom_band + 2)) if letterbox else height
+    if crop_width % 2:
+        crop_width -= 1
+    if crop_height % 2:
+        crop_height -= 1
+    if crop_width < width * 0.5 or crop_height < height * 0.5:
+        return empty
+    return {"left": crop_left, "top": crop_top, "width": crop_width, "height": crop_height}
 
 
 def run(args: list[object], capture: bool = False) -> subprocess.CompletedProcess:
@@ -222,19 +260,19 @@ def main() -> int:
         if shortfall > SOURCE_SHORTFALL_TOLERANCE or width < 640 or height < 360:
             raise RuntimeError(f"{sid}: source too short or too small ({source_duration:.3f}s, {width}x{height}; "
                                f"shortfall tolerance {SOURCE_SHORTFALL_TOLERANCE:.1f}s)")
-        crop_left, crop_width = (0, 0)
         if abs(width / height - 16 / 9) > 0.015:
             raise RuntimeError(f"{sid}: source aspect ratio is not 16:9; refusing to distort/crop")
-        # 4:3 塞进 16:9 的源片：像素是 16:9，画面两侧却是纯黑边。检测命中就裁掉，
-        # 否则成片里会出现「横屏套竖框」。裁完仍是 16:9 等比放大，不拉伸。
-        crop_left, crop_width = detect_pillarbox(source)
-        if crop_width:
-            print(f"PILLARBOX {sid}: source {width}x{height} has black side bars; "
-                  f"cropping to x={crop_left} width={crop_width} before upscale", flush=True)
+        # 像素是 16:9、画面里却烧进了黑边（4:3 竖条 / 2.35:1 横条）。检测命中就裁掉再
+        # 居中取 16:9 填满，否则成片里会出现「横屏套黑框」。全程等比，不拉伸。
+        crop = detect_black_bars(source)
+        if crop["width"]:
+            print(f"BLACKBARS {sid}: source {width}x{height} has baked-in black bars; "
+                  f"cropping to x={crop['left']} y={crop['top']} "
+                  f"{crop['width']}x{crop['height']} before upscale", flush=True)
 
         normalized = segments / f"{sid}.mp4"
         vf = normalized_video_filter(sid, float(shot["start"]), target, frames, shortfall,
-                                     crop_left, crop_width)
+                                     crop or None)
         filter_args = ["-vf", vf, "-map", "0:v:0"]
         run(["ffmpeg", "-y", "-v", "error", "-threads", "2", "-i", source,
              *filter_args, "-an", "-frames:v", frames, "-r", FPS,
@@ -293,8 +331,7 @@ def main() -> int:
         audio_entries.append(f"file '{wav.resolve()}'")
         cues.append((float(shot["start"]),
                      float(shot["start"]) + min(target - 0.04, speech_seconds), shot["narration"]))
-        technical.append({"id": sid, "source_pillarbox_crop": ({"left": crop_left, "width": crop_width}
-                                                              if crop_width else None),
+        technical.append({"id": sid, "source_black_bar_crop": (crop if crop["width"] else None),
                           "target_seconds": target, "target_frames": frames,
                           "source_seconds": round(source_duration, 3), "source_size": [width, height],
                           "source_sha256": record["sha256"], "narration_seconds": round(raw_duration, 3),
