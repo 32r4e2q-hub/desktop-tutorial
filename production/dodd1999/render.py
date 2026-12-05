@@ -97,7 +97,11 @@ def detect_pillarbox(path: Path) -> tuple[int, int]:
     picture = right - left + 1
     if picture / height < 4 / 3 - 0.05:
         return 0, 0
-    return (left // 16) * 16, (picture // 16) * 16
+    # 边缘再多让 8 像素、按 2 对齐（libx264 要求偶数）：黑边编码后常有半像素的模糊边，
+    # 让一点才不会在 1080P 里留一条细黑线。
+    left = max(0, left - 8)
+    picture = min(width - left, picture + 16)
+    return left - (left % 2), picture - (picture % 2)
 
 
 def run(args: list[object], capture: bool = False) -> subprocess.CompletedProcess:
