@@ -92,7 +92,11 @@ def detect_pillarbox(path: Path) -> tuple[int, int]:
     right = width - 1
     while right > width * 3 // 4 and means[right] < dark:
         right -= 1
-    if left < min_band or width - 1 - right < min_band:
+    right_band = width - 1 - right
+    if left < min_band or right_band < min_band:
+        return 0, 0
+    # pillarbox 一定左右对称；单侧暗（夜戏一边压暗）不能裁，否则会切掉真实画面。
+    if abs(left - right_band) > max(16, int(0.12 * max(left, right_band))):
         return 0, 0
     picture = right - left + 1
     if picture / height < 4 / 3 - 0.06:
