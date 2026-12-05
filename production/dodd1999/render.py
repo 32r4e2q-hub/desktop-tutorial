@@ -35,15 +35,20 @@ SOURCE_SHORTFALL_TOLERANCE = 2.0
 
 def normalized_video_filter(shot_id: str, shot_start: float,
                             target_seconds: float, frame_count: int,
-                            shortfall: float = 0.0) -> str:
+                            shortfall: float = 0.0,
+                            crop_left: int = 0, crop_width: int = 0) -> str:
     """Build a shot's normalized picture filter (global anti-flicker grade only)."""
     if frame_count != round(target_seconds * FPS):
         raise ValueError(f"{shot_id}: frame count does not match its target duration")
+    # 2026-12-05：S04/S29 的 720P 源片把 4:3 画面塞进 16:9，左右各留纯黑边，放大到 1080P
+    # 就成了横屏里套竖框。黑边在 main() 里按源片实测（detect_pillarbox），命中后在这里裁掉。
     base = (
         f"deflicker=size=61:mode=am,hqdn3d=3:2:9:9,"
         f"scale=1920:1080:flags=lanczos,fps={FPS},"
         f"eq=contrast=0.97:brightness=0.018:saturation=0.94"
     )
+    if crop_width > 0:
+        base = f"crop={crop_width}:ih:{crop_left}:0," + base
     if shortfall > 0:
         print(f"SHORT-SOURCE {shot_id}: source is {shortfall:.3f}s under the {target_seconds:.1f}s window; "
               f"holding the last frame (tolerance {SOURCE_SHORTFALL_TOLERANCE:.1f}s)", flush=True)
@@ -56,6 +61,43 @@ def normalized_video_filter(shot_id: str, shot_start: float,
         # 只做画面渐隐；文字层由 presentation.hooks / explainers / end_title 承担，不新增后期大字。
         vf += f",fade=t=out:st={max(0.0, target_seconds - offset):.3f}:d={fade_duration:.3f}"
     return vf
+
+
+def detect_pillarbox(path: Path) -> tuple[int, int]:
+    """Return (left, width) of the real picture inside a pillarboxed source, else (0, 0).
+
+    2026-12-05：Agnes 偶尔把 4:3 画面塞进 16:9 输出，左右各留一条接近纯黑的竖条，
+    放大到 1080P 后成片里就出现「横屏套竖框」。这里在源分辨率上逐列取亮度，只有两侧
+    都黑、且剩余区域仍 ≥4:3 才裁；否则原样返回，绝不误裁正常画面。
+    """
+    info = probe(path)
+    stream = next((x for x in info["streams"] if x.get("codec_type") == "video"), None)
+    if not stream:
+        return 0, 0
+    width, height = int(stream["width"]), int(stream["height"])
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", "3", "-i", str(path), "-frames:v", "1",
+                          "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
+    if len(raw) != width * height:
+        return 0, 0
+    # 阈值按「暗画面」定：西澳夜路那镜（S29）全片最暗，内容列平均亮度只有 8–22，
+    # 真正的黑边在 3–6。取 7 能既抓住黑边、又不误裁夜戏。
+    dark = 7
+
+    def column_mean(x: int) -> float:
+        return sum(raw[y * width + x] for y in range(0, height, 4)) / (height // 4)
+
+    left = 0
+    while left < width // 4 and column_mean(left) < dark:
+        left += 1
+    right = width - 1
+    while right > width * 3 // 4 and column_mean(right) < dark:
+        right -= 1
+    if left < 24 or width - 1 - right < 24:
+        return 0, 0
+    picture = right - left + 1
+    if picture / height < 4 / 3 - 0.05:
+        return 0, 0
+    return (left // 16) * 16, (picture // 16) * 16
 
 
 def run(args: list[object], capture: bool = False) -> subprocess.CompletedProcess:
@@ -169,11 +211,19 @@ def main() -> int:
         if shortfall > SOURCE_SHORTFALL_TOLERANCE or width < 640 or height < 360:
             raise RuntimeError(f"{sid}: source too short or too small ({source_duration:.3f}s, {width}x{height}; "
                                f"shortfall tolerance {SOURCE_SHORTFALL_TOLERANCE:.1f}s)")
+        crop_left, crop_width = (0, 0)
         if abs(width / height - 16 / 9) > 0.015:
             raise RuntimeError(f"{sid}: source aspect ratio is not 16:9; refusing to distort/crop")
+        # 4:3 塞进 16:9 的源片：像素是 16:9，画面两侧却是纯黑边。检测命中就裁掉，
+        # 否则成片里会出现「横屏套竖框」。裁完仍是 16:9 等比放大，不拉伸。
+        crop_left, crop_width = detect_pillarbox(source)
+        if crop_width:
+            print(f"PILLARBOX {sid}: source {width}x{height} has black side bars; "
+                  f"cropping to x={crop_left} width={crop_width} before upscale", flush=True)
 
         normalized = segments / f"{sid}.mp4"
-        vf = normalized_video_filter(sid, float(shot["start"]), target, frames, shortfall)
+        vf = normalized_video_filter(sid, float(shot["start"]), target, frames, shortfall,
+                                     crop_left, crop_width)
         filter_args = ["-vf", vf, "-map", "0:v:0"]
         run(["ffmpeg", "-y", "-v", "error", "-threads", "2", "-i", source,
              *filter_args, "-an", "-frames:v", frames, "-r", FPS,
@@ -232,7 +282,9 @@ def main() -> int:
         audio_entries.append(f"file '{wav.resolve()}'")
         cues.append((float(shot["start"]),
                      float(shot["start"]) + min(target - 0.04, speech_seconds), shot["narration"]))
-        technical.append({"id": sid, "target_seconds": target, "target_frames": frames,
+        technical.append({"id": sid, "source_pillarbox_crop": ({"left": crop_left, "width": crop_width}
+                                                              if crop_width else None),
+                          "target_seconds": target, "target_frames": frames,
                           "source_seconds": round(source_duration, 3), "source_size": [width, height],
                           "source_sha256": record["sha256"], "narration_seconds": round(raw_duration, 3),
                           "narration_atempo": round(speed, 4)})
