@@ -165,6 +165,27 @@ def test_name_sanitising():
     assert server_mod.safe_name("a\x00b.mp4") == "ab.mp4"
 
 
+def test_duplicate_chunk_is_acknowledged(live):
+    """代理重试 / 客户端重发同一片时，不能把整次上传判死。"""
+    payload = b"z" * 1000
+    _, init = post_json(live, "/upload/init", {"name": "dup.mp4", "size": len(payload)})
+    for _ in range(3):
+        status, _, body = request(live, "POST", f"/upload/chunk?id={init['id']}&offset=0", payload,
+                                  {"Content-Type": "application/octet-stream"})
+        assert status == 200, body
+        result = json.loads(body)
+        assert result["received"] == len(payload)
+    status, _, body = request(live, "POST", f"/upload/finish?id={init['id']}")
+    assert status == 200 and json.loads(body)["bytes"] == len(payload)
+
+
+def test_init_recommends_a_small_chunk_and_rejects_empty(live):
+    _, init = post_json(live, "/upload/init", {"name": "small.mp4", "size": 10})
+    assert init["recommended_chunk"] <= 1024 * 1024
+    status, body = post_json(live, "/upload/init", {"name": "empty.mp4", "size": 0})
+    assert status == 400 and "空" in body["error"]
+
+
 def test_upload_area_ignored_by_git():
     ignore = (ROOT / ".gitignore").read_text(encoding="utf8")
     assert "incoming_uploads/" in ignore

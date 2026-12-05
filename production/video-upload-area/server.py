@@ -34,6 +34,7 @@ UPLOAD_DIR = ROOT / "incoming_uploads"
 TMP_DIR = UPLOAD_DIR / ".tmp"
 MAX_BYTES = 4 * 1024**3          # 4 GiB 上限，足够一次成片或参考片
 CHUNK_LIMIT = 32 * 1024**2       # 单次分片上限
+DEFAULT_CHUNK = 1024 * 1024      # 默认 1 MiB：预览代理对大请求体不友好，小片最稳
 ID_RE = re.compile(r"^[0-9a-f]{32}$")
 PORT = int(os.getenv("PORT", "8767"))
 HOST = os.getenv("HOST", "0.0.0.0")
@@ -114,8 +115,9 @@ class Handler(BaseHTTPRequestHandler):
         range_header = self.headers.get("Range")
         if range_header and range_header.startswith("bytes="):
             try:
-                spec = range_header[len("bytes="):].split(",")[0]
+                spec = range_header[len("bytes="):].split(",")[0].strip()
                 left, _, right = spec.partition("-")
+                left, right = left.strip(), right.strip()
                 if left:
                     start = int(left)
                     end = int(right) if right else size - 1
@@ -220,6 +222,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"ok": False, "error": "缺少文件大小"}, 400)
         if declared > MAX_BYTES:
             return self._json({"ok": False, "error": f"文件超过 {human(MAX_BYTES)} 上限"}, 413)
+        if declared == 0:
+            return self._json({"ok": False, "error": "文件是空的（0 字节）"}, 400)
         upload_id = os.urandom(16).hex()
         UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
         TMP_DIR.mkdir(parents=True, exist_ok=True)
@@ -228,7 +232,8 @@ class Handler(BaseHTTPRequestHandler):
         (TMP_DIR / f"{upload_id}.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
         (TMP_DIR / f"{upload_id}.part").write_bytes(b"")
         self.log_message("init %s (%s, %s)", meta["name"], upload_id[:8], human(declared))
-        self._json({"ok": True, "id": upload_id, "chunk_limit": CHUNK_LIMIT, "name": meta["name"]})
+        self._json({"ok": True, "id": upload_id, "chunk_limit": CHUNK_LIMIT,
+                    "recommended_chunk": DEFAULT_CHUNK, "name": meta["name"]})
 
     def _drain(self, length: int):
         """拒绝分片前先把请求体读完，否则残留字节会被当成下一个请求。"""
@@ -260,7 +265,12 @@ class Handler(BaseHTTPRequestHandler):
         if length <= 0 or length > CHUNK_LIMIT:
             return self._reject_chunk(length, {"ok": False, "error": f"分片大小不合法（≤ {human(CHUNK_LIMIT)}）"})
         current = part.stat().st_size
-        if offset != current:
+        if offset < current:
+            # 客户端把服务器其实已收下的片重发了一次（网络抖动 / 代理重试）：
+            # 读掉请求体，按已确认的偏移回一句 ok，别让整次上传失败。
+            self._drain(length)
+            return self._json({"ok": True, "received": current, "duplicate": True})
+        if offset > current:
             return self._reject_chunk(length, {"ok": False, "error": f"分片错位：期望 {current}，收到 {offset}",
                                                "expected_offset": current}, 409)
         if current + length > meta["size"]:
@@ -322,9 +332,10 @@ def list_uploads():
 def main() -> int:
     UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     TMP_DIR.mkdir(parents=True, exist_ok=True)
-    leftovers = [p for p in TMP_DIR.glob("*.part") if p.stat().st_size == 0]
-    for path in leftovers:  # 清掉上次中断留下的空分片
-        path.unlink(missing_ok=True)
+    for part in TMP_DIR.glob("*.part"):
+        if part.stat().st_size == 0 and part.with_suffix(".json").exists():
+            part.with_suffix(".json").unlink(missing_ok=True)
+            part.unlink(missing_ok=True)
     server = ThreadingHTTPServer((HOST, PORT), Handler)
     server.daemon_threads = True
     print(f"视频上传区已启动： http://{HOST}:{PORT}/", flush=True)

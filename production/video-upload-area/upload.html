@@ -121,7 +121,10 @@ footer code{background:#1a2432;border:1px solid #2a3644;border-radius:4px;paddin
   const msg = $('msg'), done = $('done'), player = $('player');
   const dName = $('d-name'), dSize = $('d-size'), dPath = $('d-path'), dView = $('d-view');
   const filesList = $('files');
-  const CHUNK = 8 * 1024 * 1024;   // 8 MiB 一片；服务端上限 32 MiB
+  let chunkSize = 1 * 1024 * 1024;    // 1 MiB 起步：预览代理对大请求体不友好，退让到能通过的尺寸
+  const CHUNK_MIN = 64 * 1024;
+  const CHUNK_MAX = 32 * 1024 * 1024;
+  const CHUNK_TIMEOUT = 45000;        // 单片 45 s 没结果就判死，降片重试
   let busy = false;
   let lastUrl = null;
 
@@ -138,15 +141,66 @@ footer code{background:#1a2432;border:1px solid #2a3644;border-radius:4px;paddin
   }
   function clearMsg() { msg.className = 'msg'; msg.textContent = ''; }
 
-  async function api(path, options) {
-    const response = await fetch(path, options);
+  async function api(path, options = {}, timeoutMs = 0) {
+    let timer = null;
+    if (timeoutMs) {
+      const controller = new AbortController();
+      timer = setTimeout(() => controller.abort(), timeoutMs);
+      options = Object.assign({}, options, { signal: controller.signal });
+    }
+    let response;
+    try {
+      response = await fetch(path, options);
+    } catch (error) {
+      if (error && error.name === 'AbortError') {
+        throw new Error('请求超时（' + Math.round(timeoutMs / 1000) + ' 秒没有响应）');
+      }
+      throw new Error('连不上上传服务（' + (error.message || error) + '）。服务重启过吗？刷新页面再试。');
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
     let data = null;
     try { data = await response.json(); } catch (e) { /* 非 JSON 响应 */ }
     if (!response.ok || !data || data.ok === false) {
       const detail = (data && data.error) || ('HTTP ' + response.status);
-      throw new Error(detail);
+      const error = new Error(detail);
+      error.status = response.status;
+      error.payload = data;
+      throw error;
     }
     return data;
+  }
+
+  // 发送一片；网络错 / 超时 / 413 / 5xx 时把片变小再试同一偏移，直到 64 KiB。
+  async function sendChunk(id, file, offset) {
+    let attempts = 0;
+    for (;;) {
+      const end = Math.min(offset + chunkSize, file.size);
+      const slice = file.slice(offset, end);
+      try {
+        const data = await api('/upload/chunk?id=' + encodeURIComponent(id) + '&offset=' + offset, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/octet-stream' },
+          body: slice,
+        }, CHUNK_TIMEOUT);
+        if (data.duplicate) return { received: data.received };
+        if (data.received > offset) chunkSize = Math.min(CHUNK_MAX, Math.round(chunkSize * 1.5));
+        return data;
+      } catch (error) {
+        const status = error.status || 0;
+        if (error.payload && typeof error.payload.expected_offset === 'number' &&
+            error.payload.expected_offset > offset) {
+          return { received: error.payload.expected_offset };   // 服务端已收下更多，跳过
+        }
+        const retriable = status === 0 || status === 413 || status === 408 ||
+          status === 429 || status >= 500;
+        attempts += 1;
+        if (!retriable || chunkSize <= CHUNK_MIN || attempts > 8) throw error;
+        chunkSize = Math.max(CHUNK_MIN, Math.floor(chunkSize / 2));
+        pgSpeed.textContent = '分片太大，降到 ' + human(chunkSize) + ' 重试…';
+        await new Promise((resolve) => setTimeout(resolve, 300 * attempts));
+      }
+    }
   }
 
   async function upload(file) {
@@ -165,7 +219,7 @@ footer code{background:#1a2432;border:1px solid #2a3644;border-radius:4px;paddin
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: file.name, size: file.size }),
       });
-      const limit = init.chunk_limit || CHUNK;
+      if (init.recommended_chunk) chunkSize = init.recommended_chunk;
       progress.classList.add('show');
       pgName.textContent = init.name || file.name;
       pgPct.textContent = '0%';
@@ -176,12 +230,7 @@ footer code{background:#1a2432;border:1px solid #2a3644;border-radius:4px;paddin
       const started = performance.now();
       let lastPaint = 0;
       while (offset < file.size) {
-        const slice = file.slice(offset, offset + limit);
-        const data = await api('/upload/chunk?id=' + encodeURIComponent(init.id) + '&offset=' + offset, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/octet-stream' },
-          body: slice,
-        });
+        const data = await sendChunk(init.id, file, offset);
         offset = data.received;
         const ratio = file.size ? offset / file.size : 1;
         const now = performance.now();
@@ -193,7 +242,7 @@ footer code{background:#1a2432;border:1px solid #2a3644;border-radius:4px;paddin
           const seconds = (now - started) / 1000;
           if (seconds > 0.3) {
             const speed = offset / seconds;
-            pgSpeed.textContent = human(speed) + '/s';
+            pgSpeed.textContent = human(speed) + '/s · ' + human(chunkSize) + '/片';
             const remain = speed > 0 ? (file.size - offset) / speed : 0;
             pgEta.textContent = remain > 0.5 ? '剩余约 ' + Math.ceil(remain) + ' 秒' : '收尾中…';
           }
