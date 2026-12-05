@@ -118,16 +118,78 @@
       "status": "approved",
       "note": "律师背影全身 · 驼色大衣、黑公文包、法院走廊",
       "approved_at": "2026-12-05"
+    },
+    "C02": {
+      "file": "reference/C02_lawyer_side.png",
+      "sha256": "7cfdf7843b18b1a1b2789a474932bbe14ab4502982bf92a8277443687b47376a",
+      "status": "approved",
+      "note": "律师侧脸特写 · 细框眼镜、鬓角灰白、办公室虚化背景",
+      "approved_at": "2026-12-05"
+    },
+    "C05": {
+      "file": "reference/C05_woman_back.png",
+      "sha256": "635b3f489a0d34cd3ad1ddadbb0ec641704f228fb777636368cc08fd82492c15",
+      "status": "approved",
+      "note": "女当事人背影全身 · 米色针织衫、律所书架窗前",
+      "approved_at": "2026-12-05"
+    },
+    "C07": {
+      "file": "reference/C07_informant_back.png",
+      "sha256": "2e487f8fab756ea63e86e290e658528aa02b74f4bb845a4077c0bbd950d9749d",
+      "status": "approved",
+      "note": "举报者背影全身 · 坐床边握手机、吊扇、雨窗霓虹",
+      "approved_at": "2026-12-05"
+    },
+    "C09": {
+      "file": "reference/C09_detective_back.png",
+      "sha256": "3740ef3cd5991460998b7cf86b70d6dd5cb1c2718b13c8f377b032fde9e6be55",
+      "status": "approved",
+      "note": "刑警背影全身 · 藏蓝夹克、绿荧光办公室",
+      "approved_at": "2026-12-05"
+    },
+    "P08": {
+      "file": "reference/P08_lawoffice_meeting.png",
+      "sha256": "82326e15d8316d91cde16ae8269acff1ef7f2a9162b199f699be4dba2d2fb1d3",
+      "status": "approved",
+      "note": "律所会客角（重做版）· 搪瓷杯、铅笔筒、灰围巾、黄铜台灯，无任何印刷品",
+      "approved_at": "2026-12-05"
+    },
+    "P13": {
+      "file": "reference/P13_abandoned_office.png",
+      "sha256": "9f7bfa8386db7be4a3ff867855bc2f0aa0e0e6e546652512462f9e361380467c",
+      "status": "approved",
+      "note": "解散后的空办公室 · 擦痕白板、封条纸箱、一根灯管还亮",
+      "approved_at": "2026-12-05"
+    },
+    "P15": {
+      "file": "reference/P15_sea_clouds.png",
+      "sha256": "c1845b7f5cffced3436972575af69e062b80cd4db997b069ae59474506cada0f",
+      "status": "approved",
+      "note": "济州冬日海面 · 低云、雨线、起伏的旧渔船、远处玄武岩海岸",
+      "approved_at": "2026-12-05"
+    },
+    "P16": {
+      "file": "reference/P16_assembly_steps.png",
+      "sha256": "78baa10a85ba8a2aa04d3ffe8d0eb90931de7374622fa3267d2e11b3d2425966",
+      "status": "approved",
+      "note": "国会大楼台阶 · 雨后积水、三名撑伞西装背影仰拍",
+      "approved_at": "2026-12-05"
+    },
+    "P17": {
+      "file": "reference/P17_edit_suite.png",
+      "sha256": "c9b20f32d327a5ea000575be2af0ba43f72d402e2156af2622ef62e8d6c40754",
+      "status": "approved",
+      "note": "深夜剪辑室 · 泛蓝监视器、转盘电话、冷咖啡、空白记事本",
+      "approved_at": "2026-12-05"
     }
   },
   "pending": {
-    "P08": "律所会客角（首版桌上报纸有伪韩文，作废待重做）",
+    "P14": "老式挂历与红笔",
     "P18": "柬埔寨闷热公寓夜景",
     "P22": "仁川机场夜间停机坪",
     "P24": "空荡的法庭内部",
     "P29": "济州海边防波堤夜景",
     "P04": "法医物证台与证物袋",
-    "P14": "老式挂历与红笔",
     "P19": "手绘凶器草图与地图复印件",
     "P28": "卷宗与放大镜",
     "P30": "泛黄照片册"
@@ -137,7 +199,8 @@
       "C06/C08 首次生成含伪文字（霓虹「酒吧 24HR」、崩坏韩文招牌），已重做并复检通过",
       "P03 窗外招牌放大 3 倍检查：字形不可辨读，仅作景深虚化使用",
       "全部 8 张确认无 AI 自绘文字、人物为虚构演员式形象、影调符合扫描基线",
-      "第二轮 10 张：P04/P05/P06/P07/P09/P10/P11/P12/C03 通过；P08 桌面报纸放大 4 倍后发现崩坏伪韩文，判不合格并移出批准集（待下轮重生成）"
+      "第二轮 10 张：P04/P05/P06/P07/P09/P10/P11/P12/C03 通过；P08 桌面报纸放大 4 倍后发现崩坏伪韩文，判不合格并移出批准集（待下轮重生成）",
+      "第三轮 10 张：P08（重做）/C02/C05/C07/C09/P13/P15/P16/P17 通过；P14 挂历数字 1–31 清晰可读，违反「AI 源片禁止自绘文字」红线，判不合格待重做"
     ]
   }
 }
