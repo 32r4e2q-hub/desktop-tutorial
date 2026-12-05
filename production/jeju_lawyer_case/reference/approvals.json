@@ -55,11 +55,73 @@
       "status": "approved",
       "note": "1990 年代律所内景 · 木桌、搪瓷缸、转盘电话、台灯与冷窗",
       "approved_at": "2026-12-05"
+    },
+    "P04": {
+      "file": "reference/P04_forensic.png",
+      "sha256": "63b57f647896a64b78c7c9f1e9b07b3d93d9e714ce6b3727af4d292e452f5e45",
+      "status": "approved",
+      "note": "法医物证台俯拍 · 相机、皮钱包、证物袋、棉签，无血迹",
+      "approved_at": "2026-12-05"
+    },
+    "P05": {
+      "file": "reference/P05_police_corridor.png",
+      "sha256": "82e5a418c6af7464182ff8cc70393ebfca7e75449d2186fe7e18e0b34b305de1",
+      "status": "approved",
+      "note": "济州警察厅绿漆走廊 · 长木凳、空白公告板、单根冷灯",
+      "approved_at": "2026-12-05"
+    },
+    "P06": {
+      "file": "reference/P06_seoul_court.png",
+      "sha256": "bf7a9d2d300604127549c61b2a13da6260aeb4bcc9c920ef90db54cd36b4546e",
+      "status": "approved",
+      "note": "首尔法院高窗拱廊 · 光柱切地、石板反光",
+      "approved_at": "2026-12-05"
+    },
+    "P07": {
+      "file": "reference/P07_ferry_dock.png",
+      "sha256": "49a962646dcbb795e0267084a56f7cfa3fe3214c6c3a4c3906efec5def23e872",
+      "status": "approved",
+      "note": "济州渡轮码头清晨 · 锈螺栓、缆绳、剥漆渔船、海雾",
+      "approved_at": "2026-12-05"
+    },
+    "P09": {
+      "file": "reference/P09_station_desk.png",
+      "sha256": "85f364cb246990c9612aa8a8b72846de6cc550682a892f0260510a92eae7d3c1",
+      "status": "approved",
+      "note": "警局值班桌 · 抽屉柜、转盘电话、空白笔记纸",
+      "approved_at": "2026-12-05"
+    },
+    "P10": {
+      "file": "reference/P10_alley_lamp.png",
+      "sha256": "9bbfa1d1f2b785a037c83d4f9fa2d5555349ea3bf221e57e80a5638e3189d60a",
+      "status": "approved",
+      "note": "深夜小巷 · 单盏钠灯硬光锥、湿沥青、长影",
+      "approved_at": "2026-12-05"
+    },
+    "P11": {
+      "file": "reference/P11_task_force.png",
+      "sha256": "32a9c74245185a9cf76832a1d89111c5c3b2c0b4f44af82d5ecf0453c2a1c94e",
+      "status": "approved",
+      "note": "1999 搜查本部俯拍 · 空白便签墙、铺满地图的长桌",
+      "approved_at": "2026-12-05"
+    },
+    "P12": {
+      "file": "reference/P12_residential_alley.png",
+      "sha256": "7a14f1f705b9aa52badb02de46018d739d9d786567dc25e42ca476313b5016ec",
+      "status": "approved",
+      "note": "90 年代居民巷 · 瓦顶、晾衣、自行车、薄霜",
+      "approved_at": "2026-12-05"
+    },
+    "C03": {
+      "file": "reference/C03_lawyer_back.png",
+      "sha256": "41db5abdb2f630abea7100716b279493ea8d401a56cc114b9dd0863fe803cfac",
+      "status": "approved",
+      "note": "律师背影全身 · 驼色大衣、黑公文包、法院走廊",
+      "approved_at": "2026-12-05"
     }
   },
   "pending": {
-    "P05": "济州警察厅绿漆走廊",
-    "P11": "1999 年搜查本部（俯拍）",
+    "P08": "律所会客角（首版桌上报纸有伪韩文，作废待重做）",
     "P18": "柬埔寨闷热公寓夜景",
     "P22": "仁川机场夜间停机坪",
     "P24": "空荡的法庭内部",
@@ -74,7 +136,8 @@
     "2026-12-05": [
       "C06/C08 首次生成含伪文字（霓虹「酒吧 24HR」、崩坏韩文招牌），已重做并复检通过",
       "P03 窗外招牌放大 3 倍检查：字形不可辨读，仅作景深虚化使用",
-      "全部 8 张确认无 AI 自绘文字、人物为虚构演员式形象、影调符合扫描基线"
+      "全部 8 张确认无 AI 自绘文字、人物为虚构演员式形象、影调符合扫描基线",
+      "第二轮 10 张：P04/P05/P06/P07/P09/P10/P11/P12/C03 通过；P08 桌面报纸放大 4 倍后发现崩坏伪韩文，判不合格并移出批准集（待下轮重生成）"
     ]
   }
 }
