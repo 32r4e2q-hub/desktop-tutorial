@@ -66,9 +66,9 @@ def normalized_video_filter(shot_id: str, shot_start: float,
 def detect_pillarbox(path: Path) -> tuple[int, int]:
     """Return (left, width) of the real picture inside a pillarboxed source, else (0, 0).
 
-    2026-12-05：Agnes 偶尔把 4:3 画面塞进 16:9 输出，左右各留一条接近纯黑的竖条，
-    放大到 1080P 后成片里就出现「横屏套竖框」。这里在源分辨率上逐列取亮度，只有两侧
-    都黑、且剩余区域仍 ≥4:3 才裁；否则原样返回，绝不误裁正常画面。
+    2026-12-05：Agnes 偶尔把 4:3 画面塞进 16:9 输出，左右各留一条纯黑竖条，放大到 1080P
+    后就出现「横屏套竖框」。判定标准是**左右两侧都成片黑**（不是单列最暗），再要求中间
+    剩余画面 ≥4:3；这样夜戏（S29，全片内容列平均亮度只有 8–22）不会被误裁。
     """
     info = probe(path)
     stream = next((x for x in info["streams"] if x.get("codec_type") == "video"), None)
@@ -79,28 +79,27 @@ def detect_pillarbox(path: Path) -> tuple[int, int]:
                           "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
     if len(raw) != width * height:
         return 0, 0
-    # 阈值按「暗画面」定：西澳夜路那镜（S29）全片最暗，内容列平均亮度只有 8–22，
-    # 真正的黑边在 3–6。取 7 能既抓住黑边、又不误裁夜戏。
-    dark = 7
+    dark = 7          # 内容列最暗的镜头（S29 夜路）也在 8 以上，纯黑边在 3–6
+    min_band = 8      # 少于 8 像素的暗条视为编码边缘，不算 pillarbox
 
     def column_mean(x: int) -> float:
         return sum(raw[y * width + x] for y in range(0, height, 4)) / (height // 4)
 
+    means = [column_mean(x) for x in range(width)]
     left = 0
-    while left < width // 4 and column_mean(left) < dark:
+    while left < width // 4 and means[left] < dark:
         left += 1
     right = width - 1
-    while right > width * 3 // 4 and column_mean(right) < dark:
+    while right > width * 3 // 4 and means[right] < dark:
         right -= 1
-    if left < 24 or width - 1 - right < 24:
+    if left < min_band or width - 1 - right < min_band:
         return 0, 0
     picture = right - left + 1
-    if picture / height < 4 / 3 - 0.05:
+    if picture / height < 4 / 3 - 0.06:
         return 0, 0
-    # 边缘再多让 8 像素、按 2 对齐（libx264 要求偶数）：黑边编码后常有半像素的模糊边，
-    # 让一点才不会在 1080P 里留一条细黑线。
-    left = max(0, left - 8)
-    picture = min(width - left, picture + 16)
+    # 黑边编码后边缘会糊一两像素：再让 6 像素，按 2 对齐（libx264 要求偶数）。
+    left = max(0, left - 6)
+    picture = min(width - left, picture + 12)
     return left - (left % 2), picture - (picture % 2)
 
 
