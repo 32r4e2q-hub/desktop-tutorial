@@ -290,9 +290,9 @@
     "S11": {
       "id": "S11",
       "request_hash": "7293f9d4c77973b7ae6a6e9e5f1518b686c86d72661e72e0cc8efa0c187c0b6e",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-05T16:30:07Z",
+      "updated_at": "2026-12-05T16:30:18Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；2016年洛杉矶西好莱坞与乌克兰基辅：棕榈与悬铃木的街影、粉墙公寓与铁艺栏杆、百叶窗、地下车库的荧光灯、斑驳的瓷砖走廊、庭审大厅的冷白高窗、加州的强日照与夜里的霓虹；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷蓝与琥珀双色打底，暖光只留给人物与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、眼袋、油光），2015–2018年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、百叶窗晃动、风吹棕榈叶、灯光变化），慢推、慢摇、跟背影、过肩，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、地毯压痕），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n多伦多北郊的雪后果园式宅邸：车道、铁门、修剪过的松篱，一辆深色轿车停在门口，车窗里映出枯树；镜头高机位缓摇，雪地在灰天下一片惨白 真实连续运动贯穿全镜，镜头运镜：高机位缓摇；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；画面必须干净：不出现伤口、血迹、遗体、器官、刀刃、施暴动作或婴儿；不出现任何可读文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，裸露，暴力过程，婴儿，幼童，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
@@ -306,7 +306,10 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/0bc5683e77e356ef7d827e191e9cc0255cb7ac84/production/leibel_case/reference/P11.png"
         ]
       },
-      "error": null
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 16:35:06. (request id: 20261205163018691444559yu62s44e) (code=rate_limit_exceeded)",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 288.0
     },
     "S12": {
       "id": "S12",
@@ -494,7 +497,15 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-05T16:30:07Z",
+  "updated_at": "2026-12-05T16:30:18Z",
   "run_id": "47537889635",
-  "previous_results": {}
+  "previous_results": {},
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 16:35:06. (request id: 20261205163018691444559yu62s44e) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 288.0,
+    "last_seen": "2026-12-05T16:30:18Z"
+  }
 }
