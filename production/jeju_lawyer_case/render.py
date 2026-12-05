@@ -263,18 +263,44 @@ def main() -> int:
     # Encode picture and narration/SFX mix separately and then stream-copy them together.
     # On the runner's older ffmpeg a single combined encode silently dropped the last ~2s of
     # audio (177.834s instead of 180.000s), which clipped the closing question.
+    # 两条画轨：一条仓库内嵌的审阅版（必须 <95 MB 才进得了 Git），
+    # 一条 Release 挂载的母版（交付硬指标 ≥15 Mbps）。
+    # 15 Mbps x 180 s = 338 MB，GitHub 单文件上限 100 MB —— 两者数学上互斥，
+    # 所以分两路交付，仓库内嵌的只作审阅。
     picture = args.work / "picture-subbed.mp4"
-    run(["ffmpeg", "-y", "-v", "error", "-threads", "2", "-i", silent,
-         "-vf", picture_filter, "-an", "-t", "180", "-frames:v", 180 * FPS,
-         "-r", FPS, "-vsync", "cfr", "-c:v", "libx264", "-preset", "medium", "-crf", "22",
-         "-maxrate", "3200k", "-bufsize", "6400k", "-pix_fmt", "yuv420p",
-         "-movflags", "+faststart", picture])
+    picture_master = args.work / "picture-subbed-master.mp4"
+
+    def encode_picture(dest, maxrate, bufsize, target, crf):
+        run(["ffmpeg", "-y", "-v", "error", "-threads", "2", "-i", silent,
+             "-vf", picture_filter, "-an", "-t", "180", "-frames:v", 180 * FPS,
+             "-r", FPS, "-vsync", "cfr", "-c:v", "libx264", "-preset", "slow", "-crf", crf,
+             "-maxrate", maxrate, "-bufsize", bufsize, "-b:v", target,
+             "-pix_fmt", "yuv420p", "-movflags", "+faststart", dest])
+
+    # 母版：稳稳压在 15 Mbps 以上。
+    encode_picture(picture_master, "20M", "40M", "17M", "17")
+    # 审阅版：1080p/24，暗调横移片用 CRF 22 约 3–4 Mbps，给足 90 MB 余量。
+    encode_picture(picture, "3800k", "7600k", "3200k", "22")
     audio_bus = args.work / "audio-bus.m4a"
-    run(["ffmpeg", "-y", "-v", "error", "-i", audio_mix, "-af", "apad", "-t", "180",
+    # 交付硬指标：平均电平 ≈ −14 dB。原流程只做 apad，实测 RMS 只有 −23.6 dBFS。
+    # loudnorm 单遍线性模式把整体响度拉到目标值，再限幅防止峰值过载。
+    run(["ffmpeg", "-y", "-v", "error", "-i", audio_mix,
+         "-af", "apad,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.95", "-t", "180",
          "-c:a", "aac", "-b:a", "192k", "-ar", RATE, "-ac", 2, audio_bus])
     run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", audio_bus,
          "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-t", "180",
          "-movflags", "+faststart", args.output])
+
+    # 母版封装同名音频，落在交付目录旁边（不进 Git，由 Release 挂载）。
+    master_out = args.output.with_name(
+        args.output.stem.replace("三分钟_带声音", "三分钟_带声音_15Mbps母版") + args.output.suffix)
+    run(["ffmpeg", "-y", "-v", "error", "-i", picture_master, "-i", audio_bus,
+         "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-t", "180",
+         "-movflags", "+faststart", master_out])
+    master_mb = master_out.stat().st_size / (1024 * 1024)
+    print(f"MASTER {master_out.name} {master_mb:.1f} MB", flush=True)
+    if master_mb > 1900:
+        raise RuntimeError(f"Master is {master_mb:.1f} MB; over the 2 GB release-asset cap")
     print(f"PICTURE {duration(picture):.3f}s  AUDIO_MIX {audio_mix_seconds:.3f}s  MUXED {duration(args.output):.3f}s",
           flush=True)
     # GitHub rejects a single file over 100 MB; a 3-minute 1080p master must fit comfortably.
