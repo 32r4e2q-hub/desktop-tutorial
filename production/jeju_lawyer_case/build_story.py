@@ -197,13 +197,19 @@ CHAPTER_BOUNDS = [
 SEED_OVERRIDES: dict[int, int] = {}
 
 # 钩子大字：白字黑边、居中偏下（MarginV=275），每条严格 2 秒。
+# 钩子：对齐仓库既有 30 镜成片的密度（9 个 + 1 个 CTA），
+# 每 10–20 秒一次、3–7 字短促金句，不能每章只打一枪（那样节奏会塌）。
 HOOKS = [
     {"id": "H1", "start": 0.0, "end": 2.0, "text": "凌晨六点四十八分", "style": "big_white_black_outline"},
-    {"id": "H2", "start": 30.0, "end": 32.0, "text": "检察官出身", "style": "big_white_black_outline"},
-    {"id": "H3", "start": 60.0, "end": 62.0, "text": "十五年，到期了", "style": "big_white_black_outline"},
-    {"id": "H4", "start": 90.0, "end": 92.0, "text": "「我是共犯之一」", "style": "big_white_black_outline"},
-    {"id": "H5", "start": 120.0, "end": 122.0, "text": "二十二年后归案", "style": "big_white_black_outline"},
-    {"id": "H6", "start": 150.0, "end": 152.0, "text": "无罪", "style": "big_white_black_outline"},
+    {"id": "H2", "start": 7.0, "end": 9.0, "text": "他再没下车", "style": "big_white_black_outline"},
+    {"id": "H3", "start": 19.0, "end": 21.0, "text": "一分钱没少", "style": "big_white_black_outline"},
+    {"id": "H4", "start": 31.0, "end": 33.0, "text": "检察官出身", "style": "big_white_black_outline"},
+    {"id": "H5", "start": 55.0, "end": 57.0, "text": "四十多人，一无所获", "style": "big_white_black_outline"},
+    {"id": "H6", "start": 79.0, "end": 81.0, "text": "十五年，到期了", "style": "big_white_black_outline"},
+    {"id": "H7", "start": 103.0, "end": 105.0, "text": "「我是共犯之一」", "style": "big_white_black_outline"},
+    {"id": "H8", "start": 133.0, "end": 135.0, "text": "一审：无罪", "style": "big_white_black_outline"},
+    {"id": "H9", "start": 163.0, "end": 165.0, "text": "重审：无罪", "style": "big_white_black_outline"},
+    {"id": "CTA", "start": 174.0, "end": 176.0, "text": "二十四年，你怎么看？", "style": "big_white_black_outline"},
 ]
 
 # 金色注释：MarginV=200，只补可核实事实。

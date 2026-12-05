@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -64,6 +65,15 @@ ASSETS = {
 PENDING = {}
 
 
+def png_size(path: Path) -> tuple[int, int]:
+    """从 PNG 头读宽高（IHDR 紧跟签名，宽高为 4 字节大端）。
+
+    preflight 会用这个尺寸复核「记录值与文件一致」，并检查场景/道具是否为 16:9。
+    """
+    raw = path.read_bytes()[:24]
+    return struct.unpack(">II", raw[16:24])
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -82,10 +92,13 @@ def main() -> int:
         if path.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
             print(f"不是 PNG：{name}")
             continue
+        width, height = png_size(path)
         assets[asset_id] = {
             "file": f"reference/{name}",
             "sha256": sha256(path),
             "status": "approved",
+            "type": "character" if asset_id.startswith("C") else "scene",
+            "dimensions": [width, height],
             "note": note,
             "approved_at": "2026-12-05",
         }

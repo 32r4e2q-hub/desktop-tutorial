@@ -75,9 +75,18 @@ def main() -> int:
     story = json.loads((HERE / "story.json").read_text(encoding="utf-8"))
     approvals = json.loads((HERE / "reference" / "approvals.json").read_text(encoding="utf-8"))
     assets = approvals.get("assets", {})
-    expected = set(story["reference_designs"]["characters"] +
-                   story["reference_designs"]["scenes"] +
-                   story["reference_designs"]["props"])
+    # reference_designs 的每一项既可能是资产 ID 字符串（旧模板），也可能是
+    # {"id": ..., "subject": ...} 字典（build_story.py 生成的新格式）。两种都要能解析，
+    # 否则 preflight 会在出片前直接 TypeError 崩掉，闸门形同虚设。
+    def _design_id(entry) -> str:
+        if isinstance(entry, dict):
+            return str(entry.get("id", ""))
+        return str(entry)
+
+    expected = {_design_id(entry)
+                for group in ("characters", "scenes", "props")
+                for entry in story["reference_designs"].get(group, [])}
+    expected.discard("")
     errors: list[str] = []
     incomplete: list[str] = []
     errors.extend(consistency)
