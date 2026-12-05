@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频上传区</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--panel:#151e29;--line:#2a3644;--ink:#eee8df;--muted:#aeb7c3;--faint:#7d8896;--gold:#d6a257;--red:#be4035;--ok:#6fcf8f;--warn:#e7b95e;--bad:#f0796d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1100px 520px at 70% -10%,#182334 0,var(--bg) 62%);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+main{max-width:880px;margin:auto;padding:36px 20px 64px}
+header{margin-bottom:22px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.02em}
+header p{color:var(--muted);margin:0;font-size:14.5px}
+.drop{position:relative;margin-top:20px;border:2px dashed #3b4a5c;border-radius:16px;background:#0f1722;padding:46px 22px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.drop:hover{border-color:#5d6f85;background:#111b27}
+.drop:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.drop.dragover{border-color:var(--gold);background:#1a2230;transform:scale(1.008)}
+.drop .icon{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#1d2937;border:1px solid #33455a;margin-bottom:6px}
+.drop .icon svg{width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drop strong{font-size:19px;font-weight:650}
+.drop small{color:var(--faint);font-size:13px;max-width:460px}
+.drop .link{color:var(--gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+input[type=file]{display:none}
+.progress{display:none;margin-top:20px;width:100%}
+.progress.show{display:block}
+.bar{height:10px;border-radius:99px;background:#1d2936;overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b8894a,#e2b877);transition:width .15s ease}
+.bar span.done{background:#4fae73}
+.pg-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--faint);margin-top:8px}
+.pg-label b{color:#e7ddcb;font-weight:600}
+.msg{margin-top:14px;border-radius:10px;padding:11px 14px;font-size:14px;display:none}
+.msg.show{display:block}
+.msg.ok{border:1px solid #2f5a3c;background:#152a1e;color:#c6f0d5}
+.msg.err{border:1px solid #6d2a25;background:#2a1513;color:#ffb3a8}
+.msg b{color:#fff}
+.done{display:none;margin-top:22px}
+.done.show{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:16px;margin:0 0 12px}
+video{width:100%;border-radius:11px;background:#000;display:block;border:1px solid #2b3745}
+.kv{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.kv b{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.actions a,.actions button{border-radius:9px;padding:9px 16px;font-size:14px;font-weight:650;cursor:pointer;border:1px solid #3b5064;background:#22303f;color:#e9e4de;text-decoration:none;display:inline-block}
+.actions a:hover,.actions button:hover{background:#2b3d50}
+.actions .primary{background:var(--red);border-color:#d05549;color:#fff}
+.actions .primary:hover{background:#cd4a3e}
+.next{margin-top:18px;background:#141c26;border:1px solid var(--line);border-radius:14px;padding:18px}
+.next h2{font-size:15px;margin:0 0 10px;color:#e7ddcb}
+.next ol{margin:0;padding-left:20px;color:#b6bec9;font-size:14px;display:grid;gap:7px}
+.next code{background:#1a2432;border:1px solid #2a3644;border-radius:4px;padding:1px 5px;font-size:12.5px;color:#c8b28c}
+.list{margin-top:26px}
+.list h2{font-size:15px;margin:0 0 10px;color:#e7ddcb;display:flex;align-items:center;justify-content:space-between}
+.list h2 button{background:none;border:1px solid #2f3d4c;color:#9fb0c2;border-radius:7px;padding:4px 11px;font-size:12.5px;cursor:pointer}
+.list h2 button:hover{background:#1c2733}
+.list ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{display:flex;align-items:center;gap:12px;background:#111a24;border:1px solid #242f3c;border-radius:9px;padding:10px 13px;font-size:14px}
+.list li .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.list li .sz{color:var(--faint);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list li a{color:var(--gold);font-size:12.5px;text-decoration:none;white-space:nowrap}
+.list li a:hover{text-decoration:underline}
+.empty{color:#66707d;font-size:13.5px}
+footer{margin-top:34px;color:#6f7b89;font-size:12.5px;line-height:1.8}
+footer code{background:#1a2432;border:1px solid #2a3644;border-radius:4px;padding:0 5px;font-size:11.5px;color:#c8b28c}
+@media(max-width:560px){main{padding:22px 14px 48px}.drop{padding:32px 16px;min-height:250px}}
+</style></head><body><main>
+<header>
+  <h1>视频上传区</h1>
+  <p>把参考视频拖进来，我收到后会抽帧看它的风格，再按你给的题材做同风格的片子。</p>
+</header>
+
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="拖入视频文件，或点击选择本地视频">
+  <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></div>
+  <strong>把视频拖到这里</strong>
+  <small>或 <span class="link" id="pick">点这里选择文件</span>；一次一个，MP4 / MOV / WebM / MKV 都行</small>
+  <small id="limit"></small>
+  <div class="progress" id="progress">
+    <div class="bar"><span id="bar"></span></div>
+    <div class="pg-label"><b id="pg-name">准备中…</b><span id="pg-pct">0%</span></div>
+    <div class="pg-label"><span id="pg-speed">—</span><span id="pg-eta"></span></div>
+  </div>
+</div>
+<input type="file" id="file" accept="video/*,.mkv,.mov,.m4v,.webm">
+
+<div class="msg" id="msg" role="status"></div>
+
+<section class="done" id="done" aria-live="polite">
+  <div class="card">
+    <h2>上传完成 · 可以在浏览器里核对一遍</h2>
+    <video id="player" controls playsinline preload="metadata"></video>
+    <div class="kv"><span>文件 <b id="d-name">—</b></span><span>大小 <b id="d-size">—</b></span><span>位置 <b id="d-path">—</b></span></div>
+    <div class="actions">
+      <a class="primary" id="d-view" target="_blank" rel="noopener">新标签打开原片</a>
+      <button type="button" id="again">再传一个</button>
+    </div>
+  </div>
+  <div class="next">
+    <h2>接下来</h2>
+    <ol>
+      <li>回对话里告诉我要做什么题材、要多长；我已收到片子在 <code>incoming_uploads/</code>。</li>
+      <li>我会先抽帧、读节奏和画面风格，列出可复用的镜头语言再开工。</li>
+      <li>这个目录不进 Git；要删掉参考片，在对话里说一声即可。</li>
+    </ol>
+  </div>
+</section>
+
+<section class="list">
+  <h2>已上传 <button type="button" id="refresh">刷新</button></h2>
+  <ul id="files"><li class="empty">还没有上传记录</li></ul>
+</section>
+
+<footer>
+  文件只存在这台机器的仓库目录 <code>incoming_uploads/</code>（已在 <code>.gitignore</code> 中），不会推到 GitHub。
+  上传走本页面到本机服务的分片接口，单文件上限见上方提示；超大文件建议先压缩或切出参考片段。
+</footer>
+</main>
+<script>
+'use strict';
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const drop = $('drop'), input = $('file'), progress = $('progress'), bar = $('bar');
+  const pgName = $('pg-name'), pgPct = $('pg-pct'), pgSpeed = $('pg-speed'), pgEta = $('pg-eta');
+  const msg = $('msg'), done = $('done'), player = $('player');
+  const dName = $('d-name'), dSize = $('d-size'), dPath = $('d-path'), dView = $('d-view');
+  const filesList = $('files');
+  const CHUNK = 8 * 1024 * 1024;   // 8 MiB 一片；服务端上限 32 MiB
+  let busy = false;
+  let lastUrl = null;
+
+  function human(n) {
+    if (!n) return '0 B';
+    const units = ['B', 'KB', 'MB', 'GB'];
+    let v = n, i = 0;
+    while (v >= 1000 && i < units.length - 1) { v /= 1000; i++; }
+    return (i === 0 ? v.toFixed(0) : v.toFixed(1)) + ' ' + units[i];
+  }
+  function show(type, html) {
+    msg.className = 'msg show ' + type;
+    msg.innerHTML = html;
+  }
+  function clearMsg() { msg.className = 'msg'; msg.textContent = ''; }
+
+  async function api(path, options) {
+    const response = await fetch(path, options);
+    let data = null;
+    try { data = await response.json(); } catch (e) { /* 非 JSON 响应 */ }
+    if (!response.ok || !data || data.ok === false) {
+      const detail = (data && data.error) || ('HTTP ' + response.status);
+      throw new Error(detail);
+    }
+    return data;
+  }
+
+  async function upload(file) {
+    if (busy) return;
+    if (!file) return;
+    if (!/^video\//.test(file.type || '') && !/\.(mp4|m4v|mov|webm|mkv|avi)$/i.test(file.name)) {
+      show('err', '<b>这不是视频文件。</b>请选择 MP4、MOV、WebM 之类的视频。');
+      return;
+    }
+    busy = true;
+    clearMsg();
+    done.classList.remove('show');
+    try {
+      const init = await api('/upload/init', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: file.name, size: file.size }),
+      });
+      const limit = init.chunk_limit || CHUNK;
+      progress.classList.add('show');
+      pgName.textContent = init.name || file.name;
+      pgPct.textContent = '0%';
+      bar.style.width = '0%';
+      bar.classList.remove('done');
+
+      let offset = 0;
+      const started = performance.now();
+      let lastPaint = 0;
+      while (offset < file.size) {
+        const slice = file.slice(offset, offset + limit);
+        const data = await api('/upload/chunk?id=' + encodeURIComponent(init.id) + '&offset=' + offset, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/octet-stream' },
+          body: slice,
+        });
+        offset = data.received;
+        const ratio = file.size ? offset / file.size : 1;
+        const now = performance.now();
+        if (now - lastPaint > 60 || offset >= file.size) {
+          lastPaint = now;
+          const pct = Math.min(100, Math.round(ratio * 100));
+          bar.style.width = pct + '%';
+          pgPct.textContent = pct + '%';
+          const seconds = (now - started) / 1000;
+          if (seconds > 0.3) {
+            const speed = offset / seconds;
+            pgSpeed.textContent = human(speed) + '/s';
+            const remain = speed > 0 ? (file.size - offset) / speed : 0;
+            pgEta.textContent = remain > 0.5 ? '剩余约 ' + Math.ceil(remain) + ' 秒' : '收尾中…';
+          }
+        }
+      }
+
+      const result = await api('/upload/finish?id=' + encodeURIComponent(init.id), { method: 'POST' });
+      bar.classList.add('done');
+      bar.style.width = '100%';
+      pgPct.textContent = '100%';
+      pgEta.textContent = '完成';
+      show('ok', '<b>收到「' + escapeHtml(result.name) + '」</b>（' + escapeHtml(result.human || human(result.bytes)) + '），已保存到本机。回对话告诉我题材就行。');
+      present(result);
+      refresh();
+    } catch (error) {
+      progress.classList.remove('show');
+      show('err', '<b>上传失败：</b>' + escapeHtml(error.message || String(error)) +
+        '<br><small>如果是网络中断，重新拖入同一个文件即可；服务在运行的话，刷新页面也能继续看到已传文件。</small>');
+    } finally {
+      busy = false;
+      input.value = '';
+    }
+  }
+
+  function present(result) {
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = null;
+    player.src = result.url;
+    player.load();
+    dName.textContent = result.name;
+    dSize.textContent = result.human || human(result.bytes);
+    dPath.textContent = result.path || ('incoming_uploads/' + result.name);
+    dView.href = result.url;
+    done.classList.add('show');
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function escapeHtml(text) {
+    return String(text == null ? '' : text).replace(/[&<>"']/g, (ch) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  async function refresh() {
+    try {
+      const data = await api('/api/list');
+      if (data.max_bytes) $('limit').textContent = '单文件上限 ' + human(data.max_bytes);
+      const files = data.files || [];
+      if (!files.length) {
+        filesList.innerHTML = '<li class="empty">还没有上传记录</li>';
+        return;
+      }
+      filesList.innerHTML = files.map((f) =>
+        '<li><span class="nm">' + escapeHtml(f.name) + '</span>' +
+        '<span class="sz">' + escapeHtml(f.human) + '</span>' +
+        '<a href="' + escapeHtml(f.url) + '" target="_blank" rel="noopener">查看</a></li>').join('');
+    } catch (error) {
+      filesList.innerHTML = '<li class="empty">读不到上传列表：' + escapeHtml(error.message || String(error)) + '</li>';
+    }
+  }
+
+  function pick() { if (!busy) input.click(); }
+  drop.addEventListener('click', (event) => {
+    if (event.target.closest && event.target.closest('#pick')) { pick(); return; }
+    pick();
+  });
+  drop.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pick(); }
+  });
+  input.addEventListener('change', () => { if (input.files && input.files[0]) upload(input.files[0]); });
+
+  let depth = 0;
+  ['dragenter', 'dragover'].forEach((type) => {
+    drop.addEventListener(type, (event) => {
+      event.preventDefault();
+      if (type === 'dragenter') depth += 1;
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+      drop.classList.add('dragover');
+    });
+  });
+  drop.addEventListener('dragleave', () => {
+    depth = Math.max(0, depth - 1);
+    if (!depth) drop.classList.remove('dragover');
+  });
+  drop.addEventListener('drop', (event) => {
+    event.preventDefault();
+    depth = 0;
+    drop.classList.remove('dragover');
+    const list = event.dataTransfer && event.dataTransfer.files;
+    if (!list || !list.length) return;
+    if (list.length > 1) show('ok', '一次处理一个；先传 <b>' + escapeHtml(list[0].name) + '</b>。');
+    upload(list[0]);
+  });
+  window.addEventListener('dragover', (event) => event.preventDefault());
+  window.addEventListener('drop', (event) => event.preventDefault());
+
+  $('again').addEventListener('click', () => {
+    done.classList.remove('show');
+    progress.classList.remove('show');
+    clearMsg();
+    pick();
+  });
+  $('refresh').addEventListener('click', refresh);
+
+  refresh();
+})();
+</script>
+</body></html>
