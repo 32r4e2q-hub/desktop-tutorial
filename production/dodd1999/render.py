@@ -72,16 +72,22 @@ def normalized_video_filter(shot_id: str, shot_start: float,
     return vf
 
 
+FLAT_STD = 1.2      # 纯平黑带的行/列标准差上限；最暗的夜路内容行也在 1.0 以上
+MIN_BAND = 8        # 少于 8 像素的平带是编码边缘，不算黑边
+SOLO_BAND = 16      # 单侧平带：>=16px 且另一侧没有，仍按黑边处理
+
+
 def detect_black_bars(path: Path) -> dict:
     """Measure the real picture inside black bars, in source pixels.
 
-    2026-12-05：Agnes 的源片有两种「画框里套画框」——4:3 塞进 16:9（左右竖黑条，
-    S04）和 2.35:1 塞进 16:9（上下横黑条，S24/S29）。放大到 1080P 后前者成了竖框、
-    后者成了上下 40/70 像素黑带，两种都必须裁掉再等比放大，否则就是「横屏套黑框」。
+    2026-12-05：Agnes 的源片有两种「画框里套画框」——4:3 塞进 16:9（左右竖黑条，S04）
+    和 2.35:1 塞进 16:9（上下横黑条，S24，以及只有顶部一条带的 S29）。放大到 1080P 后
+    就成了竖框和上下暗带，必须裁掉再居中取 16:9 填满，否则就是「横屏套黑框」。
 
-    判据用**列/行标准差**而不是平均亮度：夜戏（S29 路面色块）平均只有 6–8，看着像黑，
-    但行内仍有 4 以上的起伏；真正的黑边 std ≈ 0。再要求成对出现（左右对称 / 上下对称），
-    单侧压暗的夜景不会被误裁。返回 {"left","top","width","height"}，无黑边则全 0。
+    判据用**行/列标准差**而不是平均亮度：夜戏（S29 路面色块）平均只有 6–8，看着像黑，
+    但行内仍有 4 以上的起伏；真正的黑边是纯平带，std ≈ 0.5。
+    黑边宽度会随画面内容轻微浮动（同一部片子里 S29 顶部时 23 时 39），所以取三帧的中位数，
+    避免单帧抽样漏掉。返回 {"left","top","width","height"}，无黑边则全 0。
     """
     empty = {"left": 0, "top": 0, "width": 0, "height": 0}
     info = probe(path)
@@ -89,59 +95,67 @@ def detect_black_bars(path: Path) -> dict:
     if not stream:
         return empty
     width, height = int(stream["width"]), int(stream["height"])
-    # 取片长 40% 处的一帧：避开首尾的淡入淡出（淡出会把整帧压黑，误判成黑边）。
     total = float(info["format"].get("duration") or 0.0)
-    stamp = f"{total * 0.4:.3f}" if total > 0.5 else "0.5"
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", stamp, "-i", str(path), "-frames:v", "1",
-                          "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
-    if len(raw) != width * height:
+
+    def bands(raw: bytes) -> tuple[int, int, int, int]:
+        px = memoryview(raw)
+
+        def column_std(x: int) -> float:
+            vals = [px[y * width + x] for y in range(0, height, 4)]
+            mean = sum(vals) / len(vals)
+            return (sum((v - mean) ** 2 for v in vals) / len(vals)) ** 0.5
+
+        def row_std(y: int) -> float:
+            vals = [px[y * width + x] for x in range(0, width, 4)]
+            mean = sum(vals) / len(vals)
+            return (sum((v - mean) ** 2 for v in vals) / len(vals)) ** 0.5
+
+        cols = [column_std(x) for x in range(width)]
+        rows = [row_std(y) for y in range(height)]
+        l = 0
+        while l < width // 4 and cols[l] < FLAT_STD:
+            l += 1
+        r = 0
+        while r < width // 4 and cols[width - 1 - r] < FLAT_STD:
+            r += 1
+        t = 0
+        while t < height // 4 and rows[t] < FLAT_STD:
+            t += 1
+        b = 0
+        while b < height // 4 and rows[height - 1 - b] < FLAT_STD:
+            b += 1
+        return l, r, t, b
+
+    samples = []
+    for frac in (0.25, 0.5, 0.75):
+        stamp = f"{max(0.2, total * frac):.3f}" if total > 0.5 else "0.3"
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", stamp, "-i", str(path),
+                              "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                             capture_output=True).stdout
+        if len(raw) == width * height:
+            samples.append(bands(raw))
+    if not samples:
         return empty
-    px = memoryview(raw)
 
-    def column_std(x: int) -> float:
-        vals = [px[y * width + x] for y in range(0, height, 4)]
-        mean = sum(vals) / len(vals)
-        return (sum((v - mean) ** 2 for v in vals) / len(vals)) ** 0.5
+    def median(values: list[int]) -> int:
+        values = sorted(values)
+        return values[len(values) // 2]
 
-    def row_std(y: int) -> float:
-        vals = [px[y * width + x] for x in range(0, width, 4)]
-        mean = sum(vals) / len(vals)
-        return (sum((v - mean) ** 2 for v in vals) / len(vals)) ** 0.5
-
-    flat = 1.2        # 纯黑边的 std 在 0–0.5，最暗的夜路内容行也在 1.0 以上
-    min_band = 8      # 少于 8 像素的暗条是编码边缘，不算黑边
-
-    cols = [column_std(x) for x in range(width)]
-    left = 0
-    while left < width // 4 and cols[left] < flat:
-        left += 1
-    right = width - 1
-    while right > width * 3 // 4 and cols[right] < flat:
-        right -= 1
-    rows = [row_std(y) for y in range(height)]
-    top = 0
-    while top < height // 4 and rows[top] < flat:
-        top += 1
-    bottom = height - 1
-    while bottom > height * 3 // 4 and rows[bottom] < flat:
-        bottom -= 1
-
-    right_band = width - 1 - right
-    bottom_band = height - 1 - bottom
+    left = median([s[0] for s in samples])
+    right_band = median([s[1] for s in samples])
+    top = median([s[2] for s in samples])
+    bottom_band = median([s[3] for s in samples])
 
     def pair(a: int, b: int) -> tuple[int, int]:
-        """Decide how much flat band to take off each side of one axis.
+        """One axis: how much flat band to take off each side.
 
-        成对出现（差 ≤32px 或 50%）按黑边处理；单侧也有可能是真黑边（S29 源片只有顶部一条
-        39px 的带，底部是带颗粒的路面），所以单侧 ≥24px 的纯平带同样裁掉——1080P 成片里
-        连最暗的内容行 std 都在 1.0 以上，0.6 以下的整条平带只能是黑边。
+        成对出现（差 ≤32px 或 50%）按黑边处理；单侧也常是真黑边（S29 只在顶部有一条带，
+        底部是带颗粒的路面），所以单侧 ≥16px 的纯平带同样裁掉——成片里最暗的内容行 std
+        也在 1.0 以上，FLAT_STD 以下的整条平带只能是黑边。
         """
-        if a < min_band or b < min_band:
-            solo = 24
-            return (a if a >= solo else 0), (b if b >= solo else 0)
         if abs(a - b) <= max(32, int(0.5 * max(a, b))):
-            return a, b
-        return (a if a >= 24 else 0), (b if b >= 24 else 0)
+            return (a if a >= MIN_BAND else 0), (b if b >= MIN_BAND else 0)
+        return (a if a >= SOLO_BAND else 0), (b if b >= SOLO_BAND else 0)
 
     take_left, take_right = pair(left, right_band)
     take_top, take_bottom = pair(top, bottom_band)
