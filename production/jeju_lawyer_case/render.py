@@ -282,11 +282,38 @@ def main() -> int:
     # 审阅版：1080p/24，暗调横移片用 CRF 22 约 3–4 Mbps，给足 90 MB 余量。
     encode_picture(picture, "3800k", "7600k", "3200k", "22")
     audio_bus = args.work / "audio-bus.m4a"
-    # 交付硬指标：平均电平 ≈ −14 dB。原流程只做 apad，实测 RMS 只有 −23.6 dBFS。
-    # loudnorm 单遍线性模式把整体响度拉到目标值，再限幅防止峰值过载。
+    # 交付硬指标：平均电平 ≈ −14 LUFS。
+    # 单遍 loudnorm 是近似算法，实测只到 −16.69 LUFS（差 2.69 dB），所以走两遍法：
+    # 第一遍只测量（measured_I / measured_TP / measured_LRA），第二遍用 measured_* 做精确线性归一。
+    probe_af = "apad,loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json"
+    measured = run(["ffmpeg", "-hide_banner", "-nostats", "-i", audio_mix,
+                    "-af", probe_af, "-t", "180", "-f", "null", "-"], capture=True)
+    stats = None
+    out = (measured.stderr or "") + (measured.stdout or "")
+    if "{" in out and "}" in out:
+        blob = out[out.rindex("{"):out.rindex("}") + 1]
+        stats = json.loads(blob)
+    if not stats or stats.get("input_i") in (None, "-inf"):
+        raise RuntimeError("loudnorm 测量失败，无法把响度归一到 −14 LUFS")
+    print(f"LOUDNESS measured I={stats['input_i']} TP={stats['input_tp']} "
+          f"LRA={stats['input_lra']} thresh={stats['input_thresh']}", flush=True)
+    norm_af = (
+        "apad,loudnorm=I=-14:TP=-1.5:LRA=11"
+        f":measured_I={stats['input_i']}:measured_TP={stats['input_tp']}"
+        f":measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}"
+        f":offset={stats.get('target_offset', 0)}:linear=true"
+        ",alimiter=limit=0.95"
+    )
     run(["ffmpeg", "-y", "-v", "error", "-i", audio_mix,
-         "-af", "apad,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.95", "-t", "180",
+         "-af", norm_af, "-t", "180",
          "-c:a", "aac", "-b:a", "192k", "-ar", RATE, "-ac", 2, audio_bus])
+    # 回读成品音频，把真实响度写进报告（不复述目标值）。
+    recheck = run(["ffmpeg", "-hide_banner", "-nostats", "-i", audio_bus,
+                   "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                   "-f", "null", "-"], capture=True)
+    rout = (recheck.stderr or "") + (recheck.stdout or "")
+    measured_lufs = float(json.loads(rout[rout.rindex("{"):rout.rindex("}") + 1])["input_i"]) if "{" in rout else None
+    print(f"LOUDNESS normalized to {measured_lufs} LUFS (target -14)", flush=True)
     run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", audio_bus,
          "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-t", "180",
          "-movflags", "+faststart", args.output])
@@ -334,6 +361,11 @@ def main() -> int:
     report = {"film": str(args.output), "duration_seconds": 180, "width": 1920, "height": 1080,
               "audio_mix_seconds": round(audio_mix_seconds, 3), "audio_stream_seconds": round(audio_seconds, 3),
               "fps": FPS, "frames": 180 * FPS,
+              # 交付硬指标直接写进报告，省得事后拿 ffprobe 反推。
+              "video_bitrate_mbps": round(float(probe(args.output)["format"].get("bit_rate") or 0) / 1e6, 2),
+              "loudness_lufs_target": -14.0,
+              "loudness_lufs_measured": measured_lufs,
+              "master_15mbps": master_out.name,
               "anti_flicker": "all shots: deflicker=size=61:mode=am,hqdn3d=3:2:9:9,eq=contrast=0.97:brightness=0.018:saturation=0.94; no legacy frame gamma/blend spikes; no strobe/flash transitions",
               "audio": "shot-locked Mandarin narration plus scripted procedural SFX only; no BGM",
               "sfx_manifest": str((sfx_dir / "manifest.json").relative_to(ROOT)),
