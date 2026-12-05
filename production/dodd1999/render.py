@@ -72,7 +72,7 @@ def normalized_video_filter(shot_id: str, shot_start: float,
     return vf
 
 
-FLAT_STD = 1.2      # 纯平黑带的行/列标准差上限；最暗的夜路内容行也在 1.0 以上
+FLAT_STD = 1.6      # 纯平黑带的行/列标准差上限；夜里的天空行在 1.9 以上，纯黑边 ≤1.1
 MIN_BAND = 8        # 少于 8 像素的平带是编码边缘，不算黑边
 SOLO_BAND = 16      # 单侧平带：>=16px 且另一侧没有，仍按黑边处理
 
