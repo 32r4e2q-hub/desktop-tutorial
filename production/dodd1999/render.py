@@ -129,10 +129,12 @@ def detect_black_bars(path: Path) -> dict:
     right_band = width - 1 - right
     bottom_band = height - 1 - bottom
     # 成对出现：pillarbox 左右对称，letterbox 上下对称（TrueType 素材常带 2–3 像素误差）
+    # 容差不能太小：S29 的上下黑边是 26 / 46 像素（源片本身就偏），差 20 会被当成
+    # 「单侧压暗」放过，成片顶上就留一条 39 像素的暗带。
     pillarbox = left >= min_band and right_band >= min_band and \
-        abs(left - right_band) <= max(16, int(0.12 * max(left, right_band)))
+        abs(left - right_band) <= max(24, int(0.35 * max(left, right_band)))
     letterbox = top >= min_band and bottom_band >= min_band and \
-        abs(top - bottom_band) <= max(16, int(0.12 * max(top, bottom_band)))
+        abs(top - bottom_band) <= max(24, int(0.35 * max(top, bottom_band)))
     if not pillarbox and not letterbox:
         return empty
 
