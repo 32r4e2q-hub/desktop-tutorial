@@ -757,9 +757,23 @@
     "S28": {
       "id": "S28",
       "request_hash": "4b018a5aae633a3f6ffacbd450ae7828fb6e70901ae933a026170d8cbfe116e9",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-05T05:55:36Z"
+      "updated_at": "2026-12-05T07:01:44Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；1999–2023年韩国济州：玄武岩矮墙、柑橘园、渔港、海雾、老式公寓与邮局、绿色旅客列车与渡轮、褪色瓷砖走廊、搪瓷缸与转盘电话；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷蓝灰打底，暖黄只留给人物与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、油光），90年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、海风、雨丝、灯光变化），慢推、慢摇、跟背影，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、煤炉、晾衣、旧报纸），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n桌上摊开的卷宗与放大镜，一双手翻到最后一页停住；镜头特写缓推，纸张纹理清晰 真实连续运动贯穿全镜，镜头运镜：特写缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液特写，行凶过程，武器特写，绑缚，窒息，性相关内容，暴力过程，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，韩剧滤镜。",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 20261133,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/22df7db1d55d453837f7cd7fbd303f8004fd3442/production/jeju_lawyer_case/reference/P28_case_file_magnifier.png"
+        ]
+      },
+      "error": null
     },
     "S29": {
       "id": "S29",
@@ -828,7 +842,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-05T07:01:43Z",
+  "updated_at": "2026-12-05T07:01:44Z",
   "run_id": "47486226226",
   "previous_results": {}
 }
