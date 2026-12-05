@@ -112,19 +112,28 @@ def detect_black_bars(path: Path) -> dict:
 
         cols = [column_std(x) for x in range(width)]
         rows = [row_std(y) for y in range(height)]
-        l = 0
-        while l < width // 4 and cols[l] < FLAT_STD:
-            l += 1
-        r = 0
-        while r < width // 4 and cols[width - 1 - r] < FLAT_STD:
-            r += 1
-        t = 0
-        while t < height // 4 and rows[t] < FLAT_STD:
-            t += 1
-        b = 0
-        while b < height // 4 and rows[height - 1 - b] < FLAT_STD:
-            b += 1
-        return l, r, t, b
+
+        def edge(prof: list[float], limit: int) -> tuple[int, int]:
+            """从一侧量出「纯平带 + 它后面 6px 的过渡带」。
+
+            黑边到画面的边界不是一刀切：编码后在 1080P 里还剩十来个像素的暗过渡，
+            只按 std<1.2 量会少算一半（S29 顶部实测平带 28px、成片残留 36px）。
+            """
+            n = 0
+            while n < limit and prof[n] < FLAT_STD:
+                n += 1
+            if n == 0:
+                return 0
+            # 平带后面还有一小段「半暗」过渡（S29：平带 26px 后跟着 16px 的 std≈1.0–1.8），
+            # 它放大到 1080P 仍是可见暗带，所以再吃掉一段，但绝不越过真正的内容行。
+            tail = 0
+            while tail < 18 and n < limit and prof[n] < FLAT_STD:
+                n += 1
+                tail += 1
+            return n + 4   # 边界处理留 4px 余量（<2px 的 std 也可能是放大后可见的暗线）
+
+        return (edge(cols, width // 4), edge(list(reversed(cols)), width // 4),
+                edge(rows, height // 4), edge(list(reversed(rows)), height // 4))
 
     samples = []
     for frac in (0.25, 0.5, 0.75):
@@ -137,14 +146,12 @@ def detect_black_bars(path: Path) -> dict:
     if not samples:
         return empty
 
-    def median(values: list[int]) -> int:
-        values = sorted(values)
-        return values[len(values) // 2]
-
-    left = median([s[0] for s in samples])
-    right_band = median([s[1] for s in samples])
-    top = median([s[2] for s in samples])
-    bottom_band = median([s[3] for s in samples])
+    # 取最大值而不是中位数：黑边宽度会随画面内容浮动（S29 顶部 23–51 像素），
+    # 中位数会漏掉最宽的那一帧，成片里就仍留着一条暗带。
+    left = max(s[0] for s in samples)
+    right_band = max(s[1] for s in samples)
+    top = max(s[2] for s in samples)
+    bottom_band = max(s[3] for s in samples)
 
     def pair(a: int, b: int) -> tuple[int, int]:
         """One axis: how much flat band to take off each side.
