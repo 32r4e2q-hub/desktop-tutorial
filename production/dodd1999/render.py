@@ -128,21 +128,31 @@ def detect_black_bars(path: Path) -> dict:
 
     right_band = width - 1 - right
     bottom_band = height - 1 - bottom
-    # 成对出现：pillarbox 左右对称，letterbox 上下对称（TrueType 素材常带 2–3 像素误差）
-    # 容差不能太小：S29 的上下黑边是 23 / 48 像素（源片本身就偏 25），按 0.35 倍会被当成
-    # 「单侧压暗」放过，成片顶上就留一条 39 像素的暗带。两侧都有 ≥8 像素纯平带本身已经很硬。
-    tol = lambda a, b: max(32, int(0.5 * max(a, b)))
-    pillarbox = left >= min_band and right_band >= min_band and \
-        abs(left - right_band) <= tol(left, right_band)
-    letterbox = top >= min_band and bottom_band >= min_band and \
-        abs(top - bottom_band) <= tol(top, bottom_band)
-    if not pillarbox and not letterbox:
+
+    def pair(a: int, b: int) -> tuple[int, int]:
+        """Decide how much flat band to take off each side of one axis.
+
+        成对出现（差 ≤32px 或 50%）按黑边处理；单侧也有可能是真黑边（S29 源片只有顶部一条
+        39px 的带，底部是带颗粒的路面），所以单侧 ≥24px 的纯平带同样裁掉——1080P 成片里
+        连最暗的内容行 std 都在 1.0 以上，0.6 以下的整条平带只能是黑边。
+        """
+        if a < min_band or b < min_band:
+            solo = 24
+            return (a if a >= solo else 0), (b if b >= solo else 0)
+        if abs(a - b) <= max(32, int(0.5 * max(a, b))):
+            return a, b
+        return (a if a >= 24 else 0), (b if b >= 24 else 0)
+
+    take_left, take_right = pair(left, right_band)
+    take_top, take_bottom = pair(top, bottom_band)
+    if not (take_left or take_right or take_top or take_bottom):
         return empty
 
-    crop_left = left + 2 if pillarbox else 0
-    crop_top = top + 2 if letterbox else 0
-    crop_width = (width - crop_left - (right_band + 2)) if pillarbox else width
-    crop_height = (height - crop_top - (bottom_band + 2)) if letterbox else height
+    # 边界会糊一两像素：向内多收 2px，宁肯少两列边缘画面，也不把黑边带进 1080P。
+    crop_left = take_left + 2 if take_left else 0
+    crop_top = take_top + 2 if take_top else 0
+    crop_width = width - crop_left - (take_right + 2 if take_right else 0)
+    crop_height = height - crop_top - (take_bottom + 2 if take_bottom else 0)
     if crop_width % 2:
         crop_width -= 1
     if crop_height % 2:
