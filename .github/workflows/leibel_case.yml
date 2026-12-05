@@ -73,6 +73,11 @@ jobs:
             echo "reference/approvals.json 不存在：本项目没有批准参考图，跳过还原（纯文生视频模式）。"
             exit 0
           fi
+          # 没有 revision.txt 说明参考图快照还没建立（尚在出图/审图阶段），此时无从还原。
+          if [ ! -f production/leibel_case/reference/revision.txt ]; then
+            echo "reference/revision.txt 尚不存在：参考图快照未建立，跳过还原。"
+            exit 0
+          fi
           python3 - <<'PY'
           import hashlib, json, subprocess
           from pathlib import Path
