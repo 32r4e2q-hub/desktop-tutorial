@@ -124,7 +124,7 @@ jobs:
             # 探测 Agnes 生图端点（文档称支持 text-to-image，但仓库现有代码只对接了视频）
             test -n "$AGNES_API_KEY"
             python3 -u production/leibel_case/probe_image_api.py 2>&1 | tee -a production/leibel_case/IMAGE_API_PROBE.log || true
-            git add -f -- production/leibel_case/IMAGE_API_PROBE.log 2>/dev/null || true
+            git add -f -- production/leibel_case/IMAGE_API_PROBE.log production/leibel_case/IMAGE_API_FOUND.json 2>/dev/null || true
             if ! git diff --cached --quiet; then
               git commit -m "leibel_case: image API probe result" || true
               for attempt in 1 2 3; do

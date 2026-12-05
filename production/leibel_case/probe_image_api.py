@@ -1,12 +1,7 @@
 #!/usr/bin/env python3
-"""探测 Agnes 生图端点。所有输出都写盘，绝不静默失败。"""
+"""确认 Agnes 生图：/v1/images/generations + agnes-image-2.5-flash。"""
 from __future__ import annotations
-
-import json
-import os
-import traceback
-import urllib.error
-import urllib.request
+import json, os, traceback, urllib.error, urllib.request
 from pathlib import Path
 
 BASE = "https://apihub.agnes-ai.com"
@@ -14,19 +9,15 @@ LOG = Path("production/leibel_case/IMAGE_API_PROBE.log")
 buf: list[str] = []
 
 
-def note(line: str) -> None:
-    print(line, flush=True)
-    buf.append(line)
-    LOG.write_text("\n".join(buf) + "\n", encoding="utf-8")
+def note(s: str) -> None:
+    print(s, flush=True); buf.append(s); LOG.write_text("\n".join(buf) + "\n", encoding="utf-8")
 
 
-def http(method: str, url: str, key: str, payload: dict | None = None) -> tuple[int, str]:
-    data = json.dumps(payload).encode() if payload else None
-    req = urllib.request.Request(url, data=data, method=method,
-                                 headers={"Authorization": f"Bearer {key}",
-                                          "Content-Type": "application/json"})
+def post(path: str, key: str, payload: dict) -> tuple[int, str]:
+    req = urllib.request.Request(BASE + path, data=json.dumps(payload).encode(), method="POST",
+                                 headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=45) as r:
+        with urllib.request.urlopen(req, timeout=180) as r:
             return r.status, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode("utf-8", "replace")
@@ -35,25 +26,20 @@ def http(method: str, url: str, key: str, payload: dict | None = None) -> tuple[
 
 
 def main() -> int:
-    LOG.parent.mkdir(parents=True, exist_ok=True)
-    key = os.environ.get("AGNES_API_KEY", "").strip()
-    note(f"key_present={bool(key)} len={len(key)}")
-
-    note("\n=== 模型列表 ===")
-    for path in ("/v1/models", "/models"):
-        code, body = http("GET", BASE + path, key)
-        note(f"GET {path} -> HTTP {code}")
-        note(body[:3000])
-
-    note("\n=== 生图端点 ===")
-    cands = ["/v1/images/generations", "/v1/image/generations", "/images/generations",
-             "/v1/images/generate", "/v1/image/generate", "/v1/agnes/image"]
-    for path in cands:
-        code, body = http("POST", BASE + path, key,
-                          {"prompt": "a red apple", "n": 1, "size": "1024x1024"})
-        note(f"POST {path} -> HTTP {code} :: {' '.join(body.split())[:300]}")
-    note("\nDONE")
-    return 0
+    key = os.environ["AGNES_API_KEY"].strip()
+    note("=== 指定 model 后重试 ===")
+    for model in ("agnes-image-2.5-flash", "agnes-image-2.1-flash", "agnes-image-2.0-flash"):
+        for size in ("1024x1792", "1024x1024"):
+            code, body = post("/v1/images/generations", key,
+                              {"model": model, "prompt": "a photorealistic portrait of a woman, cinematic",
+                               "n": 1, "size": size})
+            note(f"{model} size={size} -> HTTP {code} :: {' '.join(body.split())[:400]}")
+            if code == 200:
+                Path("production/leibel_case/IMAGE_API_FOUND.json").write_text(body, encoding="utf-8")
+                note("*** 可用 ***")
+                return 0
+    note("DONE-未找到")
+    return 1
 
 
 if __name__ == "__main__":
@@ -62,5 +48,4 @@ if __name__ == "__main__":
     except SystemExit:
         raise
     except Exception:
-        note("FATAL\n" + traceback.format_exc())
-        raise SystemExit(1)
+        note("FATAL\n" + traceback.format_exc()); raise SystemExit(1)
