@@ -42,13 +42,13 @@ def normalized_video_filter(shot_id: str, shot_start: float,
         raise ValueError(f"{shot_id}: frame count does not match its target duration")
     # 2026-12-05：S04/S29 的 720P 源片把 4:3 画面塞进 16:9，左右各留纯黑边，放大到 1080P
     # 就成了横屏里套竖框。黑边在 main() 里按源片实测（detect_pillarbox），命中后在这里裁掉。
-    base = (
-        f"deflicker=size=61:mode=am,hqdn3d=3:2:9:9,"
-        f"scale=1920:1080:flags=lanczos,fps={FPS},"
-        f"eq=contrast=0.97:brightness=0.018:saturation=0.94"
-    )
+    # 先按源尺寸裁掉源片自带的黑边，再等比放大；直接对 720P 先放大后裁会把黑边的
+    # 编码过渡带一起放大（2026-12-05：那样裁完仍残留 ~14px 灰带）。
+    base = "deflicker=size=61:mode=am,hqdn3d=3:2:9:9,"
     if crop_width > 0:
-        base = f"crop={crop_width}:ih:{crop_left}:0," + base
+        base += f"crop={crop_width}:ih:{crop_left}:0,"
+    base += (f"scale=1920:1080:flags=lanczos,fps={FPS},"
+             "eq=contrast=0.97:brightness=0.018:saturation=0.94")
     if shortfall > 0:
         print(f"SHORT-SOURCE {shot_id}: source is {shortfall:.3f}s under the {target_seconds:.1f}s window; "
               f"holding the last frame (tolerance {SOURCE_SHORTFALL_TOLERANCE:.1f}s)", flush=True)
@@ -101,10 +101,14 @@ def detect_pillarbox(path: Path) -> tuple[int, int]:
     picture = right - left + 1
     if picture / height < 4 / 3 - 0.06:
         return 0, 0
-    # 黑边编码后边缘会糊一两像素：再让 6 像素，按 2 对齐（libx264 要求偶数）。
-    left = max(0, left - 6)
-    picture = min(width - left, picture + 12)
-    return left - (left % 2), picture - (picture % 2)
+    # 黑边到画面的边界会糊一两像素（暗带 <阈值但其实仍是黑）：向内收 2 像素，
+    # 宁肯少 2 列边缘画面，也不要把黑边带进 1080P（放大近 2 倍，2px 就变 4px 灰条）。
+    left = left + 2
+    picture = picture - 4
+    if picture % 2:
+        left += 1
+        picture -= 2
+    return left, picture
 
 
 def run(args: list[object], capture: bool = False) -> subprocess.CompletedProcess:
