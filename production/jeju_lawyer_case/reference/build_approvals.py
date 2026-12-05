@@ -63,7 +63,7 @@ def main() -> int:
             print(f"不是 PNG：{name}")
             continue
         assets[asset_id] = {
-            "file": name,
+            "file": f"reference/{name}",
             "sha256": sha256(path),
             "status": "approved",
             "note": note,
