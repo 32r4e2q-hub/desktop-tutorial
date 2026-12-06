@@ -46,46 +46,10 @@
     },
     "S02": {
       "id": "S02",
-      "request_hash": "fb8af04284efec6d71ae546e97edd8ec94eda027943368a665432a6ea2150b9a",
-      "status": "completed",
+      "request_hash": "6faf75c2dfdc46210dc3f21cf750f54daa6f88ba7b5b73a535045ad8ca337129",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-06T13:52:22Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；2004年广岛县廿日市市与2018年山口县：濑户内海边的坡道与住宅区、灰瓦白墙的两层民居与别栋、狭窄楼梯、夏末的柏油路与电线杆、自行车棚、便利店的白光、法庭的木色与冷白高窗；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷青与暖褐双色打底，暖光只留给家里的房间与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、眼袋、油光），2004年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、风吹树叶、窗帘晃动、灯光变化），慢推、慢摇、跟背影、过肩，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、自行车、拖鞋），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】17岁东亚女性高中生的背影，齐肩黑发扎成低马尾，浅色短袖衬衫与深色长裤（不穿制服裙），身形清瘦，自然皮肤纹理；画面只见背影或肩线，不出现正脸\n\n住宅区的窄巷：一名17岁女性背着书包走进院子，穿普通便服，浅色短袖衬衫配深色直筒长裤，清楚看见裤腿延伸至脚踝；不穿裙子、不穿校服；推开别栋的木门；镜头低机位跟拍背影，停在门口 真实连续运动贯穿全镜，镜头运镜：低机位跟背影；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；画面必须干净：不出现伤口、血迹、遗体、器官、刀刃、施暴动作或婴儿；不出现任何可读文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，刺伤，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，性暴力暗示，内衣，裸露，暴力过程，婴儿，幼童，校服特写，制服裙，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 2004100501,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/P02.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_RkXiJQfqMCCqEDHpFCOBtR97a5uV5UUo",
-      "task_id": "task_RkXiJQfqMCCqEDHpFCOBtR97a5uV5UUo",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_RkXiJQfqMCCqEDHpFCOBtR97a5uV5UUo.mp4",
-      "bytes": 2835965,
-      "sha256": "46b41e7dfd023045f598c54022350518797747ad98f669ed04a55f86d366aff6",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2835965,
-        "decoded_ok": true,
-        "contact_sheet": "production/hatsuichi_2004/qa/S02.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-06T13:59:09Z"
     },
     "S03": {
       "id": "S03",
@@ -397,48 +361,10 @@
     },
     "S10": {
       "id": "S10",
-      "request_hash": "c9f05eadda67681c12465f9f62867fcfa5587339e072d2ef975b06d81f6c6a61",
-      "status": "completed",
+      "request_hash": "11c770d61bbd11ec80347a9d88c7e5ad68cd194458960a93f3d87ca27b11e917",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-06T13:55:37Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；2004年广岛县廿日市市与2018年山口县：濑户内海边的坡道与住宅区、灰瓦白墙的两层民居与别栋、狭窄楼梯、夏末的柏油路与电线杆、自行车棚、便利店的白光、法庭的木色与冷白高窗；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷青与暖褐双色打底，暖光只留给家里的房间与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、眼袋、油光），2004年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、风吹树叶、窗帘晃动、灯光变化），慢推、慢摇、跟背影、过肩，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、自行车、拖鞋），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C06锚点】15岁东亚女性，齐耳短发，浅色T恤与长裤，身形瘦小，神情惊惶；只见侧影或背影\n\n住宅区小路：镜头位于屋门外的小路上，正对院门；妹妹从家门口冲出，沿小路朝镜头迎面跑来，越跑越近、人物由远及近明显变大，方向始终是离开家门、奔向镜头前方；镜头以贴地低机位在她前方偏侧方倒退跟拍，只取侧后方轮廓，不拍正脸；镜头末段她跑到近景；远处可见园艺店门口一排盆栽、招牌空白无字；不得出现她向屋内跑、背离镜头越跑越远或折返回门内 真实连续运动贯穿全镜，镜头运镜：贴地前方倒退跟拍；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；画面必须干净：不出现伤口、血迹、遗体、器官、刀刃、施暴动作或婴儿；不出现任何可读文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，刺伤，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，性暴力暗示，内衣，裸露，暴力过程，婴儿，幼童，校服特写，制服裙，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 2004100503,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/C06.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/P10.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 289.0,
-      "video_id": "task_JRiasoufrx4aqMHXQDB4o6DqfckKQDjH",
-      "task_id": "task_JRiasoufrx4aqMHXQDB4o6DqfckKQDjH",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_JRiasoufrx4aqMHXQDB4o6DqfckKQDjH.mp4",
-      "bytes": 4643178,
-      "sha256": "7906e377383050b660c7fec543c093bacc56a9dfa21edf93c0a300c772d36b03",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 4643178,
-        "decoded_ok": true,
-        "contact_sheet": "production/hatsuichi_2004/qa/S10.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-06T13:59:09Z"
     },
     "S11": {
       "id": "S11",
@@ -1149,46 +1075,10 @@
     },
     "S27": {
       "id": "S27",
-      "request_hash": "3d8e93ccca1e545b703710ffa34eb5d05d298ac1f2c44449004f296f002ff6c8",
-      "status": "completed",
+      "request_hash": "458b2f34253352fb52979e5c5a3986b7d26812e8743fd1fe0a0e2ec1e67947dd",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-06T11:31:59Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；2004年广岛县廿日市市与2018年山口县：濑户内海边的坡道与住宅区、灰瓦白墙的两层民居与别栋、狭窄楼梯、夏末的柏油路与电线杆、自行车棚、便利店的白光、法庭的木色与冷白高窗；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷青与暖褐双色打底，暖光只留给家里的房间与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、眼袋、油光），2004年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、风吹树叶、窗帘晃动、灯光变化），慢推、慢摇、跟背影、过肩，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、自行车、拖鞋），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C08锚点】同一名50岁男性，坐在法庭旁听席或家中书桌前，双手交握放在膝上或桌上，低头\n\n书房的夜：旧电脑的显示器背对镜头、只露出灰黑的机身背面与线缆，屏幕上不出现任何画面；摊开的笔记本完全空白、一盏台灯照亮桌面一隅、窗外是雨夜的玻璃；画面中只见一只手放在鼠标旁；整个镜头只在这一张书桌上，不切场景；镜头从窗侧缓慢横移 真实连续运动贯穿全镜，镜头运镜：窗侧缓慢横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；画面必须干净：不出现伤口、血迹、遗体、器官、刀刃、施暴动作或婴儿；不出现任何可读文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，刺伤，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，性暴力暗示，内衣，裸露，暴力过程，婴儿，幼童，校服特写，制服裙，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 2004100504,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/C08.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/f200d21eaa07577226884fbaf4e3f80c792232e8/production/hatsuichi_2004/reference/P27.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_4vBWGLBgMuaXbiAjkztAzsWi1BHzGfji",
-      "task_id": "task_4vBWGLBgMuaXbiAjkztAzsWi1BHzGfji",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_4vBWGLBgMuaXbiAjkztAzsWi1BHzGfji.mp4",
-      "bytes": 1513605,
-      "sha256": "10ae1c66e4f30f68db1e4bd4b8198e9556fdeab1228b8b4e9d04f2f033667341",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1513605,
-        "decoded_ok": true,
-        "contact_sheet": "production/hatsuichi_2004/qa/S27.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-06T13:59:09Z"
     },
     "S28": {
       "id": "S28",
@@ -1375,7 +1265,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-06T13:59:08Z",
+  "updated_at": "2026-12-06T13:59:09Z",
   "run_id": "47658046163",
   "previous_results": {
     "S08": [
@@ -1562,6 +1452,49 @@
           "visual_review": "pending"
         },
         "visual_review": "pending"
+      },
+      {
+        "id": "S27",
+        "request_hash": "3d8e93ccca1e545b703710ffa34eb5d05d298ac1f2c44449004f296f002ff6c8",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-06T11:31:59Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；2004年广岛县廿日市市与2018年山口县：濑户内海边的坡道与住宅区、灰瓦白墙的两层民居与别栋、狭窄楼梯、夏末的柏油路与电线杆、自行车棚、便利店的白光、法庭的木色与冷白高窗；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷青与暖褐双色打底，暖光只留给家里的房间与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、眼袋、油光），2004年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、风吹树叶、窗帘晃动、灯光变化），慢推、慢摇、跟背影、过肩，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、自行车、拖鞋），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C08锚点】同一名50岁男性，坐在法庭旁听席或家中书桌前，双手交握放在膝上或桌上，低头\n\n书房的夜：旧电脑的显示器背对镜头、只露出灰黑的机身背面与线缆，屏幕上不出现任何画面；摊开的笔记本完全空白、一盏台灯照亮桌面一隅、窗外是雨夜的玻璃；画面中只见一只手放在鼠标旁；整个镜头只在这一张书桌上，不切场景；镜头从窗侧缓慢横移 真实连续运动贯穿全镜，镜头运镜：窗侧缓慢横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；画面必须干净：不出现伤口、血迹、遗体、器官、刀刃、施暴动作或婴儿；不出现任何可读文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，刺伤，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，性暴力暗示，内衣，裸露，暴力过程，婴儿，幼童，校服特写，制服裙，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 2004100504,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/C08.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/f200d21eaa07577226884fbaf4e3f80c792232e8/production/hatsuichi_2004/reference/P27.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_4vBWGLBgMuaXbiAjkztAzsWi1BHzGfji",
+        "task_id": "task_4vBWGLBgMuaXbiAjkztAzsWi1BHzGfji",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_4vBWGLBgMuaXbiAjkztAzsWi1BHzGfji.mp4",
+        "bytes": 1513605,
+        "sha256": "10ae1c66e4f30f68db1e4bd4b8198e9556fdeab1228b8b4e9d04f2f033667341",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1513605,
+          "decoded_ok": true,
+          "contact_sheet": "production/hatsuichi_2004/qa/S27.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
       }
     ],
     "S02": [
@@ -1602,6 +1535,49 @@
           "height": 720,
           "fps": "24/1",
           "bytes": 2937080,
+          "decoded_ok": true,
+          "contact_sheet": "production/hatsuichi_2004/qa/S02.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      },
+      {
+        "id": "S02",
+        "request_hash": "fb8af04284efec6d71ae546e97edd8ec94eda027943368a665432a6ea2150b9a",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-06T13:52:22Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；2004年广岛县廿日市市与2018年山口县：濑户内海边的坡道与住宅区、灰瓦白墙的两层民居与别栋、狭窄楼梯、夏末的柏油路与电线杆、自行车棚、便利店的白光、法庭的木色与冷白高窗；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷青与暖褐双色打底，暖光只留给家里的房间与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、眼袋、油光），2004年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、风吹树叶、窗帘晃动、灯光变化），慢推、慢摇、跟背影、过肩，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、自行车、拖鞋），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】17岁东亚女性高中生的背影，齐肩黑发扎成低马尾，浅色短袖衬衫与深色长裤（不穿制服裙），身形清瘦，自然皮肤纹理；画面只见背影或肩线，不出现正脸\n\n住宅区的窄巷：一名17岁女性背着书包走进院子，穿普通便服，浅色短袖衬衫配深色直筒长裤，清楚看见裤腿延伸至脚踝；不穿裙子、不穿校服；推开别栋的木门；镜头低机位跟拍背影，停在门口 真实连续运动贯穿全镜，镜头运镜：低机位跟背影；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；画面必须干净：不出现伤口、血迹、遗体、器官、刀刃、施暴动作或婴儿；不出现任何可读文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，刺伤，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，性暴力暗示，内衣，裸露，暴力过程，婴儿，幼童，校服特写，制服裙，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 2004100501,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/P02.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_RkXiJQfqMCCqEDHpFCOBtR97a5uV5UUo",
+        "task_id": "task_RkXiJQfqMCCqEDHpFCOBtR97a5uV5UUo",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_RkXiJQfqMCCqEDHpFCOBtR97a5uV5UUo.mp4",
+        "bytes": 2835965,
+        "sha256": "46b41e7dfd023045f598c54022350518797747ad98f669ed04a55f86d366aff6",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2835965,
           "decoded_ok": true,
           "contact_sheet": "production/hatsuichi_2004/qa/S02.jpg",
           "visual_review": "pending"
@@ -1649,6 +1625,51 @@
           "height": 720,
           "fps": "24/1",
           "bytes": 6833286,
+          "decoded_ok": true,
+          "contact_sheet": "production/hatsuichi_2004/qa/S10.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      },
+      {
+        "id": "S10",
+        "request_hash": "c9f05eadda67681c12465f9f62867fcfa5587339e072d2ef975b06d81f6c6a61",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-06T13:55:37Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；2004年广岛县廿日市市与2018年山口县：濑户内海边的坡道与住宅区、灰瓦白墙的两层民居与别栋、狭窄楼梯、夏末的柏油路与电线杆、自行车棚、便利店的白光、法庭的木色与冷白高窗；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷青与暖褐双色打底，暖光只留给家里的房间与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、眼袋、油光），2004年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、风吹树叶、窗帘晃动、灯光变化），慢推、慢摇、跟背影、过肩，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、自行车、拖鞋），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C06锚点】15岁东亚女性，齐耳短发，浅色T恤与长裤，身形瘦小，神情惊惶；只见侧影或背影\n\n住宅区小路：镜头位于屋门外的小路上，正对院门；妹妹从家门口冲出，沿小路朝镜头迎面跑来，越跑越近、人物由远及近明显变大，方向始终是离开家门、奔向镜头前方；镜头以贴地低机位在她前方偏侧方倒退跟拍，只取侧后方轮廓，不拍正脸；镜头末段她跑到近景；远处可见园艺店门口一排盆栽、招牌空白无字；不得出现她向屋内跑、背离镜头越跑越远或折返回门内 真实连续运动贯穿全镜，镜头运镜：贴地前方倒退跟拍；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；画面必须干净：不出现伤口、血迹、遗体、器官、刀刃、施暴动作或婴儿；不出现任何可读文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，刺伤，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，性暴力暗示，内衣，裸露，暴力过程，婴儿，幼童，校服特写，制服裙，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 2004100503,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/C06.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/P10.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 289.0,
+        "video_id": "task_JRiasoufrx4aqMHXQDB4o6DqfckKQDjH",
+        "task_id": "task_JRiasoufrx4aqMHXQDB4o6DqfckKQDjH",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_JRiasoufrx4aqMHXQDB4o6DqfckKQDjH.mp4",
+        "bytes": 4643178,
+        "sha256": "7906e377383050b660c7fec543c093bacc56a9dfa21edf93c0a300c772d36b03",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 4643178,
           "decoded_ok": true,
           "contact_sheet": "production/hatsuichi_2004/qa/S10.jpg",
           "visual_review": "pending"
