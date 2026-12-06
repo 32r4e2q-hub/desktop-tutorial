@@ -160,6 +160,11 @@ def main() -> int:
 
     if args.only:
         ids = [x.strip() for x in args.only.split(",") if x.strip() in ALL]
+        # --only 显式点名就是要重画这三五张，默认即 --force。
+        # 2026-12-06 事故：--only 指到已存在的图时被 SKIP，run 绿但图没换。
+        if not args.force:
+            print("NOTE: --only 已指定具体资产，默认按 --force 重画", flush=True)
+            args.force = True
     elif args.batch:
         lo = (args.batch - 1) * 10
         ids = list(ALL)[lo:lo + 10]

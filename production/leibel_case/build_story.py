@@ -532,5 +532,45 @@ def build() -> dict:
 
 SEED_OVERRIDES: dict[int, int] = {}
 
+def audit_reference_combo() -> list[str]:
+    """查"一镜里多张参考图互相矛盾"——那样 Agnes 会折中成同镜上下分屏。
+
+    2026-12-06 事故：S06 用 P06（室外坡道）+ C04（室内走廊背影），
+    S14 用 P14（无人空镜）+ C07（男人背影），两镜都生成成上下分屏、
+    各画一半、中间夹白边。重画参考图没用，问题在组合本身。
+
+    启发式：场景图数量 >= 1 时，最多再配 1 张角色图；同镜出现 2 张以上角色图
+    视为高风险（多人在场的群戏需要明确写在同一张图里，或拆镜）。
+    """
+    problems = []
+    for shot in build()["shots"]:
+        ids = [x.strip() for x in str(shot.get("reference_ids", "")).split("+") if x.strip()]
+        if not ids:
+            continue
+        scenes = [i for i in ids if i.startswith("P")]
+        people = [i for i in ids if i.startswith("C")]
+        if len(people) > 1:
+            problems.append(
+                f"{shot['id']}：同镜 {len(people)} 张角色图（{','.join(people)}），"
+                "容易各自成画而分屏，建议合并成一张或拆镜"
+            )
+        if len(scenes) > 1:
+            problems.append(
+                f"{shot['id']}：同镜 {len(scenes)} 张场景图（{','.join(scenes)}），场景必然冲突"
+            )
+        if scenes and people:
+            print(
+                f"  {shot['id']}  场景 {scenes[0]} + 角色 {people[0]}"
+                "  → 请人工确认两张图是同一空间、同一光线、同一服装",
+                flush=True,
+            )
+    return problems
+
+
 if __name__ == "__main__":
     build()
+    issues = audit_reference_combo()
+    if issues:
+        print("\n参考图组合风险：", flush=True)
+        for line in issues:
+            print("  - " + line, flush=True)

@@ -48,6 +48,31 @@
 
 完整复盘：`production/shanghai_freezer_case/LESSONS_2026-11-19_generation-loop.md`。
 
+## 参考图锚定与「假成功」（2026-12-06 第三十六期，全流程最复杂的一期）
+
+本期为改 5 镜花掉三轮生成额度，全部无效，最后发现**根本不该改提示词**。
+以下规则以后每次出片必须遵守，细则见 `新题目开工手册.md` §11.1–§11.6。
+
+1. **画面错了先查参考图，不要先改提示词。** Agnes reference 模式把参考图当**画面原图**，
+   视频只负责让它动，负责不了改掉图里已有的东西。审片发现构图/元素不对时，第一步是打开
+   `reference/<Pxx|Cxx>.png` 看清图上到底画了什么，再决定改图还是改词。
+2. **参考图改动必须走完整链路**，缺一步就白跑：
+   改描述 → `--only ... --force` 重画 → 人工审图 → 更新 `approvals.json`（sha256/dimensions/note）
+   → **重跑 `build_story.py`**（story.json 内嵌哈希要同步，否则 preflight BLOCKED 属预期）
+   → 清 `results.json` 对应镜头 → 重生成 → **抽帧看画面**（不能只看 sha256 变了就认为成了）。
+3. **一镜的多张参考图必须能拼成同一个场景。** 场景图与角色图的光线/空间/服装对不上时，
+   Agnes 会折中成**同镜上下分屏**。对不上就删到只剩场景图——本期 S06/S14 都这么修好的。
+4. **重画参考图会让 `request_hash` 全盘漂移**（URL 带 revision commit）。
+   已生成的镜头要逐镜锁 `reference_revision_override` 到它们当初用的那个 commit，
+   不允许"统一成新 revision"——那是让记录撒谎。
+5. **`build_reference.py` 重画必须带 `--force`。** 默认行为是"文件已存在就 SKIP"，
+   run 会显示 success 但一张图都没换。
+6. **run 变绿 ≠ 事情做成了。** 本期 4 次假成功：SKIP 跳过、`GEN_REQUEST` 内容没变不触发、
+   `gh release upload` 中文名退化成 `_._.mp4`、失败分支裸跑零日志。
+   凡是"没做成也应该失败"的步骤，命令之后必须补一道**结果断言**（mtime/资产数/哈希）。
+7. **所有 mode 分支都要 `tee` 到日志**，非零时把末若干行写进 `qa/*-failure.log` 并推回分支。
+   沙箱内 Azure CDN 与 `uploads.github.com` 均不可达，不落盘就等于失败现场蒸发。
+
 ## 成片交付前的三条硬校验
 
 1. **跑通用校验器**：`python3 production/verify_master.py --film '交付/<成片>.mp4' --story production/<slug>/story.json --srt '交付/<成片>_Subtitles.srt'`，退出码非 0 不许交付。它查容器/视频/音频三条时长、帧数、分辨率、帧率、采样率、字幕条数与每条字幕窗口、每条字幕窗口里的真实语音、字幕领先语音秒数。
