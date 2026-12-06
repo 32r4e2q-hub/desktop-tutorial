@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/hatsuichi_2004/build_story.py", line 570, in <module>
+    build()
+    ~~~~~^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/hatsuichi_2004/build_story.py", line 403, in build
+    if record.get("status") == "approved" and path.is_file() and digest(path) == record.get("sha256"):
+                                                                 ^^^^^^
+NameError: name 'digest' is not defined
