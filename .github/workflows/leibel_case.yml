@@ -126,8 +126,9 @@ jobs:
             python3 production/leibel_case/build_story.py
             batch="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("batch", 0))' <<< "$payload")"
             only="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("only", ""))' <<< "$payload")"
+            force="$(python3 -c 'import json,sys; print("--force" if json.load(sys.stdin).get("force") else "")' <<< "$payload")"
             if [ -n "$only" ]; then
-              python3 -u production/leibel_case/build_reference.py --generate --only "$only" || true
+              python3 -u production/leibel_case/build_reference.py --generate --only "$only" $force || true
             elif [ "$batch" != "0" ]; then
               python3 -u production/leibel_case/build_reference.py --generate --batch "$batch" || true
             else

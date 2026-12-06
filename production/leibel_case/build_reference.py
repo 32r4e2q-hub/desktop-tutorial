@@ -144,6 +144,8 @@ def main() -> int:
     ap.add_argument("--generate", action="store_true")
     ap.add_argument("--batch", type=int, default=0)
     ap.add_argument("--only", default="")
+    ap.add_argument("--force", action="store_true",
+                    help="重新生成 --only 指定的图，即使文件已存在（审片不满意时用）")
     args = ap.parse_args()
 
     if args.plan or not args.generate:
@@ -168,8 +170,8 @@ def main() -> int:
     ok, bad = [], []
     for asset_id in ids:
         dest = REF / f"{asset_id}.png"
-        if dest.is_file() and dest.stat().st_size > 30000:
-            print(f"SKIP {asset_id}", flush=True)
+        if dest.is_file() and dest.stat().st_size > 30000 and not args.force:
+            print(f"SKIP {asset_id}（已存在；要重画请加 --force）", flush=True)
             ok.append(asset_id)
             continue
         try:
