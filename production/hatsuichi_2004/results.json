@@ -1326,7 +1326,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "selected_sources_ready",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1373,9 +1373,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-06T09:55:47Z",
   "run_id": "47635335737",
@@ -1519,5 +1519,31 @@
         "visual_review": "pending"
       }
     ]
+  },
+  "delivery": {
+    "film": "work/hatsuichi_2004/clips/廿日市女高中生案_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/hatsuichi_2004/clips/廿日市女高中生案_Cover.jpg",
+    "delivered": {
+      "廿日市女高中生案_三分钟_带声音.mp4": {
+        "bytes": 50990160,
+        "sha256": "d494303b0f095f3981f5b3150c650bd9d0598e88343cf4a6accb8e174482ebb6"
+      },
+      "廿日市女高中生案_Cover.jpg": {
+        "bytes": 213536,
+        "sha256": "85beda104345c426e0a87679df00978ce841d7df6685be296b97b21e20bf8f28"
+      },
+      "廿日市女高中生案_Subtitles.srt": {
+        "bytes": 2798,
+        "sha256": "ad5f120e711e57f69befaa4b14cf1f8b34bec7e7bae161434448208fd121d1f5"
+      },
+      "廿日市女高中生案_Technical_Report.json": {
+        "bytes": 11350,
+        "sha256": "601757ee1f53a6ffbd732dddfa195cdea6088ecee7b78edc5691315b9e5ebf93"
+      }
+    }
   }
 }
