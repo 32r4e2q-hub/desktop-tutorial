@@ -382,9 +382,9 @@
     "S10": {
       "id": "S10",
       "request_hash": "c9f05eadda67681c12465f9f62867fcfa5587339e072d2ef975b06d81f6c6a61",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-06T13:47:05Z",
+      "updated_at": "2026-12-06T13:47:15Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；2004年广岛县廿日市市与2018年山口县：濑户内海边的坡道与住宅区、灰瓦白墙的两层民居与别栋、狭窄楼梯、夏末的柏油路与电线杆、自行车棚、便利店的白光、法庭的木色与冷白高窗；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷青与暖褐双色打底，暖光只留给家里的房间与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、眼袋、油光），2004年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、风吹树叶、窗帘晃动、灯光变化），慢推、慢摇、跟背影、过肩，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、自行车、拖鞋），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C06锚点】15岁东亚女性，齐耳短发，浅色T恤与长裤，身形瘦小，神情惊惶；只见侧影或背影\n\n住宅区小路：镜头位于屋门外的小路上，正对院门；妹妹从家门口冲出，沿小路朝镜头迎面跑来，越跑越近、人物由远及近明显变大，方向始终是离开家门、奔向镜头前方；镜头以贴地低机位在她前方偏侧方倒退跟拍，只取侧后方轮廓，不拍正脸；镜头末段她跑到近景；远处可见园艺店门口一排盆栽、招牌空白无字；不得出现她向屋内跑、背离镜头越跑越远或折返回门内 真实连续运动贯穿全镜，镜头运镜：贴地前方倒退跟拍；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；画面必须干净：不出现伤口、血迹、遗体、器官、刀刃、施暴动作或婴儿；不出现任何可读文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，刺伤，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，性暴力暗示，内衣，裸露，暴力过程，婴儿，幼童，校服特写，制服裙，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
@@ -399,7 +399,10 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/P10.png"
         ]
       },
-      "error": null
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 13:52:03. (request id: 20261206134714991663539XRSDa9aL) (code=rate_limit_exceeded)",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 289.0
     },
     "S11": {
       "id": "S11",
@@ -1336,7 +1339,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-06T13:47:05Z",
+  "updated_at": "2026-12-06T13:47:15Z",
   "run_id": "47656892862",
   "previous_results": {
     "S08": [
@@ -1643,5 +1646,13 @@
         "sha256": "aa980210b3e4394fdba106e0e261b01edcd7697cacdf9d8c492ad505ea330d0a"
       }
     }
+  },
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 13:52:03. (request id: 20261206134714991663539XRSDa9aL) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 289.0,
+    "last_seen": "2026-12-06T13:47:15Z"
   }
 }
