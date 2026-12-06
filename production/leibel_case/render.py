@@ -89,6 +89,17 @@ sys.path.insert(0, str(ROOT / "production"))
 from gwangju_style import ass_time, ass_escape, caption_lines, ass_caption, write_ass  # noqa: E402
 
 
+def cover_title_escape(text: str) -> str:
+    """封面标题专用：把换行标记转成 ASS 的 \\N。
+
+    cover_text 里用字面的 \\n（反斜杠+n）表示换行，因为 ass_escape 会把
+    反斜杠转成全角斜杠、把真换行压成空格，多行标题就会挤成一行或被破坏。
+    这里先按 \\n 切开，逐行 ass_escape，再用 ASS 的 \\N 拼回去。
+    """
+    lines = [ass_escape(part) for part in text.split("\\n")]
+    return "\\N".join(line for line in lines if line.strip())
+
+
 def write_cover_ass(path: Path, title: str, subtitle: str) -> None:
     """Lay clean, legible title type over a real frame from this film (never a reference PNG)."""
     rows = [
@@ -101,7 +112,7 @@ def write_cover_ass(path: Path, title: str, subtitle: str) -> None:
         "Style: CoverAI,Noto Sans CJK SC,30,&H99FFFFFF,&H00FFFFFF,&H00000000,&HAA000000,0,0,0,0,100,100,0,0,1,1.6,0.5,7,34,34,26,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
         f"Dialogue: 1,0:00:00.00,0:00:02.00,CoverSubtitle,,0,0,0,,{{\\q2\\fad(0,0)}}{ass_escape(subtitle)}",
-        f"Dialogue: 2,0:00:00.00,0:00:02.00,CoverTitle,,0,0,0,,{{\\q2\\fad(0,0)}}{ass_escape(title)}",
+        f"Dialogue: 2,0:00:00.00,0:00:02.00,CoverTitle,,0,0,0,,{{\\q2\\fad(0,0)}}{cover_title_escape(title)}",
         "Dialogue: 3,0:00:00.00,0:00:02.00,CoverAI,,0,0,0,,AI动画情景重现 · 非真实影像",
     ]
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")

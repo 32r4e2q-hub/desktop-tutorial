@@ -334,7 +334,7 @@ REFERENCE_DESIGNS = {
 PRESENTATION_TEXTS = {
     "end_title": "他写过一本杀人漫画",
     "end_subtitle": "2016 – 2018 · 三年后，他照着它动了手",
-    "cover_text": "他照着\\\\n自己写的书\\\\n杀了一个人",
+    "cover_text": "他照着\\n自己写的书\\n杀了一个人",
     "publish_title": "他写过一本杀人漫画，三年后，他照着它杀了未婚妻",
     "publish_intro": (
         "2016年5月，洛杉矶西好莱坞。一扇公寓门三天没开，"
