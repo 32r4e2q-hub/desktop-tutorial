@@ -201,6 +201,20 @@ jobs:
             python3 production/leibel_case/preflight.py
             python3 production/leibel_case/generate.py --validate --clips-only
             python3 -u production/leibel_case/generate.py --clips-only --payload "$payload" --publish
+          elif [ "$mode" = "qc" ]; then
+            # 为每一镜抓 4 帧拼成联系表并提交回分支（artifact CDN 在沙箱内不可达）。
+            python3 production/leibel_case/build_story.py
+            python3 production/leibel_case/make_contact_sheet.py
+            git add -f -- production/leibel_case/qa/sheets/ || true
+            if ! git diff --cached --quiet; then
+              git -c user.name=github-actions -c user.email=actions@github.com \
+                commit -m "leibel_case: QC contact sheets" || true
+              for _ in 1 2 3; do
+                git push origin HEAD:refs/heads/arena/e09bbf89-desktop-tutorial && break || {
+                  echo "push 失败，先 rebase 再重试"; git pull --rebase -q origin arena/e09bbf89-desktop-tutorial || true; sleep 4
+                }
+              done
+            fi
           else
             echo "Unsupported continuation mode: $mode" >&2
             exit 2
