@@ -198,10 +198,40 @@ jobs:
             exit 0
           elif [ "$mode" = "clips" ]; then
             test -n "$AGNES_API_KEY"
-            python3 production/leibel_case/build_story.py
-            python3 production/leibel_case/preflight.py
-            python3 production/leibel_case/generate.py --validate --clips-only
-            python3 -u production/leibel_case/generate.py --clips-only --payload "$payload" --publish
+            log_file="$RUNNER_TEMP/leibel_case-clips.log"
+            set +e
+            python3 production/leibel_case/build_story.py 2>&1 | tee "$log_file"
+            status=${PIPESTATUS[0]}
+            if [ "$status" -eq 0 ]; then
+              python3 production/leibel_case/preflight.py 2>&1 | tee -a "$log_file"
+              status=${PIPESTATUS[0]}
+            fi
+            if [ "$status" -eq 0 ]; then
+              python3 production/leibel_case/generate.py --validate --clips-only 2>&1 | tee -a "$log_file"
+              status=${PIPESTATUS[0]}
+            fi
+            if [ "$status" -eq 0 ]; then
+              python3 -u production/leibel_case/generate.py --clips-only --payload "$payload" --publish 2>&1 | tee -a "$log_file"
+              status=${PIPESTATUS[0]}
+            fi
+            if [ "$status" -ne 0 ]; then
+              # 沙箱内取不到 run 日志（CDN 不可达），失败现场必须落盘到分支才能诊断。
+              mkdir -p production/leibel_case/qa
+              tail -n 400 "$log_file" > production/leibel_case/qa/clips-failure.log
+              git add -f -- production/leibel_case/qa/clips-failure.log
+              if ! git diff --cached --quiet -- production/leibel_case/qa/clips-failure.log; then
+                git -c user.name=github-actions -c user.email=actions@github.com \
+                  commit -m "leibel_case: clips failure diagnostics" -- production/leibel_case/qa/clips-failure.log || true
+                for attempt in 1 2 3; do
+                  if git push origin HEAD:refs/heads/arena/e09bbf89-desktop-tutorial; then break; fi
+                  echo "failure-log push attempt ${attempt} rejected; rebasing"
+                  git fetch origin arena/e09bbf89-desktop-tutorial || true
+                  git pull --rebase origin arena/e09bbf89-desktop-tutorial || git rebase --abort || true
+                done
+              fi
+              exit "$status"
+            fi
+            exit 0
           elif [ "$mode" = "qc" ]; then
             # 为每一镜抓 4 帧拼成联系表并提交回分支（artifact CDN 在沙箱内不可达）。
             python3 production/leibel_case/build_story.py
