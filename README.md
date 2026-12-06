@@ -45,6 +45,7 @@ production/
 ├── templates/                # 出片渲染/写作/工作流模板（render.py / build_story.py / *.workflow.yml）
 ├── new_topic.py              # 新题目脚手架（复制参考工程 → 新项目；--branch 默认当前分支）
 ├── mystery-cover-template/   # 「迷案解码人」系列竖版封面工具（1080×1440）
+├── video-upload-area/        # 视频上传区：纯离线预检页（拖入成片 → 本机预览 + 交付指标对照）
 ├── gwangju_style.py          # 共享画面文字层（字幕/金色注释/钩子大字；所有新片默认）
 ├── agnes_video.py            # Agnes 2.5 Flash 客户端共享引擎
 ├── verify_master.py          # 成片硬校验（退出码非 0 不许交付）

@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频上传区｜迷案解码人</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1018;--panel:#151e29;--line:#2a3644;--ink:#eee8df;--muted:#aeb7c3;--faint:#7d8896;--gold:#d6a257;--red:#be4035;--ok:#6fcf8f;--warn:#e7b95e;--bad:#f0796d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#182334 0,var(--bg) 60%);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+main{max-width:1180px;margin:auto;padding:30px 22px 64px}
+header{margin-bottom:22px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header h1{font-size:27px;margin:0 0 6px;letter-spacing:.02em}
+header p{color:var(--muted);margin:0;font-size:14.5px;max-width:640px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#cfe6d6;background:#152820;border:1px solid #2c4a39;border-radius:999px;padding:7px 13px;white-space:nowrap}
+.badge i{width:8px;height:8px;border-radius:50%;background:#59c27c;box-shadow:0 0 0 3px #59c27c26}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:22px;align-items:start}
+.panel{background:linear-gradient(180deg,#17202b,#141c26);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h2{font-size:16px;margin:0 0 14px;color:#e7ddcb;font-weight:700;display:flex;align-items:center;gap:9px}
+.panel h2 span{font-size:12px;font-weight:600;color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+.drop{position:relative;border:2px dashed #3b4a5c;border-radius:13px;background:#0f1722;padding:38px 22px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;min-height:248px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.drop:hover{border-color:#5d6f85;background:#111b27}
+.drop:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.drop.dragover{border-color:var(--gold);background:#1a2230;transform:scale(1.006)}
+.drop.busy{cursor:progress}
+.drop .icon{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#1d2937;border:1px solid #33455a;margin-bottom:4px}
+.drop .icon svg{width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drop strong{font-size:17px;font-weight:650}
+.drop small{color:var(--faint);font-size:13px;max-width:430px}
+.drop .formats{color:#8f9aa8;font-size:12px;margin-top:2px}
+.drop .hl{color:var(--gold);border-bottom:1px dotted #d6a25780}
+#file{display:none}
+.browse{margin-top:12px;background:#263545;color:#f1ece4;border:1px solid #3b5064;border-radius:8px;padding:9px 20px;font-size:14.5px;font-weight:650;cursor:pointer}
+.browse:hover{background:#2d3f52}
+.drop.dragover .browse{background:#7a5a2c;border-color:#c99d5c;color:#fff}
+.notice{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:12px;border:1px solid #6a5327;background:#241d10;color:#f0d9a8;border-radius:9px;padding:10px 13px;font-size:13.5px}
+.notice[hidden]{display:none}
+.notice .ghost{border:1px solid #8a6c33;background:#332a17;color:#f6e3b7;border-radius:7px;padding:6px 12px;font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap}
+.notice .ghost:hover{background:#3f3419}
+.error{display:none;margin-top:14px;border:1px solid #6d2a25;background:#2a1513;color:#ffb3a8;border-radius:9px;padding:11px 14px;font-size:14px}
+.error.show{display:block}
+.error b{color:#ffd0c9}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}
+.cell{background:#0f1722;border:1px solid #26313f;border-radius:10px;padding:11px 13px;min-width:0}
+.cell dt{font-size:11.5px;color:var(--faint);letter-spacing:.05em;margin:0 0 3px}
+.cell dd{margin:0;font-size:15.5px;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cell dd small{font-size:12px;font-weight:500;color:var(--faint);margin-left:5px}
+.progress{display:none;margin-top:14px;width:100%}
+.progress.show{display:block}
+.progress .track{height:7px;border-radius:99px;background:#1d2936;overflow:hidden}
+.progress .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b8894a,#e2b877);transition:width .18s ease}
+.progress .label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--faint);margin-top:6px}
+.progress .fill.done{background:#4fae73}
+.preview{margin-top:16px}
+.preview video{width:100%;border-radius:11px;background:#000;display:block;border:1px solid #2b3745}
+.preview .empty{display:grid;place-items:center;aspect-ratio:16/9;border-radius:11px;border:1px dashed #33414f;color:#66707d;font-size:13.5px;background:#0c1219;text-align:center;padding:18px}
+.preview figcaption{font-size:12.5px;color:var(--faint);margin-top:7px;display:flex;gap:14px;flex-wrap:wrap}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.actions button{border-radius:9px;padding:11px 12px;font-size:14px;font-weight:650;cursor:pointer;border:1px solid #3b5064;background:#22303f;color:#e9e4de;transition:background .15s}
+.actions button:hover:not(:disabled){background:#2b3d50}
+.actions button.primary{background:var(--red);border-color:#d05549;color:#fff}
+.actions button.primary:hover:not(:disabled){background:#cd4a3e}
+.actions button:disabled{opacity:.4;cursor:not-allowed}
+.actions .wide{grid-column:1/-1}
+.switch{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);margin-top:14px}
+.switch input{width:16px;height:16px;accent-color:#b8894a}
+.side{display:grid;gap:22px;position:sticky;top:22px}
+.verdict{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.verdict .mark{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#1d2937;border:1px solid #33455a;flex:none}
+.verdict .mark.pass{background:#152a1e;border-color:#2f5a3c;color:var(--ok)}
+.verdict .mark.warn{background:#2b2416;border-color:#5b4a26;color:var(--warn)}
+.verdict .mark.fail{background:#2c1715;border-color:#6a2f29;color:var(--bad)}
+.verdict .mark.unknown{background:#1d2937;border-color:#33455a;color:#9fb0c2}
+.verdict b{display:block;font-size:15.5px;line-height:1.35}
+.verdict span{font-size:12.5px;color:var(--faint)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.check{border:1px solid #26313f;background:#0f1722;border-radius:10px;padding:11px 12px}
+.check .row{display:flex;align-items:center;gap:9px}
+.check .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.check .dot.pass{background:var(--ok)}.check .dot.warn{background:var(--warn)}.check .dot.fail{background:var(--bad)}.check .dot.unknown{background:#5d6b7c}
+.check .name{font-size:14px;font-weight:650;flex:1;min-width:0}
+.check .value{font-size:13.5px;font-variant-numeric:tabular-nums;color:#dfe7ef}
+.check .tag{font-size:11px;padding:2px 7px;border-radius:99px;background:#1d2937;color:#9fb0c2;flex:none}
+.check .req{font-size:12px;color:var(--faint);margin-top:4px}
+.check .note{font-size:12.5px;color:#9aa6b3;margin-top:5px;line-height:1.5}
+.check .ref{color:#6f7b89;font-size:11px;border:1px solid #2a3644;border-radius:99px;padding:0 6px;margin-left:5px;white-space:nowrap}
+.tag.pass{background:#152a1e;color:#8fdcae}.tag.warn{background:#2b2416;color:#ecc77e}.tag.fail{background:#2c1715;color:#ffa79b}
+.hint{font-size:12.5px;color:var(--faint);margin:13px 0 0;line-height:1.7}
+.hint code{background:#1a2432;border:1px solid #2a3644;border-radius:4px;padding:0 5px;font-size:11.5px;color:#c8b28c}
+.tips{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:13.5px;color:#b6bec9}
+.tips li{display:flex;gap:9px;line-height:1.55}
+.tips li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:9px}
+.tips code{background:#1a2432;border:1px solid #2a3644;border-radius:4px;padding:0 5px;font-size:11.5px;color:#c8b28c}
+footer{margin-top:30px;color:#6f7b89;font-size:12.5px;line-height:1.75}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.side{position:static}main{padding:20px 14px 48px}}
+@media(max-width:480px){.meta{grid-template-columns:1fr}.actions{grid-template-columns:1fr}}
+</style></head><body><main>
+<header>
+  <div>
+    <h1>视频上传区</h1>
+    <p>把成片拖进来，先在本机核对时长、分辨率、帧率、码率。文件不会离开这台电脑，也不会发到任何服务器。</p>
+  </div>
+  <span class="badge"><i></i>100% 本地处理 · 不发请求</span>
+</header>
+
+<div class="grid">
+  <div>
+    <section class="panel" aria-labelledby="upload-title">
+      <h2 id="upload-title">① 选择视频 <span>Drag &amp; drop</span></h2>
+      <div id="drop" class="drop" role="button" tabindex="0" aria-label="拖入视频文件，或按回车选择本地视频">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg></div>
+        <strong>把视频拖到这里</strong>
+        <small>或点击选择文件；支持 MP4 / MOV / WebM / MKV，单个文件</small>
+        <button class="browse" type="button" tabindex="-1">选择视频文件</button>
+        <span class="formats">文件只在本机读取，刷新页面即清除</span>
+      </div>
+      <input id="file" type="file" accept="video/*,.mkv,.mov,.m4v,.webm" hidden>
+      <!-- Also used by the click-anywhere picker. The `hidden` attribute alone is not enough
+           in test stubs / some browsers after CSS resets, so pin it with display:none. -->
+
+      <div class="progress" id="progress" aria-live="polite">
+        <div class="track"><div class="fill" id="progress-fill"></div></div>
+        <div class="label"><span id="progress-label">正在读取元数据…</span><span id="progress-value">0%</span></div>
+      </div>
+      <div class="error" id="error" role="alert"></div>
+      <div class="notice" id="notice" hidden><span id="notice-text"></span><button type="button" id="notice-confirm" class="ghost">拖入的文件确认由本机处理</button></div>
+
+      <dl class="meta" id="meta" aria-live="polite">
+        <div class="cell"><dt>文件名</dt><dd id="m-name">—</dd></div>
+        <div class="cell"><dt>大小</dt><dd id="m-size">—</dd></div>
+        <div class="cell"><dt>时长</dt><dd id="m-duration">—</dd></div>
+        <div class="cell"><dt>分辨率</dt><dd id="m-resolution">—</dd></div>
+        <div class="cell"><dt>帧率</dt><dd id="m-fps">—</dd></div>
+        <div class="cell"><dt>码率（估算）</dt><dd id="m-bitrate">—</dd></div>
+      </dl>
+
+      <div class="actions">
+        <button type="button" id="measure">实测帧率</button>
+        <button type="button" id="report" class="primary" disabled>复制预检报告</button>
+        <button type="button" id="download" class="wide" disabled>下载 Markdown 预检报告</button>
+        <button type="button" id="remove" class="wide" disabled>移除视频 / 重新选择</button>
+      </div>
+      <div class="switch">
+        <input type="checkbox" id="autoplay">
+        <label for="autoplay">载入后自动静音播放（浏览器可能拦截自动播放）</label>
+      </div>
+      <p class="hint">帧率浏览器不直接给。「实测帧率」会<strong>临时静音</strong>解码 2 秒左右，数 <code>requestVideoFrameCallback</code> 收到的帧，测完自动恢复播放位置和声音。严格结论仍以 <code>ffprobe</code> / <code>verify_master.py</code> 为准。</p>
+    </section>
+
+    <section class="panel preview" aria-labelledby="preview-title">
+      <h2 id="preview-title">② 本机预览 <span>Local preview</span></h2>
+      <div id="stage" class="empty">载入视频后在这里播放；不会出现任何上传请求</div>
+      <figure id="figure" hidden style="margin:0">
+        <video id="player" controls playsinline preload="metadata"></video>
+        <figcaption><span id="cap-size">—</span><span>画面为 AI 动画情景复原 · 非真实影像</span><span>字幕与响度请抽帧 / 听检复核</span></figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <aside class="side">
+    <section class="panel" aria-labelledby="result-title">
+      <h2 id="result-title">③ 交付预检 <span>Preflight</span></h2>
+      <div class="verdict">
+        <div class="mark unknown" id="verdict-mark">—</div>
+        <div><b id="verdict-title">等待视频</b><span id="verdict-sub">载入后自动对照仓内交付硬指标</span></div>
+      </div>
+      <ul class="checks" id="checks"></ul>
+      <p class="hint">✅ 通过 · ⚠️ 留意 · ❌ 未达标 · ❓ 待确认。硬指标来自根目录 <code>AGENTS.md</code>：≥1080P、≥15 Mbps、24 fps；时长和体积是参考项。预检不替代 <code>verify_master.py</code>、ASR 听检和人工抽帧复核。</p>
+    </section>
+
+    <section class="panel">
+      <h2>流程提醒 <span>Before you upload</span></h2>
+      <ul class="tips">
+        <li>交付前先跑 <code>python3 production/verify_master.py …</code>，退出码非 0 不许交付。</li>
+        <li>伪文字、崩脸、未打码只能人眼抽帧看；自动 QC 通过 ≠ 人工签收。</li>
+        <li>抖音由主创手动发布；Agent 不代发，也不接收原片。</li>
+        <li>要给别人下载链接，走仓库 <code>RELEASE_UPLOAD_REQUEST</code> 管道，不要把原片传进代码仓。</li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<footer>
+  本页面为纯静态单文件：无后端、无 cookie、无埋点。视频通过浏览器 <code>URL.createObjectURL</code> 原地读取，只把「是否存在、体积、能否解码」等结果留在内存里；关闭或刷新页面即全部释放。
+</footer>
+</main>
+<script>
+/*
+ * 视频上传区 · 纯函数规则层
+ *
+ * 不碰 DOM，不联网。浏览器里挂到 window.MediaRules，Node 里 require 直接返回。
+ * 阈值来自仓库根 AGENTS.md「解说要有电影感」的交付硬指标：
+ *   ≥1080P、码率 ≥15 Mbps、24 fps。时长 180 s 是当前系列规格（参考项），
+ *   100 MiB 是 GitHub 单文件推送上限（参考项），不是影片规格。
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.MediaRules = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var SPEC = {
+    minWidth: 1920,
+    minHeight: 1080,
+    targetFps: 24,
+    fpsTolerance: 0.5,
+    minBitrateMbps: 15,
+    targetDuration: 180,
+    durationTolerance: 3,
+    pushLimitBytes: 100 * 1024 * 1024,
+    aspectRatio: 16 / 9,
+    aspectTolerance: 0.02,
+  };
+
+  var VIDEO_EXT = /\.(mp4|m4v|mov|webm|mkv|ogv|avi|flv|ts|m2ts|mpg|mpeg|3gp|wmv)$/i;
+
+  function isVideoFile(file) {
+    if (!file) return false;
+    var type = typeof file.type === 'string' ? file.type : '';
+    var name = typeof file.name === 'string' ? file.name : '';
+    if (type.indexOf('video/') === 0) return true;
+    // 浏览器常给 mkv / m4v 空 MIME，退回到扩展名判断；真正能否解码交给 <video>。
+    return VIDEO_EXT.test(name);
+  }
+
+  function formatBytes(bytes, digits) {
+    if (typeof bytes !== 'number' || !isFinite(bytes) || bytes < 0) return '未知';
+    var units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    var value = bytes;
+    var unit = 0;
+    while (value >= 1000 && unit < units.length - 1) { value /= 1000; unit += 1; }
+    if (unit === 0) return Math.round(value) + ' B';
+    var places = typeof digits === 'number' ? digits : (value >= 100 ? 0 : value >= 10 ? 1 : 2);
+    return value.toFixed(places) + ' ' + units[unit];
+  }
+
+  function formatDuration(seconds) {
+    if (typeof seconds !== 'number' || !isFinite(seconds) || seconds < 0) return '未知';
+    var ms = Math.round(seconds * 1000);
+    var h = Math.floor(ms / 3600000);
+    var m = Math.floor((ms % 3600000) / 60000);
+    var s = Math.floor((ms % 60000) / 1000);
+    var milli = ms % 1000;
+    function pad(n, size) { return String(n).padStart(size || 2, '0'); }
+    var tail = pad(s) + '.' + pad(milli, 3);
+    return h > 0 ? h + ':' + pad(m) + ':' + tail : m + ':' + tail;
+  }
+
+  function formatFps(fps) {
+    if (typeof fps !== 'number' || !isFinite(fps) || fps <= 0) return '未实测';
+    var rounded = Math.round(fps * 1000) / 1000;
+    var text = Math.abs(rounded - Math.round(rounded)) < 0.001
+      ? String(Math.round(rounded))
+      : rounded.toFixed(3).replace(/0+$/, '');
+    return text + ' fps';
+  }
+
+  function snapFps(fps) {
+    if (typeof fps !== 'number' || !isFinite(fps) || fps <= 0) return null;
+    // 23.976 与 24 只差 0.024，必须由近到远匹配，否则实测 23.99 会被吸到 23.976
+    // 而交付规格是 24 fps（±0.5，两种都算过，但显示要贴合实测）。
+    var common = [24, 23.976, 30, 29.97, 25, 60, 59.94, 50, 48];
+    var best = null, bestDist = Infinity;
+    for (var i = 0; i < common.length; i += 1) {
+      var dist = Math.abs(fps - common[i]);
+      if (dist < bestDist) { best = common[i]; bestDist = dist; }
+    }
+    if (bestDist <= 0.6) return best;
+    return Math.round(fps * 100) / 100;
+  }
+
+  function formatMbps(mbps) {
+    if (typeof mbps !== 'number' || !isFinite(mbps) || mbps <= 0) return '未知';
+    var places = mbps >= 100 ? 0 : mbps >= 10 ? 1 : 2;
+    return mbps.toFixed(places) + ' Mbps';
+  }
+
+  function estimateMbps(bytes, seconds) {
+    if (typeof bytes !== 'number' || typeof seconds !== 'number') return null;
+    if (!isFinite(bytes) || !isFinite(seconds) || bytes <= 0 || seconds <= 0) return null;
+    return (bytes * 8) / seconds / 1000000;
+  }
+
+  function check(id, label, value, requirement, status, note, reference) {
+    return {
+      id: id, label: label, value: value, requirement: requirement,
+      status: status, note: note || '', reference: !!reference,
+    };
+  }
+
+  /**
+   * 对照交付硬指标。
+   * meta: { fileSize, duration, width, height, fps, fpsSource, hasAudio }
+   * 返回固定顺序的检查项数组；每个 status ∈ pass / warn / fail / unknown。
+   */
+  function assess(meta) {
+    meta = meta || {};
+    var width = numberOrNull(meta.width);
+    var height = numberOrNull(meta.height);
+    var duration = numberOrNull(meta.duration);
+    var fps = numberOrNull(meta.fps);
+    var fileSize = numberOrNull(meta.fileSize);
+    var checks = [];
+
+    // 1) 分辨率
+    if (!width || !height) {
+      checks.push(check('resolution', '分辨率', '未知', '≥ 1920 × 1080', 'unknown',
+        '浏览器没有读到画面尺寸，可能是封装不受支持。'));
+    } else if (width < SPEC.minWidth || height < SPEC.minHeight) {
+      var vertical = width < height;
+      checks.push(check('resolution', '分辨率', width + ' × ' + height, '≥ 1920 × 1080', 'fail',
+        vertical
+          ? '这是竖版画面；系列成片为 1920 × 1080 横版。'
+          : '低于 1080P 交付线，导出时检查渲染分辨率。'));
+    } else {
+      var ratio = width / height;
+      var near16x9 = Math.abs(ratio - SPEC.aspectRatio) <= SPEC.aspectTolerance;
+      checks.push(check('resolution', '分辨率', width + ' × ' + height, '≥ 1920 × 1080',
+        near16x9 ? 'pass' : 'warn',
+        near16x9 ? '达到 1080P 横版规格。' : '尺寸达标，但不是 16:9 横版，发布前确认画幅。'));
+    }
+
+    // 2) 帧率
+    if (!fps) {
+      checks.push(check('fps', '帧率', '未实测', '24 fps（±0.5）', 'unknown',
+        '浏览器不直接提供帧率；点「实测帧率」用解码计数器测量，或用 ffprobe 查看。'));
+    } else if (Math.abs(fps - SPEC.targetFps) <= SPEC.fpsTolerance) {
+      checks.push(check('fps', '帧率', formatFps(fps), '24 fps（±0.5）', 'pass',
+        '符合系列 24 fps 规格。'));
+    } else {
+      checks.push(check('fps', '帧率', formatFps(fps), '24 fps（±0.5）', 'fail',
+        '非 24 fps（30/25/60 很常见），交付前按 24 fps 重渲或转码。'));
+    }
+
+    // 3) 码率（估算，含音轨，所以是下限偏保守的估算）
+    var mbps = estimateMbps(fileSize, duration);
+    if (mbps == null) {
+      checks.push(check('bitrate', '码率（估算）', '未知', '≥ 15 Mbps', 'unknown',
+        '需要文件大小和时长才能估算。'));
+    } else if (mbps < SPEC.minBitrateMbps) {
+      checks.push(check('bitrate', '码率（估算）', formatMbps(mbps), '≥ 15 Mbps', 'fail',
+        '按「文件大小 ÷ 时长」估算（含音轨，视频轨只会更低）。实测母版 mean 约 −23.3 dB / 2.64 Mbps 就是这个坑。'));
+    } else {
+      checks.push(check('bitrate', '码率（估算）', formatMbps(mbps), '≥ 15 Mbps', 'pass',
+        '估算值包含音轨；严格结论以 ffprobe / verify_master.py 为准。'));
+    }
+
+    // 4) 音轨
+    if (meta.hasAudio === true) {
+      checks.push(check('audio', '音轨', '有', '必须有旁白音轨', 'pass', '浏览器检测到音频轨。'));
+    } else if (meta.hasAudio === false) {
+      checks.push(check('audio', '音轨', '未检测到', '必须有旁白音轨', 'fail',
+        '这是无声成片。确认导出时带上了旁白混音。'));
+    } else {
+      checks.push(check('audio', '音轨', '无法判断', '必须有旁白音轨', 'unknown',
+        '这个浏览器不暴露音轨信息；播放一段再实测，或用 ffprobe 确认。'));
+    }
+
+    // 5) 时长（参考项，当前系列 180 s）
+    if (!duration) {
+      checks.push(check('duration', '时长', '未知', '约 180 s（参考）', 'unknown',
+        '未读到时长的封装（常见于未收尾的 WebM 录制）。', true));
+    } else if (Math.abs(duration - SPEC.targetDuration) <= SPEC.durationTolerance) {
+      checks.push(check('duration', '时长', formatDuration(duration), '约 180 s（参考）', 'pass',
+        '符合当前系列三分钟规格。', true));
+    } else {
+      checks.push(check('duration', '时长', formatDuration(duration), '约 180 s（参考）', 'warn',
+        '不是 180 s 左右；如果是别的片长，忽略这一项。', true));
+    }
+
+    // 6) 体积（参考项，GitHub 单文件上限）
+    if (!fileSize) {
+      checks.push(check('size', '体积', '未知', '≤ 100 MiB（参考）', 'unknown',
+        '没有拿到文件大小。', true));
+    } else if (fileSize > SPEC.pushLimitBytes) {
+      checks.push(check('size', '体积', formatBytes(fileSize), '≤ 100 MiB（参考）', 'warn',
+        '超过 GitHub 单文件推送上限，release 资产请走 RELEASE_UPLOAD_REQUEST 或压缩。', true));
+    } else {
+      checks.push(check('size', '体积', formatBytes(fileSize), '≤ 100 MiB（参考）', 'pass',
+        '在 GitHub 单文件推送上限内。', true));
+    }
+
+    return checks;
+  }
+
+  function numberOrNull(value) {
+    return typeof value === 'number' && isFinite(value) && value > 0 ? value : null;
+  }
+
+  function summarize(checks) {
+    var counts = { pass: 0, warn: 0, fail: 0, unknown: 0 };
+    (checks || []).forEach(function (item) {
+      if (counts[item.status] != null) counts[item.status] += 1;
+    });
+    var verdict;
+    if (counts.fail > 0) verdict = 'blocked';
+    else if (counts.warn > 0) verdict = 'warn';
+    else if (counts.pass > 0) verdict = 'ready';
+    else verdict = 'idle';
+    return { counts: counts, verdict: verdict };
+  }
+
+  var STATUS_ICON = { pass: '✅', warn: '⚠️', fail: '❌', unknown: '❓' };
+  var STATUS_TEXT = { pass: '通过', warn: '留意', fail: '未达标', unknown: '待确认' };
+
+  function statusIcon(status) { return STATUS_ICON[status] || '❓'; }
+  function statusText(status) { return STATUS_TEXT[status] || '待确认'; }
+
+  /** 生成 Markdown 预检报告（含免责声明）。 */
+  function buildReport(meta, checks, reportedAt) {
+    meta = meta || {};
+    checks = checks || [];
+    var summary = summarize(checks);
+    var lines = [];
+    lines.push('# 视频预检报告');
+    lines.push('');
+    lines.push('- 文件：' + (meta.fileName || '未命名视频'));
+    lines.push('- 大小：' + formatBytes(meta.fileSize) +
+      (typeof meta.fileSize === 'number' ? '（' + meta.fileSize.toLocaleString('en-US') + ' B）' : ''));
+    lines.push('- 检测时间：' + (reportedAt || new Date().toLocaleString('zh-CN', { hour12: false })));
+    lines.push('- 检测方式：浏览器本地读取元数据，文件未上传');
+    lines.push('');
+    lines.push('## 实测参数');
+    lines.push('');
+    lines.push('| 项目 | 实测 |');
+    lines.push('| --- | --- |');
+    lines.push('| 时长 | ' + formatDuration(meta.duration) + ' |');
+    lines.push('| 分辨率 | ' + (meta.width && meta.height ? meta.width + ' × ' + meta.height : '未知') + ' |');
+    lines.push('| 帧率 | ' + formatFps(meta.fps) + (meta.fps ? '（' + (meta.fpsSource === 'measured' ? '实测' : '报告') + '）' : '') + ' |');
+    lines.push('| 码率（估算，含音轨） | ' + formatMbps(estimateMbps(meta.fileSize, meta.duration)) + ' |');
+    lines.push('| 音轨 | ' + (meta.hasAudio === true ? '有' : meta.hasAudio === false ? '未检测到' : '无法判断') + ' |');
+    lines.push('');
+    lines.push('## 对照交付硬指标');
+    lines.push('');
+    lines.push('| 项目 | 实测 | 要求 | 结果 | 说明 |');
+    lines.push('| --- | --- | --- | --- | --- |');
+    checks.forEach(function (item) {
+      lines.push('| ' + item.label + ' | ' + item.value + ' | ' + item.requirement + ' | ' +
+        statusIcon(item.status) + ' ' + statusText(item.status) + ' | ' + (item.note || '') + ' |');
+    });
+    lines.push('');
+    lines.push('## 结论');
+    lines.push('');
+    lines.push(statusIcon(summary.verdict === 'blocked' ? 'fail' : summary.verdict === 'warn' ? 'warn' : 'pass') + ' ' +
+      countsLine(summary.counts));
+    var failing = checks.filter(function (item) { return item.status === 'fail'; });
+    if (failing.length) {
+      lines.push('');
+      lines.push('未达标：' + failing.map(function (item) { return item.label + '（实测 ' + item.value + '，要求 ' + item.requirement + '）'; }).join('；'));
+    }
+    lines.push('');
+    lines.push('> 预检只读取浏览器能拿到的信息，不能替代 `verify_master.py` 的容器 / 时长 / 字幕校验，也不能替代 ASR 听检和人工抽帧复核。');
+    lines.push('');
+    return lines.join('\n');
+  }
+
+  function countsLine(counts) {
+    return counts.pass + ' 项通过 · ' + counts.warn + ' 项提示 · ' + counts.fail + ' 项未达标' +
+      (counts.unknown ? ' · ' + counts.unknown + ' 项待确认' : '');
+  }
+
+  /** 一段可粘贴的纯文本摘要。 */
+  function plainSummary(meta, checks) {
+    meta = meta || {};
+    checks = checks || [];
+    var summary = summarize(checks);
+    var parts = [
+      '【视频预检】' + (meta.fileName || '未命名视频'),
+      [
+        formatDuration(meta.duration),
+        meta.width && meta.height ? meta.width + '×' + meta.height : '分辨率未知',
+        formatFps(meta.fps),
+        '码率估算 ' + formatMbps(estimateMbps(meta.fileSize, meta.duration)),
+        meta.hasAudio === true ? '有音轨' : meta.hasAudio === false ? '无音轨' : '音轨待确认',
+      ].join(' · '),
+      countsLine(summary.counts),
+    ];
+    var failing = checks.filter(function (item) { return item.status === 'fail'; });
+    if (failing.length) {
+      parts.push('未达标：' + failing.map(function (item) { return item.label + '（' + item.value + '）'; }).join('、'));
+    }
+    parts.push('预检仅供参考，正式交付须跑 verify_master.py 并人工复核。');
+    return parts.join('\n');
+  }
+
+  return {
+    SPEC: SPEC,
+    isVideoFile: isVideoFile,
+    formatBytes: formatBytes,
+    formatDuration: formatDuration,
+    formatFps: formatFps,
+    snapFps: snapFps,
+    formatMbps: formatMbps,
+    estimateMbps: estimateMbps,
+    assess: assess,
+    summarize: summarize,
+    statusIcon: statusIcon,
+    statusText: statusText,
+    buildReport: buildReport,
+    plainSummary: plainSummary,
+  };
+});
+</script>
+<script>
+'use strict';
+(function () {
+  var R = window.MediaRules;
+  var SPEC = R.SPEC;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var drop = $('drop'), input = $('file'), errorBox = $('error'), progress = $('progress');
+  var progressFill = $('progress-fill'), progressLabel = $('progress-label'), progressValue = $('progress-value');
+  var stage = $('stage'), figure = $('figure'), player = $('player'), capSize = $('cap-size');
+  var metaBox = $('meta');
+  var btnMeasure = $('measure'), btnReport = $('report'), btnDownload = $('download'), btnRemove = $('remove');
+  var verdictMark = $('verdict-mark'), verdictTitle = $('verdict-title'), verdictSub = $('verdict-sub');
+  var checksList = $('checks'), autoplay = $('autoplay');
+  var notice = $('notice'), noticeText = $('notice-text'), noticeConfirm = $('notice-confirm');
+
+  var session = 0;          // 每次载入 / 移除都 +1，旧的异步回调全部作废
+  var current = null;       // { file, url, meta, checks, fpsMeasured }
+  var pendingFile = null;   // 拖入后等待确认的文件
+  var measuring = false;
+
+  var FIELDS = {
+    name: $('m-name'), size: $('m-size'), duration: $('m-duration'),
+    resolution: $('m-resolution'), fps: $('m-fps'), bitrate: $('m-bitrate'),
+  };
+
+  function resetFields() {
+    FIELDS.name.textContent = '—';
+    FIELDS.size.textContent = '—';
+    FIELDS.duration.textContent = '—';
+    FIELDS.resolution.textContent = '—';
+    FIELDS.fps.textContent = '—';
+    FIELDS.bitrate.textContent = '—';
+  }
+
+  function showError(html) {
+    errorBox.innerHTML = html;
+    errorBox.classList.add('show');
+  }
+  function clearError() {
+    errorBox.classList.remove('show');
+    errorBox.textContent = '';
+  }
+
+  function setProgress(ratio, label, done) {
+    progress.classList.add('show');
+    var pct = Math.max(0, Math.min(100, Math.round((ratio || 0) * 100)));
+    progressFill.style.width = pct + '%';
+    progressFill.classList.toggle('done', !!done);
+    progressLabel.textContent = label;
+    progressValue.textContent = pct + '%';
+  }
+  function hideProgress() { progress.classList.remove('show'); }
+
+  function renderMeta() {
+    var m = current && current.meta;
+    if (!m) { resetFields(); return; }
+    FIELDS.name.textContent = m.fileName;
+    FIELDS.size.textContent = R.formatBytes(m.fileSize);
+    FIELDS.duration.textContent = R.formatDuration(m.duration);
+    FIELDS.resolution.textContent = m.width && m.height ? m.width + ' × ' + m.height : '未知';
+    FIELDS.fps.textContent = m.fps ? R.formatFps(m.fps) : '未实测';
+    if (m.fps) FIELDS.fps.insertAdjacentHTML('beforeend', '<small>' + (m.fpsSource === 'measured' ? '实测' : '已报告') + '</small>');
+    FIELDS.bitrate.textContent = R.formatMbps(R.estimateMbps(m.fileSize, m.duration));
+  }
+
+  function renderChecks() {
+    var checks = (current && current.checks) || [];
+    if (!checks.length) {
+      checksList.innerHTML = '';
+      verdictMark.className = 'mark unknown';
+      verdictMark.textContent = '—';
+      verdictTitle.textContent = '等待视频';
+      verdictSub.textContent = '载入后自动对照仓内交付硬指标';
+      return;
+    }
+    verdictMark.className = 'mark ' + verdictClass(checks);
+    verdictMark.textContent = verdictGlyph(checks);
+    verdictTitle.textContent = verdictHeadline(checks);
+    verdictSub.textContent = R.summarize(checks) && countsText(checks);
+
+    var html = '';
+    checks.forEach(function (item) {
+      html += '<li class="check">' +
+        '<div class="row"><span class="dot ' + item.status + '"></span>' +
+        '<span class="name">' + escapeHtml(item.label) + (item.reference ? '<span class="ref">参考</span>' : '') + '</span>' +
+        '<span class="tag ' + item.status + '">' + R.statusText(item.status) + '</span></div>' +
+        '<div class="row" style="margin-top:5px;justify-content:space-between;gap:12px">' +
+        '<span class="value">' + escapeHtml(item.value) + '</span>' +
+        '<span class="req">要求 ' + escapeHtml(item.requirement) + '</span></div>' +
+        (item.note ? '<div class="note">' + escapeHtml(item.note) + '</div>' : '') +
+        '</li>';
+    });
+    checksList.innerHTML = html;
+  }
+
+  function verdictClass(checks) {
+    var s = R.summarize(checks);
+    if (s.counts.fail) return 'fail';
+    if (s.counts.warn) return 'warn';
+    if (s.counts.pass) return 'pass';
+    return 'unknown';
+  }
+  function verdictGlyph(checks) {
+    var c = verdictClass(checks);
+    return c === 'pass' ? '✓' : c === 'warn' ? '!' : c === 'fail' ? '×' : '—';
+  }
+  function verdictHeadline(checks) {
+    var c = verdictClass(checks);
+    if (c === 'fail') return '暂不可交付';
+    if (c === 'warn') return '可以看，但先确认提示项';
+    if (c === 'pass') return '硬指标已过';
+    return '无法判断';
+  }
+  function countsText(checks) {
+    var s = R.summarize(checks).counts;
+    var parts = [s.pass + ' 通过'];
+    if (s.fail) parts.push(s.fail + ' 未达标');
+    if (s.warn) parts.push(s.warn + ' 留意');
+    if (s.unknown) parts.push(s.unknown + ' 待确认');
+    return parts.join(' · ');
+  }
+  function escapeHtml(text) {
+    return String(text == null ? '' : text).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function syncButtons() {
+    var has = !!(current && current.meta);
+    btnMeasure.disabled = !has;
+    btnReport.disabled = !has;
+    btnDownload.disabled = !has;
+    btnRemove.disabled = !has;
+    drop.classList.toggle('busy', false);
+  }
+
+  function updateAll() {
+    renderMeta();
+    renderChecks();
+    syncButtons();
+  }
+
+  function teardown() {
+    if (!current) return;
+    try { player.pause(); } catch (e) { /* noop */ }
+    player.removeAttribute('src');
+    try { player.load(); } catch (e) { /* noop */ }
+    if (current.url) URL.revokeObjectURL(current.url);
+    current = null;
+  }
+
+  function formatVideoBytes(bytes) { return R.formatBytes(bytes); }
+
+  function readDuration(video, url) {
+    return new Promise(function (resolve) {
+      if (isFinite(video.duration) && video.duration > 0) { resolve(video.duration); return; }
+      var settled = false;
+      var fallback = setTimeout(function () {
+        // 某些 WebM 时长要等 file 模式读头部；超时就让用户知道并给一个可播放的预览。
+        if (!settled) { settled = true; resolve(null); }
+      }, 4000);
+      video.addEventListener('loadedmetadata', function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(fallback);
+        resolve(isFinite(video.duration) && video.duration > 0 ? video.duration : null);
+      }, { once: true });
+      video.addEventListener('durationchange', function () {
+        if (settled) return;
+        if (isFinite(video.duration) && video.duration > 0) {
+          settled = true; clearTimeout(fallback); resolve(video.duration);
+        }
+      });
+    });
+  }
+
+  function detectAudio(video) {
+    try {
+      if (typeof video.mozHasAudio === 'boolean') return video.mozHasAudio;
+      if (video.webkitAudioDecodedByteCount !== undefined) return video.webkitAudioDecodedByteCount > 0;
+      if (video.audioTracks && typeof video.audioTracks.length === 'number') return video.audioTracks.length > 0;
+      var any = video.mozHasAudio || (video.audioTracks ? video.audioTracks.length : undefined);
+      if (typeof any === 'boolean') return any;
+      if (typeof any === 'number') return any > 0;
+    } catch (e) { /* noop */ }
+    // Chrome / Edge / Safari 不对外暴露音轨信息：如实返回「无法判断」。
+    return undefined;
+  }
+
+  function load(file) {
+    if (!file) return;
+    if (!R.isVideoFile(file)) {
+      showError('<b>这不是视频文件。</b>请选择 MP4、MOV、WebM 等视频；当前文件是「' + escapeHtml(file.name || '未知文件') + '」。');
+      return;
+    }
+    clearError();
+    hideNotice();
+    var mySession = ++session;
+    teardown();
+    measuring = false;
+
+    var url = URL.createObjectURL(file);
+    player.src = url;
+    player.preload = 'metadata';
+    player.playsInline = true;
+
+    current = {
+      file: file, url: url, fpsMeasured: null,
+      meta: { fileName: file.name, fileSize: file.size, duration: null, width: null, height: null, fps: null, fpsSource: null, hasAudio: undefined },
+      checks: [],
+    };
+
+    stage.innerHTML = '';
+    stage.style.display = 'none';
+    figure.hidden = false;
+    capSize.textContent = formatVideoBytes(file.size);
+    drop.classList.add('busy');
+    setProgress(0.1, '正在读取视频元数据…', false);
+    updateAll();
+
+    readDuration(player, url).then(function (duration) {
+      if (mySession !== session) return;
+      var video = player;
+      var ready = new Promise(function (resolve) {
+        if (video.readyState >= 1) { resolve(); return; }
+        video.addEventListener('loadedmetadata', function () { resolve(); }, { once: true });
+        setTimeout(resolve, 4000);
+      });
+      ready.then(function () {
+        if (mySession !== session) return;
+        var m = current.meta;
+        m.duration = duration;
+        m.width = player.videoWidth || null;
+        m.height = player.videoHeight || null;
+        m.hasAudio = detectAudio(player);
+        m.fps = null;
+        current.checks = R.assess(m);
+        setProgress(1, '已载入', true);
+        setTimeout(function () { if (mySession === session) hideProgress(); }, 700);
+        drop.classList.remove('busy');
+        if (autoplay.checked) {
+          player.muted = true;
+          var playing = player.play();
+          if (playing && playing.catch) playing.catch(function () { /* 自动播放被拦截，忽略 */ });
+        }
+        updateAll();
+        if (!duration) {
+          showError('<b>读不到时长。</b>文件可能还没收尾（例如录制中断的 WebM），页面仍可预览，但码率无法估算。');
+        }
+      });
+    });
+
+    player.addEventListener('error', function onErr() {
+      if (mySession !== session) return;
+      showError('<b>浏览器无法解码这个视频。</b>可能是 HEVC/ProRes 等浏览器不认的编码，或文件损坏。' +
+        '换 MP4（H.264）再试，或在终端用 <code>ffprobe</code> 直接看参数。');
+      drop.classList.remove('busy');
+      hideProgress();
+    }, { once: true });
+  }
+
+  // —— 帧率实测：静音播放，数 requestVideoFrameCallback 的 mediaTime 推进 ——
+  function measureFps() {
+    if (!current || !current.meta || measuring) return;
+    var video = player;
+    if (typeof video.requestVideoFrameCallback !== 'function') {
+      showError('<b>这个浏览器不支持帧率实测。</b>请用新版 Chrome / Edge / Safari，或在终端跑 <code>ffprobe</code>。');
+      return;
+    }
+    var mySession = session;
+    measuring = true;
+    btnMeasure.disabled = true;
+    btnMeasure.textContent = '实测中…';
+    clearError();
+
+    var wasTime = video.currentTime;
+    var wasMuted = video.muted;
+    var wasPaused = video.paused;
+    var startMedia = null, lastMedia = null;
+    var deltas = [], expected = null;
+
+    video.muted = true;
+    var handle = video.requestVideoFrameCallback(function tick(now, info) {
+      if (mySession !== session) return;
+      if (info.mediaTime == null) { finish(null); return; }
+      lastMedia = info.mediaTime;
+      if (startMedia == null) {
+        startMedia = info.mediaTime;
+      } else {
+        var d = lastMedia - startMedia;
+        if (d > 0 && d < 1e6) {
+          deltas.push(d);
+          var avg = deltas.reduce(function (a, b) { return a + b; }, 0) / deltas.length;
+          var fps = 1 / avg;
+          if (expected == null || Math.abs(fps - expected) < 0.05) {
+            expected = fps;
+            renderLiveFps(fps, lastMedia - startMedia);
+          }
+        }
+      }
+      if (lastMedia - (startMedia == null ? lastMedia : startMedia) >= 2.0) {
+        finish(expected);
+      } else {
+        handle = video.requestVideoFrameCallback(tick);
+      }
+    });
+
+    function renderLiveFps(fps, seconds) {
+      var snapped = R.snapFps(fps);
+      FIELDS.fps.innerHTML = escapeHtml(R.formatFps(snapped)) + '<small>实测中 ' + Math.min(2, seconds).toFixed(1) + 's</small>';
+    }
+
+    function finish(fps) {
+      if (mySession !== session) return;
+      measuring = false;
+      try { video.cancelVideoFrameCallback(handle); } catch (e) { /* noop */ }
+      video.muted = wasMuted;
+      video.pause();
+      video.currentTime = Math.min(wasTime, isFinite(video.duration) ? video.duration : wasTime);
+      if (!wasPaused) {
+        var p = video.play();
+        if (p && p.catch) p.catch(function () { /* noop */ });
+      }
+      btnMeasure.textContent = '实测帧率';
+      if (fps == null) {
+        showError('<b>没有数到足够的帧。</b>可以在预览里点播放再试，或直接用 <code>ffprobe</code>。');
+        updateAll();
+        return;
+      }
+      var snapped = R.snapFps(fps);
+      current.meta.fps = snapped;
+      current.meta.fpsSource = 'measured';
+      current.checks = R.assess(current.meta);
+      updateAll();
+    }
+  }
+
+  // —— 报告：复制 / 下载 ——
+  function reportText() {
+    if (!current) return '';
+    return R.buildReport(current.meta, R.assess(current.meta));
+  }
+
+  function copyReport() {
+    if (!current) return;
+    var text = reportText();
+    btnReport.disabled = true;
+    btnReport.textContent = '已复制 ✓';
+    setTimeout(function () { btnReport.disabled = false; btnReport.textContent = '复制预检报告'; }, 1400);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (e) { /* noop */ }
+    area.remove();
+  }
+
+  function downloadReport() {
+    if (!current) return;
+    var base = current.meta.fileName.replace(/\.[^.]+$/, '') || '视频';
+    var blob = new Blob([reportText()], { type: 'text/markdown;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = base + '_预检报告.md';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+  }
+
+  function showNotice(file) {
+    if (!R.isVideoFile(file)) {
+      hideNotice();
+      showError('<b>这不是视频文件。</b>请选择 MP4、MOV、WebM 等视频；当前文件是「' + escapeHtml(file.name || '未知文件') + '」。');
+      return false;
+    }
+    pendingFile = file;
+    noticeText.textContent = '准备读取「' + file.name + '」（' + R.formatBytes(file.size) + '），全程在本机进行。';
+    notice.hidden = false;
+    return true;
+  }
+  function hideNotice() {
+    pendingFile = null;
+    notice.hidden = true;
+  }
+
+  function removeCurrent() {
+    session += 1;
+    hideNotice();
+    teardown();
+    input.value = '';
+    stage.style.display = '';
+    stage.innerHTML = '载入视频后在这里播放；不会出现任何上传请求';
+    figure.hidden = true;
+    hideProgress();
+    drop.classList.remove('busy');
+    clearError();
+    resetFields();
+    updateAll();
+  }
+
+  // —— 事件绑定 ——
+  drop.addEventListener('click', function (event) {
+    // 内部按钮自己处理，避免一次点击弹两次文件选择框。
+    if (event.target.closest && event.target.closest('button')) return;
+    input.click();
+  });
+  drop.querySelector('.browse').addEventListener('click', function (event) {
+    event.stopPropagation();
+    input.click();
+  });
+  drop.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); input.click(); }
+  });
+  input.addEventListener('change', function () {
+    if (input.files && input.files[0]) {
+      clearError();
+      if (!showNotice(input.files[0]) && !R.isVideoFile(input.files[0])) {
+        // showNotice 已给出错误；文件选择框里的无效文件不进入确认流程。
+      }
+    }
+    input.value = '';
+  });
+
+  var dragDepth = 0;
+  ['dragenter', 'dragover'].forEach(function (type) {
+    drop.addEventListener(type, function (event) {
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+      dragDepth += type === 'dragenter' ? 1 : 0;
+      drop.classList.add('dragover');
+    });
+  });
+  drop.addEventListener('dragleave', function () {
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) drop.classList.remove('dragover');
+  });
+  drop.addEventListener('drop', function (event) {
+    event.preventDefault();
+    dragDepth = 0;
+    drop.classList.remove('dragover');
+    var files = event.dataTransfer && event.dataTransfer.files;
+    if (!files || !files.length) return;
+    clearError();
+    var accepted = showNotice(files[0]);
+    if (accepted && files.length > 1) {
+      showError('<b>一次只处理一个视频。</b>请先确认第一个：「' + escapeHtml(files[0].name) + '」；要换文件就重新拖入。');
+    }
+  });
+  // 防止拖到页面别处时浏览器直接打开视频
+  window.addEventListener('dragover', function (event) { event.preventDefault(); });
+  window.addEventListener('drop', function (event) { event.preventDefault(); });
+
+  noticeConfirm.addEventListener('click', function () {
+    var file = pendingFile;
+    hideNotice();
+    if (file) load(file);
+  });
+
+  btnMeasure.addEventListener('click', measureFps);
+  btnReport.addEventListener('click', copyReport);
+  btnDownload.addEventListener('click', downloadReport);
+  btnRemove.addEventListener('click', removeCurrent);
+
+  // 键盘快捷键：Esc 移除
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && current) removeCurrent();
+  });
+
+  resetFields();
+  updateAll();
+  if (!window.MediaRules) {
+    showError('<b>规则脚本没有加载。</b>请确认 <code>media-rules.js</code> 与本页面在同一目录，或直接打开单文件版。');
+  }
+})();
+</script>
+</body></html>

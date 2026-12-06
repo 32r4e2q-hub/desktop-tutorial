@@ -10,6 +10,8 @@ work/
 production/dahlia/media/
 # the finished film is intentionally committed to this branch
 交付/*.mp3
+# 15 Mbps 母版走 Release 资产 / artifact，单文件 338 MB 不能进 Git
+交付/*_15Mbps母版.mp4
 
 # Session-scoped download symlinks (never commit)
 .shanghai_download/
