@@ -242,9 +242,14 @@ jobs:
             export GH_TOKEN="$GITHUB_TOKEN"
             {
               gh release view "$tag" || true
+              # 先把文件复制成 ASCII 名再上传：gh 的 "#别名" 语法遇到中文源文件名
+              # 会退化成 _._.mp4（2026-12-06 实测），所以不用别名。
+              stage="$(mktemp -d)"
+              cp "交付/他写过一本杀人漫画_三分钟_带声音.mp4" "$stage/leibel-comic-case-180s-1080p.mp4"
+              cp "交付/第三十六期_他写过一本杀人漫画_系列封面.png" "$stage/leibel-ep36-cover.png"
               gh release upload "$tag" --clobber \
-                "交付/他写过一本杀人漫画_三分钟_带声音.mp4#leibel-comic-case-180s-1080p.mp4" \
-                "交付/第三十六期_他写过一本杀人漫画_系列封面.png#leibel-ep36-cover.png"
+                "$stage/leibel-comic-case-180s-1080p.mp4" \
+                "$stage/leibel-ep36-cover.png"
               echo "upload status=$?"
               gh release edit "$tag" --draft=false
               echo "publish status=$?"
