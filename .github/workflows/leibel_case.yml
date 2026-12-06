@@ -106,6 +106,7 @@ jobs:
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           PAYLOAD_INPUT: ${{ inputs.payload }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           payload="${PAYLOAD_INPUT:-}"
@@ -234,17 +235,41 @@ jobs:
             exit 0
           elif [ "$mode" = "release" ]; then
             # 沙箱内 uploads.github.com 不可达，发布资产必须在这里推。
+            log_file="$RUNNER_TEMP/leibel_case-release.log"
+            set +e
             tag="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("tag", ""))' <<< "$payload")"
-            test -n "$tag"
+            echo "tag=$tag" | tee -a "$log_file"
             export GH_TOKEN="$GITHUB_TOKEN"
-            if ! gh release view "$tag" >/dev/null 2>&1; then
-              echo "release $tag 不存在" >&2
-              exit 2
+            {
+              gh release view "$tag" || true
+              gh release upload "$tag" --clobber \
+                "交付/他写过一本杀人漫画_三分钟_带声音.mp4#leibel-comic-case-180s-1080p.mp4" \
+                "交付/第三十六期_他写过一本杀人漫画_系列封面.png#leibel-ep36-cover.png"
+              echo "upload status=$?"
+              gh release edit "$tag" --draft=false
+              echo "publish status=$?"
+            } 2>&1 | tee -a "$log_file"
+            status=${PIPESTATUS[0]}
+            if ! gh release view "$tag" --json assets -q '.assets|length' 2>/dev/null | grep -q '^2$'; then
+              status=1
             fi
-            gh release upload "$tag" --clobber \
-              "交付/他写过一本杀人漫画_三分钟_带声音.mp4#leibel-comic-case-180s-1080p.mp4" \
-              "交付/第三十六期_他写过一本杀人漫画_系列封面.png#leibel-ep36-cover.png"
-            gh release edit "$tag" --draft=false
+            if [ "$status" -ne 0 ]; then
+              mkdir -p production/leibel_case/qa
+              tail -n 200 "$log_file" > production/leibel_case/qa/release-failure.log
+              git add -f -- production/leibel_case/qa/release-failure.log
+              if ! git diff --cached --quiet; then
+                git -c user.name=github-actions -c user.email=actions@github.com \
+                  commit -m "leibel_case: release failure diagnostics" -- production/leibel_case/qa/release-failure.log || true
+                for a in 1 2 3; do
+                  git push origin HEAD:refs/heads/arena/e09bbf89-desktop-tutorial && break || {
+                    git fetch origin arena/e09bbf89-desktop-tutorial || true
+                    git pull --rebase origin arena/e09bbf89-desktop-tutorial || git rebase --abort || true
+                  }
+                done
+              fi
+              exit "$status"
+            fi
+            exit 0
           elif [ "$mode" = "qc" ]; then
             # 为每一镜抓 4 帧拼成联系表并提交回分支（artifact CDN 在沙箱内不可达）。
             python3 production/leibel_case/build_story.py
