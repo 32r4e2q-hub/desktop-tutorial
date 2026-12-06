@@ -1352,7 +1352,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "selected_sources_ready",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1399,11 +1399,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-06T02:47:28Z",
   "run_id": "47599621912",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/leibel_case/clips/他写过一本杀人漫画_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/leibel_case/clips/他写过一本杀人漫画_Cover.jpg",
+    "delivered": {
+      "他写过一本杀人漫画_三分钟_带声音.mp4": {
+        "bytes": 53395207,
+        "sha256": "28cbe76924d92f47b60165acc278810174339249d10112992c18df961bf5502f"
+      },
+      "他写过一本杀人漫画_Cover.jpg": {
+        "bytes": 159047,
+        "sha256": "e39b4ff19c40fc09e9a1f47188bddf17ac6ae5f12b9322a267ea51bff6e2cf8b"
+      },
+      "他写过一本杀人漫画_Subtitles.srt": {
+        "bytes": 2813,
+        "sha256": "b16af6fc1abb3cec5bef6acd369eaae41b711f7f2220c81d888e4275757843b2"
+      },
+      "他写过一本杀人漫画_Technical_Report.json": {
+        "bytes": 11349,
+        "sha256": "213d5e246fd21c4be7180d16e01dfee321b94a04f47bd2bf0e17915a55c1fa5d"
+      }
+    }
+  }
 }
