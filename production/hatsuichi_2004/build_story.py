@@ -24,6 +24,15 @@ TITLE = "廿日市女高中生案"
 BRANCH = "arena/e09bbf89-desktop-tutorial"
 FILM_NAME = "廿日市女高中生案_三分钟_带声音.mp4"
 
+
+def digest(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
 # 风格：2004 年日本地方城市的夏天，蝉声、柏油、坡道、住宅区；
 # 2018 年之后的照片感是手机取证与法庭的荧光灯。暖色只留给家。
 STYLE = (
