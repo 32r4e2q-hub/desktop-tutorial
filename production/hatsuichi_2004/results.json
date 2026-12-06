@@ -751,48 +751,10 @@
     },
     "S18": {
       "id": "S18",
-      "request_hash": "3a0e3a74268d14399a5efc627841106c2eccd72b22add36e556738f0b69fd048",
-      "status": "completed",
+      "request_hash": "643354566798392ce2cdbd326cae18057f25f151828f16de02ad248e3fd98a85",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-06T09:46:31Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；2004年广岛县廿日市市与2018年山口县：濑户内海边的坡道与住宅区、灰瓦白墙的两层民居与别栋、狭窄楼梯、夏末的柏油路与电线杆、自行车棚、便利店的白光、法庭的木色与冷白高窗；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷青与暖褐双色打底，暖光只留给家里的房间与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、眼袋、油光），2004年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、风吹树叶、窗帘晃动、灯光变化），慢推、慢摇、跟背影、过肩，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、自行车、拖鞋），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C10锚点】同一名男性的手与小臂局部：指节粗、指甲短，深色短袖袖口；只见手，不出现面部\n\n鉴定室的桌面侧后方：显示器屏幕完全过曝成一片均匀的冷蓝色块，看不到任何文字、数字、图标或界面元素；一只手停在桌面的空白纸面上；整个镜头只在这张桌子上，不切场景；镜头极缓前推 真实连续运动贯穿全镜，镜头运镜：侧后方缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；画面必须干净：不出现伤口、血迹、遗体、器官、刀刃、施暴动作或婴儿；不出现任何可读文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，刺伤，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，性暴力暗示，内衣，裸露，暴力过程，婴儿，幼童，校服特写，制服裙，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 2004100505,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/C10.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/P18.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_UOlCW4wNzABLRsxjyvMkoC82Hl17s9p3",
-      "task_id": "task_UOlCW4wNzABLRsxjyvMkoC82Hl17s9p3",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_UOlCW4wNzABLRsxjyvMkoC82Hl17s9p3.mp4",
-      "bytes": 1390846,
-      "sha256": "508ec842122aecd567c0e236b8e8eb7b13315b04e80525d578f6c1c6335ceea0",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1390846,
-        "decoded_ok": true,
-        "contact_sheet": "production/hatsuichi_2004/qa/S18.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-06T09:53:12Z"
     },
     "S19": {
       "id": "S19",
@@ -1379,7 +1341,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-06T09:53:11Z",
+  "updated_at": "2026-12-06T09:53:12Z",
   "run_id": "47635335737",
   "previous_results": {
     "S08": [
@@ -1469,6 +1431,51 @@
           "height": 720,
           "fps": "24/1",
           "bytes": 1109236,
+          "decoded_ok": true,
+          "contact_sheet": "production/hatsuichi_2004/qa/S18.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      },
+      {
+        "id": "S18",
+        "request_hash": "3a0e3a74268d14399a5efc627841106c2eccd72b22add36e556738f0b69fd048",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-06T09:46:31Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实3D动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，参考片式克制冷峻的犯罪纪实氛围；2004年广岛县廿日市市与2018年山口县：濑户内海边的坡道与住宅区、灰瓦白墙的两层民居与别栋、狭窄楼梯、夏末的柏油路与电线杆、自行车棚、便利店的白光、法庭的木色与冷白高窗；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和（饱和度约四分之一）、冷青与暖褐双色打底，暖光只留给家里的房间与回忆；真实人体比例与自然皮肤纹理（毛孔、法令纹、眼袋、油光），2004年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、风吹树叶、窗帘晃动、灯光变化），慢推、慢摇、跟背影、过肩，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、自行车、拖鞋），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C10锚点】同一名男性的手与小臂局部：指节粗、指甲短，深色短袖袖口；只见手，不出现面部\n\n鉴定室的桌面侧后方：显示器屏幕完全过曝成一片均匀的冷蓝色块，看不到任何文字、数字、图标或界面元素；一只手停在桌面的空白纸面上；整个镜头只在这张桌子上，不切场景；镜头极缓前推 真实连续运动贯穿全镜，镜头运镜：侧后方缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；画面必须干净：不出现伤口、血迹、遗体、器官、刀刃、施暴动作或婴儿；不出现任何可读文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，刺伤，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，性暴力暗示，内衣，裸露，暴力过程，婴儿，幼童，校服特写，制服裙，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 2004100505,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/C10.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/a6036a1e77d42cc744303f30fa26fd2fda63549b/production/hatsuichi_2004/reference/P18.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_UOlCW4wNzABLRsxjyvMkoC82Hl17s9p3",
+        "task_id": "task_UOlCW4wNzABLRsxjyvMkoC82Hl17s9p3",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_UOlCW4wNzABLRsxjyvMkoC82Hl17s9p3.mp4",
+        "bytes": 1390846,
+        "sha256": "508ec842122aecd567c0e236b8e8eb7b13315b04e80525d578f6c1c6335ceea0",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1390846,
           "decoded_ok": true,
           "contact_sheet": "production/hatsuichi_2004/qa/S18.jpg",
           "visual_review": "pending"
