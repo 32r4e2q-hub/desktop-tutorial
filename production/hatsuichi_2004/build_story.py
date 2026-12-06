@@ -348,7 +348,7 @@ REFERENCE_DESIGNS = {
 END_FADES = {30: 1.6}
 
 PRESENTATION_TEXTS = {
-    "end_title": "廿日市女高中生案（二十日市）",
+    "end_title": "广岛县二十日市 · 女高中生案",
     "end_subtitle": "2004 – 2020 · 十三年半后，一枚指纹",
     "cover_text": "她只说了句\\n四点前睡一会儿",
     "publish_title": "十三年半，一枚指纹才等到他",
