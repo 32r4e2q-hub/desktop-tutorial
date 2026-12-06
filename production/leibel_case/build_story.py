@@ -39,6 +39,12 @@ STYLE = (
     "底部六分之一留作字幕安全区；场景必须带生活痕迹（墙皮、电线、晾衣、旧报纸、地毯压痕），"
     "同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。"
 )
+# 参考图在 2026-12-06 重画过 P06/P14/P18/P28 四张（S06/S14/S18/S28 对应重做）。
+# 其余镜头是用旧版参考图生成的，必须把 revision 钉在旧 commit 上，
+# 否则 request_hash 会随全局 revision 一起漂移，render 会判定"与已批准分镜不符"。
+LEGACY_REFERENCE_REVISION = "0bc5683e77e356ef7d827e191e9cc0255cb7ac84"
+REDRAWN_REFERENCE_SHOTS = {6, 14, 18, 28}
+
 NEGATIVE = (
     "【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，"
     "真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，酷刑，肢解，"
@@ -381,6 +387,8 @@ def build() -> dict:
             "transition_in": "按本片色调方案执行的短促电影转场，不改变事实内容",
             "transition_out": "以悬念句与短暂停顿收束，环境保持微动",
         })
+        if index not in REDRAWN_REFERENCE_SHOTS:
+            shots[-1]["reference_revision_override"] = LEGACY_REFERENCE_REVISION
     if len(shots) != 30 or abs(cursor - 180) > 1e-6:
         raise AssertionError(f"Expected 30 shots / 180s, got {len(shots)} / {cursor}s")
 
