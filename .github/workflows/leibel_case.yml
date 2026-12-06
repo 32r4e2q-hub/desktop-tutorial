@@ -232,6 +232,19 @@ jobs:
               exit "$status"
             fi
             exit 0
+          elif [ "$mode" = "release" ]; then
+            # 沙箱内 uploads.github.com 不可达，发布资产必须在这里推。
+            tag="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("tag", ""))' <<< "$payload")"
+            test -n "$tag"
+            export GH_TOKEN="$GITHUB_TOKEN"
+            if ! gh release view "$tag" >/dev/null 2>&1; then
+              echo "release $tag 不存在" >&2
+              exit 2
+            fi
+            gh release upload "$tag" --clobber \
+              "交付/他写过一本杀人漫画_三分钟_带声音.mp4#leibel-comic-case-180s-1080p.mp4" \
+              "交付/第三十六期_他写过一本杀人漫画_系列封面.png#leibel-ep36-cover.png"
+            gh release edit "$tag" --draft=false
           elif [ "$mode" = "qc" ]; then
             # 为每一镜抓 4 帧拼成联系表并提交回分支（artifact CDN 在沙箱内不可达）。
             python3 production/leibel_case/build_story.py
