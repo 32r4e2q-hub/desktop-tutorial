@@ -1325,7 +1325,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "selected_sources_ready",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1372,9 +1372,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-06T14:12:14Z",
   "run_id": "47658046163",
@@ -1798,8 +1798,8 @@
     "cover": "work/hatsuichi_2004/clips/廿日市女高中生案_Cover.jpg",
     "delivered": {
       "廿日市女高中生案_三分钟_带声音.mp4": {
-        "bytes": 51341752,
-        "sha256": "6db85ff7d535e3cca6fd73e34d6c1bbd720d8ab33359c1cd3e672d31207431b3"
+        "bytes": 50648456,
+        "sha256": "6918121c4dc2ec624b5e5e7c8cc54138906fe8479895ee9f138815559cfd9361"
       },
       "廿日市女高中生案_Cover.jpg": {
         "bytes": 216033,
@@ -1810,8 +1810,8 @@
         "sha256": "bbb3af3da91cffa245fd37faa8c5c9ccec4923d7325eefac73c7ecd9f2176a4a"
       },
       "廿日市女高中生案_Technical_Report.json": {
-        "bytes": 11347,
-        "sha256": "aa980210b3e4394fdba106e0e261b01edcd7697cacdf9d8c492ad505ea330d0a"
+        "bytes": 11348,
+        "sha256": "6fbe9b268755f46d4f69ff67f03b9786e195bcb5c68f5bc6eee9a26cbe58aca2"
       }
     }
   }
