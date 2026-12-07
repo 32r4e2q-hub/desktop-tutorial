@@ -10,6 +10,23 @@
   "safety_margin_seconds": 0.15,
   "clips": [
     {
+      "id": "S01",
+      "file": "S01.mp3",
+      "text": "我敢打赌，真正的悬念就藏在第一通九一一电话之后。",
+      "sha256": "9e0c2b6214151c9c718b0293be84d8d28e3bb8e4f4b55cfa46d88978204d6537",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N01",
+      "target_start": 0,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.8,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.2,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
       "id": "S02",
       "file": "S02.mp3",
       "text": "二零二四年三月十日，夏威夷曼诺阿，五人遇难。",
@@ -282,6 +299,40 @@
       "safety_margin_seconds": 0.15
     },
     {
+      "id": "S18",
+      "file": "S18.mp3",
+      "text": "警方称，车贷、学费和贷款等多重压力困扰父亲。",
+      "sha256": "8b714b4da40fdce9a82e46581ee884c4097484b7516f779efe51db30cc9f0131",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N04",
+      "target_start": 102,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.8,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.2,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S19",
+      "file": "S19.mp3",
+      "text": "警方称，诊所收入不足，父亲还面临欠税的压力。",
+      "sha256": "864e3e854937009cde1694214c74bf7a13318990be0fa6a842eaea983c8261c1",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N04",
+      "target_start": 108,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.36,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.64,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
       "id": "S20",
       "file": "S20.mp3",
       "text": "警方称，二月短信已显示家庭正陷入严重危机。",
@@ -312,6 +363,23 @@
       "source_duration": 5.52,
       "atempo": 1.0,
       "tail_silence_seconds": 0.48,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S22",
+      "file": "S22.mp3",
+      "text": "警方称，提议被拒之后，父亲逐渐变得沉默疏远。",
+      "sha256": "9b226b5f79c20c99bfdca35f943cd24f5d6d31e444207d06e445030b6c0f239e",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N05",
+      "target_start": 126,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.76,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.24,
       "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
       "safety_margin_seconds": 0.15
     },
@@ -365,53 +433,57 @@
       "tail_silence_seconds": 0.56,
       "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
       "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S27",
+      "file": "S27.mp3",
+      "text": "来电失联时，怎样尽快确认求助者的位置，确保安全？",
+      "sha256": "f99f668eb9c06d8860dccf6878ec7a6a4c7522d97a67d466f752eaba58fef69d",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N06",
+      "target_start": 156,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.72,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.28,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S30",
+      "file": "S30.mp3",
+      "text": "你觉得失联来电时，最该先完善哪一步？欢迎讨论。",
+      "sha256": "5d313e0a3ea2482ce17757b73ef81c507ea05067598d606672cf895052c8fc0e",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N06",
+      "target_start": 174,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.4,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.6,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
     }
   ],
   "pending": [
     {
-      "id": "S01",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.28
-    },
-    {
-      "id": "S18",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.84
-    },
-    {
-      "id": "S19",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.24
-    },
-    {
-      "id": "S22",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.52
-    },
-    {
       "id": "S23",
       "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.04
-    },
-    {
-      "id": "S27",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.08
+      "measured_duration": 5.92
     },
     {
       "id": "S28",
       "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 6.04
+      "measured_duration": 5.88
     },
     {
       "id": "S29",
       "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.24
-    },
-    {
-      "id": "S30",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.2
+      "measured_duration": 6.2
     }
   ]
 }

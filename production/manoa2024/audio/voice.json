@@ -10,8 +10,8 @@
   "narration_progress": {
     "first_pass_generated": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19"],
     "second_pass_generated": ["S01", "S02", "S03", "S06", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30"],
-    "currently_aligned_and_within_window": ["S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S20", "S21", "S24", "S25", "S26"],
-    "pending_or_rerecord": ["S01", "S18", "S19", "S22", "S23", "S27", "S28", "S29", "S30"],
-    "notes": "All 30 audio files exist. Durations measured by summing decoded PyAV frame.samples/frame.sample_rate. For 6 s shots, usable window is 5.30–5.85 s; atempo fixed at 1.0000x. This turn generated S01/S18/S19/S22/S23/S27/S28/S29/S30. The script was subsequently revised for those nine clips, so their measured audio no longer matches the current text and they must be regenerated. Twenty-one clips match the latest script and fit; full manifest and full listening review remain pending."
+    "currently_aligned_and_within_window": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S24", "S25", "S26", "S27", "S30"],
+    "pending_or_rerecord": ["S23", "S28", "S29"],
+    "notes": "All 30 audio files exist. Durations measured by summing decoded PyAV frame.samples/frame.sample_rate. For 6 s shots, usable window is 5.30–5.85 s; atempo fixed at 1.0000x. This turn regenerated nine clips; three (S23/S28/S29) were subsequently revised in the script and must be regenerated. Twenty-seven clips now match the latest script and fit. Full manifest and full listening review remain pending."
   }
 }
