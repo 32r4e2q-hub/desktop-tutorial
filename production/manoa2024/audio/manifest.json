@@ -129,6 +129,23 @@
       "safety_margin_seconds": 0.15
     },
     {
+      "id": "S09",
+      "file": "S09.mp3",
+      "text": "敲门无人应答，邻居没听见；国际号码回拨受限。",
+      "sha256": "87a4489e837da5b59d24f942ea730d30c4349878e434cb03551c2d65390757df",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N02",
+      "target_start": 48,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.72,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.28,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
       "id": "S10",
       "file": "S10.mp3",
       "text": "警方称国际号码无法回拨，首次出警随后离开。",
@@ -248,6 +265,23 @@
       "safety_margin_seconds": 0.15
     },
     {
+      "id": "S17",
+      "file": "S17.mp3",
+      "text": "三月十五日，警方公布手机调查和访谈所得新线索。",
+      "sha256": "d928ed2fab22bc935888922720a1a238c19a385ed6272cc6905e81eeb9c5596d",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N04",
+      "target_start": 96,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.68,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.32,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
       "id": "S20",
       "file": "S20.mp3",
       "text": "警方称，二月短信已显示家庭正陷入严重危机。",
@@ -280,53 +314,84 @@
       "tail_silence_seconds": 0.48,
       "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
       "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S24",
+      "file": "S24.mp3",
+      "text": "警方将四起杀人案动机归于财务困境，不是法院判决。",
+      "sha256": "f432b54e5ec03e37dde37dac9302538c97aa70f25ed21e2a94c56c90fe55f577",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N05",
+      "target_start": 138,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.56,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.44,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S25",
+      "file": "S25.mp3",
+      "text": "公开资料无法还原案发前每个人的全部真实处境。",
+      "sha256": "2b84ef8048200bb1328a904335fc8a1570f91e41a8c36b1b845467cf2dee322c",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N05",
+      "target_start": 144,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.36,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.64,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S26",
+      "file": "S26.mp3",
+      "text": "求助电话打进来，系统当时却无法回拨国际号码。",
+      "sha256": "5b202437b53984fe5d5fdc9e1613086ebfa0621ad143706fa7ad98b5b8c44d0a",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N06",
+      "target_start": 150,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.44,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.56,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
     }
   ],
   "pending": [
     {
       "id": "S01",
       "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.04
-    },
-    {
-      "id": "S09",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.88
-    },
-    {
-      "id": "S17",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.2
+      "measured_duration": 5.28
     },
     {
       "id": "S18",
       "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 4.44
+      "measured_duration": 5.24
     },
     {
       "id": "S19",
       "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 4.2
+      "measured_duration": 4.76
     },
     {
       "id": "S22",
-      "reason": "audio_missing"
+      "reason": "current_narration_changed_after_measurement",
+      "measured_duration": 4.96
     },
     {
       "id": "S23",
-      "reason": "audio_missing"
-    },
-    {
-      "id": "S24",
-      "reason": "audio_missing"
-    },
-    {
-      "id": "S25",
-      "reason": "audio_missing"
-    },
-    {
-      "id": "S26",
-      "reason": "audio_missing"
+      "reason": "current_narration_changed_after_measurement",
+      "measured_duration": 5.24
     },
     {
       "id": "S27",

@@ -9,9 +9,9 @@
   "selected_by": "user selected from voice audition",
   "narration_progress": {
     "first_pass_generated": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19"],
-    "second_pass_generated": ["S01", "S02", "S03", "S06", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21"],
-    "currently_aligned_and_within_window": ["S02", "S03", "S04", "S05", "S06", "S07", "S08", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S20", "S21"],
-    "pending_or_rerecord": ["S01", "S09", "S17", "S18", "S19", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30"],
-    "notes": "Latest measured clips use decoded PyAV frame.samples/frame.sample_rate. For a 6 s shot, usable window is 5.30–5.85 s; atempo fixed at 1.0000x. This turn regenerated S01/S02/S09/S12/S13/S17/S18/S19/S20/S21. Subsequent script edits changed S01/S09/S17/S18/S19; these five files no longer match current narration. The existing measurements for them are 5.040/5.880/5.200/4.440/4.200 s, respectively, but must be repeated after re-recording. S02/S12/S13/S20/S21 now match and fit. Full manifest, S22–S30 recordings and full listening review remain pending."
+    "second_pass_generated": ["S01", "S02", "S03", "S06", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26"],
+    "currently_aligned_and_within_window": ["S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S20", "S21", "S24", "S25", "S26"],
+    "pending_or_rerecord": ["S01", "S18", "S19", "S22", "S23", "S27", "S28", "S29", "S30"],
+    "notes": "Durations measured by summing decoded PyAV frame.samples/frame.sample_rate. For 6 s shots, usable window is 5.30–5.85 s; atempo fixed at 1.0000x. This turn generated S01/S09/S17/S18/S19/S22/S23/S24/S25/S26. The current script was subsequently revised for S01/S18/S19/S22/S23; their measured audio no longer matches the current text and must be regenerated. S09/S17/S24/S25/S26 now pass. Twenty-one clips currently match the latest script and fit; full manifest, S27–S30 recording and full listening review remain pending."
   }
 }
