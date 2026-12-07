@@ -1,15 +1,16 @@
 {
-  "status": "selected_in_progress",
+  "status": "selected_draft_retiming",
   "voice_id": "voice-01",
   "gender": "masculine",
   "use_case": "narration",
   "language": "zh-CN",
-  "description": "悬疑纪录片向低沉普通话男声；本轮试听后选定",
+  "description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
   "selected_at": "2026-12-05",
   "selected_by": "user selected from voice audition",
   "narration_progress": {
-    "completed_clips": ["S01", "S02", "S04", "S05", "S06", "S07", "S08", "S09", "S10"],
-    "pending_clips": ["S03", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30"],
-    "notes": "S03 首次合成被内容审核拦截；已将旁白改为中性、归属明确的表述。受本轮最多十条音频生成限制，改写后的 S03 尚待下轮生成。manifest.json 尚未重建；不代表音频通过时长或听检。"
+    "first_pass_generated": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19"],
+    "currently_aligned_text": ["S04", "S05", "S07", "S08"],
+    "pending_or_re-record": ["S01", "S02", "S03", "S06", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30"],
+    "notes": "对首批19条用PyAV逐帧累加 frame.samples/frame.sample_rate 测时。13条超过5.85秒安全上限；旁白已精简，过长文本须重录。S04/S05/S07/S08与当前旁白一致且在安全范围。所有成片 atempo 必须为1.0000x；不允许加速。audio/manifest.json 尚未重建；完整30条、重录与听检未完成。"
   }
 }
