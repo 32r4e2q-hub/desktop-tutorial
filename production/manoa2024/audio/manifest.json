@@ -10,6 +10,23 @@
   "safety_margin_seconds": 0.15,
   "clips": [
     {
+      "id": "S02",
+      "file": "S02.mp3",
+      "text": "二零二四年三月十日，夏威夷曼诺阿，五人遇难。",
+      "sha256": "8c5ed027cf0c8c7c486232908f469e473fefae3faa176d1c2d2e058793f529d8",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N01",
+      "target_start": 6,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.44,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.56,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
       "id": "S03",
       "file": "S03.mp3",
       "text": "警方称父亲为作案者；妻子和三个孩子也遇难。",
@@ -146,6 +163,40 @@
       "safety_margin_seconds": 0.15
     },
     {
+      "id": "S12",
+      "file": "S12.mp3",
+      "text": "第一通报警电话之后，求助者始终没能与警方接通电话。",
+      "sha256": "bfc5174b217c65d64b27e9f402ce0dde4250d22a514678879f8c7b7c3831f088",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N03",
+      "target_start": 66,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.72,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.28,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S13",
+      "file": "S13.mp3",
+      "text": "九点十五分，同一来电者再报警；警员见到租客。",
+      "sha256": "82ca674f8da328e2317217752f07f8b6c863074e4ed1e39bb4b0154081f125be",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N03",
+      "target_start": 72,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.4,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.6,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
       "id": "S14",
       "file": "S14.mp3",
       "text": "租客听见尖叫不敢开门；警方称她从窗户求助。",
@@ -195,56 +246,67 @@
       "tail_silence_seconds": 0.56,
       "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
       "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S20",
+      "file": "S20.mp3",
+      "text": "警方称，二月短信已显示家庭正陷入严重危机。",
+      "sha256": "74aea84c1ba96ae45906f46e71c2f6f1cf77d05f8de18406c6c07e94b4e26de3",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N04",
+      "target_start": 114,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.52,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.48,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S21",
+      "file": "S21.mp3",
+      "text": "妻子曾提议搬去日本与父母同住，希望换个环境。",
+      "sha256": "d0779e0ade91ee1f63cc79d4a314d954071b2e5ed6a81beb6237ccf423556061",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N05",
+      "target_start": 120,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.52,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.48,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
     }
   ],
   "pending": [
     {
       "id": "S01",
-      "reason": "audio_text_outdated_or_timing_outside_window",
-      "measured_duration": 5.92
-    },
-    {
-      "id": "S02",
-      "reason": "audio_text_outdated_or_timing_outside_window",
-      "measured_duration": 5.88
+      "reason": "current_narration_changed_after_measurement",
+      "measured_duration": 5.04
     },
     {
       "id": "S09",
-      "reason": "audio_text_outdated_or_timing_outside_window",
-      "measured_duration": 5.08
-    },
-    {
-      "id": "S12",
-      "reason": "audio_text_outdated_or_timing_outside_window",
-      "measured_duration": 4.8
-    },
-    {
-      "id": "S13",
-      "reason": "audio_text_outdated_or_timing_outside_window",
-      "measured_duration": 6.24
+      "reason": "current_narration_changed_after_measurement",
+      "measured_duration": 5.88
     },
     {
       "id": "S17",
-      "reason": "audio_text_outdated_or_timing_outside_window",
-      "measured_duration": 4.96
+      "reason": "current_narration_changed_after_measurement",
+      "measured_duration": 5.2
     },
     {
       "id": "S18",
-      "reason": "audio_text_outdated_and_old_audio_overlong; current narration shortened, regenerate",
-      "measured_duration": 7.48
+      "reason": "current_narration_changed_after_measurement",
+      "measured_duration": 4.44
     },
     {
       "id": "S19",
-      "reason": "audio_text_outdated_and_old_audio_overlong; current narration shortened, regenerate",
-      "measured_duration": 6.84
-    },
-    {
-      "id": "S20",
-      "reason": "audio_missing"
-    },
-    {
-      "id": "S21",
-      "reason": "audio_missing"
+      "reason": "current_narration_changed_after_measurement",
+      "measured_duration": 4.2
     },
     {
       "id": "S22",
