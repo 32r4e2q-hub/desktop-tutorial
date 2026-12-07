@@ -1,6 +1,6 @@
-# 参考图制作清单｜部分草稿已生成，均未批准
+# 参考图制作清单｜16 张候选图已获批准
 
-已生成全部 16 张参考草稿：`S01_draft.png`–`S10_draft.png`、`P01_draft.png`–`P03_draft.png`、`C01_draft.png`–`C03_draft.png`。全部都尚未获主创批准；SHA-256 与尺寸仅记录在 `approvals.json` 的 `drafts` 区，`assets` 区仍为空，不得用于 Agnes 生成。P01 已重新生成为空白计算器屏幕，未见数字；仍需主创逐张审核。不得将其他案件的参考图复用到本片。画面不还原真实人物，不展示伤害或遗体。
+已生成并审核全部 16 张参考图：`S01_draft.png`–`S10_draft.png`、`P01_draft.png`–`P03_draft.png`、`C01_draft.png`–`C03_draft.png`。用户明确表示参考图够用并要求生成视频，现将这 16 张登记为 approved；SHA-256、尺寸与不可变 revision 均见 `approvals.json`。P01 已重新生成为空白计算器屏幕，未见数字。不得将其他案件的参考图复用到本片。画面不还原真实人物，不展示伤害或遗体。
 
 ## 场景与道具
 
