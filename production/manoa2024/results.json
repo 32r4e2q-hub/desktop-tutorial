@@ -337,9 +337,25 @@
     "S13": {
       "id": "S13",
       "request_hash": "053645e64c9f15684fd79241bdc25de1c5a143579457a4c08e35bf56d248f88f",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-07T12:59:57Z"
+      "updated_at": "2026-12-07T13:08:31Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】电影级写实3D动画情景重现，明确标注为非真实影像；35mm胶片质感、浅景深、长焦压缩，克制的犯罪纪实影调；2024年夏威夷檀香山曼诺阿住宅区、普通住宅室内、城市警务接线空间与新闻发布会场景；雨后清晨的青灰自然光、室内暖灯与警务空间冷白光形成冷暖对照，低饱和、适度颗粒、自然曝光；所有人物均为虚构演员式形象，不还原真实人物肖像，家庭成员只用远景剪影或背影，不给未成年人脸部特写；不重现任何暴力、自杀、伤害或遗体；主要用空房间、门廊、电话、抽象文件、警务设备传达信息；画面16:9横屏，主体位于三分线附近，底部六分之一留字幕安全区；每镜均为连续运动或有环境微动，不用静态图推拉冒充视频；不出现真实地址、真实姓名、警方徽章、品牌、可读屏幕文字或伪文字；AI情景重现不是历史影像。\n\n【C01锚点】成年女性租客的虚构示意形象，普通深色家居外套，始终仅背影或肩部局部，面部不可辨认，不还原真实人物\n\n【C02锚点】成年警员虚构示意形象，朴素深色制服外套但无徽章无标识，只见背影，不还原真实人员\n\n警车重新驶入同一街口，成年女性虚构背影站在门廊外，警员从远处靠近。 连续运动，运镜：远景跟移；16:9横屏，底部留字幕安全区；不出现文字。\n\n【NEGATIVE】卡通，Q版，动漫，过度饱和，猎奇，恐怖片怪物，真实肖像，真实地址，真实姓名，真实徽章，血腥，血迹，伤口，遗体，尸体，凶器，刀刃，枪，施暴过程，自杀过程，儿童受伤，儿童遇害画面，校服特写，可读文字，伪文字，字幕，水印，真实电话界面，真实聊天记录，警方标识，品牌标识，畸形手指，多余肢体，面部崩坏，画面闪烁，风格突变，竖屏，黑边，拼版，静态幻灯片。",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 2026120513,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/9dfc4a459173c55f9662d25f7be85c4f4ad09f1e/production/manoa2024/reference/C01_draft.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/9dfc4a459173c55f9662d25f7be85c4f4ad09f1e/production/manoa2024/reference/C02_draft.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/9dfc4a459173c55f9662d25f7be85c4f4ad09f1e/production/manoa2024/reference/S01_draft.png"
+        ]
+      },
+      "error": null
     },
     "S14": {
       "id": "S14",
@@ -513,7 +529,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-07T13:08:29Z",
+  "updated_at": "2026-12-07T13:08:31Z",
   "run_id": "47825635667",
   "previous_results": {}
 }
