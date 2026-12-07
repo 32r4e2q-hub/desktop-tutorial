@@ -1110,17 +1110,19 @@
     "S30": {
       "id": "S30",
       "request_hash": "b0e44b83cf2762b7f345439ddb550d37837a76ecc076257ad5fd30dac64986ae",
-      "status": "rate_limited",
-      "video_id": null,
-      "task_id": null,
+      "status": "queued",
+      "video_id": "task_eagW2qlpIWIyOg7gkCFyYc09BgbLjytu",
+      "task_id": "task_eagW2qlpIWIyOg7gkCFyYc09BgbLjytu",
       "video_url": null,
       "sha256": null,
       "bytes": null,
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 15:44:51. (request id: 20261207154118404731031mayuUH2e) (code=rate_limit_exceeded)",
-      "updated_at": "2026-12-07T15:41:18Z",
-      "create_attempts": 1,
+      "error": null,
+      "updated_at": "2026-12-07T15:44:54Z",
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 214.0
+      "applied_cooldown_seconds": 214.0,
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     }
   },
   "source_size": "720P",
@@ -1175,7 +1177,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-07T15:41:18Z",
+  "updated_at": "2026-12-07T15:44:54Z",
   "run_id": "47825635667",
   "previous_results": {
     "S01": [
@@ -1619,13 +1621,5 @@
         "requested_size": "720P"
       }
     ]
-  },
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 15:44:51. (request id: 20261207154118404731031mayuUH2e) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 214.0,
-    "last_seen": "2026-12-07T15:41:18Z"
   }
 }
