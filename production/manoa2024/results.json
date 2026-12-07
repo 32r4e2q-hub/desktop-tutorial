@@ -674,19 +674,21 @@
     "S18": {
       "id": "S18",
       "request_hash": "a452aacd825d53b2a44e1c4ab112923ad1263ccb06f03faaaeb90e04a73377e3",
-      "status": "queued",
+      "status": "downloaded",
       "video_id": "task_DasVIeegCXo05wImU4mb0TazrNxuLOzq",
       "task_id": "task_DasVIeegCXo05wImU4mb0TazrNxuLOzq",
-      "video_url": null,
-      "sha256": null,
-      "bytes": null,
+      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_DasVIeegCXo05wImU4mb0TazrNxuLOzq.mp4",
+      "sha256": "9aef0d96e4bda038f96dec27e643a5df84230b70c099110ea23573318a131e0a",
+      "bytes": 1405152,
       "error": null,
-      "updated_at": "2026-12-07T15:19:02Z",
+      "updated_at": "2026-12-07T15:24:09Z",
       "create_attempts": 2,
       "capacity_error": "HTTP 429",
       "applied_cooldown_seconds": 288.0,
       "requested_seconds": 6.0,
-      "requested_size": "720P"
+      "requested_size": "720P",
+      "reported_size": "720P",
+      "reported_seconds": "6"
     },
     "S19": {
       "id": "S19",
@@ -797,15 +799,15 @@
     "S22": {
       "id": "S22",
       "request_hash": "64d29b45b2536cf34e1dde452b849426ba9d4b643d96e3fd00dd0c8f9015dc40",
-      "status": "rate_limited",
+      "status": "waiting_create_slot",
       "video_id": null,
       "task_id": null,
       "video_url": null,
       "sha256": null,
       "bytes": null,
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 15:24:02. (request id: 20261207152004700006089VHXLkYXX) (code=rate_limit_exceeded)",
-      "updated_at": "2026-12-07T15:20:04Z",
-      "create_attempts": 1,
+      "error": null,
+      "updated_at": "2026-12-07T15:20:09Z",
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
       "applied_cooldown_seconds": 238.0
     },
@@ -1087,7 +1089,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-07T15:20:04Z",
+  "updated_at": "2026-12-07T15:24:09Z",
   "run_id": "47825635667",
   "previous_results": {
     "S01": [
