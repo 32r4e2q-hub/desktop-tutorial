@@ -463,21 +463,33 @@
     "S12": {
       "id": "S12",
       "request_hash": "c2a3952b9260e29fb0649278b2d1f748e57ae6f41a5cc2449f9548a3882bd581",
-      "status": "downloaded",
+      "status": "completed",
       "video_id": "task_awttND6XqE4SH8QyOIyFLBla8CrRWg4P",
       "task_id": "task_awttND6XqE4SH8QyOIyFLBla8CrRWg4P",
       "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_awttND6XqE4SH8QyOIyFLBla8CrRWg4P.mp4",
       "sha256": "a1e712f56b9451f1363e9c0bff60f04dc00ff02530898efc7424f8211f10767f",
       "bytes": 1381414,
       "error": null,
-      "updated_at": "2026-12-07T14:43:11Z",
+      "updated_at": "2026-12-07T14:43:14Z",
       "create_attempts": 2,
       "capacity_error": "HTTP 429",
       "applied_cooldown_seconds": 141.0,
       "requested_seconds": 6.0,
       "requested_size": "720P",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1381414,
+        "decoded_ok": true,
+        "contact_sheet": "production/manoa2024/qa/S12.jpg",
+        "visual_review": "pending"
+      },
+      "reused_existing_asset": false,
+      "visual_review": "pending"
     },
     "S13": {
       "id": "S13",
@@ -1026,7 +1038,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-07T14:43:11Z",
+  "updated_at": "2026-12-07T14:43:14Z",
   "run_id": "47825635667",
   "previous_results": {
     "S01": [
