@@ -585,14 +585,17 @@
     "S16": {
       "id": "S16",
       "request_hash": "bdd9a0805be4a0464e9bca4bfa39b2987c1dc0f6472f65b828ee0ad7e9d48aaa",
-      "status": "submitting",
+      "status": "rate_limited",
       "video_id": null,
       "task_id": null,
       "video_url": null,
       "sha256": null,
       "bytes": null,
-      "error": null,
-      "updated_at": "2026-12-07T14:48:25Z"
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 14:52:59. (request id: 20261207144837947671341CwfDqZLt) (code=rate_limit_exceeded)",
+      "updated_at": "2026-12-07T14:48:38Z",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 262.0
     },
     "S17": {
       "id": "S17",
@@ -1040,7 +1043,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-07T14:48:25Z",
+  "updated_at": "2026-12-07T14:48:38Z",
   "run_id": "47825635667",
   "previous_results": {
     "S01": [
@@ -1222,5 +1225,13 @@
         "requested_size": "720P"
       }
     ]
+  },
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 14:52:59. (request id: 20261207144837947671341CwfDqZLt) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 262.0,
+    "last_seen": "2026-12-07T14:48:38Z"
   }
 }
