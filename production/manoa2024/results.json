@@ -674,19 +674,14 @@
     "S18": {
       "id": "S18",
       "request_hash": "a452aacd825d53b2a44e1c4ab112923ad1263ccb06f03faaaeb90e04a73377e3",
-      "status": "queued",
-      "video_id": "task_sb8LpoeySlb5FZjd7edFPXVYev7w8FuF",
-      "task_id": "task_sb8LpoeySlb5FZjd7edFPXVYev7w8FuF",
+      "status": "retrying_create",
+      "video_id": null,
+      "task_id": null,
       "video_url": null,
       "sha256": null,
       "bytes": null,
-      "error": null,
-      "updated_at": "2026-12-07T15:08:44Z",
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 162.0,
-      "requested_seconds": 6.0,
-      "requested_size": "720P"
+      "error": "Video task failed: upload failed (code=upload_failed)",
+      "updated_at": "2026-12-07T15:13:46Z"
     },
     "S19": {
       "id": "S19",
@@ -722,15 +717,15 @@
     "S20": {
       "id": "S20",
       "request_hash": "9bf0724b7a3840d07c5739eb90130c7af86f192e29c62bfdc2092c7f38c2d162",
-      "status": "rate_limited",
+      "status": "waiting_create_slot",
       "video_id": null,
       "task_id": null,
       "video_url": null,
       "sha256": null,
       "bytes": null,
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 15:13:44. (request id: 20261207150934636487212lHdkE4ci) (code=rate_limit_exceeded)",
-      "updated_at": "2026-12-07T15:09:34Z",
-      "create_attempts": 1,
+      "error": null,
+      "updated_at": "2026-12-07T15:09:36Z",
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
       "applied_cooldown_seconds": 250.0
     },
@@ -1068,7 +1063,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-07T15:09:34Z",
+  "updated_at": "2026-12-07T15:13:46Z",
   "run_id": "47825635667",
   "previous_results": {
     "S01": [
@@ -1293,6 +1288,23 @@
         "create_attempts": 2,
         "capacity_error": "HTTP 429",
         "applied_cooldown_seconds": 274.0,
+        "requested_seconds": 6.0,
+        "requested_size": "720P"
+      },
+      {
+        "id": "S18",
+        "request_hash": "a452aacd825d53b2a44e1c4ab112923ad1263ccb06f03faaaeb90e04a73377e3",
+        "status": "queued",
+        "video_id": "task_sb8LpoeySlb5FZjd7edFPXVYev7w8FuF",
+        "task_id": "task_sb8LpoeySlb5FZjd7edFPXVYev7w8FuF",
+        "video_url": null,
+        "sha256": null,
+        "bytes": null,
+        "error": null,
+        "updated_at": "2026-12-07T15:08:44Z",
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 162.0,
         "requested_seconds": 6.0,
         "requested_size": "720P"
       }
