@@ -974,19 +974,14 @@
     "S26": {
       "id": "S26",
       "request_hash": "6e3067c2ab515134c3b74213f0ab69a6ba7169a0b122af881d2ef8c67991411e",
-      "status": "queued",
-      "video_id": "task_6i7mDoKUnzoSIiFj5CAp2PX2akwxwxQE",
-      "task_id": "task_6i7mDoKUnzoSIiFj5CAp2PX2akwxwxQE",
+      "status": "retrying_create",
+      "video_id": null,
+      "task_id": null,
       "video_url": null,
       "sha256": null,
       "bytes": null,
-      "error": null,
-      "updated_at": "2026-12-07T15:29:34Z",
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 226.0,
-      "requested_seconds": 6.0,
-      "requested_size": "720P"
+      "error": "Video task failed: upload failed (code=upload_failed)",
+      "updated_at": "2026-12-07T15:35:22Z"
     },
     "S27": {
       "id": "S27",
@@ -1142,7 +1137,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-07T15:34:49Z",
+  "updated_at": "2026-12-07T15:35:22Z",
   "run_id": "47825635667",
   "previous_results": {
     "S01": [
@@ -1505,6 +1500,23 @@
         "applied_cooldown_seconds": 288.0,
         "video_id": "task_hCF7BbhlBwQMmZtDN291SwKqFIGFBBzQ",
         "task_id": "task_hCF7BbhlBwQMmZtDN291SwKqFIGFBBzQ",
+        "requested_seconds": 6.0,
+        "requested_size": "720P"
+      },
+      {
+        "id": "S26",
+        "request_hash": "6e3067c2ab515134c3b74213f0ab69a6ba7169a0b122af881d2ef8c67991411e",
+        "status": "queued",
+        "video_id": "task_6i7mDoKUnzoSIiFj5CAp2PX2akwxwxQE",
+        "task_id": "task_6i7mDoKUnzoSIiFj5CAp2PX2akwxwxQE",
+        "video_url": null,
+        "sha256": null,
+        "bytes": null,
+        "error": null,
+        "updated_at": "2026-12-07T15:29:34Z",
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 226.0,
         "requested_seconds": 6.0,
         "requested_size": "720P"
       }
