@@ -568,32 +568,34 @@
     "S15": {
       "id": "S15",
       "request_hash": "912879fb789bbcd8b27f37be9c460ec83ac97f87ec0585c393f07d5e9d86af14",
-      "status": "queued",
+      "status": "downloaded",
       "video_id": "task_ZnlMNbeQfghQSS4fHgLUsFQXFxkCPYXI",
       "task_id": "task_ZnlMNbeQfghQSS4fHgLUsFQXFxkCPYXI",
-      "video_url": null,
-      "sha256": null,
-      "bytes": null,
+      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_ZnlMNbeQfghQSS4fHgLUsFQXFxkCPYXI.mp4",
+      "sha256": "46482a41899aa9c1c94a832c420215d57b8e9e43a928692b12527dc52db479af",
+      "bytes": 2181797,
       "error": null,
-      "updated_at": "2026-12-07T14:47:59Z",
+      "updated_at": "2026-12-07T14:53:03Z",
       "create_attempts": 2,
       "capacity_error": "HTTP 429",
       "applied_cooldown_seconds": 238.0,
       "requested_seconds": 6.0,
-      "requested_size": "720P"
+      "requested_size": "720P",
+      "reported_size": "720P",
+      "reported_seconds": "6"
     },
     "S16": {
       "id": "S16",
       "request_hash": "bdd9a0805be4a0464e9bca4bfa39b2987c1dc0f6472f65b828ee0ad7e9d48aaa",
-      "status": "rate_limited",
+      "status": "waiting_create_slot",
       "video_id": null,
       "task_id": null,
       "video_url": null,
       "sha256": null,
       "bytes": null,
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 14:52:59. (request id: 20261207144837947671341CwfDqZLt) (code=rate_limit_exceeded)",
-      "updated_at": "2026-12-07T14:48:38Z",
-      "create_attempts": 1,
+      "error": null,
+      "updated_at": "2026-12-07T14:48:39Z",
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
       "applied_cooldown_seconds": 262.0
     },
@@ -1043,7 +1045,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-07T14:48:38Z",
+  "updated_at": "2026-12-07T14:53:03Z",
   "run_id": "47825635667",
   "previous_results": {
     "S01": [
