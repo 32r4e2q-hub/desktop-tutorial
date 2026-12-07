@@ -1,5 +1,5 @@
 {
-  "status": "selected_draft_retiming",
+  "status": "selected_draft_timing_review",
   "voice_id": "voice-01",
   "gender": "masculine",
   "use_case": "narration",
@@ -9,8 +9,9 @@
   "selected_by": "user selected from voice audition",
   "narration_progress": {
     "first_pass_generated": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19"],
-    "currently_aligned_text": ["S04", "S05", "S07", "S08"],
-    "pending_or_re-record": ["S01", "S02", "S03", "S06", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30"],
-    "notes": "对首批19条用PyAV逐帧累加 frame.samples/frame.sample_rate 测时。13条超过5.85秒安全上限；旁白已精简，过长文本须重录。S04/S05/S07/S08与当前旁白一致且在安全范围。所有成片 atempo 必须为1.0000x；不允许加速。audio/manifest.json 尚未重建；完整30条、重录与听检未完成。"
+    "second_pass_generated": ["S01", "S02", "S03", "S06", "S09", "S10", "S11", "S12", "S13", "S14"],
+    "currently_aligned_and_within_window": ["S03", "S04", "S05", "S06", "S07", "S08", "S10"],
+    "pending_or_rerecord": ["S01", "S02", "S09", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30"],
+    "notes": "Duration is measured by summing decoded PyAV frame.samples/frame.sample_rate. For a 6 s shot the target is 5.30–5.85 s, with atempo fixed at 1.0000x. Second-pass timing review: S01/S09/S11/S14 over window; S02/S12/S13 short; text has since been revised again for those shots. S03/S06/S10 fit. Only seven clips currently match the latest script and fit. Full manifest, all 30 recordings and listening review remain pending."
   }
 }
