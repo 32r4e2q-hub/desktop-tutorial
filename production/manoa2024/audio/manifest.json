@@ -1,5 +1,4 @@
 {
-  "status": "incomplete_draft",
   "language": "zh-CN",
   "voice": "voice-01",
   "generation": "Arena TTS; one independent clip per shot",
@@ -384,6 +383,23 @@
       "safety_margin_seconds": 0.15
     },
     {
+      "id": "S23",
+      "file": "S23.mp3",
+      "text": "警方称，三月父亲曾向亲属发出过极端的威胁短信。",
+      "sha256": "415a0e8045cc0ea9493aa8728a6b4cfb59ac562d064c73e9a589a6b0af16f4d5",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N05",
+      "target_start": 132,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.72,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.28,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
       "id": "S24",
       "file": "S24.mp3",
       "text": "警方将四起杀人案动机归于财务困境，不是法院判决。",
@@ -452,6 +468,40 @@
       "safety_margin_seconds": 0.15
     },
     {
+      "id": "S28",
+      "file": "S28.mp3",
+      "text": "遇难者不是悬念道具；家庭不该拿来猜谜。",
+      "sha256": "2feb04dbeba3b7fe5e4915c59eb763a499b09444ec86db6ae363338df8a389b5",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N06",
+      "target_start": 162,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.48,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.52,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
+      "id": "S29",
+      "file": "S29.mp3",
+      "text": "嫌疑人已经死亡，因此没有庭审；也没有当庭解释。",
+      "sha256": "64cf1434c50cd06c23d45c401417956ea244cb2efc1cc2b41c3fe04ece3770c0",
+      "voice_id": "voice-01",
+      "voice_description": "悬疑纪录片向低沉普通话男声；经主创试听选定",
+      "narration_id": "N06",
+      "target_start": 168,
+      "target_duration": 6,
+      "alignment": "shot-locked",
+      "source_duration": 5.68,
+      "atempo": 1.0,
+      "tail_silence_seconds": 0.32,
+      "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
+      "safety_margin_seconds": 0.15
+    },
+    {
       "id": "S30",
       "file": "S30.mp3",
       "text": "你觉得失联来电时，最该先完善哪一步？欢迎讨论。",
@@ -467,23 +517,6 @@
       "tail_silence_seconds": 0.6,
       "duration_measurement": "sum(decoded_frame.samples / decoded_frame.sample_rate) via PyAV",
       "safety_margin_seconds": 0.15
-    }
-  ],
-  "pending": [
-    {
-      "id": "S23",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.92
-    },
-    {
-      "id": "S28",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 5.88
-    },
-    {
-      "id": "S29",
-      "reason": "current_narration_changed_after_measurement",
-      "measured_duration": 6.2
     }
   ]
 }

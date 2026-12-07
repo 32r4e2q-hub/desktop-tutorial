@@ -1,6 +1,6 @@
 # 参考图制作清单｜部分草稿已生成，均未批准
 
-已生成并展示三张草稿：`S01_draft.png`（曼诺阿住宅街）、`S06_draft.png`（泛化接线台）、`C03_draft.png`（窗外虚构家庭剪影）。三张图都尚未获主创批准，也未登记进 `approvals.json`；不得用于 Agnes 生成。其余参考图仍待制作。不得将其他案件的参考图复用到本片。画面不还原真实人物，不展示伤害或遗体。
+已生成 12 张草稿：`S01_draft.png`、`S02_draft.png`、`S03_draft.png`、`S04_draft.png`、`S05_draft.png`、`S06_draft.png`、`S07_draft.png`、`S08_draft.png`、`S09_draft.png`、`S10_draft.png`、`P01_draft.png`、`C03_draft.png`。全部都尚未获主创批准，也未登记进 `approvals.json`；不得用于 Agnes 生成。`P01_draft.png` 的计算器屏幕出现数字，违反本清单的无数字要求，须修正或重生成。`P02`、`P03`、`C01`、`C02` 尚未生成。不得将其他案件的参考图复用到本片。画面不还原真实人物，不展示伤害或遗体。
 
 ## 场景与道具
 
@@ -23,4 +23,4 @@
 | C02 | 成年警员的虚构背影，无徽章 | 真实警员、真实制服标识 |
 | C03 | 一家五口的远景虚构剪影，无清晰面孔 | 儿童正脸、校服、现实家庭照片 |
 
-只有获主创核对批准后，才可把实际文件的路径、SHA-256、尺寸与 reviewer note 写入 `approvals.json`，并填写含这些 PNG 的 Git commit SHA 到 `revision.txt`。随后必须重跑 `build_story.py` 和 preflight。
+参考图生成或替换后，先在 `approvals.json` 的 `drafts` 区记录文件路径、SHA-256、尺寸及未批准状态，并将 `revision.txt` 指向包含该快照的不可变 Git commit SHA；`assets` 区只登记主创明确批准的参考图。P01 当前可见计算器数字，必须先修正且经主创审阅。每次更新快照后重跑 `build_story.py` 与 preflight；只要有任何资产未获批准，就不得启动 Agnes 视频生成。
