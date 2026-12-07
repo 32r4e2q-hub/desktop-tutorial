@@ -753,9 +753,9 @@
     "S21": {
       "id": "S21",
       "request_hash": "f54db33dc666bab7277ee506bf40db998e46be04af01c11f03922a1508a8ff15",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-07T15:19:40Z",
+      "updated_at": "2026-12-07T15:19:43Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】电影级写实3D动画情景重现，明确标注为非真实影像；35mm胶片质感、浅景深、长焦压缩，克制的犯罪纪实影调；2024年夏威夷檀香山曼诺阿住宅区、普通住宅室内、城市警务接线空间与新闻发布会场景；雨后清晨的青灰自然光、室内暖灯与警务空间冷白光形成冷暖对照，低饱和、适度颗粒、自然曝光；所有人物均为虚构演员式形象，不还原真实人物肖像，家庭成员只用远景剪影或背影，不给未成年人脸部特写；不重现任何暴力、自杀、伤害或遗体；主要用空房间、门廊、电话、抽象文件、警务设备传达信息；画面16:9横屏，主体位于三分线附近，底部六分之一留字幕安全区；每镜均为连续运动或有环境微动，不用静态图推拉冒充视频；不出现真实地址、真实姓名、警方徽章、品牌、可读屏幕文字或伪文字；AI情景重现不是历史影像。\n\n玄关放着一只未合上的旅行箱，门外晨光照进来；画面中无人，镜头缓慢向门外移动。 连续运动，运镜：由室内向门外缓移；16:9横屏，底部留字幕安全区；不出现文字。\n\n【NEGATIVE】卡通，Q版，动漫，过度饱和，猎奇，恐怖片怪物，真实肖像，真实地址，真实姓名，真实徽章，血腥，血迹，伤口，遗体，尸体，凶器，刀刃，枪，施暴过程，自杀过程，儿童受伤，儿童遇害画面，校服特写，可读文字，伪文字，字幕，水印，真实电话界面，真实聊天记录，警方标识，品牌标识，畸形手指，多余肢体，面部崩坏，画面闪烁，风格突变，竖屏，黑边，拼版，静态幻灯片。",
@@ -781,7 +781,18 @@
       "bytes": 2106564,
       "sha256": "a3b74d168ab941a42bef126b70deb686b1e4926edf557744a406da976983a591",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 2106564,
+        "decoded_ok": true,
+        "contact_sheet": "production/manoa2024/qa/S21.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S22": {
       "id": "S22",
@@ -1089,7 +1100,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-07T15:19:40Z",
+  "updated_at": "2026-12-07T15:19:43Z",
   "run_id": "47825635667",
   "previous_results": {
     "S01": [
