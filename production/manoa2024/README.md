@@ -24,8 +24,9 @@
 - `story.json`：30 镜时间线、旁白、画面方案与发布元数据。
 - `screenplay.md` / `抖音脚本.md`：逐镜口播和画面方案。
 - `抖音发布文案.md`：标题、简介、话题、提问。
+- `audio/manifest.json`：30 条实测音频与 SHA-256；`audio/VOICE_REVIEW.html`：逐条播放听检页。
 - `FACT_CHECK.md`：来源与事实边界。
-- `reference/REFERENCE_PACK.md`、`reference/approvals.json`：参考图方案与批准记录。
+- `reference/DRAFT_GALLERY.html`：16 张草稿图审核页；`reference/REFERENCE_PACK.md`、`reference/approvals.json`：资产方案、哈希与批准记录。
 
 ## 内容边界
 

@@ -2,8 +2,8 @@
 """Bind all 30 selected-voice MP3s to the shot-locked script.
 
 Duration is measured by summing decoded PyAV audio-frame samples. Speed changes are
-not permitted: if a clip exceeds its 6-second slot minus 150 ms safety margin, the
-script must be shortened and that clip regenerated.
+not permitted: clips must stay within the 5.30–5.85 s acceptance window for a 6 s
+slot. Out-of-window clips must be regenerated from revised narration.
 """
 from __future__ import annotations
 
@@ -14,7 +14,8 @@ from pathlib import Path
 import av
 
 HERE = Path(__file__).resolve().parent
-SAFETY_MARGIN_SECONDS = 0.15  # 0.05 s decode/timing allowance + >=0.10 s reserve
+SAFETY_MARGIN_SECONDS = 0.15  # >=0.10 s reserve + 0.05 s decode/timing allowance
+MIN_AUDIO_DURATION_SECONDS = 5.30  # minimum acceptable narration duration for a 6 s slot
 
 
 def digest(path: Path) -> str:
@@ -52,6 +53,7 @@ def main() -> None:
 
     clips = []
     missing = []
+    too_short = []
     too_long = []
     for shot in story["shots"]:
         path = HERE / "audio" / f"{shot['id']}.mp3"
@@ -61,6 +63,9 @@ def main() -> None:
         source = decoded_sample_duration(path)
         target = float(shot["duration"])
         limit = target - SAFETY_MARGIN_SECONDS
+        if source < MIN_AUDIO_DURATION_SECONDS:
+            too_short.append((shot["id"], source, MIN_AUDIO_DURATION_SECONDS))
+            continue
         if source > limit:
             too_long.append((shot["id"], source, limit))
             continue
@@ -79,6 +84,9 @@ def main() -> None:
     errors = []
     if missing:
         errors.append("Missing narration: " + ", ".join(missing))
+    if too_short:
+        errors.extend(f"{sid}: {duration:.3f}s < {minimum:.3f}s minimum; rewrite and regenerate, do not slow down"
+                      for sid, duration, minimum in too_short)
     if too_long:
         errors.extend(f"{sid}: {duration:.3f}s > {limit:.3f}s safety limit; rewrite and regenerate, do not speed up"
                       for sid, duration, limit in too_long)
@@ -90,6 +98,7 @@ def main() -> None:
         "generation": "Arena TTS; one independent clip per shot",
         "alignment": "one-clip-one-shot-one-caption", "max_speedup_factor": 1.0,
         "slowdown_allowed": False, "duration_measurement": "PyAV decoded frame sample sum",
+        "minimum_source_duration_seconds": MIN_AUDIO_DURATION_SECONDS,
         "safety_margin_seconds": SAFETY_MARGIN_SECONDS, "clips": clips,
     }
     out = HERE / "audio" / "manifest.json"
