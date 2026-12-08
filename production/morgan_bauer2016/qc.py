@@ -48,10 +48,15 @@ def sampled_video(path: Path) -> dict:
     black = (frames < 8).mean(axis=(1, 2))
     white = (frames > 250).mean(axis=(1, 2))
     white_hits = white > 0.99
-    longest_white = run_length = 0
+    black_hits = black > 0.995
+    longest_white = longest_black = run_length = 0
     for hit in white_hits:
         run_length = run_length + 1 if hit else 0
         longest_white = max(longest_white, run_length)
+    run_length = 0
+    for hit in black_hits:
+        run_length = run_length + 1 if hit else 0
+        longest_black = max(longest_black, run_length)
     diffs = np.abs(np.diff(frames.astype(np.int16), axis=0)).mean(axis=(1, 2))
     # Three seconds at 4 fps with almost no pixel change is suspicious; keep as warning only.
     freeze_windows = []
@@ -68,6 +73,7 @@ def sampled_video(path: Path) -> dict:
         "near_black_sample_seconds": [round(i / 4, 2) for i, value in enumerate(black) if value > 0.995],
         "near_white_sample_seconds": [round(i / 4, 2) for i, value in enumerate(white) if value > 0.99],
         "near_white_longest_run_frames": int(longest_white),
+        "near_black_longest_run_frames": int(longest_black),
         "suspected_freeze_window_starts": freeze_windows[:20],
     }
 
@@ -168,6 +174,8 @@ def main() -> int:
         sample = sampled_video(path)
         if sample["near_white_longest_run_frames"] >= 3:
             hard_failures.append(f"{sid}: near-total whiteout for at least 0.75s; manual review/replacement required")
+        if sample["near_black_longest_run_frames"] >= 3:
+            hard_failures.append(f"{sid}: near-total black for at least 0.75s; manual review/replacement required")
         rows.append({"id": sid, "duration_seconds": round(float(source_meta["format"]["duration"]), 3),
                      "width": int(video["width"]), "height": int(video["height"]),
                      "fps": video.get("avg_frame_rate"), "decoded_ok": True, **sample})

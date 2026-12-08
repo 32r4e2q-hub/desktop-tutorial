@@ -118,6 +118,7 @@ CHAPTER_BOUNDS = [
 SEED_OVERRIDES: dict[int, int] = {
     # 个别镜头对种子重新抽样时登记：3: 20261020,
 }
+AUTO_RETRY_SEEDS_PATH = HERE / "qa" / "auto-retry-seeds.json"
 
 # 9个两秒钩子，节奏从失踪推进到庭审裁决，不用暴力画面制造惊吓。
 HOOKS = [
@@ -151,6 +152,7 @@ def digest(path: Path) -> str:
 
 
 def build() -> dict:
+    retry_seeds = json.loads(AUTO_RETRY_SEEDS_PATH.read_text(encoding="utf-8")) if AUTO_RETRY_SEEDS_PATH.is_file() else {}
     cursor = 0.0
     shots = []
     for index, row in enumerate(ROWS, 1):
@@ -175,7 +177,7 @@ def build() -> dict:
             "seconds": duration, "aspect": "16:9", "source_size": "720P",
             "narration_id": chapter, "narration": narration,
             "prompt": prompt, "purpose": visual, "characters": roles,
-            "seed": SEED_OVERRIDES.get(index, 20260101 + index),
+            "seed": SEED_OVERRIDES.get(index, retry_seeds.get(sid, 20260101 + index)),
             "camera": camera, "sound_design": sound,
             "color_grade": grade, "reference_ids": refs,
             "transition_in": "剪辑硬切进入当前实景；不做生成式变形、溶解或光效",
