@@ -14,6 +14,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+import av
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FPS = 24
@@ -70,6 +72,24 @@ def probe(path: Path) -> dict:
 
 def duration(path: Path) -> float:
     return float(probe(path)["format"]["duration"])
+
+
+def decoded_sample_duration(path: Path) -> float:
+    """Measure narration by decoded frame samples, not MP3 container padding."""
+    total = 0.0
+    count = 0
+    with av.open(str(path)) as container:
+        streams = container.streams.audio
+        if not streams:
+            raise RuntimeError(f"No audio stream: {path}")
+        for frame in container.decode(streams[0]):
+            if frame.samples <= 0 or not frame.sample_rate:
+                raise RuntimeError(f"Invalid audio frame: {path}")
+            total += frame.samples / frame.sample_rate
+            count += 1
+    if not count:
+        raise RuntimeError(f"No decoded audio samples: {path}")
+    return total
 
 
 def srt_time(seconds: float) -> str:
@@ -180,8 +200,10 @@ def main() -> int:
             raise RuntimeError(f"{sid}: missing narration or narration text mismatch")
         if arow.get("sha256") != digest(narration) or arow.get("voice_id") != manifest["voice"]:
             raise RuntimeError(f"{sid}: narration checksum/voice provenance mismatch")
-        raw_duration = duration(narration)
-        speed = max(1.0, raw_duration / target)
+        raw_duration = decoded_sample_duration(narration)
+        if not 5.30 <= raw_duration <= 5.85:
+            raise RuntimeError(f"{sid}: decoded narration is {raw_duration:.6f}s; required 5.30–5.85s")
+        speed = 1.0  # Explicitly honor the no-speed-change production constraint.
         if speed > 1.55 + 1e-9:
             raise RuntimeError(f"{sid}: speech needs {speed:.3f}x, beyond the 1.55x limit")
         # Strip the TTS lead-in silence first: otherwise every caption cue runs ~0.3s ahead
@@ -192,12 +214,7 @@ def main() -> int:
              f"atempo={speed:.6f}", "-ar", RATE, "-ac", 2, "-c:a", "pcm_s16le", speech])
         speech_seconds = duration(speech)
         if speech_seconds > target:
-            extra = speech_seconds / target
-            if speed * extra > 1.55 + 1e-9:
-                raise RuntimeError(f"{sid}: speech cannot fit even at 1.55x")
-            run(["ffmpeg", "-y", "-v", "error", "-i", speech, "-vn", "-af",
-                 f"atempo={extra:.6f}", "-ar", RATE, "-ac", 2, "-c:a", "pcm_s16le", speech])
-            speech_seconds = duration(speech)
+            raise RuntimeError(f"{sid}: speech exceeds its shot window at 1.0000x; refusing speed-up")
         sfx_record = sfx_rows.get(sid, {})
         sfx_path = sfx_dir / sfx_record.get("file", "missing.wav")
         if (not sfx_path.is_file() or sfx_record.get("script_note") != shot["sound_design"]

@@ -417,21 +417,34 @@ DELIVERY_FILM = "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_�
 
 
 def publish_delivery(film: Path) -> dict:
-    """Stage the final film and sidecars; large media is kept out of Git commits."""
+    """Stage the film, actual rendered cover, subtitles, and provenance report."""
     DELIVERY_DIR.mkdir(parents=True, exist_ok=True)
     work = ROOT / "work" / "manoa2024" / "edit"
+    report = work / "technical-report.json"
+    if not report.is_file():
+        raise RuntimeError("Technical report is missing; refusing to publish an incomplete delivery")
+    report_doc = json.loads(report.read_text(encoding="utf-8"))
+    cover_value = report_doc.get("cover")
+    if not cover_value:
+        raise RuntimeError("Rendered cover path is missing from the technical report")
+    cover_source = Path(cover_value)
+    if not cover_source.is_absolute():
+        cover_source = ROOT / cover_source
+    if not cover_source.is_file():
+        raise RuntimeError(f"Rendered cover is missing: {cover_source}")
     sources = [
         (film, DELIVERY_FILM),
-        (film.parent / "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg", "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg"),
+        (cover_source, "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg"),
         (film.with_suffix(".srt"), "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Subtitles.srt"),
-        (work / "technical-report.json", "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Technical_Report.json"),
+        (report, "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Technical_Report.json"),
     ]
     copied = {}
     for source, name in sources:
-        if source.is_file():
-            destination = DELIVERY_DIR / name
-            shutil.copy2(source, destination)
-            copied[name] = {"bytes": destination.stat().st_size, "sha256": digest(destination)}
+        if not source.is_file():
+            raise RuntimeError(f"Delivery sidecar is missing: {source}")
+        destination = DELIVERY_DIR / name
+        shutil.copy2(source, destination)
+        copied[name] = {"bytes": destination.stat().st_size, "sha256": digest(destination)}
     return copied
 
 
@@ -769,7 +782,7 @@ def main() -> int:
                          "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."}
         doc["delivery"] = {"film": str(output.relative_to(ROOT)), "duration_seconds": 180,
                            "width": 1920, "height": 1080, "fps": 24,
-                           "cover": str((output.parent / "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg").relative_to(ROOT)),
+                           "cover": str((DELIVERY_DIR / "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg").relative_to(ROOT)),
                            "delivered": delivered}
         RESULTS.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if args.publish:
@@ -1161,7 +1174,7 @@ def main() -> int:
                      "note": "First cut rendered; a human must inspect all 30 contact sheets and final playback."}
     doc["delivery"] = {"film": str(output.relative_to(ROOT)), "duration_seconds": 180,
                        "width": 1920, "height": 1080, "fps": 24,
-                       "cover": str((output.parent / "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg").relative_to(ROOT)),
+                       "cover": str((DELIVERY_DIR / "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg").relative_to(ROOT)),
                        "delivered": publish_delivery(output)}
     checkpoint("manoa2024 180-second first cut ready", publish=False)
     if args.publish:
