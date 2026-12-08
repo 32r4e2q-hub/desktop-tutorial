@@ -1154,7 +1154,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "first_cut_ready",
+  "phase": "narration_rewrite_in_progress",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1201,9 +1201,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "technical_pass_visual_review_pending",
+    "status": "superseded_by_narration_revision",
     "visual_review_required": true,
-    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
+    "note": "用户看完旧版后要求全篇旁白重写；现有交付视频、字幕、配音试听与manifest均是旧旁白版本，不可视为新版本最终成片。"
   },
   "updated_at": "2026-12-07T15:49:12Z",
   "run_id": "47825635667",
@@ -1675,5 +1675,9 @@
         "sha256": "0d1cbf1feac3ed0eb930264f7481b05d9f1a3f578bbf5d12ed3fbe5798fedf43"
       }
     }
+  },
+  "superseded_delivery": {
+    "status": "superseded_by_narration_revision",
+    "film": "e417912c37f430af8f9162bf9793b086252179ffe5bb9cf90c4a44b3af2a6172"
   }
 }

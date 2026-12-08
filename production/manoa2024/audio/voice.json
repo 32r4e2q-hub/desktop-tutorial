@@ -1,5 +1,5 @@
 {
-  "status": "complete_draft_pending_listening",
+  "status": "rerecording_in_progress",
   "voice_id": "voice-01",
   "gender": "masculine",
   "use_case": "narration",
@@ -8,10 +8,51 @@
   "selected_at": "2026-12-05",
   "selected_by": "user selected from voice audition",
   "narration_progress": {
-    "first_pass_generated": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19"],
-    "second_pass_generated": ["S01", "S02", "S03", "S06", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30"],
-    "currently_aligned_and_within_window": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S24", "S25", "S26", "S27", "S28", "S29", "S30"],
-    "pending_or_rerecord": [],
-    "notes": "All 30 current narration texts have generated audio and pass the 5.30–5.85 s timing window, measured by summing decoded PyAV frame.samples/frame.sample_rate. atempo remains 1.0000x. The complete manifest has been regenerated; full listening review is still pending."
+    "first_pass_generated": [],
+    "second_pass_generated": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08"
+    ],
+    "currently_aligned_and_within_window": [
+      "S01",
+      "S02",
+      "S04",
+      "S07"
+    ],
+    "pending_or_rerecord": [
+      "S03",
+      "S05",
+      "S06",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "S25",
+      "S26",
+      "S27",
+      "S28",
+      "S29",
+      "S30"
+    ],
+    "notes": "用户观看旧版后要求全篇重写以增强电影感并减少重复警方归属口头语。新稿已生成，S01/S02/S04/S07新音频通过解码时长；其余待重录或复测。旧成片、旧SRT和旧试听页均已过期。每条必须经PyAV逐帧样本核验5.30–5.85秒，atempo=1.0000x；未全部合格前不渲染新成片。"
   }
 }
