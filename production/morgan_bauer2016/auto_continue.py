@@ -132,6 +132,8 @@ def main() -> int:
             print("Waiting for repaired source clips: " + ",".join(unfinished))
             return 0
         state["pending"] = {}
+        # A later render can reproduce the same QC log byte-for-byte; allow it a fresh retry cycle.
+        state["last_failure_hash"] = None
         write_json(state_path, state)
         (HERE / "GEN_REQUEST").write_text('{"mode":"render"}\n', encoding="utf-8")
         print("Repaired sources passed generation; queued a fresh render and complete technical QC.")
