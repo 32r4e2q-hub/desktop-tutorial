@@ -97,16 +97,14 @@ EXPLAINERS = [
     {"start": 156.1, "end": 161.8, "text": "嫌疑人已死亡 · 没有刑事审判", "color": "gold"},
 ]
 HIGHLIGHT_PHRASES = ["第一通报警", "国际号码", "八点三十四分", "九点十五分", "财务困境", "没有刑事审判"]
-PUBLISH_TITLE = "第一通911之后，报警人为何没能被找到？｜曼诺阿一家五口案"
-HASHTAGS = ["#真实案件", "#案件解说", "#夏威夷", "#曼诺阿", "#公共安全", "#非真实影像"]
+PUBLISH_TITLE = "第一通911后，报警人为何没能被找到？"
+HASHTAGS = ["#真实案件", "#案件解说", "#夏威夷", "#公共安全", "#非真实影像"]
 CAPTION = (
-    "二零二四年三月十日，夏威夷檀香山曼诺阿，一户家庭五人遇难。公开调查时间线记载："
-    "案发数小时后，住宅租客曾两次拨打九一一；第一次，警员没能找到报警者，系统也无法回拨国际号码。"
-    "三月十五日的调查发布会披露手机资料与亲友访谈线索，并将动机归于财务困境。"
-    "这是调查判断，不是法院裁决；嫌疑人已死亡，本案没有刑事审判。我们不推断一次回拨能否改变结局。"
-    "AI动画情景重现，非真实影像；人物均为虚构示意。"
+    "2024年3月，夏威夷曼诺阿一家五口遇难。公开调查记录显示，租客两次拨打911；"
+    "首次出警未找到来电者，国际号码无法回拨。警方将动机判断为财务困境；"
+    "嫌疑人已死亡，案件没有刑事审判。AI动画情景重现，人物为虚构示意。"
 )
-QUESTION = "紧急来电失联时，哪一步最该优先完善，才能尽快确认位置与安全？"
+QUESTION = "紧急来电失联时，你认为哪一步应优先完善，才能更快确认求助者的位置与安全？"
 
 
 def digest(path: Path) -> str:
@@ -230,7 +228,7 @@ def build() -> dict:
         "## 片尾", f"{presentation['end_title']}｜{presentation['end_subtitle']}",
         "", "## 事实核查", "", "警方公布的调查判断不是法院判决；本案无刑事审判。详见 FACT_CHECK.md。", "",
     ])
-    (HERE / "抖音发布文案.md").write_text("\n".join(publish), encoding="utf-8")
+    (HERE / "抖音发布文案.md").write_text(publish, encoding="utf-8")
     print(f"WROTE {len(shots)} shots / {cursor}s / {len(chapters)} chapters / narration chars={sum(len(s['narration']) for s in shots)}")
     return project
 
