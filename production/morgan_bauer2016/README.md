@@ -17,7 +17,8 @@
 - 已完成13项参考图资产：S01–S04场景、C01–C06虚构人物参考、P01–P03道具。用户已逐项批准；C01–C06不模仿真实当事人。参考图锁定至`reference/revision.txt`与不可变Git快照。
 - 按“去AI味”要求改写全片STYLE/NEGATIVE和每镜动作规则：现场可用光、轻微手持、真实杂乱与不均匀曝光；禁摆拍、塑料磨皮、漂浮运镜、场景跳变和生成式转场。S15季节跳变、S21跨场景剪辑已改成单一实景连续动作；S02街景参考也换成无霓虹招牌的自然路灯版本。
 - 配音已完成30/30条；MP3时长测量最大适配1.045倍，全部低于1.55倍上限。逐镜听检仍须人工完成。
-- 离线闸门已通过：`preflight.py` 显示13项批准，`generate.py --validate` 显示30镜可生成；验证过程未调用视频API。提交并推送`GEN_REQUEST`后才会开始视频生成。
+- 离线闸门已通过：`preflight.py` 显示13项批准，`generate.py --validate` 显示30镜可生成。
+- 生成工作流 `48073155459` 已运行；`morgan_bauer2016-continue.yml` 会在全部30镜完成后自动提交渲染请求，成片技术预检通过后再自动触发视觉QC与逐字听检。自动检查不等于最终人工语义签收。
 
 ## 现在还不能出片（故意的）
 
@@ -71,7 +72,7 @@
 | `render.py` | 剪辑引擎：逐镜归一化、字幕/钩子/注释烧录、混音、成品测量 |
 | `qc.py` / `preflight.py` | 源片与成片技术 QC；开工前硬闸 |
 | `build_audio_manifest.py` / `build_sfx.py` / `narration_fit.py` / `throttle.py` | 配音收据 / 逐镜音效（无 BGM）/ TTS 适配 / 节流 |
-| `workflows/` | 三份工作流（合一出片 / 逐字听检 / 技术 QC），复制到 `.github/workflows/` 才生效 |
+| `workflows/` | 四份工作流（生成/出片 / 逐字听检 / 技术 QC / 片段完成后自动续接出片与检查），复制到 `.github/workflows/` 才生效 |
 | `GEN_REQUEST` / `CANCEL_REQUEST` / `VERBATIM_REQUEST` / `VISUAL_QC_REQUEST` / `RELEASE_UPLOAD_REQUEST` | push 触发工作流的 marker 文件（按需创建） |
 | `qa/` | 接触表、QC 报告（CI 写回） |
 

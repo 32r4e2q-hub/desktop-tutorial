@@ -1,0 +1,77 @@
+name: Morgan Bauer案 · 自动续接渲染与质检
+run-name: Morgan Bauer案 · 片段完成后自动出片和质检
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/morgan_bauer2016/results.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: morgan_bauer2016-auto-continue-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  continue-production:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the production branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 0
+
+      - name: Queue the next safe stage
+        env:
+          BRANCH: arena/315d3a6a-desktop-tutorial
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('production/morgan_bauer2016')
+          results_path = root / 'results.json'
+          if not results_path.is_file():
+              print('No results.json yet; nothing to continue.')
+              raise SystemExit(0)
+          results = json.loads(results_path.read_text(encoding='utf-8'))
+          phase = results.get('phase')
+          shots = results.get('shots', {})
+          complete = all(shots.get(f'S{i:02d}', {}).get('status') == 'completed' for i in range(1, 31))
+          delivery = results.get('delivery', {})
+          film = delivery.get('film')
+          if phase == 'sources_ready_pending_render' and complete and not film:
+              (root / 'GEN_REQUEST').write_text('{"mode":"render"}\n', encoding='utf-8')
+              print('All 30 source clips are complete; queued render stage.')
+          elif phase == 'first_cut_ready' and film:
+              (root / 'VISUAL_QC_REQUEST').write_text('{"requested_by":"auto-continue"}\n', encoding='utf-8')
+              (root / 'VERBATIM_REQUEST').write_text('{"requested_by":"auto-continue"}\n', encoding='utf-8')
+              print('Film is rendered and technical prechecks passed; queued visual QC and verbatim audio check.')
+          else:
+              print(f'No stage transition for phase={phase!r}, all_clips={complete}, film={bool(film)}.')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          changed=()
+          for path in production/morgan_bauer2016/GEN_REQUEST production/morgan_bauer2016/VISUAL_QC_REQUEST production/morgan_bauer2016/VERBATIM_REQUEST; do
+            if git status --porcelain -- "$path" | grep -q .; then changed+=("$path"); fi
+          done
+          if [ "${#changed[@]}" -gt 0 ]; then git add -- "${changed[@]}"; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "morgan_bauer2016: continue production stages automatically"
+            pushed=0
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:$BRANCH"; then pushed=1; break; fi
+              git fetch origin "$BRANCH"
+              git pull --rebase origin "$BRANCH" || git rebase --abort
+            done
+            if [ "$pushed" != "1" ]; then echo 'Could not push continuation marker after three attempts.' >&2; exit 1; fi
+          else
+            echo 'No new marker needed; stage already queued.'
+          fi
