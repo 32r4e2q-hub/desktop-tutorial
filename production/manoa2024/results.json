@@ -1154,7 +1154,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "narration_rewrite_in_progress",
+  "phase": "audio_timing_qc_passed_render_blocked",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1201,9 +1201,10 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "superseded_by_narration_revision",
+    "status": "audio_timing_qc_passed_human_listening_pending",
     "visual_review_required": true,
-    "note": "用户看完旧版后要求全篇旁白重写；现有交付视频、字幕、配音试听与manifest均是旧旁白版本，不可视为新版本最终成片。"
+    "full_film_available": false,
+    "note": "30/30 voice clips aligned to the current script and passed PyAV decoded-sample duration checks at atempo=1.0000x. No current film render or human listening sign-off exists. Previously delivered film was superseded by this narration revision. Agnes source MP4s are recorded as completed in results.json, but no local work/manoa2024/sources files are present, so rendering cannot proceed in this workspace yet."
   },
   "updated_at": "2026-12-07T15:49:12Z",
   "run_id": "47825635667",
@@ -1650,34 +1651,45 @@
       }
     ]
   },
-  "delivery": {
-    "film": "work/manoa2024/clips/夏威夷曼诺阿一家五口悲剧_第一通911之后_三分钟_带声音.mp4",
-    "duration_seconds": 180,
-    "width": 1920,
-    "height": 1080,
-    "fps": 24,
-    "cover": "交付/夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg",
-    "delivered": {
-      "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_三分钟_带声音.mp4": {
-        "bytes": 67057397,
-        "sha256": "e417912c37f430af8f9162bf9793b086252179ffe5bb9cf90c4a44b3af2a6172"
-      },
-      "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg": {
-        "bytes": 297862,
-        "sha256": "5649de9f3c96e0450b7d4b261232e9deebc05ad5d47ce7554e20b5a883d68f1a"
-      },
-      "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Subtitles.srt": {
-        "bytes": 3050,
-        "sha256": "c946bc164dde6a7e93b8512a53af569f4685b5ad091c6d32d1f2a8f092b85aef"
-      },
-      "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Technical_Report.json": {
-        "bytes": 11140,
-        "sha256": "0d1cbf1feac3ed0eb930264f7481b05d9f1a3f578bbf5d12ed3fbe5798fedf43"
-      }
-    }
-  },
   "superseded_delivery": {
     "status": "superseded_by_narration_revision",
-    "film": "e417912c37f430af8f9162bf9793b086252179ffe5bb9cf90c4a44b3af2a6172"
+    "prior_record": {
+      "film": "work/manoa2024/clips/夏威夷曼诺阿一家五口悲剧_第一通911之后_三分钟_带声音.mp4",
+      "duration_seconds": 180,
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "cover": "交付/夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg",
+      "delivered": {
+        "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_三分钟_带声音.mp4": {
+          "bytes": 67057397,
+          "sha256": "e417912c37f430af8f9162bf9793b086252179ffe5bb9cf90c4a44b3af2a6172"
+        },
+        "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg": {
+          "bytes": 297862,
+          "sha256": "5649de9f3c96e0450b7d4b261232e9deebc05ad5d47ce7554e20b5a883d68f1a"
+        },
+        "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Subtitles.srt": {
+          "bytes": 3050,
+          "sha256": "c946bc164dde6a7e93b8512a53af569f4685b5ad091c6d32d1f2a8f092b85aef"
+        },
+        "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Technical_Report.json": {
+          "bytes": 11140,
+          "sha256": "0d1cbf1feac3ed0eb930264f7481b05d9f1a3f578bbf5d12ed3fbe5798fedf43"
+        }
+      }
+    },
+    "previous_superseded": {
+      "status": "superseded_by_narration_revision",
+      "film": "e417912c37f430af8f9162bf9793b086252179ffe5bb9cf90c4a44b3af2a6172"
+    }
+  },
+  "current_audio_status": {
+    "clips": 30,
+    "pyav_duration_min_seconds": 5.3,
+    "pyav_duration_max_seconds": 5.85,
+    "atempo": 1.0,
+    "manifest": "production/manoa2024/audio/manifest.json",
+    "human_listening": "pending"
   }
 }

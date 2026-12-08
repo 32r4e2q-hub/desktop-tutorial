@@ -1,25 +1,13 @@
-# 成片技术 QC
+# 成片技术 QC 状态
 
-状态：**TECHNICAL_PASS_VISUAL_REVIEW_PENDING**
+状态：**尚未对新版成片执行技术 QC**。
 
-## 成片规格
+旧版成片已因解说全部重写而作废。目录中此前的技术 QC 报告针对旧版音轨/字幕，不适用于新版，已标记为过期。当前 30 条新版旁白通过 PyAV 解码时长检查（见 `narration-fit.md`），但这不代表整片技术 QC 或人工验收通过。
 
-{
-  "duration_seconds": 180.0,
-  "width": 1920,
-  "height": 1080,
-  "fps": "24/1",
-  "frames": 4320,
-  "video_codec": "h264",
-  "audio_codec": "aac",
-  "audio_sample_rate": 48000,
-  "audio_seconds": 180.0,
-  "subtitle_cues": 30,
-  "cues_without_speech": []
-}
+## 渲染阻塞
 
-## 源片抽样警告
+- `results.json` 登记了 30 个 Agnes 视频任务已完成，但对应源 MP4 目前不在本地 `work/manoa2024/sources/`，无法校验哈希或组装新片。
+- 当前环境也没有 `ffmpeg` 可执行文件；渲染脚本依赖 FFmpeg/ffprobe。
+- 新版全片尚未渲染，因此尚无当前版视频、最终字幕、封面合成或对应技术 QC。
 
-未检出超过阈值的持续近黑/近白/近静止采样窗（不代表不存在面部或手部形变）。
-
-自动采样不能代替逐镜完整播放和人工畸变签核。
+字幕候选 `narration-subtitles-candidate_DRAFT.srt` 仅按镜头时间窗生成，必须在最终渲染时由 `render.py` 重新生成。自动时长 QC 不等于人工逐条听检；全片视觉审阅同样未完成。
