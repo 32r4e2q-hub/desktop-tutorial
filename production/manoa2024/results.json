@@ -1154,7 +1154,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "audio_timing_qc_passed_render_blocked",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1201,10 +1201,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "audio_timing_qc_passed_human_listening_pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "full_film_available": false,
-    "note": "30/30 voice clips aligned to the current script and passed PyAV decoded-sample duration checks at atempo=1.0000x. No current film render or human listening sign-off exists. Previously delivered film was superseded by this narration revision. Agnes source MP4s are recorded as completed in results.json, but no local work/manoa2024/sources files are present, so rendering cannot proceed in this workspace yet."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-07T15:49:12Z",
   "run_id": "47825635667",
@@ -1691,5 +1690,31 @@
     "atempo": 1.0,
     "manifest": "production/manoa2024/audio/manifest.json",
     "human_listening": "pending"
+  },
+  "delivery": {
+    "film": "work/manoa2024/clips/夏威夷曼诺阿一家五口悲剧_第一通911之后_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "交付/夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg",
+    "delivered": {
+      "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_三分钟_带声音.mp4": {
+        "bytes": 67032015,
+        "sha256": "8801e5935c62a73ea215bb2a80e8ecb54a46430c37d2e36a01dd842f3b4c3caa"
+      },
+      "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Cover.jpg": {
+        "bytes": 297862,
+        "sha256": "5649de9f3c96e0450b7d4b261232e9deebc05ad5d47ce7554e20b5a883d68f1a"
+      },
+      "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Subtitles.srt": {
+        "bytes": 3029,
+        "sha256": "f8ab1f5bf08c2b2335f5466f83fbf936f361bc1b7b7a4ea34d0f6aba39de46a0"
+      },
+      "夏威夷曼诺阿一家五口悲剧_那通没能回拨的911_Technical_Report.json": {
+        "bytes": 11133,
+        "sha256": "1958caafc45a2d5d7e15a4befe1e532817f53199e1ff54165399634fb3f0f82d"
+      }
+    }
   }
 }
