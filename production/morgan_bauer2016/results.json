@@ -1360,7 +1360,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1407,11 +1407,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-08T15:13:45Z",
   "run_id": "48073155459",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/morgan_bauer2016/clips/Morgan Bauer案_失踪七年，谁打破了沉默？_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/morgan_bauer2016/clips/Morgan Bauer案_失踪七年，谁打破了沉默？_Cover.jpg",
+    "delivered": {
+      "Morgan Bauer案_失踪七年，谁打破了沉默？_三分钟_带声音.mp4": {
+        "bytes": 72639632,
+        "sha256": "7998ad9d4846d5b31addb46f319386ffd613d99324b927cbc1277d46f2860794"
+      },
+      "Morgan Bauer案_失踪七年，谁打破了沉默？_Cover.jpg": {
+        "bytes": 193081,
+        "sha256": "401fea762a5b654df1951662a0cb167e6af4a936ec5a568f75516827699609ac"
+      },
+      "Morgan Bauer案_失踪七年，谁打破了沉默？_Subtitles.srt": {
+        "bytes": 3035,
+        "sha256": "1d44e61be1f3ae1e93ad461287bdd0b75e09d49a8993eac3dc416638833c7657"
+      },
+      "Morgan Bauer案_失踪七年，谁打破了沉默？_Technical_Report.json": {
+        "bytes": 11207,
+        "sha256": "9f2ff5e33e2ccbd599b1860a9ba6a43bd2d0469e7a4ee4d32ac539ac2e85fcd1"
+      }
+    }
+  }
 }
