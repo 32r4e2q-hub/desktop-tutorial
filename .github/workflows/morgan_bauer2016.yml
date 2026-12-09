@@ -64,7 +64,7 @@ jobs:
           if command -v fc-cache >/dev/null; then fc-cache -f "$HOME/.local/share/fonts"; fi
           ffmpeg -hide_banner -filters 2>&1 | grep -q subtitles
           ffprobe -version | head -1
-          python3 -m pip install --break-system-packages --no-input --disable-pip-version-check numpy pillow av
+          python3 -m pip install --break-system-packages --no-input --disable-pip-version-check numpy pillow 'av>=12,<19'
 
       - name: Restore approved reference PNGs into the working tree only
         run: |

@@ -81,12 +81,14 @@ while true; do
 
 # The render-only command already ran full technical QC and narration-fit gates.
 # Now run ASR against the delivered master without feeding the script as a prompt.
-python3 -m pip install "faster-whisper>=1.1,<2" || \
-  python3 -m pip install --break-system-packages "faster-whisper>=1.1,<2"
+python3 -m pip install "faster-whisper>=1.1,<2" "av>=12,<19" || \
+  python3 -m pip install --break-system-packages "faster-whisper>=1.1,<2" "av>=12,<19"
 
 film="交付/Morgan Bauer案_失踪七年，谁打破了沉默？_三分钟_带声音.mp4"
 verbatim_work="work/morgan_bauer2016/verbatim"
+verbatim_report="$RUNNER_TEMP/morgan_bauer2016-verbatim-check.json"
 verbatim_log="$RUNNER_TEMP/morgan_bauer2016-verbatim.log"
+rm -f "$verbatim_report"  # runner is persistent; never let an earlier film's report survive a failed ASR run
 set +e
 HF_ENDPOINT="${HF_ENDPOINT:-https://huggingface.co}" \
 HF_HUB_DISABLE_XET="${HF_HUB_DISABLE_XET:-1}" \
@@ -96,13 +98,23 @@ python3 -u production/verbatim_check.py \
   --work "$verbatim_work" \
   --narration "$PROJECT/audio" \
   --model small \
-  --max-cer 0.15 2>&1 | tee "$verbatim_log"
+  --max-cer 0.15 \
+  --report "$verbatim_report" 2>&1 | tee "$verbatim_log"
 verbatim_status=${PIPESTATUS[0]}
 set -e
 
-if [ -f "$verbatim_work/verbatim-check.json" ]; then
+if [ -f "$verbatim_report" ]; then
+  python3 - "$film" "$verbatim_report" <<'PY'
+import hashlib, json, sys
+from pathlib import Path
+film, report = map(Path, sys.argv[1:])
+digest = hashlib.sha256(film.read_bytes()).hexdigest()
+actual = json.loads(report.read_text(encoding="utf-8")).get("film_sha256")
+if actual != digest:
+    raise SystemExit("Refusing to publish a verbatim report for a different master")
+PY
   mkdir -p "$PROJECT/delivery"
-  cp "$verbatim_work/verbatim-check.json" "$PROJECT/delivery/verbatim-check.json"
+  cp "$verbatim_report" "$PROJECT/delivery/verbatim-check.json"
 fi
 if [ "$verbatim_status" -ne 0 ]; then
   cp "$verbatim_log" "$PROJECT/qa/verbatim-run.log"

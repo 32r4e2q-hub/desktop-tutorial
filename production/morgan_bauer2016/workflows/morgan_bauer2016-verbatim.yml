@@ -43,8 +43,8 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           python -m pip install --upgrade pip
           python -m pip install -r production/requirements.txt
-          python -m pip install "faster-whisper>=1.1,<2" || \
-          python -m pip install --break-system-packages "faster-whisper>=1.1,<2"
+          python -m pip install "faster-whisper>=1.1,<2" "av>=12,<19" || \
+          python -m pip install --break-system-packages "faster-whisper>=1.1,<2" "av>=12,<19"
 
       - name: Transcribe the delivered film and compare it to the script
         id: check
@@ -55,21 +55,36 @@ jobs:
           MODEL: small
           MAX_CER: "0.15"
         run: |
+          report="$RUNNER_TEMP/morgan_bauer2016-verbatim-check.json"
+          rm -f "$report"
           python3 -u production/verbatim_check.py \
             --film "$FILM" \
             --project "production/$PROJECT" \
             --work "work/$PROJECT/verbatim" \
             --narration "production/$PROJECT/audio" \
             --model "$MODEL" \
-            --max-cer "$MAX_CER"
+            --max-cer "$MAX_CER" \
+            --report "$report"
 
       - name: Publish the report back to the branch
         env:
           PROJECT: morgan_bauer2016
+          FILM: 交付/Morgan Bauer案_失踪七年，谁打破了沉默？_三分钟_带声音.mp4
           BRANCH: ${{ github.ref_name }}
         run: |
+          report="$RUNNER_TEMP/morgan_bauer2016-verbatim-check.json"
+          test -f "$report" || { echo "No fresh verbatim report was produced" >&2; exit 1; }
+          python3 - "$FILM" "$report" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          film, report = map(Path, sys.argv[1:])
+          expected = hashlib.sha256(film.read_bytes()).hexdigest()
+          actual = json.loads(report.read_text(encoding="utf-8")).get("film_sha256")
+          if actual != expected:
+              raise SystemExit("Refusing to publish a report for a different master")
+          PY
           mkdir -p "production/$PROJECT/delivery"
-          cp "work/$PROJECT/verbatim/verbatim-check.json" "production/$PROJECT/delivery/"
+          cp "$report" "production/$PROJECT/delivery/verbatim-check.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "production/$PROJECT/delivery/verbatim-check.json"
@@ -77,7 +92,19 @@ jobs:
             echo "No changes to publish"
           else
             git commit -m "Add the verbatim listening check for $PROJECT"
-            git push origin "HEAD:$BRANCH"
+            pushed=0
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:$BRANCH"; then
+                pushed=1
+                break
+              fi
+              git fetch origin "$BRANCH"
+              if ! git rebase "origin/$BRANCH"; then git rebase --abort || true; fi
+            done
+            if [ "$pushed" != 1 ]; then
+              echo "Could not publish the report after three attempts" >&2
+              exit 1
+            fi
             echo "PUBLISHED_COMMIT $(git rev-parse HEAD)"
           fi
 
