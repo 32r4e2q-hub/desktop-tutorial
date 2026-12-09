@@ -1,10 +1,25 @@
+DECODE 交付/Morgan Bauer案_失踪七年，谁打破了沉默？_三分钟_带声音.mp4
+SLICES 6 段，开始转写（模型 small，不给提示词）
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 Traceback (most recent call last):
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 368, in <module>
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 388, in <module>
     raise SystemExit(main())
                      ~~~~^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 301, in main
-    chapters = load_chapters(args.project, args.timing)
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 198, in load_chapters
-    raise VerdictError(f"找不到章节时间轴（{project}/delivery/ 下应有 "
-                       "narration-timing.json 或 final-audio-report.json）")
-VerdictError: 找不到章节时间轴（production/morgan_bauer2016/delivery/ 下应有 narration-timing.json 或 final-audio-report.json）
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 334, in main
+    film_result = compare(chapters, transcribe(film_paths, args.model, args.language,
+                                    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                               args.work), args.max_cer)
+                                               ^^^^^^^^^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 267, in transcribe
+    segments, info = model.transcribe(str(path), language=language, beam_size=5,
+                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                      vad_filter=True)
+                                      ^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
