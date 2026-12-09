@@ -287,14 +287,15 @@ class ProvenanceTests(unittest.TestCase):
             (project / "story.json").write_text(
                 '{"chapters":[{"id":"N01","text":"甲乙丙丁"}]}', encoding="utf-8")
             (project / "audio" / "manifest.json").write_text(
-                '{"clips":[{"id":"S01","narration_id":"N01","text":"甲乙"},'
-                '{"id":"S02","narration_id":"N01","text":"丙丁"}]}',
+                '{"clips":[{"id":"S01","narration_id":"N01","text":"甲乙",'
+                '"target_start":0.0,"target_duration":0.5},'
+                '{"id":"S02","narration_id":"N01","text":"丙丁",'
+                '"target_start":0.5,"target_duration":0.5}]}',
                 encoding="utf-8")
-            (project / "delivery").mkdir()
-            (project / "delivery" / "narration-timing.json").write_text(
-                '[{"id":"N01","start":0.0,"end":1.0}]', encoding="utf-8")
             chapters = verbatim_check.load_chapters(project, None)
             self.assertEqual(chapters[0]["text"], "甲乙丙丁")
+            self.assertEqual(chapters[0]["start"], 0.0)
+            self.assertEqual(chapters[0]["end"], 1.0)
 
     def test_shot_level_manifest_mismatch_is_still_rejected(self):
         import tempfile

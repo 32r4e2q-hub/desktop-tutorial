@@ -173,12 +173,14 @@ def load_chapters(project: Path, timing: Path | None) -> list[dict]:
     texts = {row["id"]: row["text"] for row in story["chapters"]}
 
     manifest = project / "audio" / "manifest.json"
+    clips: list[dict] = []
     if manifest.is_file():
         # 章节剧本（N01）与配音 manifest 的粒度不同：每条 clip 通常对应
         # 一个镜头（S01），并用 narration_id 指回章节。按 manifest 顺序拼回
         # 每章全文后再比较，避免把 N01 整章和 S01 单句误判为文本损坏。
+        clips = json.loads(manifest.read_text(encoding="utf-8"))["clips"]
         clips_by_chapter: dict[str, list[str]] = {}
-        for row in json.loads(manifest.read_text(encoding="utf-8"))["clips"]:
+        for row in clips:
             cid = row.get("narration_id") or row["id"]
             if cid not in texts:
                 raise VerdictError(f"{row['id']}: 配音清单引用了未知章节 {cid}")
@@ -195,12 +197,30 @@ def load_chapters(project: Path, timing: Path | None) -> list[dict]:
                 timing_path = candidate
                 break
     if timing_path is None or not timing_path.is_file():
-        raise VerdictError(f"找不到章节时间轴（{project}/delivery/ 下应有 "
-                           "narration-timing.json 或 final-audio-report.json）")
-
-    rows = json.loads(timing_path.read_text(encoding="utf-8"))
-    if isinstance(rows, dict):          # final-audio-report.json 的形状
-        rows = rows.get("chapters", [])
+        # The renderer locks every narration clip to its manifest target interval.
+        # That is the actual edit timeline, so it is a safe fallback when no separate
+        # delivery timing sidecar was published.
+        if not clips:
+            raise VerdictError(f"找不到章节时间轴（{project}/delivery/ 下应有 "
+                               "narration-timing.json 或 final-audio-report.json）")
+        bounds: dict[str, list[tuple[float, float]]] = {}
+        try:
+            for row in clips:
+                cid = row.get("narration_id") or row["id"]
+                start = float(row["target_start"])
+                end = start + float(row["target_duration"])
+                if start < 0 or end <= start:
+                    raise ValueError(f"invalid clip interval for {row['id']}")
+                bounds.setdefault(cid, []).append((start, end))
+        except (KeyError, TypeError, ValueError) as error:
+            raise VerdictError("找不到章节时间轴，且配音清单缺少有效的镜头目标时间") from error
+        rows = [{"id": cid, "start": min(a for a, _ in intervals),
+                 "end": max(b for _, b in intervals)}
+                for cid, intervals in bounds.items()]
+    else:
+        rows = json.loads(timing_path.read_text(encoding="utf-8"))
+        if isinstance(rows, dict):          # final-audio-report.json 的形状
+            rows = rows.get("chapters", [])
 
     chapters = []
     for row in rows:
