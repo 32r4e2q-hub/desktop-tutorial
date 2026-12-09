@@ -1,9 +1,10 @@
 Traceback (most recent call last):
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 359, in <module>
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 368, in <module>
     raise SystemExit(main())
                      ~~~~^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 292, in main
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 301, in main
     chapters = load_chapters(args.project, args.timing)
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 179, in load_chapters
-    raise VerdictError(f"{row['id']}: 剧本与配音清单的文字不一致，先修再听检")
-VerdictError: S01: 剧本与配音清单的文字不一致，先修再听检
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 198, in load_chapters
+    raise VerdictError(f"找不到章节时间轴（{project}/delivery/ 下应有 "
+                       "narration-timing.json 或 final-audio-report.json）")
+VerdictError: 找不到章节时间轴（production/morgan_bauer2016/delivery/ 下应有 narration-timing.json 或 final-audio-report.json）
