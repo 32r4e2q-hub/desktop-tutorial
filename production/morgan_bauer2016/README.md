@@ -18,7 +18,7 @@
 - 按“去AI味”要求改写全片STYLE/NEGATIVE和每镜动作规则：现场可用光、轻微手持、真实杂乱与不均匀曝光；禁摆拍、塑料磨皮、漂浮运镜、场景跳变和生成式转场。S15季节跳变、S21跨场景剪辑已改成单一实景连续动作；S02街景参考也换成无霓虹招牌的自然路灯版本。
 - 配音已完成30/30条；MP3时长测量最大适配1.045倍，全部低于1.55倍上限。逐镜听检仍须人工完成。
 - 离线闸门已通过：`preflight.py` 显示13项批准，`generate.py --validate` 显示30镜可生成。
-- 生成工作流 `48073155459` 已运行；`morgan_bauer2016-continue.yml` 会在全部30镜完成后自动提交渲染请求，成片技术预检通过后再自动触发视觉QC与逐字听检。遇到可定位的客观单镜技术缺陷（如持续黑/白屏、源片损坏），自动改种子定点重生成，最多每镜3次，再重渲并复检；全局渲染/音频错误或主观的“AI味”问题不会盲目重刷。自动检查不等于最终人工语义签收。
+- 30个源片已全部完成。`render_retry.sh` 在同一渲染工作流中负责合片、技术QC、旁白拟合和ASR逐字听检；若定位到客观单镜技术缺陷（如持续黑/白屏、源片损坏），自动改种子定点重生成，最多每镜3次，再重渲并复检。全局渲染/音频错误或主观的“AI味”问题不会盲目重刷。自动检查不等于最终人工语义签收。
 
 ## 现在还不能出片（故意的）
 
@@ -43,7 +43,7 @@
 
 6. **配音** → `add_voice`（先让用户试听并选定）→ 30 条 TTS 放 `audio/Sxx.mp3` → 写 `audio/voice.json` →
    `python3 production/morgan_bauer2016/build_audio_manifest.py` 回填 sha256/时长。
-7. **生成素材** → 把 `workflows/` 下三份复制到 `.github/workflows/`（需要 workflows 写权限），写 `GEN_REQUEST`
+7. **生成素材** → 把 `workflows/` 下四份复制到 `.github/workflows/`（需要 workflows 写权限），写 `GEN_REQUEST`
    （`{"mode":"clips","workers":2}`）并 push；逐镜看 `qa/Sxx.jpg`，坏镜头只改它的 prompt 后
    `{"mode":"clips","only":"S03,S08"}` 重做，其余按 SHA-256 复用。
 8. **出片** → `GEN_REQUEST` 写 `{"mode":"render"}` 并 push；成片 commit 回 `交付/Morgan Bauer案_失踪七年，谁打破了沉默？_三分钟_带声音.mp4`；
@@ -69,7 +69,7 @@
 | `reference/` + `reference/approvals.json` + `revision.txt` | 批准的参考图 + sha256 登记 + git 快照 commit |
 | `audio/Sxx.mp3` / `audio/voice.json` / `audio/manifest.json` | 每镜配音 / 选定音色 / 收据 |
 | `generate.py` | Agnes 生成（节流、断点续跑、--validate 闸门、--render-only 出片） |
-| `render.py` | 剪辑引擎：逐镜归一化、字幕/钩子/注释烧录、混音、成品测量 |
+| `render.py` / `render_retry.sh` | 剪辑引擎与同一工作流里的自动渲染、单镜限次重生成、技术QC和逐字听检闭环 |
 | `qc.py` / `preflight.py` | 源片与成片技术 QC；开工前硬闸 |
 | `build_audio_manifest.py` / `build_sfx.py` / `narration_fit.py` / `throttle.py` | 配音收据 / 逐镜音效（无 BGM）/ TTS 适配 / 节流 |
 | `workflows/` | 四份工作流（生成/出片 / 逐字听检 / 技术 QC / 片段完成后自动续接出片与检查），复制到 `.github/workflows/` 才生效 |
