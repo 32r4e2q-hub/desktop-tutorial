@@ -174,9 +174,18 @@ def load_chapters(project: Path, timing: Path | None) -> list[dict]:
 
     manifest = project / "audio" / "manifest.json"
     if manifest.is_file():
+        # 章节剧本（N01）与配音 manifest 的粒度不同：每条 clip 通常对应
+        # 一个镜头（S01），并用 narration_id 指回章节。按 manifest 顺序拼回
+        # 每章全文后再比较，避免把 N01 整章和 S01 单句误判为文本损坏。
+        clips_by_chapter: dict[str, list[str]] = {}
         for row in json.loads(manifest.read_text(encoding="utf-8"))["clips"]:
-            if texts.get(row["id"]) != row["text"]:
-                raise VerdictError(f"{row['id']}: 剧本与配音清单的文字不一致，先修再听检")
+            cid = row.get("narration_id") or row["id"]
+            if cid not in texts:
+                raise VerdictError(f"{row['id']}: 配音清单引用了未知章节 {cid}")
+            clips_by_chapter.setdefault(cid, []).append(row["text"])
+        for cid, clip_texts in clips_by_chapter.items():
+            if texts[cid] != "".join(clip_texts):
+                raise VerdictError(f"{cid}: 剧本与配音清单合并后的文字不一致，先修再听检")
 
     timing_path = timing
     if timing_path is None:

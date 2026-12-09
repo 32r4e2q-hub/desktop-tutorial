@@ -277,6 +277,43 @@ class ProvenanceTests(unittest.TestCase):
             with self.assertRaises(verbatim_check.VerdictError):
                 verbatim_check.load_chapters(project, None)
 
+    def test_shot_level_manifest_clips_are_joined_by_narration_id(self):
+        """镜头级 clip 应按章节归并后与章节剧本逐字校验。"""
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder)
+            (project / "audio").mkdir()
+            (project / "story.json").write_text(
+                '{"chapters":[{"id":"N01","text":"甲乙丙丁"}]}', encoding="utf-8")
+            (project / "audio" / "manifest.json").write_text(
+                '{"clips":[{"id":"S01","narration_id":"N01","text":"甲乙"},'
+                '{"id":"S02","narration_id":"N01","text":"丙丁"}]}',
+                encoding="utf-8")
+            (project / "delivery").mkdir()
+            (project / "delivery" / "narration-timing.json").write_text(
+                '[{"id":"N01","start":0.0,"end":1.0}]', encoding="utf-8")
+            chapters = verbatim_check.load_chapters(project, None)
+            self.assertEqual(chapters[0]["text"], "甲乙丙丁")
+
+    def test_shot_level_manifest_mismatch_is_still_rejected(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            project = Path(folder)
+            (project / "audio").mkdir()
+            (project / "story.json").write_text(
+                '{"chapters":[{"id":"N01","text":"甲乙丙丁"}]}', encoding="utf-8")
+            (project / "audio" / "manifest.json").write_text(
+                '{"clips":[{"id":"S01","narration_id":"N01","text":"甲乙"},'
+                '{"id":"S02","narration_id":"N01","text":"丙戊"}]}',
+                encoding="utf-8")
+            (project / "delivery").mkdir()
+            (project / "delivery" / "narration-timing.json").write_text(
+                '[{"id":"N01","start":0.0,"end":1.0}]', encoding="utf-8")
+            with self.assertRaises(verbatim_check.VerdictError):
+                verbatim_check.load_chapters(project, None)
+
     def test_timings_are_read_from_the_measured_report(self):
         import tempfile
 
