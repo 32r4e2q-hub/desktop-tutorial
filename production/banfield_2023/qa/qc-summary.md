@@ -5,7 +5,7 @@
 ## 成片规格
 
 {
-  "duration_seconds": 180.022,
+  "duration_seconds": 180.0,
   "width": 1920,
   "height": 1080,
   "fps": "24/1",
