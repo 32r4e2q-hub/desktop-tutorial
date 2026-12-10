@@ -659,9 +659,9 @@
     "S16": {
       "id": "S16",
       "request_hash": "08b620b39cd1992a371fc05e4cbd889a691aff56a1ec68b74d18d3aa49c01461",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-10T04:22:44Z",
+      "updated_at": "2026-12-10T04:22:46Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】美国弗吉尼亚州北部郊区、二零二三至二零二六年的克制法庭纪实情景复原；冷灰冬日自然光，室内实际暖灯，真实生活杂物、轻微手持呼吸与不完全对称构图。所有人物均为明确虚构的演员式示意，不还原真实肖像；法庭与住宅只作非特定空间，不仿造真实法庭、地址或机构标识。每镜单一连续场景与可信动作，避免唯美空镜；16:9横屏，底部留字幕安全区，不出现可读文字、姓名或招牌。\n\n【C03锚点】二十多岁巴西裔女性虚构演员，深色卷发、普通家居或工作服，侧脸/背影，表情克制；绝不仿真 Juliana Peres Magalhaes 本人。\n\n年轻女性虚构演员在通用法庭证人席侧影，双手放在桌边，平静作证，不出现法庭标识。 真实连续运动贯穿全镜，镜头运镜：侧面中景缓慢推进；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，动漫，Q版，血腥，伤口，遗体，尸体，暴力过程，武器特写，性内容，性暴力，裸露，儿童受伤，真实人脸复刻，真实姓名文字，真实地址，警徽，机构标识，法庭标志，文字，水印，字幕，伪文字，招牌，塑料皮肤，夸张表情，完美摆拍，广告布光，过度饱和，畸形手指，多余肢体，脸部崩坏，闪烁，风格突变，漂浮运镜，场景跳变，竖屏，黑边，静态照片加推拉，幻灯片，拼版。",
@@ -687,7 +687,18 @@
       "bytes": 1721293,
       "sha256": "b0bb87705367c252bfc2d4c6312b9eae4064869bb263707efa734b8012423a36",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1721293,
+        "decoded_ok": true,
+        "contact_sheet": "production/banfield_2023/qa/S16.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S17": {
       "id": "S17",
@@ -1139,7 +1150,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-10T04:22:44Z",
+  "updated_at": "2026-12-10T04:22:46Z",
   "run_id": "48460457589",
   "previous_results": {}
 }
