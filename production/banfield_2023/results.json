@@ -306,9 +306,24 @@
     "S12": {
       "id": "S12",
       "request_hash": "c3d124f6984827a157b23024fddc3ab4e3364e222ac15eb8bd9e3b5cb9efcbba",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-10T02:57:38Z"
+      "updated_at": "2026-12-10T03:05:28Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】美国弗吉尼亚州北部郊区、二零二三至二零二六年的克制法庭纪实情景复原；冷灰冬日自然光，室内实际暖灯，真实生活杂物、轻微手持呼吸与不完全对称构图。所有人物均为明确虚构的演员式示意，不还原真实肖像；法庭与住宅只作非特定空间，不仿造真实法庭、地址或机构标识。每镜单一连续场景与可信动作，避免唯美空镜；16:9横屏，底部留字幕安全区，不出现可读文字、姓名或招牌。\n\n【C02锚点】四十岁上下美国男性虚构演员，短棕发、普通深色外套或衬衫，克制表情，只用侧脸/背影；绝不仿真 Brendan Banfield 本人。\n\n【C03锚点】二十多岁巴西裔女性虚构演员，深色卷发、普通家居或工作服，侧脸/背影，表情克制；绝不仿真 Juliana Peres Magalhaes 本人。\n\n关闭的笔记本电脑放在餐桌边，丈夫与年轻女性分别从画面两侧入镜，屏幕全黑无字。 真实连续运动贯穿全镜，镜头运镜：桌面低角度轻推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，动漫，Q版，血腥，伤口，遗体，尸体，暴力过程，武器特写，性内容，性暴力，裸露，儿童受伤，真实人脸复刻，真实姓名文字，真实地址，警徽，机构标识，法庭标志，文字，水印，字幕，伪文字，招牌，塑料皮肤，夸张表情，完美摆拍，广告布光，过度饱和，畸形手指，多余肢体，脸部崩坏，闪烁，风格突变，漂浮运镜，场景跳变，竖屏，黑边，静态照片加推拉，幻灯片，拼版。",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 20260113,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/30993ba51809f4c8bf91c57f12c1860c6be5e751/production/banfield_2023/reference/C02_portrait.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/30993ba51809f4c8bf91c57f12c1860c6be5e751/production/banfield_2023/reference/C03_portrait.png"
+        ]
+      },
+      "error": null
     },
     "S13": {
       "id": "S13",
@@ -489,7 +504,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-10T03:05:26Z",
+  "updated_at": "2026-12-10T03:05:28Z",
   "run_id": "48460457589",
   "previous_results": {}
 }
