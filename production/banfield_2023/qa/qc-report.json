@@ -1,5 +1,5 @@
 {
-  "status": "FAIL",
+  "status": "TECHNICAL_PASS_VISUAL_REVIEW_PENDING",
   "scope": "sources_and_final",
   "final": {
     "duration_seconds": 180.0,
@@ -12,9 +12,7 @@
     "audio_sample_rate": 48000,
     "audio_seconds": 180.0,
     "subtitle_cues": 30,
-    "cues_without_speech": [
-      4
-    ]
+    "cues_without_speech": []
   },
   "source_shots": [
     {
@@ -498,9 +496,7 @@
       "suspected_freeze_window_starts": []
     }
   ],
-  "hard_failures": [
-    "Subtitle cues with no speech energy: [4]"
-  ],
+  "hard_failures": [],
   "limitations": [
     "Sampled grayscale freeze/exposure metrics do not detect anatomical distortions reliably.",
     "Human full-playback signoff is required for faces, hands, scene continuity, and temporal artifacts."

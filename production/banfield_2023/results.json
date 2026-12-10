@@ -1323,7 +1323,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1370,11 +1370,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-10T04:25:37Z",
   "run_id": "48460457589",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/banfield_2023/clips/Banfield双尸案_他说救妻，陪审团判双重谋杀_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/banfield_2023/clips/Banfield双尸案_他说救妻，陪审团判双重谋杀_Cover.jpg",
+    "delivered": {
+      "Banfield双尸案_他说救妻，陪审团判双重谋杀_三分钟_带声音.mp4": {
+        "bytes": 66298773,
+        "sha256": "0d97b0ae1fcd916d4cd1a2ee406d8472d2399fa0974d719110ccb4b46ced1477"
+      },
+      "Banfield双尸案_他说救妻，陪审团判双重谋杀_Cover.jpg": {
+        "bytes": 134558,
+        "sha256": "24e900417ce6fec91854f95bd3ff89b22b1bb8bd63a52834e00e2b3e232d967b"
+      },
+      "Banfield双尸案_他说救妻，陪审团判双重谋杀_Subtitles.srt": {
+        "bytes": 2228,
+        "sha256": "4bb1ed7ca2562ad56187333f04e5c745adbf5d0e1c06515bc9751677a97b75f0"
+      },
+      "Banfield双尸案_他说救妻，陪审团判双重谋杀_Technical_Report.json": {
+        "bytes": 11193,
+        "sha256": "080865a173dda8920752759f13d64561873a131ae82d87b15cd25dbf3813059a"
+      }
+    }
+  }
 }

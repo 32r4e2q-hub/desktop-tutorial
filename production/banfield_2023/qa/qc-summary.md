@@ -1,6 +1,6 @@
 # 成片技术 QC
 
-状态：**FAIL**
+状态：**TECHNICAL_PASS_VISUAL_REVIEW_PENDING**
 
 ## 成片规格
 
@@ -15,17 +15,11 @@
   "audio_sample_rate": 48000,
   "audio_seconds": 180.0,
   "subtitle_cues": 30,
-  "cues_without_speech": [
-    4
-  ]
+  "cues_without_speech": []
 }
 
 ## 源片抽样警告
 
 未检出超过阈值的持续近黑/近白/近静止采样窗（不代表不存在面部或手部形变）。
-
-## 必须修复
-
-- Subtitle cues with no speech energy: [4]
 
 自动采样不能代替逐镜完整播放和人工畸变签核。
