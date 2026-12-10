@@ -11,9 +11,9 @@
 
 ## 当前状态：内容初稿完成，尚未生成视频
 
-`FACT_CHECK.md`、30 镜脚本/分镜、角色锚点与发布文案已写入；解说已限制为每镜一句、每句不超过 16 字。用户已选择低沉普通话男性旁白，S01–S10 音频已生成；S11–S30 尚未生成。九张虚构角色参考图已获用户批准；但不可变 reference revision 尚未 pin 定，故 `generate.py --validate` 仍会在该闸门失败。**当前没有任何视频片段、成片或 QC 通过结果。**
+`FACT_CHECK.md`、30 镜脚本/分镜、9 个虚构演员角色锚点与发布文案已写入；解说为每镜一句、每句不超过 16 字。用户已选择低沉普通话男性旁白，S01–S20 音频已生成，S21–S30 待补。九张虚构角色参考图已获用户批准，SHA-256 已登记；`reference/revision.txt` 固定到包含批准图片的 Git 提交 `30993ba51809f4c8bf91c57f12c1860c6be5e751`。`generate.py --clips-only --validate` 已通过；完整出片校验仍因最后 10 条配音及 manifest 未齐而不能通过。生产、逐字听检、视觉 QC 三个 GitHub Actions 工作流已接入。**当前没有任何视频片段、成片或 QC 通过结果。**
 
-后续先为参考素材逐项生成并审核/登记，再补齐 S11–S30 旁白、生成 manifest；之后才可触发视频片段生成。
+下一步补齐 S21–S30 旁白并生成 manifest；随后先运行完整验证，再触发视频片段生成。
 
 ## 待办清单（上海冰柜藏尸案模式）
 
@@ -29,12 +29,12 @@
 
    ```bash
    python3 production/banfield_2023/build_story.py          # 写 story.json + screenplay.md + 抖音脚本.md + 抖音发布文案.md
-   python3 production/banfield_2023/generate.py --validate  # 闸门一（空内容会被它拦住）
+   python3 production/banfield_2023/generate.py --clips-only --validate  # 校验批准参考图与镜头结构
    ```
 
-6. **配音** → 用户已选择较低沉的普通话男性音色，`audio/voice.json` 已登记；S01–S10 已生成，继续生成 S11–S30 →
-   `python3 production/banfield_2023/build_audio_manifest.py` 回填 sha256/时长。
-7. **生成素材** → 把 `workflows/` 下三份复制到 `.github/workflows/`（需要 workflows 写权限），写 `GEN_REQUEST`
+6. **配音** → 用户已选择较低沉的普通话男性音色，`audio/voice.json` 已登记；S01–S20 已生成，继续生成 S21–S30 →
+   `python3 production/banfield_2023/build_audio_manifest.py` 回填 SHA-256/时长。
+7. **生成素材** → 三份 GitHub Actions 工作流已接入 `.github/workflows/`；写 `GEN_REQUEST`
    （`{"mode":"clips","workers":2}`）并 push；逐镜看 `qa/Sxx.jpg`，坏镜头只改它的 prompt 后
    `{"mode":"clips","only":"S03,S08"}` 重做，其余按 SHA-256 复用。
 8. **出片** → `GEN_REQUEST` 写 `{"mode":"render"}` 并 push；成片 commit 回 `交付/Banfield双尸案_他说救妻，陪审团判双重谋杀_三分钟_带声音.mp4`；
