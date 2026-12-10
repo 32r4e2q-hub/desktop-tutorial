@@ -55,6 +55,23 @@ def main() -> int:
     result_shots = results.get("shots", {})
     phase = results.get("phase")
     failure_log = HERE / "qa" / "render-failure.log"
+    delivery = results.get("delivery", {})
+
+    # A successful final render supersedes any previous diagnostic log. Queue both
+    # post-render audits first, so an identical old failure hash cannot short-circuit them.
+    if phase == "first_cut_ready" and delivery.get("film"):
+        if failure_log.is_file():
+            retry_dir = HERE / "qa" / "retry-history"
+            retry_dir.mkdir(parents=True, exist_ok=True)
+            archived = retry_dir / f"resolved-render-failure-{sha(failure_log)[:10]}.log"
+            if not archived.exists():
+                os.replace(failure_log, archived)
+            else:
+                failure_log.unlink()
+        (HERE / "VISUAL_QC_REQUEST").write_text('{"requested_by":"auto-continue"}\\n', encoding="utf-8")
+        (HERE / "VERBATIM_REQUEST").write_text('{"requested_by":"auto-continue"}\\n', encoding="utf-8")
+        print("Film rendered; queued visual QC and verbatim audio check.")
+        return 0
 
     # A render failure is processed once by content hash. Only objectively identified
     # source failures get new seeds; global render/audio/master failures are not clip defects.
@@ -148,11 +165,6 @@ def main() -> int:
             print("All 30 source clips are complete; queued render stage.")
         else:
             print("Render already queued.")
-        return 0
-    if phase == "first_cut_ready" and delivery.get("film"):
-        (HERE / "VISUAL_QC_REQUEST").write_text('{"requested_by":"auto-continue"}\n', encoding="utf-8")
-        (HERE / "VERBATIM_REQUEST").write_text('{"requested_by":"auto-continue"}\n', encoding="utf-8")
-        print("Film rendered; queued visual QC and verbatim audio check.")
         return 0
     print(f"No stage transition for phase={phase!r}, all_clips={complete}.")
     return 0
