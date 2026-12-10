@@ -532,9 +532,9 @@
     "S20": {
       "id": "S20",
       "request_hash": "4e643903a8e6a485b7341b48bc19da84ede17e9582a8b6e6fe7a0a56d3646754",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-10T03:24:22Z",
+      "updated_at": "2026-12-10T03:29:12Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】美国弗吉尼亚州北部郊区、二零二三至二零二六年的克制法庭纪实情景复原；冷灰冬日自然光，室内实际暖灯，真实生活杂物、轻微手持呼吸与不完全对称构图。所有人物均为明确虚构的演员式示意，不还原真实肖像；法庭与住宅只作非特定空间，不仿造真实法庭、地址或机构标识。每镜单一连续场景与可信动作，避免唯美空镜；16:9横屏，底部留字幕安全区，不出现可读文字、姓名或招牌。\n\n【C08锚点】五十岁左右男性辩护律师虚构演员，深色西装、手持空白文件夹，在通用法庭发言；不仿真真实律师。\n\n辩护律师在通用法庭对空白笔记做标记，面前麦克风无品牌，姿态克制。 真实连续运动贯穿全镜，镜头运镜：侧面中景缓慢横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，动漫，Q版，血腥，伤口，遗体，尸体，暴力过程，武器特写，性内容，性暴力，裸露，儿童受伤，真实人脸复刻，真实姓名文字，真实地址，警徽，机构标识，法庭标志，文字，水印，字幕，伪文字，招牌，塑料皮肤，夸张表情，完美摆拍，广告布光，过度饱和，畸形手指，多余肢体，脸部崩坏，闪烁，风格突变，漂浮运镜，场景跳变，竖屏，黑边，静态照片加推拉，幻灯片，拼版。",
@@ -548,10 +548,14 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/30993ba51809f4c8bf91c57f12c1860c6be5e751/production/banfield_2023/reference/C08_portrait.png"
         ]
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 03:29:10. (request id: 202612100324224511350779n6DCWQO) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0
+      "applied_cooldown_seconds": 288.0,
+      "video_id": "task_FI30iorlwrhWMrmT93m27sAYSV64bZMt",
+      "task_id": "task_FI30iorlwrhWMrmT93m27sAYSV64bZMt",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S21": {
       "id": "S21",
@@ -676,15 +680,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-10T03:24:22Z",
+  "updated_at": "2026-12-10T03:29:12Z",
   "run_id": "48460457589",
-  "previous_results": {},
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 03:29:10. (request id: 202612100324224511350779n6DCWQO) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 288.0,
-    "last_seen": "2026-12-10T03:24:22Z"
-  }
+  "previous_results": {}
 }
