@@ -16,6 +16,10 @@
    - https://www.fairfaxcounty.gov/commonwealthattorney/sites/commonwealthattorney/files/Assets/press%20releases%20master/JPM%20Sentencing%202.13.26.pdf
 6. **CNN，2026-01-28，庭审双方版本**：记录控方称存在预谋与伪装，以及辩方否认共谋；须始终将有争议的案情细节归属到“检方称”“Magalhaes 作证”或“Banfield 作证”。
    - https://www.cnn.com/2026/01/28/us/brendan-banfield-testifies-double-murder-trial
+7. **ABC News，2026-02-02，陪审团裁决与控辩双方说法**：记录控方称两人发展婚外情、Banfield想与Magalhaes结婚并除掉妻子；Magalhaes作证称他不想离婚分财产或失去女儿抚养权。报道同时记录Banfield否认谋杀计划。动机须明确标为控方理论/证人证词。
+   - https://abcnews.com/US/brendan-banfield-double-murder-trial-verdict-reached-man/story?id=129707348
+8. **CNN，2026-02-13，Magalhaes 判刑报道**：记录她认罪、与控方合作作证及获判十年；对她的证词须标明合作证人身份。
+   - https://www.cnn.com/2026/02/13/us/au-pair-sentencing-brendan-banfield
 
 ## 事实账本
 
