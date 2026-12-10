@@ -129,11 +129,14 @@ SEED_OVERRIDES: dict[int, int] = {
 # 钩子大字（白字黑边、居中偏下 MarginV=275、每条严格 2 秒）。已填写本片钩子；
 HOOKS = [
     {"id": "H1", "start": 0.0, "end": 2.0, "text": "救妻还是设局", "style": "big_white_black_outline"},
-    {"id": "H2", "start": 30.0, "end": 32.0, "text": "四个人的交叉线", "style": "big_white_black_outline"},
-    {"id": "H3", "start": 60.0, "end": 62.0, "text": "陌生人被引来", "style": "big_white_black_outline"},
-    {"id": "H4", "start": 90.0, "end": 92.0, "text": "证词开始交锋", "style": "big_white_black_outline"},
-    {"id": "H5", "start": 120.0, "end": 122.0, "text": "丈夫走上证人席", "style": "big_white_black_outline"},
-    {"id": "H6", "start": 150.0, "end": 152.0, "text": "陪审团作出裁决", "style": "big_white_black_outline"},
+    {"id": "H2", "start": 20.0, "end": 22.0, "text": "四人交叉线", "style": "big_white_black_outline"},
+    {"id": "H3", "start": 40.0, "end": 42.0, "text": "陌生人被引来", "style": "big_white_black_outline"},
+    {"id": "H4", "start": 60.0, "end": 62.0, "text": "控方称现场伪装", "style": "big_white_black_outline"},
+    {"id": "H5", "start": 80.0, "end": 82.0, "text": "关键证人作证", "style": "big_white_black_outline"},
+    {"id": "H6", "start": 100.0, "end": 102.0, "text": "辩方否认共谋", "style": "big_white_black_outline"},
+    {"id": "H7", "start": 120.0, "end": 122.0, "text": "丈夫亲自作证", "style": "big_white_black_outline"},
+    {"id": "H8", "start": 140.0, "end": 142.0, "text": "陪审团裁定有罪", "style": "big_white_black_outline"},
+    {"id": "H9", "start": 160.0, "end": 162.0, "text": "终身监禁无假释", "style": "big_white_black_outline"},
 ]
 
 # 金色注释（MarginV=200，只补可核实事实/时间线/术语）。已填写可核实注释；
@@ -264,10 +267,10 @@ def build() -> dict:
         "reference_images": ref_images,
         "reference_revision": revision,
         "reference_designs": {
-            "characters": ["C01 Christine（虚构示意）", "C02 Brendan（虚构示意）", "C03 Juliana（虚构示意）", "C04 Joseph（虚构示意）", "C06 调查员", "C07 检察官", "C08 辩护律师", "C09 法官", "C10 两名家属（背影）"],
-            "scenes": ["S01通用住宅室内", "S02弗吉尼亚郊区街景", "S03通用法庭", "S04医院走廊", "S05家庭客厅", "S06儿童房", "S07停车场", "S08法院走廊", "S09餐馆停车区", "S10医院走廊", "S11法院外廊", "S12法院外台阶"],
-            "props": ["P01关闭的笔记本电脑", "P02儿童书包与画册", "P03空白文件夹与示意图"],
-            "note": "所有人物/地点/道具参考图均为本案原创虚构示意，需经用户审核批准后才会进入视频生成。",
+            "characters": ["C01", "C02", "C03", "C04", "C06", "C07", "C08", "C09", "C10"],
+            "scenes": [],
+            "props": [],
+            "note": "九张已批准的人物参考图用于角色一致性；住宅、街道和通用法庭按每镜提示词生成，孩子不露脸也不作为视频角色。",
         },
         "presentation": presentation,
         "sfx_only": True,

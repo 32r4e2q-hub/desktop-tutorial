@@ -11,9 +11,9 @@
 
 ## 当前状态：内容初稿完成，尚未生成视频
 
-`FACT_CHECK.md`、30 镜脚本/分镜、9 个虚构演员角色锚点与发布文案已写入；解说为每镜一句、每句不超过 16 字。用户已选择低沉普通话男性旁白，S01–S20 音频已生成，S21–S30 待补。九张虚构角色参考图已获用户批准，SHA-256 已登记；`reference/revision.txt` 固定到包含批准图片的 Git 提交 `30993ba51809f4c8bf91c57f12c1860c6be5e751`。`generate.py --clips-only --validate` 已通过；完整出片校验仍因最后 10 条配音及 manifest 未齐而不能通过。生产、逐字听检、视觉 QC 三个 GitHub Actions 工作流已接入。**当前没有任何视频片段、成片或 QC 通过结果。**
+`FACT_CHECK.md`、30 镜脚本/分镜、9 个虚构演员角色锚点与发布文案已写入；解说为每镜一句、每句不超过 16 字。用户已选择低沉普通话男性旁白，30 条音频及 shot-locked manifest 已生成；逐镜旁白时长检查通过（最大 atempo 1.00×）。九张虚构角色参考图已获用户批准，SHA-256 已登记；`reference/revision.txt` 固定到包含批准图片的 Git 提交 `30993ba51809f4c8bf91c57f12c1860c6be5e751`。完整生成验证已通过。生产、逐字听检、视觉 QC 三个 GitHub Actions 工作流已接入。**当前尚未生成任何视频片段、成片或 QC 报告。**
 
-下一步补齐 S21–S30 旁白并生成 manifest；随后先运行完整验证，再触发视频片段生成。
+下一步完成 preflight 与镜头生成配置，再启动视频片段生成；完成片段检查后渲染、逐字听检及视觉 QC。
 
 ## 待办清单（上海冰柜藏尸案模式）
 
@@ -32,8 +32,7 @@
    python3 production/banfield_2023/generate.py --clips-only --validate  # 校验批准参考图与镜头结构
    ```
 
-6. **配音** → 用户已选择较低沉的普通话男性音色，`audio/voice.json` 已登记；S01–S20 已生成，继续生成 S21–S30 →
-   `python3 production/banfield_2023/build_audio_manifest.py` 回填 SHA-256/时长。
+6. **配音** → 用户已选择较低沉的普通话男性音色，`audio/voice.json` 已登记；30 条音频及 `audio/manifest.json` 已完成，`narration_fit.py` 检查通过。
 7. **生成素材** → 三份 GitHub Actions 工作流已接入 `.github/workflows/`；写 `GEN_REQUEST`
    （`{"mode":"clips","workers":2}`）并 push；逐镜看 `qa/Sxx.jpg`，坏镜头只改它的 prompt 后
    `{"mode":"clips","only":"S03,S08"}` 重做，其余按 SHA-256 复用。
