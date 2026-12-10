@@ -42,8 +42,10 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r production/requirements.txt
 
-      - name: Run the source and final-film QC
-        run: python3 production/banfield_2023/qc.py
+      - name: Run final-film QC
+        run: >-
+          python3 production/banfield_2023/qc.py --final-only
+          --subtitles '交付/Banfield双尸案_他说救妻，陪审团判双重谋杀_Subtitles.srt'
 
       - name: Commit the QC report back to the branch
         run: |

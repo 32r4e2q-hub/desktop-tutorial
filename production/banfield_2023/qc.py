@@ -139,18 +139,23 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sources", type=Path, default=ROOT / "work" / "banfield_2023" / "sources")
     parser.add_argument("--film", type=Path, default=ROOT / "交付" / "Banfield双尸案_他说救妻，陪审团判双重谋杀_三分钟_带声音.mp4")
+    parser.add_argument("--subtitles", type=Path, help="subtitle sidecar (defaults to the film filename with .srt)")
     parser.add_argument("--sources-only", action="store_true", help="decode and sample all sources without requiring a rendered film")
+    parser.add_argument("--final-only", action="store_true", help="audit the delivered master without requiring CI-only source files")
     args = parser.parse_args()
+    if args.sources_only and args.final_only:
+        parser.error("--sources-only and --final-only cannot be used together")
     results_path = HERE / "results.json"
     results = json.loads(results_path.read_text(encoding="utf-8"))
     story = json.loads((HERE / "story.json").read_text(encoding="utf-8"))
     sources = args.sources
     film = args.film
+    subtitles = args.subtitles or film.with_suffix(".srt")
     if not args.sources_only and not film.is_file():
         raise SystemExit(f"Final film is missing: {film}")
     hard_failures = []
     rows = []
-    for shot in story["shots"]:
+    for shot in ([] if args.final_only else story["shots"]):
         sid = shot["id"]
         path = sources / f"{sid}.mp4"
         record = results.get("shots", {}).get(sid, {})
@@ -208,7 +213,7 @@ def main() -> int:
                     hard_failures.append(
                         f"Final audio stream is {audio_seconds:.3f}s, expected {DURATION}s (narration clipped)")
                 # Subtitle timing gate: one cue per shot, inside its own shot window and over real speech.
-                cues = read_srt_cues(film.with_suffix(".srt"))
+                cues = read_srt_cues(subtitles)
                 meta["subtitle_cues"] = len(cues)
                 if len(cues) != len(story["shots"]):
                     hard_failures.append(
@@ -227,28 +232,34 @@ def main() -> int:
                 meta["cues_without_speech"] = missed
                 if missed:
                     hard_failures.append(f"Subtitle cues with no speech energy: {missed}")
-        if not film.with_suffix(".srt").is_file():
-            hard_failures.append("Subtitle sidecar is missing")
+        if not subtitles.is_file():
+            hard_failures.append(f"Subtitle sidecar is missing: {subtitles}")
         if meta is not None:
             pass  # no shot-specific exposure guards in this film
 
+    scope = "sources_only" if args.sources_only else ("final_only" if args.final_only else "sources_and_final")
+    limitations = ["Human full-playback signoff is required for faces, hands, scene continuity, and temporal artifacts."]
+    if args.final_only:
+        limitations.append("Source-shot decoding/exposure checks are not included in this run; inspect the production render QC report for those checks.")
+    else:
+        limitations.insert(0, "Sampled grayscale freeze/exposure metrics do not detect anatomical distortions reliably.")
     report = {"status": "FAIL" if hard_failures else "TECHNICAL_PASS_VISUAL_REVIEW_PENDING",
-              "scope": "sources_only" if args.sources_only else "sources_and_final", "final": meta,
-              "source_shots": rows,
-              "hard_failures": hard_failures,
-              "limitations": ["Sampled grayscale freeze/exposure metrics do not detect anatomical distortions reliably.",
-                              "Human full-playback signoff is required for faces, hands, scene continuity, and temporal artifacts."]}
+              "scope": scope, "final": meta, "source_shots": rows,
+              "hard_failures": hard_failures, "limitations": limitations}
     qa = HERE / "qa"
     qa.mkdir(parents=True, exist_ok=True)
     (qa / "qc-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     title = "源片技术 QC" if args.sources_only else "成片技术 QC"
     summary = [f"# {title}", "", f"状态：**{report['status']}**", "", "## 成片规格", "",
                json.dumps(report.get("final"), ensure_ascii=False, indent=2), "", "## 源片抽样警告", ""]
-    for row in rows:
-        if row["near_black_sample_seconds"] or row["near_white_sample_seconds"] or row["suspected_freeze_window_starts"]:
-            summary.append(f"- {row['id']}: black={row['near_black_sample_seconds']}, white={row['near_white_sample_seconds']}, freeze≈{row['suspected_freeze_window_starts']}")
-    if not any(row["near_black_sample_seconds"] or row["near_white_sample_seconds"] or row["suspected_freeze_window_starts"] for row in rows):
-        summary.append("未检出超过阈值的持续近黑/近白/近静止采样窗（不代表不存在面部或手部形变）。")
+    if args.final_only:
+        summary.append("本次仅审核交付成片；源片 QC 已在渲染工作流中完成。")
+    else:
+        for row in rows:
+            if row["near_black_sample_seconds"] or row["near_white_sample_seconds"] or row["suspected_freeze_window_starts"]:
+                summary.append(f"- {row['id']}: black={row['near_black_sample_seconds']}, white={row['near_white_sample_seconds']}, freeze≈{row['suspected_freeze_window_starts']}")
+        if not any(row["near_black_sample_seconds"] or row["near_white_sample_seconds"] or row["suspected_freeze_window_starts"] for row in rows):
+            summary.append("未检出超过阈值的持续近黑/近白/近静止采样窗（不代表不存在面部或手部形变）。")
     if hard_failures:
         summary += ["", "## 必须修复", ""] + [f"- {item}" for item in hard_failures]
     summary += ["", "自动采样不能代替逐镜完整播放和人工畸变签核。"]
