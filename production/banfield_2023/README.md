@@ -36,8 +36,7 @@
 7. **生成素材** → 三份 GitHub Actions 工作流已接入 `.github/workflows/`；写 `GEN_REQUEST`
    （`{"mode":"clips","workers":2}`）并 push；逐镜看 `qa/Sxx.jpg`，坏镜头只改它的 prompt 后
    `{"mode":"clips","only":"S03,S08"}` 重做，其余按 SHA-256 复用。
-8. **出片** → `GEN_REQUEST` 写 `{"mode":"render"}` 并 push；成片 commit 回 `交付/Banfield双尸案_他说救妻，陪审团判双重谋杀_三分钟_带声音.mp4`；
-   复检：按 EDL 逐段抽帧看画面/字幕/标签。
+8. **出片** → `GEN_REQUEST` 写 `{"mode":"render"}` 并 push；由 `render_retry.sh` 渲染并跑 QC。只对可客观识别的单镜技术缺陷定点重生成，单镜最多重试三次，再渲染复检；系统性故障或主观画面问题保留日志并交人工判断，不会无限重试。成片 commit 回 `交付/Banfield双尸案_他说救妻，陪审团判双重谋杀_三分钟_带声音.mp4`；复检：按 EDL 逐段抽帧看画面/字幕/标签。
 9. **听检** → 写 `VERBATIM_REQUEST` 并 push（或 Actions 手动触发 `banfield_2023-verbatim.yml`）；
    `delivery/verbatim-check.json` 每镜 CER 都要 ≤ 0.15，否则人工听。
 10. **技术 QC** → 写 `VISUAL_QC_REQUEST` 并 push（或手动触发 `banfield_2023-visual-qc.yml`）；
@@ -59,6 +58,7 @@
 | `reference/` + `reference/approvals.json` + `revision.txt` | 批准的参考图 + sha256 登记 + git 快照 commit |
 | `audio/Sxx.mp3` / `audio/voice.json` / `audio/manifest.json` | 每镜配音 / 选定音色 / 收据 |
 | `generate.py` | Agnes 生成（节流、断点续跑、--validate 闸门、--render-only 出片） |
+| `auto_continue.py` / `render_retry.sh` | 定点自动重生成与有上限的重渲；只处理可客观定位的单镜技术缺陷，主观问题需人工复核 |
 | `render.py` | 剪辑引擎：逐镜归一化、字幕/钩子/注释烧录、混音、成品测量 |
 | `qc.py` / `preflight.py` | 源片与成片技术 QC；开工前硬闸 |
 | `build_audio_manifest.py` / `build_sfx.py` / `narration_fit.py` / `throttle.py` | 配音收据 / 逐镜音效（无 BGM）/ TTS 适配 / 节流 |
