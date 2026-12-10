@@ -1,0 +1,214 @@
+{
+  "film": "Banfield双尸案_他说救妻，陪审团判双重谋杀_三分钟_带声音.mp4",
+  "film_sha256": "0d97b0ae1fcd916d4cd1a2ee406d8472d2399fa0974d719110ccb4b46ced1477",
+  "film_bytes": 66298773,
+  "project": "production/banfield_2023",
+  "method": "faster-whisper small，无 initial_prompt；转写对象为最终成片按章节切出的音频",
+  "max_cer_allowed": 0.15,
+  "film_pass": {
+    "chapters": [
+      {
+        "id": "N01",
+        "start": 0.0,
+        "end": 30.0,
+        "script_chars": 59,
+        "heard_chars": 60,
+        "character_error_rate": 0.0678,
+        "match_coverage": 0.9492,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 5,
+            "kind": "replace",
+            "script": "救",
+            "heard": "就"
+          },
+          {
+            "at": 14,
+            "kind": "replace",
+            "script": "案",
+            "heard": "暗"
+          },
+          {
+            "at": 49,
+            "kind": "replace",
+            "script": "检",
+            "heard": "简"
+          },
+          {
+            "at": 59,
+            "kind": "insert",
+            "script": "",
+            "heard": "可"
+          }
+        ],
+        "transcript": "他称赶回家就妻陪审团判他谋杀暗发在2023年2月24日两人死于班菲尔德家中丈夫称他赶回家制止袭击简方称救援说法是伪装可"
+      },
+      {
+        "id": "N02",
+        "start": 30.0,
+        "end": 60.0,
+        "script_chars": 59,
+        "heard_chars": 59,
+        "character_error_rate": 0.0508,
+        "match_coverage": 0.9492,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 24,
+            "kind": "replace",
+            "script": "互惠",
+            "heard": "护卉"
+          },
+          {
+            "at": 28,
+            "kind": "replace",
+            "script": "莉",
+            "heard": "利"
+          }
+        ],
+        "transcript": "克里斯汀是儿科护士,也是母亲。布伦丹曾任税务执法人员。护卉生朱利安娜,照看年幼女儿。约瑟夫是被约来的陌生人。案发时,年幼女儿也在家中。"
+      },
+      {
+        "id": "N03",
+        "start": 60.0,
+        "end": 90.0,
+        "script_chars": 59,
+        "heard_chars": 59,
+        "character_error_rate": 0.0508,
+        "match_coverage": 0.9492,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "检",
+            "heard": "简"
+          },
+          {
+            "at": 15,
+            "kind": "replace",
+            "script": "冒",
+            "heard": "贸"
+          },
+          {
+            "at": 47,
+            "kind": "replace",
+            "script": "检",
+            "heard": "简"
+          }
+        ],
+        "transcript": "简方称 两人有婚外关系控方指账号 贸用克里斯汀身份约瑟夫以为是双方同意的约会2月24日 他如约到访简方称 他将被塑造成闯入者"
+      },
+      {
+        "id": "N04",
+        "start": 90.0,
+        "end": 120.0,
+        "script_chars": 60,
+        "heard_chars": 60,
+        "character_error_rate": 0.1167,
+        "match_coverage": 0.8833,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 1,
+            "kind": "replace",
+            "script": "莉",
+            "heard": "利"
+          },
+          {
+            "at": 18,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 25,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 34,
+            "kind": "replace",
+            "script": "布",
+            "heard": "不"
+          },
+          {
+            "at": 36,
+            "kind": "replace",
+            "script": "丹检",
+            "heard": "单简"
+          },
+          {
+            "at": 49,
+            "kind": "replace",
+            "script": "辩",
+            "heard": "变"
+          }
+        ],
+        "transcript": "朱利安娜作证称两人设计骗局2024年他认过失杀人罪他同意配合作证 指控不伦单简方称现场被布置成自卫案变方否认共谋 并质疑调查"
+      },
+      {
+        "id": "N05",
+        "start": 120.0,
+        "end": 150.0,
+        "script_chars": 52,
+        "heard_chars": 52,
+        "character_error_rate": 0.0192,
+        "match_coverage": 0.9808,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 51,
+            "kind": "replace",
+            "script": "线",
+            "heard": "限"
+          }
+        ],
+        "transcript": "他承认婚外情否认谋杀计划他说接电后赶回家中他称开枪是为阻止约瑟夫他称自己想救妻子法庭审视双方说法与时间限"
+      },
+      {
+        "id": "N06",
+        "start": 150.0,
+        "end": 180.0,
+        "script_chars": 62,
+        "heard_chars": 62,
+        "character_error_rate": 0.0645,
+        "match_coverage": 0.9355,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 16,
+            "kind": "replace",
+            "script": "含",
+            "heard": "喊"
+          },
+          {
+            "at": 26,
+            "kind": "replace",
+            "script": "莉",
+            "heard": "利"
+          },
+          {
+            "at": 28,
+            "kind": "replace",
+            "script": "娜",
+            "heard": "那"
+          },
+          {
+            "at": 43,
+            "kind": "replace",
+            "script": "释",
+            "heard": "事"
+          }
+        ],
+        "transcript": "2026年2月陪审团裁定有罪罪名喊双重加重谋杀等罪朱利安那认罪获刑10年6月5日他获无假事终身监禁判决之后证据与证词你更信哪个"
+      }
+    ],
+    "max_cer": 0.1167,
+    "failing": []
+  },
+  "narration_control": null,
+  "note": "CER = 编辑距离 / 剧本字数。ASR 本身也会错，所以 'needs_human_listen' 的意思是\"这一段的差异需要人耳裁决\"，不等于\"配音一定错了\"；对照组（干净配音）字错率明显低于成片时，差异多半来自音乐干扰 ASR。"
+}
