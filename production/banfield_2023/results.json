@@ -955,9 +955,25 @@
     "S28": {
       "id": "S28",
       "request_hash": "0ea69c701d8ff3f96c7a993861f98d9d1f15f94fa7eddf4f3846b9725ee07209",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-11T06:38:14Z"
+      "updated_at": "2026-12-11T06:48:28Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】美国弗吉尼亚州北部郊区、二零二三至二零二六年的克制法庭纪实情景复原；冷灰冬日自然光，室内实际暖灯，真实生活杂物、轻微手持呼吸与不完全对称构图。所有人物均为明确虚构的演员式示意，不还原真实肖像；法庭与住宅只作非特定空间，不仿造真实法庭、地址或机构标识。每镜单一连续场景与可信动作，避免唯美空镜；16:9横屏，底部留字幕安全区，不出现可读文字、姓名或招牌。\n\n【C09锚点】六十岁左右女性法官虚构演员，深色法袍、法庭中景，不出现可读徽章或真实法庭布景；不仿真真实法官。\n\n【C02锚点】四十岁上下美国男性虚构演员，短棕发、普通深色外套或衬衫，克制表情，只用侧脸/背影；绝不仿真 Brendan Banfield 本人。\n\n【C08锚点】五十岁左右男性辩护律师虚构演员，深色西装、手持空白文件夹，在通用法庭发言；不仿真真实律师。\n\n通用法庭中景，女法官宣读裁决，陪审席坐着多名成年人，男被告站在辩护桌旁；无真实法院标志、无可读文件文字。 真实连续运动贯穿全镜，镜头运镜：从陪审席后方缓慢推向法官与被告；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，动漫，Q版，血腥，伤口，遗体，尸体，暴力过程，武器特写，性内容，性暴力，裸露，儿童受伤，真实人脸复刻，真实姓名文字，真实地址，警徽，机构标识，法庭标志，文字，水印，字幕，伪文字，招牌，塑料皮肤，夸张表情，完美摆拍，广告布光，过度饱和，畸形手指，多余肢体，脸部崩坏，闪烁，风格突变，漂浮运镜，场景跳变，竖屏，黑边，静态照片加推拉，幻灯片，拼版。",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 20260129,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/30993ba51809f4c8bf91c57f12c1860c6be5e751/production/banfield_2023/reference/C09_portrait.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/30993ba51809f4c8bf91c57f12c1860c6be5e751/production/banfield_2023/reference/C02_portrait.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/30993ba51809f4c8bf91c57f12c1860c6be5e751/production/banfield_2023/reference/C08_portrait.png"
+        ]
+      },
+      "error": null
     },
     "S29": {
       "id": "S29",
@@ -1026,7 +1042,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-11T06:48:26Z",
+  "updated_at": "2026-12-11T06:48:28Z",
   "run_id": "48729657297",
   "previous_results": {
     "S13": [
