@@ -21,6 +21,11 @@
 8. **CNN，2026-02-13，Magalhaes 判刑报道**：记录她认罪、与控方合作作证及获判十年；对她的证词须标明合作证人身份。
    - https://www.cnn.com/2026/02/13/us/au-pair-sentencing-brendan-banfield
 
+9. **Fairfax County Commonwealth's Attorney，2024-09-16，布伦丹被起诉公告**：官方称，案件经历 19 个月调查后，大陪审团起诉 Brendan Banfield；Juliana Peres Magalhaes 已于 2023 年 10 月被捕。公告同时提醒，起诉仅为指控。
+   - https://www.fairfaxcounty.gov/commonwealthattorney/sites/commonwealthattorney/files/Assets/press%20releases%20master/9.16.24%20Banfield%20Indictment.pdf
+10. **Fairfax County Commonwealth's Attorney，2024-12-16，追加指控公告**：确认 Magalhaes 于 2024-10-29 对过失杀人认罪；并称 Banfield 于 2024-09-16 被捕、Magalhaes 于 2023-10 被捕。
+    - https://www.fairfaxcounty.gov/commonwealthattorney/sites/commonwealthattorney/files/Assets/press%20releases%20master/12.16.24%20Banfield%20Indictment.pdf
+
 ## 事实账本
 
 | ID | 可用事实 | 叙事边界 |
@@ -34,6 +39,7 @@
 | F7 | 陪审团于 2026-02-02 判 Banfield 两项 aggravated murder、枪支重罪及 child endangerment 有罪。 | 不说 2026-06-06 才定罪；6 月 5 日是判刑日，6 月 6 日是部分媒体刊发日期。 |
 | F8 | 2026-06-05，Banfield 获终身监禁且不得假释；他在判刑时继续否认责任。 | 同时保留被告否认与司法结论；如提上诉，只按报道说明其拥有上诉权，不暗示结果。 |
 | F9 | 两名受害者家属在判刑时陈述失去亲人的影响。 | 以家属身份归因；避免把悲痛煽情化或将受害者当作剧情工具。 |
+| F10 | Fairfax 检方称案件经历 19 个月调查；Juliana Peres Magalhaes 于 2023 年 10 月被捕，Brendan Banfield 于 2024 年 9 月被起诉/逮捕；Magalhaes 于 2024-10-29 对过失杀人认罪并同意合作。 | 只称调查和程序时间线，不暗示起诉即定罪；后续裁决与量刑以实际判决日期为准。 |
 
 ## 编辑边界
 
