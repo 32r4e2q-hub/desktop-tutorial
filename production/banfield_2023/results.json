@@ -612,9 +612,9 @@
     "S15": {
       "id": "S15",
       "request_hash": "0ec0a1e5a7b3f60fe6150b8ff3e25c40bded5b12adffe88f4eaede46c660751f",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-11T07:01:11Z",
+      "updated_at": "2026-12-11T07:01:13Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】美国弗吉尼亚州北部郊区、二零二三至二零二六年的克制法庭纪实情景复原；冷灰冬日自然光，室内实际暖灯，真实生活杂物、轻微手持呼吸与不完全对称构图。所有人物均为明确虚构的演员式示意，不还原真实肖像；法庭与住宅只作非特定空间，不仿造真实法庭、地址或机构标识。每镜单一连续场景与可信动作，避免唯美空镜；16:9横屏，底部留字幕安全区，不出现可读文字、姓名或招牌。\n\n【C04锚点】三十多岁美国男性虚构演员，短发、普通夹克，只从背后或肩后观察，不表现攻击动作；绝不仿真 Joseph Ryan 本人。\n\n约瑟夫的虚构背影在家中把一只普通随身包放到门边，手机屏幕不可读；不出现刀具、武器或任何可读文字。 真实连续运动贯穿全镜，镜头运镜：从桌面空手机缓慢移到门边的背影与随身包；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，动漫，Q版，血腥，伤口，遗体，尸体，暴力过程，武器特写，性内容，性暴力，裸露，儿童受伤，真实人脸复刻，真实姓名文字，真实地址，警徽，机构标识，法庭标志，文字，水印，字幕，伪文字，招牌，塑料皮肤，夸张表情，完美摆拍，广告布光，过度饱和，畸形手指，多余肢体，脸部崩坏，闪烁，风格突变，漂浮运镜，场景跳变，竖屏，黑边，静态照片加推拉，幻灯片，拼版。",
@@ -640,7 +640,18 @@
       "bytes": 2098303,
       "sha256": "db4ee73f1aabcdff312a42ea0661fee4e20ee0a5fdba8b609eaff3220124067b",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 2098303,
+        "decoded_ok": true,
+        "contact_sheet": "production/banfield_2023/qa/S15.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S16": {
       "id": "S16",
@@ -1212,7 +1223,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-11T07:01:11Z",
+  "updated_at": "2026-12-11T07:01:13Z",
   "run_id": "48729657297",
   "previous_results": {
     "S13": [
