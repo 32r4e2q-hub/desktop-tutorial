@@ -1,7 +1,7 @@
 {
   "film": "Banfield双尸案_他说救妻，陪审团判双重谋杀_三分钟_带声音.mp4",
-  "film_sha256": "6bb1de409fdb31871f9993f8dd37c4d79815dacbf046e1c7751bab8ae6576782",
-  "film_bytes": 66953390,
+  "film_sha256": "94e63867c104c3ffee09b56740abef36227f8aefad38fc55bf2cd5a295f4ebf4",
+  "film_bytes": 69369320,
   "project": "production/banfield_2023",
   "method": "faster-whisper small，无 initial_prompt；转写对象为最终成片按章节切出的音频",
   "max_cer_allowed": 0.15,
@@ -12,46 +12,21 @@
         "start": 0.0,
         "end": 30.0,
         "script_chars": 80,
-        "heard_chars": 84,
-        "character_error_rate": 0.1125,
-        "match_coverage": 0.9375,
+        "heard_chars": 80,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
         "verdict": "ok",
-        "diff": [
-          {
-            "at": 0,
-            "kind": "replace",
-            "script": "一场",
-            "heard": "以偿"
-          },
-          {
-            "at": 8,
-            "kind": "replace",
-            "script": "成",
-            "heard": "称"
-          },
-          {
-            "at": 58,
-            "kind": "replace",
-            "script": "被判",
-            "heard": "背叛"
-          },
-          {
-            "at": 80,
-            "kind": "insert",
-            "script": "",
-            "heard": "克里斯汀"
-          }
-        ],
-        "transcript": "以偿假约会最后酿称两条人命案发日是2023年2月24日死者是克里斯汀班菲尔德和约瑟夫瑞安布伦丹是克里斯汀的丈夫后来背叛双重谋杀约瑟夫原本不认识他们为什么会上门克里斯汀"
+        "diff": [],
+        "transcript": "一场假约会最后酿成两条人命案发日是2023年2月24日死者是克里斯汀班菲尔德和约瑟夫瑞安布伦丹是克里斯汀的丈夫后来被判双重谋杀约瑟夫原本不认识他们为什么会上门"
       },
       {
         "id": "N02",
         "start": 30.0,
         "end": 60.0,
-        "script_chars": 82,
-        "heard_chars": 82,
-        "character_error_rate": 0.0732,
-        "match_coverage": 0.9268,
+        "script_chars": 88,
+        "heard_chars": 91,
+        "character_error_rate": 0.1136,
+        "match_coverage": 0.9205,
         "verdict": "ok",
         "diff": [
           {
@@ -73,28 +48,34 @@
             "heard": "她"
           },
           {
-            "at": 65,
+            "at": 68,
             "kind": "replace",
-            "script": "识",
-            "heard": "事"
+            "script": "素",
+            "heard": "宿"
           },
           {
-            "at": 74,
+            "at": 80,
             "kind": "replace",
             "script": "莉",
             "heard": "利"
+          },
+          {
+            "at": 85,
+            "kind": "replace",
+            "script": "婚",
+            "heard": "会"
           }
         ],
-        "transcript": "克里斯汀是儿科重症护士也是这家的母亲布伦丹是她丈夫曾任税务执法人员朱利安娜是住家护卉生负责照看她们的女儿约瑟夫是陌生人不是这家的旧事控方称布伦丹和朱利安娜发展婚外情"
+        "transcript": "克里斯汀是儿科重症护士也是这家的母亲布伦丹是她丈夫曾任税务执法人员朱利安娜是住家护卉生负责照看她们的女儿约瑟夫瑞安39岁和班菲尔德夫妇宿不相识控方称布伦丹和朱利安娜发展会外情朱利安"
       },
       {
         "id": "N03",
         "start": 60.0,
         "end": 90.0,
-        "script_chars": 87,
-        "heard_chars": 87,
-        "character_error_rate": 0.1264,
-        "match_coverage": 0.8736,
+        "script_chars": 118,
+        "heard_chars": 118,
+        "character_error_rate": 0.1017,
+        "match_coverage": 0.8983,
         "verdict": "ok",
         "diff": [
           {
@@ -106,14 +87,8 @@
           {
             "at": 3,
             "kind": "replace",
-            "script": "娜作",
-            "heard": "那做"
-          },
-          {
-            "at": 8,
-            "kind": "replace",
-            "script": "丹",
-            "heard": "旦"
+            "script": "娜",
+            "heard": "那"
           },
           {
             "at": 11,
@@ -128,120 +103,126 @@
             "heard": "他"
           },
           {
+            "at": 36,
+            "kind": "replace",
+            "script": "检",
+            "heard": "简"
+          },
+          {
             "at": 41,
             "kind": "replace",
-            "script": "冒",
-            "heard": "贸"
+            "script": "假扮",
+            "heard": "夹伴"
           }
         ],
-        "transcript": "朱利安那做证布伦旦想和他结婚生孩子他称他不想离婚分钱也不愿失去女儿抚养权控方称两人贸用克里斯丁身份开设假账号约瑟夫以为自己要付一场双方同意的约会他不知道对方假扮的正式克里斯丁"
+        "transcript": "朱利安那作证布伦丹想和他结婚生孩子他称他不想离婚分钱也不愿失去女儿抚养权简方称两人夹伴克里斯汀在FatLife成人兴趣网站建夹账号简方称瑞安以为自己要和克里斯汀付一场双方同意的成人角色扮演约会简方称对方叫他带刀他以为这是约定情境的一部分"
       },
       {
         "id": "N04",
         "start": 90.0,
         "end": 120.0,
-        "script_chars": 96,
-        "heard_chars": 96,
-        "character_error_rate": 0.0833,
-        "match_coverage": 0.9167,
+        "script_chars": 119,
+        "heard_chars": 119,
+        "character_error_rate": 0.0588,
+        "match_coverage": 0.9412,
         "verdict": "ok",
         "diff": [
           {
-            "at": 0,
+            "at": 12,
             "kind": "replace",
-            "script": "控方",
-            "heard": "恐慌"
+            "script": "入",
+            "heard": "路"
           },
           {
-            "at": 22,
+            "at": 24,
             "kind": "replace",
             "script": "莉",
             "heard": "利"
           },
           {
-            "at": 24,
+            "at": 26,
             "kind": "replace",
             "script": "娜",
-            "heard": "纳"
+            "heard": "那"
           },
           {
-            "at": 31,
+            "at": 56,
             "kind": "replace",
-            "script": "她",
-            "heard": "他"
+            "script": "到",
+            "heard": "道"
           },
           {
-            "at": 40,
+            "at": 90,
             "kind": "replace",
-            "script": "她",
-            "heard": "他"
+            "script": "再",
+            "heard": "在"
           },
           {
-            "at": 59,
+            "at": 102,
             "kind": "replace",
-            "script": "她",
-            "heard": "他"
+            "script": "莉",
+            "heard": "利"
           }
         ],
-        "transcript": "恐慌称他們引來約瑟夫頂罪並將案情偽裝成自衛朱利安納作證案發早上他帶女兒在車裡等候他說約瑟夫進屋後自己打電話叫布倫丹回來他称布倫丹趕回後兩人把女兒暗置在地下室之後他們上樓案發經過雙方說法完全相反"
+        "transcript": "控方称 计划是让瑞安看似闯路者布伦丹再以自卫解释朱利安那作证她说 要带女儿去动物园实际在附近车里等候她作证称 约瑟夫一道便打给在麦当劳等候的布伦丹她作证称 布伦丹回家后两人把女儿留在地下室 在上楼警方调查19个月朱利安那先被捕布伦丹2024年被起诉"
       },
       {
         "id": "N05",
         "start": 120.0,
         "end": 150.0,
-        "script_chars": 94,
-        "heard_chars": 95,
-        "character_error_rate": 0.0745,
-        "match_coverage": 0.9362,
-        "verdict": "ok",
+        "script_chars": 112,
+        "heard_chars": 136,
+        "character_error_rate": 0.2768,
+        "match_coverage": 0.9375,
+        "verdict": "needs_human_listen",
         "diff": [
           {
-            "at": 1,
+            "at": 8,
             "kind": "replace",
             "script": "莉",
             "heard": "利"
           },
           {
-            "at": 19,
+            "at": 11,
             "kind": "replace",
-            "script": "莉",
-            "heard": "利"
+            "script": "认",
+            "heard": "忍"
           },
           {
-            "at": 35,
+            "at": 38,
             "kind": "replace",
-            "script": "莉",
-            "heard": "利"
+            "script": "救妻",
+            "heard": "九期"
           },
           {
-            "at": 66,
+            "at": 85,
             "kind": "replace",
             "script": "他",
             "heard": "她"
           },
           {
-            "at": 76,
+            "at": 94,
             "kind": "replace",
             "script": "他",
             "heard": "她"
           },
           {
-            "at": 87,
+            "at": 105,
             "kind": "replace",
             "script": "莉",
             "heard": "利"
           }
         ],
-        "transcript": "朱利安娜作证称布伦丹早已参与这项计划朱利安娜后来承认约瑟夫案过失杀人朱利安娜作证称两人把现场布置成约瑟夫袭击妻子的样子布伦丹则作证说她回家是为了保护妻子她承认婚外情却否认与朱利安娜预谋杀人便"
+        "transcript": "2024年10月,朱利安娜忍过失杀人罪,并同意配合作证。审判中,她作证称布伦丹不是临时九期,而是按计划行动。她还作证称,两人把现场布置成瑞安袭击妻子的样子。布伦丹作证称,回家后才发现妻子遇险。她称开枪是为保护她。她承认婚外情,却否认与朱利安娜预谋杀人。这次的证据,请不吝点赞、订阅、转发、打赏、打赏、打赏、打赏、打赏。"
       },
       {
         "id": "N06",
         "start": 150.0,
         "end": 180.0,
-        "script_chars": 126,
-        "heard_chars": 126,
-        "character_error_rate": 0.0635,
-        "match_coverage": 0.9365,
+        "script_chars": 121,
+        "heard_chars": 121,
+        "character_error_rate": 0.1157,
+        "match_coverage": 0.8843,
         "verdict": "ok",
         "diff": [
           {
@@ -251,41 +232,43 @@
             "heard": "利"
           },
           {
-            "at": 26,
+            "at": 33,
+            "kind": "replace",
+            "script": "检方另",
+            "heard": "监防令"
+          },
+          {
+            "at": 58,
+            "kind": "replace",
+            "script": "加重",
+            "heard": "家众"
+          },
+          {
+            "at": 81,
             "kind": "replace",
             "script": "莉",
             "heard": "利"
           },
           {
-            "at": 79,
-            "kind": "replace",
-            "script": "莉",
-            "heard": "利"
-          },
-          {
-            "at": 82,
+            "at": 88,
             "kind": "replace",
             "script": "同",
             "heard": "童"
           },
           {
-            "at": 93,
+            "at": 97,
             "kind": "replace",
-            "script": "同",
-            "heard": "童"
-          },
-          {
-            "at": 105,
-            "kind": "replace",
-            "script": "释终",
-            "heard": "事中"
+            "script": "获无假释",
+            "heard": "火乌甲氏"
           }
         ],
-        "transcript": "辩方质疑朱利安娜的合作证词也质疑警方调查2024年朱利安娜认罪并同意配合作证2026年2月2日陪审团裁定布伦丹两项加重谋杀罪及危害儿童罪成立女儿案发时也在家朱利安娜童年2月13日获刑10年童年6月5日布伦丹获无假事中身监禁简方称约瑟夫是被引来顶罪的陌生人"
+        "transcript": "辩方质疑朱利安娜的合作证词也质疑警方调查案发时夫妇年幼的女儿也在家监防令控危害儿童罪2026年2月2日陪审团裁定两项家众谋杀及危害儿童罪成立2026年2月13日朱利安娜获刑10年童年6月5日布伦丹火乌甲氏终身监禁监防称约瑟夫是被引来顶罪的陌生人"
       }
     ],
-    "max_cer": 0.1264,
-    "failing": []
+    "max_cer": 0.2768,
+    "failing": [
+      "N05"
+    ]
   },
   "narration_control": null,
   "note": "CER = 编辑距离 / 剧本字数。ASR 本身也会错，所以 'needs_human_listen' 的意思是\"这一段的差异需要人耳裁决\"，不等于\"配音一定错了\"；对照组（干净配音）字错率明显低于成片时，差异多半来自音乐干扰 ASR。"
