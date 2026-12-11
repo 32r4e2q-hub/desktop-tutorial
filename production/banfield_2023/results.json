@@ -955,9 +955,9 @@
     "S28": {
       "id": "S28",
       "request_hash": "0ea69c701d8ff3f96c7a993861f98d9d1f15f94fa7eddf4f3846b9725ee07209",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-11T06:48:38Z",
+      "updated_at": "2026-12-11T06:49:10Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】美国弗吉尼亚州北部郊区、二零二三至二零二六年的克制法庭纪实情景复原；冷灰冬日自然光，室内实际暖灯，真实生活杂物、轻微手持呼吸与不完全对称构图。所有人物均为明确虚构的演员式示意，不还原真实肖像；法庭与住宅只作非特定空间，不仿造真实法庭、地址或机构标识。每镜单一连续场景与可信动作，避免唯美空镜；16:9横屏，底部留字幕安全区，不出现可读文字、姓名或招牌。\n\n【C09锚点】六十岁左右女性法官虚构演员，深色法袍、法庭中景，不出现可读徽章或真实法庭布景；不仿真真实法官。\n\n【C02锚点】四十岁上下美国男性虚构演员，短棕发、普通深色外套或衬衫，克制表情，只用侧脸/背影；绝不仿真 Brendan Banfield 本人。\n\n【C08锚点】五十岁左右男性辩护律师虚构演员，深色西装、手持空白文件夹，在通用法庭发言；不仿真真实律师。\n\n通用法庭中景，女法官宣读裁决，陪审席坐着多名成年人，男被告站在辩护桌旁；无真实法院标志、无可读文件文字。 真实连续运动贯穿全镜，镜头运镜：从陪审席后方缓慢推向法官与被告；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，动漫，Q版，血腥，伤口，遗体，尸体，暴力过程，武器特写，性内容，性暴力，裸露，儿童受伤，真实人脸复刻，真实姓名文字，真实地址，警徽，机构标识，法庭标志，文字，水印，字幕，伪文字，招牌，塑料皮肤，夸张表情，完美摆拍，广告布光，过度饱和，畸形手指，多余肢体，脸部崩坏，闪烁，风格突变，漂浮运镜，场景跳变，竖屏，黑边，静态照片加推拉，幻灯片，拼版。",
@@ -973,10 +973,14 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/30993ba51809f4c8bf91c57f12c1860c6be5e751/production/banfield_2023/reference/C08_portrait.png"
         ]
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 20261211064838708262909mkbqZWST) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0
+      "applied_cooldown_seconds": 30.0,
+      "video_id": "task_OuNTBYz25w9KADrm64tG2755NxYCXDxG",
+      "task_id": "task_OuNTBYz25w9KADrm64tG2755NxYCXDxG",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S29": {
       "id": "S29",
@@ -1045,7 +1049,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-11T06:48:38Z",
+  "updated_at": "2026-12-11T06:49:10Z",
   "run_id": "48729657297",
   "previous_results": {
     "S13": [
@@ -1907,13 +1911,5 @@
         "sha256": "d9b1169b52e4368bbe13b6e47b08c8d0c53da38cecbc808f71770049a7d37278"
       }
     }
-  },
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 20261211064838708262909mkbqZWST) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 30.0,
-    "last_seen": "2026-12-11T06:48:38Z"
   }
 }
