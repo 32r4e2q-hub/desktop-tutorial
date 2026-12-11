@@ -807,9 +807,9 @@
     "S23": {
       "id": "S23",
       "request_hash": "01e33f8d434c48b7edc536f979fefc589efbcaca5fb9264f76e04595149a13f9",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-11T06:44:49Z",
+      "updated_at": "2026-12-11T06:45:00Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】美国弗吉尼亚州北部郊区、二零二三至二零二六年的克制法庭纪实情景复原；冷灰冬日自然光，室内实际暖灯，真实生活杂物、轻微手持呼吸与不完全对称构图。所有人物均为明确虚构的演员式示意，不还原真实肖像；法庭与住宅只作非特定空间，不仿造真实法庭、地址或机构标识。每镜单一连续场景与可信动作，避免唯美空镜；16:9横屏，底部留字幕安全区，不出现可读文字、姓名或招牌。\n\n【C03锚点】二十多岁巴西裔女性虚构演员，深色卷发、普通家居或工作服，侧脸/背影，表情克制；绝不仿真 Juliana Peres Magalhaes 本人。\n\n【C07锚点】四十岁左右女性检察官虚构演员，深色西装、沉着，在通用法庭内发言；不仿真任何真实检察官。\n\n通用法庭证人席，成年女性互惠生虚构演员克制作证，检方律师在侧聆听；不出现可读文件、徽章或真实标识。 真实连续运动贯穿全镜，镜头运镜：正侧面中景缓慢推近，主体保持自然；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，动漫，Q版，血腥，伤口，遗体，尸体，暴力过程，武器特写，性内容，性暴力，裸露，儿童受伤，真实人脸复刻，真实姓名文字，真实地址，警徽，机构标识，法庭标志，文字，水印，字幕，伪文字，招牌，塑料皮肤，夸张表情，完美摆拍，广告布光，过度饱和，畸形手指，多余肢体，脸部崩坏，闪烁，风格突变，漂浮运镜，场景跳变，竖屏，黑边，静态照片加推拉，幻灯片，拼版。",
@@ -824,7 +824,10 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/30993ba51809f4c8bf91c57f12c1860c6be5e751/production/banfield_2023/reference/C07_portrait.png"
         ]
       },
-      "error": null
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 20261211064500419533715cwQ28E0J) (code=rate_limit_exceeded)",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 30.0
     },
     "S24": {
       "id": "S24",
@@ -928,7 +931,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-11T06:44:49Z",
+  "updated_at": "2026-12-11T06:45:00Z",
   "run_id": "48729657297",
   "previous_results": {
     "S13": [
@@ -1790,5 +1793,13 @@
         "sha256": "d9b1169b52e4368bbe13b6e47b08c8d0c53da38cecbc808f71770049a7d37278"
       }
     }
+  },
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 20261211064500419533715cwQ28E0J) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 30.0,
+    "last_seen": "2026-12-11T06:45:00Z"
   }
 }
