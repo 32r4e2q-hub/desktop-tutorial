@@ -1,0 +1,248 @@
+{
+  "project": "shimane_hiraoka2009",
+  "reviewer": "用户批准 C01–C06、R01/R02/R04/R05/R06，并确认裁边后的 S01/S02/S03/S05/S06/S08/S09",
+  "reviewed_at": "2026-12-05",
+  "note": "六张均为虚构复合角色三视图，按用户确认批准。C01仅背影，不展示被害人面部。未经场景统一性检查，不得直接与场景图拼用。 情景合成图R01/R02/R04/R05/R06待用户批准；R03因手铐物件拒用。 用户已批准 R01/R02/R04/R05/R06；R03仍因画面出现无依据手铐而拒用，待下一轮重制。 本轮新增场景/道具图 S01/S02/S03/S05/S06/S08/S09/P01待用户审阅；S04/S07因画面有日历或标签样式文字感而弃用；R03仍拒用。 用户已批准八张新增场景/道具参考。 S/P场景道具图经中心裁剪至1366×768（接近16:9）以匹配生成器校验；需用户确认裁边后的版本。 S/P场景道具图经中心裁剪至1366×768（接近16:9）以匹配生成器校验；需用户确认裁边后的版本。 P01因背景出现疑似标签形状而排除；相机/USB镜头改用S06调查室环境参考。 用户确认7张中心裁边后的场景图；P01与R03均因不合规视觉细节拒用。",
+  "assets": {
+    "C01": {
+      "file": "reference/C01_victim_composite.png",
+      "status": "approved",
+      "sha256": "59409d62d87184d18a29b7dfe7440dc8ebaf026fa3d9ec323aba5801b294f906",
+      "type": "character",
+      "dimensions": [
+        1408,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "用户已确认；被害人仅背向镜头，不见面部，虚构视觉锚点。"
+    },
+    "C02": {
+      "file": "reference/C02_suspect_composite.png",
+      "status": "approved",
+      "sha256": "b1d0384f261b65206785c3a74b9e65dece910304aec4b5d70f4d7ba298395b3a",
+      "type": "character",
+      "dimensions": [
+        1408,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "用户已确认；虚构复合形象，不作真实长相还原。"
+    },
+    "C03": {
+      "file": "reference/C03_investigator_composite.png",
+      "status": "approved",
+      "sha256": "99db9d2bb00f1cdcb978de40eee86fcdba9ac157aab13bb9e9a85b27c72233d6",
+      "type": "character",
+      "dimensions": [
+        1408,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "用户已确认；虚构调查人员复合形象，无真实警徽。"
+    },
+    "C04": {
+      "file": "reference/C04_classmate_composite.png",
+      "status": "approved",
+      "sha256": "1cc5df0f5b5ee2f26746aa39b83afc472bdb5222b267e8a39dd3913b767021a3",
+      "type": "character",
+      "dimensions": [
+        1408,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "用户已确认；虚构同学复合形象，不代言真实证词。"
+    },
+    "C05": {
+      "file": "reference/C05_family_composite.png",
+      "status": "approved",
+      "sha256": "63ddab2d3ee88318506f000934ca3c92cc4f700eb9d050ec7c812860430b43c1",
+      "type": "character",
+      "dimensions": [
+        1408,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "用户已确认；虚构家属复合形象，不伪造引语。"
+    },
+    "C06": {
+      "file": "reference/C06_witness_composite.png",
+      "status": "approved",
+      "sha256": "a9cadea37ae0b9d571f1cb599c459eef24878e8ec2fe98b2ad844e7e121df3e7",
+      "type": "character",
+      "dimensions": [
+        1408,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "用户已确认；虚构登山者复合形象，不还原真实目击者。"
+    },
+    "R01": {
+      "file": "reference/R01_student_mall_exit.png",
+      "status": "approved",
+      "sha256": "c73af6775913ed32d8d5323b756f57d87d8c2ea92a105c4313d0a77c2c277a61",
+      "type": "scene_character_composite",
+      "dimensions": [
+        1376,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "场景复合候选：被害人仅背影，夜间商场员工出口；已去除标牌文字，用户已确认。"
+    },
+    "R02": {
+      "file": "reference/R02_man_residential_night.png",
+      "status": "approved",
+      "sha256": "c6bbf053f86dd24d621e5483ea41f89a1357bd36fcd4c23bd430ddaf07cd281b",
+      "type": "scene_character_composite",
+      "dimensions": [
+        1376,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "场景复合候选：虚构男性背影，普通住宅室内，无犯罪行为；用户已确认。"
+    },
+    "R03": {
+      "file": "reference/R03_investigator_evidence_room.png",
+      "status": "rejected",
+      "sha256": "81c2ac1e252a093e10d62d288cd2608a5880e188600751de592993e6e714389b",
+      "type": "scene_character_composite",
+      "dimensions": [
+        1376,
+        768
+      ],
+      "visual_review": "rejected_by_agent",
+      "review_note": "拒用：生成图含无依据手铐道具，不纳入分镜、不批准；待重新生成。"
+    },
+    "R04": {
+      "file": "reference/R04_classmate_dorm_corridor.png",
+      "status": "approved",
+      "sha256": "18cdf19571ffa8cdb738789c7c9382c441a1d5e5089559e03485b812ef8a6707",
+      "type": "scene_character_composite",
+      "dimensions": [
+        1376,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "场景复合候选：虚构同学背影、空白宿舍走廊；用户已确认。"
+    },
+    "R05": {
+      "file": "reference/R05_family_campus_memorial.png",
+      "status": "approved",
+      "sha256": "af0f9fe1aa36afa00b2a8c0cf45941a3cdc677ccd148291598546fa4187f4db9",
+      "type": "scene_character_composite",
+      "dimensions": [
+        1376,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "场景复合候选：虚构家属背影、无文字校园纪念花园；用户已确认。"
+    },
+    "R06": {
+      "file": "reference/R06_hiker_mountain_forest.png",
+      "status": "approved",
+      "sha256": "df5e33d697d1fee952a778efd692d46783fb7e664b6589c9dbde53ad81358388",
+      "type": "scene_character_composite",
+      "dimensions": [
+        1376,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user",
+      "review_note": "场景复合候选：虚构登山者背影、山林步道；不展示遗体；用户已确认。"
+    },
+    "S01": {
+      "file": "reference/S01_hamada_street_night.png",
+      "status": "approved",
+      "sha256": "623a21d71b6c681f0d3fa419b2fd48bc2953319929324212cc0824da87372ae1",
+      "type": "scene",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user_after_16x9_normalization",
+      "review_note": "滨田普通街区夜景；空街、无可读招牌。 用户已确认。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。"
+    },
+    "S02": {
+      "file": "reference/S02_rural_highway_night.png",
+      "status": "approved",
+      "sha256": "1461bd043c0a05a0c90ec72096c2fecc2b9a25406e3adbae6cc25c40f0fd69be",
+      "type": "scene",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user_after_16x9_normalization",
+      "review_note": "空旷乡间道路；无事故残骸、无文字。 用户已确认。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。"
+    },
+    "S03": {
+      "file": "reference/S03_student_dorm_desk.png",
+      "status": "approved",
+      "sha256": "ace5485694355f248f0be0be28312a8d216f5fae5fe8a953768dd529d112a558",
+      "type": "scene",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user_after_16x9_normalization",
+      "review_note": "普通女大学生宿舍；桌面与空椅，无人物、无可读文字。 用户已确认。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。"
+    },
+    "S05": {
+      "file": "reference/S05_garyuzan_forest_search.png",
+      "status": "approved",
+      "sha256": "ec4845d0d025120ff2265299f8ba5a9fa9363a911a18ce8deb228eb4b992ee6a",
+      "type": "scene",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user_after_16x9_normalization",
+      "review_note": "臥龙山雾中山路；无人物、无遗体或物证。 用户已确认。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。"
+    },
+    "S06": {
+      "file": "reference/S06_investigation_room.png",
+      "status": "approved",
+      "sha256": "55666e025b250c7b8e9be5b627a1c1dc2e21dbc1c442d1bf2bfac56cb3c61175",
+      "type": "scene",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user_after_16x9_normalization",
+      "review_note": "朴素调查会议室；空白白板、空桌，无徽章与文书。 用户已确认。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。"
+    },
+    "S08": {
+      "file": "reference/S08_empty_courtroom.png",
+      "status": "approved",
+      "sha256": "8c51402d8d66dbde40aba91d52828522ba398b1ed626cd0f5bdc8fff0fef6e59",
+      "type": "scene",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user_after_16x9_normalization",
+      "review_note": "空法庭；无徽标、旗帜或文字。 用户已确认。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。"
+    },
+    "S09": {
+      "file": "reference/S09_prosecutor_building.png",
+      "status": "approved",
+      "sha256": "244226c1e8abe2baf786d92299ace4b994df33e9ed021267bd2a6ab0061e4fbf",
+      "type": "scene",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "visual_review": "passed_by_agent_and_user_after_16x9_normalization",
+      "review_note": "地方检察机关式建筑外景；外立面无标识和文字。 用户已确认。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。 为符合16:9参考图校验，左右各裁约21px，主体和事实内容未变；用户确认规范化版本。"
+    },
+    "P01": {
+      "file": "reference/P01_camera_usb_stilllife.png",
+      "status": "rejected",
+      "sha256": "a082fff3a0ad2c6cf7982f326b11987d8bb625a003f8ec3acd8d236253c2a274",
+      "type": "prop",
+      "dimensions": [
+        1366,
+        768
+      ],
+      "visual_review": "rejected_by_agent",
+      "review_note": "道具候选背景中有疑似标签形状，为避免AI伪文字风险，不用作视频参考；镜头改用空白调查室场景S06并在提示词中描述无品牌相机与USB。"
+    }
+  }
+}
