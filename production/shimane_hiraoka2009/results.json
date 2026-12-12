@@ -1312,7 +1312,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1359,11 +1359,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-12T09:48:38Z",
   "run_id": "48951622250",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/shimane_hiraoka2009/clips/岛根女大学生遇害案_七年后，关键影像指向已死男子_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/shimane_hiraoka2009/clips/岛根女大学生遇害案_七年后，关键影像指向已死男子_Cover.jpg",
+    "delivered": {
+      "岛根女大学生遇害案_七年后，关键影像指向已死男子_三分钟_带声音.mp4": {
+        "bytes": 67310239,
+        "sha256": "a034760a332804854d038b184da3454c92f0ee24c7b4b626a741a38605199dd0"
+      },
+      "岛根女大学生遇害案_七年后，关键影像指向已死男子_Cover.jpg": {
+        "bytes": 150946,
+        "sha256": "9e5f2c81aa705293e6b8ea5e933f883ddffa75d12ba6ffee3ec80fde21b4fa8d"
+      },
+      "岛根女大学生遇害案_七年后，关键影像指向已死男子_Subtitles.srt": {
+        "bytes": 3137,
+        "sha256": "beeb8c6486b1a78494324f59dd9c3c0cad00acc8fcf9e3c55c9305405274f58e"
+      },
+      "岛根女大学生遇害案_七年后，关键影像指向已死男子_Technical_Report.json": {
+        "bytes": 11274,
+        "sha256": "632e32656ec6e5289700010c3a9af1014441515346be6af5748005d47e17705b"
+      }
+    }
+  }
 }
