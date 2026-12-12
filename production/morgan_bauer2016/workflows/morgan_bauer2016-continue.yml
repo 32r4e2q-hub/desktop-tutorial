@@ -1,0 +1,53 @@
+name: Morgan Bauer案 · 自动续接、定点重生成与质检
+run-name: Morgan Bauer案 · 自动重试坏镜头并续接出片
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/morgan_bauer2016/results.json
+      - production/morgan_bauer2016/qa/render-failure.log
+
+permissions:
+  contents: write
+
+concurrency:
+  group: morgan_bauer2016-auto-continue-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  continue-production:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the production branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 0
+
+      - name: Decide whether to render, repair or run post-production checks
+        run: python3 production/morgan_bauer2016/auto_continue.py
+
+      - name: Publish the next stage marker and retry state
+        env:
+          BRANCH: arena/315d3a6a-desktop-tutorial
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- production/morgan_bauer2016
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+          else
+            git commit -m "morgan_bauer2016: automatic render, source repair and QC continuation"
+            pushed=0
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:$BRANCH"; then pushed=1; break; fi
+              git fetch origin "$BRANCH"
+              git pull --rebase origin "$BRANCH" || git rebase --abort
+            done
+            if [ "$pushed" != "1" ]; then echo 'Could not push continuation marker after three attempts.' >&2; exit 1; fi
+          fi

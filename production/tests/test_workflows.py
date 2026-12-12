@@ -32,7 +32,7 @@ except ImportError:  # pragma: no cover - 取决于环境
 
 # 顶层键从行首开始，值可以为空（on: / jobs:）也可以跟在冒号后（name: 名称）
 TOP_LEVEL = re.compile(r"^(?P<key>[A-Za-z_][\w-]*):(?:[ \t].*)?$", re.MULTILINE)
-CHECKOUT_REF = re.compile(r"^\s+ref:\s*(\S+)", re.MULTILINE)
+CHECKOUT_REF = re.compile(r"^\s+ref:\s*(.+?)\s*$", re.MULTILINE)
 RUNS_ON = re.compile(r"^\s*runs-on:\s*(?P<value>.+?)\s*$", re.MULTILINE)
 # runs-on 统一走这一个仓库变量开关：默认落到 GitHub-hosted（ubuntu-latest），
 # 若仓库改设为自托管 runner，只需在仓库 Settings → Variables 里改 RUNNER_LABEL，无需改 YAML。
@@ -212,11 +212,20 @@ class WorkflowIntegrityTests(unittest.TestCase):
             scripts = re.findall(r"bash\s+(production/[\w./-]+\.sh)", text)
             refs = CHECKOUT_REF.findall(text)
             if refs:
-                self.assertTrue(
-                    all(not ref.startswith(("refs/", "$")) for ref in refs),
-                    f"{path.name} 的 ref 是动态表达式，无法判断它跑哪个分支",
-                )
-                continue  # pin 了 ref 的工作流跑的是别的分支上的脚本，本分支没有是正常的
+                dynamic = [ref for ref in refs if ref.startswith(("refs/", "$"))]
+                if dynamic:
+                    # 跨 Arena 分支复用的工作流可动态 checkout 当前分支，但必须同时
+                    # 限制为 arena/*，且 ref 只能是 github.ref_name，避免任意表达式绕过审计。
+                    self.assertEqual(refs, ["${{ github.ref_name }}"],
+                                     f"{path.name} 含未经允许的动态 checkout ref")
+                    self.assertIn("if: startsWith(github.ref, 'refs/heads/arena/')", text,
+                                  f"{path.name} 动态 checkout 未限定在 arena/* 分支")
+                else:
+                    self.assertTrue(
+                        all(not ref.startswith("refs/") for ref in refs),
+                        f"{path.name} 的 ref 指向未审计的远端分支",
+                    )
+                continue  # pin 了 ref 的工作流跑的是别的分支；受限的 arena 动态 checkout 已单独校验
             for script in scripts:
                 with self.subTest(workflow=path.name, script=script):
                     target = ROOT / script
