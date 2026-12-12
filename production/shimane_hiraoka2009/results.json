@@ -441,9 +441,23 @@
     "S17": {
       "id": "S17",
       "request_hash": "665bead27e4d75770d7f7c49b9aaae0db4ebf61bd2c23de500425adc0db5725f",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-12T08:21:16Z"
+      "updated_at": "2026-12-12T08:32:09Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】二零零九年日本岛根县滨田市与广岛县北广岛町的纪实情景复原，冷湿海风、普通郊区商场、学生宿舍与山林；现实调查使用冷蓝灰与硬侧光，回忆场景仅少量暖色，画面有自然杂物、阴影和真实曝光落差；电影级写实摄影，浅景深与缓慢但持续的真实运镜，演员均为虚构复合形象，不还原任何真实人物长相；横屏十六比九，底部字幕安全区，AI动画情景重现，非真实影像。\n\n【嫌疑人视觉锚点】三十岁出头日本男性虚构复合形象；深灰外套、浅色衬衫、深色长裤；只用背影或阴影侧身，平静克制，不演绎犯罪行为，不暗示真实长相。\n\n唯一场景：老式住宅房间里，男子背影站在窗帘旁，面部完全沉入阴影，动作克制，无任何犯罪行为 真实连续运动贯穿全镜，镜头运镜：缓慢绕至侧后方，停在肩线；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】动漫，卡通，夸张表情，真实人物肖像，真实姓名，伤口，遗体，血腥，肢解，绑缚，窒息过程，侵害过程，犯罪教程，武器特写，真实涉案照片，警徽，制服编号，品牌标识，文字，水印，字幕，数字，伪文字，招牌，海报，路牌，可辨识文件内容，夸张哭泣，恐怖片怪物，畸形手指，多余肢体，脸部崩坏，过度磨皮，静态图加推拉，幻灯片，分屏，拼版，竖屏，黑边。",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 20261202,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/e21265ed24ec3178005cca8e2ec9f2b2a9ba41d6/production/shimane_hiraoka2009/reference/R02_man_residential_night.png"
+        ]
+      },
+      "error": null
     },
     "S18": {
       "id": "S18",
@@ -589,7 +603,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-12T08:32:08Z",
+  "updated_at": "2026-12-12T08:32:09Z",
   "run_id": "48951622250",
   "previous_results": {}
 }
