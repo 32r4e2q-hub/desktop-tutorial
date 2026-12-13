@@ -9,6 +9,7 @@ uploaded as a GitHub Actions artifact; only small provenance JSON is committed.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import hashlib
 import json
 import os
@@ -27,7 +28,7 @@ BRANCH = "arena/315d3a6a-desktop-tutorial"
 MODEL = "agnes-video-2.5-flash"
 _BASE_URL = (os.getenv("AGNES_BASE_URL", "https://apihub.agnes-ai.com").strip() or "https://apihub.agnes-ai.com").rstrip("/")
 BASE_URL = _BASE_URL[:-3] if _BASE_URL.endswith("/v1") else _BASE_URL
-CREATE_GAP_SECONDS = 12.1
+CREATE_GAP_SECONDS = 300.0
 POLL_SECONDS = 15
 TERMINAL_OK = {"completed", "complete", "succeeded", "success", "done", "finished"}
 TERMINAL_BAD = {"failed", "failure", "error", "cancelled", "canceled", "expired", "rejected"}
@@ -264,9 +265,36 @@ def main() -> int:
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         raise StopRun("ffmpeg/ffprobe missing; no Agnes tasks were created.")
 
+    marker = json.loads((HERE / "GEN_REQUEST").read_text(encoding="utf-8"))
+    if marker.get("approval") != "approved" or marker.get("model") != MODEL:
+        raise StopRun("GEN_REQUEST does not authorize this approved model batch.")
+    resume_for = str(marker.get("resume_after_rate_limit_for") or "")
+    resume_token = str(marker.get("resume_token") or "")
+    if resume_for:
+        if resume_for != "S17" or not resume_token:
+            raise StopRun("Continuation marker is malformed; no API request will be made.")
+
     CLIPS.mkdir(parents=True, exist_ok=True)
     doc = read_results()
-    last_create = 0.0
+    used_resume_tokens = set(doc.get("used_resume_tokens", []))
+    if resume_for:
+        rejected = doc.get("shots", {}).get(resume_for, {})
+        if rejected.get("status") != "create_rejected" or int(rejected.get("http_status", 0)) != 429:
+            raise StopRun("Only the recorded, definitive HTTP 429 for S17 may be resumed by this marker.")
+        if resume_token in used_resume_tokens:
+            raise StopRun("This continuation authorization was already consumed; no repeat request will be sent.")
+    last_create_at = float(doc.get("last_create_epoch", 0) or 0)
+    if not last_create_at:
+        submitted_times = []
+        for old_row in doc.get("shots", {}).values():
+            value = old_row.get("submitted_at")
+            if value:
+                try:
+                    submitted_times.append(datetime.fromisoformat(str(value).replace("Z", "+00:00")).timestamp())
+                except ValueError:
+                    continue
+        last_create_at = max(submitted_times, default=0.0)
+
     for shot in shots:
         sid = shot["id"]
         row = doc.setdefault("shots", {}).setdefault(sid, {"id": sid, "prompt_sha256": shot["prompt_sha256"]})
@@ -276,17 +304,28 @@ def main() -> int:
         if row.get("status") == "completed" and target.is_file() and file_digest(target) == row.get("sha256"):
             print(f"{sid}: verified existing output; reusing.", flush=True)
             continue
-        if row.get("status") in {"creating", "unknown", "create_rejected"} and not row.get("video_id"):
+        if row.get("status") in {"creating", "unknown"} and not row.get("video_id"):
             raise StopRun(f"{sid}: prior create outcome is unresolved; refusing a duplicate task.")
+        if row.get("status") == "create_rejected" and not (
+            sid == resume_for and int(row.get("http_status", 0)) == 429
+        ):
+            raise StopRun(f"{sid}: rejected request is not covered by this continuation authorization.")
 
         video_id = row.get("video_id")
         task_id = row.get("task_id")
         if not video_id:
-            row.update({"status": "creating", "seconds": 5, "size": "720P", "mode": "text", "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-            persist(doc, f"pre-create checkpoint {sid}")
-            remaining = CREATE_GAP_SECONDS - (time.monotonic() - last_create)
-            if last_create and remaining > 0:
+            if row.get("status") == "create_rejected":
+                row["prior_rejected_attempt"] = {"http_status": row.get("http_status"), "error": row.get("error")}
+                row.pop("http_status", None)
+                row.pop("error", None)
+            remaining = CREATE_GAP_SECONDS - (time.time() - last_create_at)
+            if remaining > 0:
+                print(f"{sid}: respecting Agnes create limit; waiting {remaining:.0f}s before request.", flush=True)
                 time.sleep(remaining)
+            row.update({"status": "creating", "seconds": 5, "size": "720P", "mode": "text", "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+            if sid == resume_for:
+                doc.setdefault("used_resume_tokens", []).append(resume_token)
+            persist(doc, f"pre-create checkpoint {sid}")
             payload = {k: shot[k] for k in ("model", "prompt", "seconds", "size", "aspect_ratio", "mode", "n")}
             try:
                 code, body, text, _ = request("POST", BASE_URL + "/v1/videos", key, payload, timeout=120)
@@ -305,7 +344,10 @@ def main() -> int:
                 row.update({"status": "unknown", "task_id": task_id or None, "error": "Create response omitted video_id; no retry."})
                 persist(doc, f"unresolved create {sid}")
                 raise StopRun(f"{sid}: create response lacks video_id; refusing replacement task.")
-            row.update({"status": "submitted", "video_id": video_id, "task_id": task_id or None, "submitted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+            submitted_at = time.time()
+            last_create_at = submitted_at
+            doc["last_create_epoch"] = submitted_at
+            row.update({"status": "submitted", "video_id": video_id, "task_id": task_id or None, "submitted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(submitted_at))})
             persist(doc, f"submitted {sid}")
 
         if row.get("status") == "completed" and not target.is_file() and row.get("video_url"):

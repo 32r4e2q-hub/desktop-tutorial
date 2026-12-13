@@ -50,6 +50,7 @@ jobs:
           "$RUNNER_TEMP/media-tools/bin/ffprobe" -version | head -1
 
       - name: Check request marker, secret availability and approved plan
+        id: request
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
         run: |
@@ -64,6 +65,50 @@ jobs:
           fi
           test -n "$AGNES_API_KEY"
           python3 production/episode42/generate.py --validate-only
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          marker = json.loads(Path('production/episode42/GEN_REQUEST').read_text())
+          run_id = str(marker.get('resume_run_id') or '')
+          artifact = str(marker.get('resume_artifact_name') or '')
+          if bool(run_id) != bool(artifact):
+              raise SystemExit('resume artifact name and run id must both be set')
+          if run_id and not run_id.isdigit():
+              raise SystemExit('resume_run_id must be numeric')
+          print(f'resume_run_id={run_id}')
+          print(f'resume_artifact_name={artifact}')
+          PY
+
+      - name: Download prior run clips for exact reuse
+        if: steps.request.outputs.resume_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.request.outputs.resume_artifact_name }}
+          run-id: ${{ steps.request.outputs.resume_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-prior-artifact
+
+      - name: Restore only the previously generated MP4 clips
+        if: steps.request.outputs.resume_run_id != ''
+        env:
+          PRIOR_ARTIFACT_DIR: ${{ runner.temp }}/episode42-prior-artifact
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, shutil
+          from pathlib import Path
+          source = Path(os.environ['PRIOR_ARTIFACT_DIR'])
+          destination = Path('work/episode-42-wu-yitian/clips')
+          destination.mkdir(parents=True, exist_ok=True)
+          copied = 0
+          for src in source.rglob('*.mp4'):
+              if re.fullmatch(r'S\d{2}\.mp4', src.name):
+                  shutil.copy2(src, destination / src.name)
+                  copied += 1
+          print(f'Restored {copied} clips from prior artifact.')
+          if copied < 16:
+              raise SystemExit(f'Expected at least 16 prior clips; restored {copied}. No new tasks will be submitted.')
+          PY
 
       - name: Generate approved clips and assemble silent visual cut
         env:
