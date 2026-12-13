@@ -277,15 +277,20 @@
     "S17": {
       "id": "S17",
       "prompt_sha256": "a32dc7781db17212052b4ed70c720435a5468b6bdddc88ebade225d55be370a6",
-      "status": "create_rejected",
+      "status": "creating",
       "seconds": 5,
       "size": "720P",
       "mode": "text",
-      "created_at": "2026-12-13T09:38:41Z",
-      "http_status": 429,
-      "error": "{\"error\":{\"message\":\"You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 09:42:21. (request id: 20261213093843119398570TrHUecya)\",\"type\":\"AgnesAI_error\",\"param\":\"\",\"code\":\"rate_limit_exceeded\"}}"
+      "created_at": "2026-12-13T10:44:54Z",
+      "prior_rejected_attempt": {
+        "http_status": 429,
+        "error": "{\"error\":{\"message\":\"You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 09:42:21. (request id: 20261213093843119398570TrHUecya)\",\"type\":\"AgnesAI_error\",\"param\":\"\",\"code\":\"rate_limit_exceeded\"}}"
+      }
     }
   },
-  "updated_at": "2026-12-13T09:38:43Z",
-  "run_id": "49090437589"
+  "updated_at": "2026-12-13T10:44:54Z",
+  "run_id": "49099755327",
+  "used_resume_tokens": [
+    "continue-20261213-1042-episode42"
+  ]
 }
