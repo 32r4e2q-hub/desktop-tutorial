@@ -6,7 +6,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import time
@@ -27,7 +26,11 @@ class RenderError(RuntimeError):
 
 
 def run(args: list[str]) -> subprocess.CompletedProcess:
-    return subprocess.run(args, check=True, capture_output=True, text=True)
+    result = subprocess.run(args, check=False, capture_output=True, text=True)
+    if result.returncode:
+        detail = (result.stderr or result.stdout or "").strip()[-4000:]
+        raise RenderError(f"Command failed ({result.returncode}): {args[0]}\n{detail}")
+    return result
 
 
 def digest(path: Path) -> str:
@@ -65,11 +68,17 @@ def audio_segments(work: Path) -> tuple[Path, list[dict]]:
 
     reports = []
     wavs = []
+    fit_report = work / "voiceover-fit-preflight.json"
     for i, source in enumerate(files, 1):
         seconds = duration(source)
+        speed = max(1.0, seconds / SPEECH_LIMIT) if seconds > 0 else 0.0
+        item = {"shot": f"S{i:02d}", "source_seconds": round(seconds, 3),
+                "fit_speed": round(speed, 4), "padded_to_seconds": 5}
+        reports.append(item)
+        fit_report.write_text(json.dumps({"clips_checked": len(reports), "clips": reports}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"VO_PREFLIGHT {source.name} duration={seconds:.3f}s speed={speed:.3f}x", flush=True)
         if seconds <= 0 or seconds > 8.0:
             raise RenderError(f"{source.name}: unexpected narration duration {seconds:.3f}s; refusing to cut speech silently.")
-        speed = max(1.0, seconds / SPEECH_LIMIT)
         if speed > MAX_ATEMPO:
             raise RenderError(f"{source.name}: would need {speed:.2f}x speed-up to fit its five-second shot; revise VO before render.")
         segment = temp / f"S{i:02d}.wav"
@@ -80,8 +89,6 @@ def audio_segments(work: Path) -> tuple[Path, list[dict]]:
         run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(source),
              "-af", ",".join(filters), "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", "-t", "5", str(segment)])
         wavs.append(segment)
-        reports.append({"shot": f"S{i:02d}", "source_seconds": round(seconds, 3),
-                        "fit_speed": round(speed, 4), "padded_to_seconds": 5})
 
     narration = work / "narration_180s.wav"
     with wave.open(str(wavs[0]), "rb") as first:

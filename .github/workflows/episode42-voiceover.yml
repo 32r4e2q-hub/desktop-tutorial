@@ -9,7 +9,7 @@ on:
       - production/episode42/VOICEOVER_REQUEST
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 concurrency:
@@ -72,12 +72,34 @@ jobs:
           path: ${{ runner.temp }}/episode42-visual-artifact
 
       - name: Mix voiceover, encode final film, and run technical QC
+        id: render
         run: |
           set -euo pipefail
           python3 -m py_compile production/episode42/render_narrated.py
           python3 production/episode42/render_narrated.py \
             --artifact-root "$RUNNER_TEMP/episode42-visual-artifact" \
-            --output "$RUNNER_TEMP/episode42-final/吴易甜案_三分钟_普通话旁白版.mp4"
+            --output "$RUNNER_TEMP/episode42-final/吴易甜案_三分钟_普通话旁白版.mp4" 2>&1 | tee "$RUNNER_TEMP/episode42-render.log"
+
+      - name: Preserve safe render diagnostics if technical QC fails
+        if: failure()
+        run: |
+          set -euo pipefail
+          mkdir -p production/episode42/qa
+          if [ -f "$RUNNER_TEMP/episode42-render.log" ]; then
+            cp "$RUNNER_TEMP/episode42-render.log" production/episode42/qa/render-failure.log
+            git add -- production/episode42/qa/render-failure.log
+          fi
+          fit="$RUNNER_TEMP/episode42-final/work/voiceover-fit-preflight.json"
+          if [ -f "$fit" ]; then
+            cp "$fit" production/episode42/qa/voiceover-fit-preflight.json
+            git add -- production/episode42/qa/voiceover-fit-preflight.json
+          fi
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "episode42: retain voiceover render diagnostics"
+            git push origin HEAD:refs/heads/arena/315d3a6a-desktop-tutorial
+          fi
 
       - name: Upload narrated film, subtitles, and QC report
         if: always()
