@@ -85,7 +85,7 @@ def audio_segments(work: Path) -> tuple[Path, list[dict]]:
         filters = ["aresample=48000"]
         if speed > 1.001:
             filters.append(f"atempo={speed:.5f}")
-        filters.extend(["apad=pad_dur=5", "atrim=duration=5", "asetpts=PTS-STARTPTS"])
+        filters.extend(["apad=pad_len=240000", "atrim=duration=5", "asetpts=PTS-STARTPTS"])
         run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(source),
              "-af", ",".join(filters), "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", "-t", "5", str(segment)])
         wavs.append(segment)
