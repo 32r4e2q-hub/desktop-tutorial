@@ -70,17 +70,25 @@ def audio_segments(work: Path) -> tuple[Path, list[dict]]:
     wavs = []
     fit_report = work / "voiceover-fit-preflight.json"
     for i, source in enumerate(files, 1):
-        seconds = duration(source)
+        source_seconds = duration(source)
+        trimmed = temp / f"S{i:02d}-trimmed.wav"
+        silence_filter = (
+            "silenceremove=start_periods=1:start_duration=0.05:start_threshold=-50dB:"
+            "stop_periods=-1:stop_duration=0.10:stop_threshold=-50dB,aresample=48000"
+        )
+        run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(source),
+             "-af", silence_filter, "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", str(trimmed)])
+        seconds = duration(trimmed)
         speed = max(1.0, seconds / SPEECH_LIMIT) if seconds > 0 else 0.0
-        item = {"shot": f"S{i:02d}", "source_seconds": round(seconds, 3),
-                "fit_speed": round(speed, 4), "padded_to_seconds": 5}
+        item = {"shot": f"S{i:02d}", "source_seconds": round(source_seconds, 3),
+                "trimmed_seconds": round(seconds, 3), "fit_speed": round(speed, 4), "padded_to_seconds": 5}
         reports.append(item)
         fit_report.write_text(json.dumps({"clips_checked": len(reports), "clips": reports}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"VO_PREFLIGHT {source.name} duration={seconds:.3f}s speed={speed:.3f}x", flush=True)
-        if seconds <= 0 or seconds > 8.0:
-            raise RenderError(f"{source.name}: unexpected narration duration {seconds:.3f}s; refusing to cut speech silently.")
+        print(f"VO_PREFLIGHT {source.name} source={source_seconds:.3f}s trimmed={seconds:.3f}s speed={speed:.3f}x", flush=True)
+        if seconds <= 0 or source_seconds > 8.0:
+            raise RenderError(f"{source.name}: unexpected narration duration source={source_seconds:.3f}s trimmed={seconds:.3f}s.")
         if speed > MAX_ATEMPO:
-            raise RenderError(f"{source.name}: would need {speed:.2f}x speed-up to fit its five-second shot; revise VO before render.")
+            raise RenderError(f"{source.name}: would need {speed:.2f}x speed-up after silence trim to fit its five-second shot.")
         segment = temp / f"S{i:02d}.wav"
         filters = ["aresample=48000"]
         if speed > 1.001:
