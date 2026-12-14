@@ -305,6 +305,8 @@ def main() -> int:
     if doc.get("submission_run_id"):
         same_run = str(doc["submission_run_id"]) == run_id and str(doc.get("submission_run_attempt", "1")) == run_attempt
         if not same_run:
+            if marker.get("resume_existing_first") is not True:
+                raise StopRun("Continuation marker must explicitly require polling existing task IDs before any pending create.")
             if doc.get("continuation_run_id"):
                 raise StopRun("The single safe continuation was already used; inspect task receipts before any further action.")
             unresolved = [sid for sid, row in doc.get("shots", {}).items()
