@@ -129,7 +129,8 @@ def main() -> None:
         })
     packet = {
         "project_id": "episode-42-wu-yitian-redesign-v2",
-        "approval_status": "pending_user_approval",
+        "approval_status": "approved",
+        "prompt_approval_date": "2026-12-05",
         "assets_status": "approved",
         "assets_commit": ASSET_COMMIT,
         "model": MODEL, "size": "720P", "aspect_ratio": "16:9",
@@ -142,7 +143,7 @@ def main() -> None:
     OUTPUT.write_text(json.dumps(packet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {OUTPUT.relative_to(PROJECT_DIR.parent)}: {len(shots)} shots, 180 seconds.")
     print(f"References per shot: min={min(len(s['reference_asset_ids']) for s in shots)}, max={max(len(s['reference_asset_ids']) for s in shots)}")
-    print("NO API calls made; packet remains pending approval.")
+    print("Packet built locally; this script makes no Agnes API calls.")
 
 
 if __name__ == "__main__":
