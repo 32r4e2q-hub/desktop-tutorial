@@ -212,6 +212,16 @@ def poll(key: str, video_id: str, shot: dict, base_url: str) -> tuple[dict, str]
                 wait = POLL_SECONDS
             time.sleep(wait)
             continue
+        if code == 404 and shot.get("task_id"):
+            legacy_url = base_url + "/v1/videos/" + urllib.parse.quote(str(shot["task_id"]), safe="")
+            try:
+                code, body, text, retry_after = request("GET", legacy_url, key, timeout=60)
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                failures += 1
+                if failures >= 20:
+                    raise StopRun(f"{shot['id']}: both status endpoints failed; existing task retained.") from exc
+                time.sleep(min(30, POLL_SECONDS * failures))
+                continue
         if code < 200 or code >= 300 or body is None:
             raise StopRun(f"{shot['id']}: polling returned HTTP {code}; existing task retained. {text[:200]}")
         failures = 0
@@ -307,13 +317,21 @@ def main() -> int:
         if not same_run:
             if marker.get("resume_existing_first") is not True:
                 raise StopRun("Continuation marker must explicitly require polling existing task IDs before any pending create.")
-            if doc.get("continuation_run_id"):
-                raise StopRun("The single safe continuation was already used; inspect task receipts before any further action.")
+            continuation_ids = list(doc.get("continuation_run_ids", []))
+            if doc.get("continuation_run_id") and doc["continuation_run_id"] not in continuation_ids:
+                continuation_ids.append(str(doc["continuation_run_id"]))
+            try:
+                requested_sequence = int(marker.get("continuation_sequence", 0))
+            except (TypeError, ValueError):
+                requested_sequence = 0
+            if requested_sequence != len(continuation_ids) + 1 or requested_sequence > 30:
+                raise StopRun("Continuation sequence is missing, out of order, or beyond the 30-shot one-batch limit.")
             unresolved = [sid for sid, row in doc.get("shots", {}).items()
                           if row.get("status") in {"creating", "unknown", "create_rejected", "failed", "download_failed"}
                           and not row.get("video_id")]
             if unresolved:
                 raise StopRun(f"Unresolved prior create outcomes for {', '.join(sorted(unresolved))}; no new task may be created.")
+            doc["continuation_run_ids"] = continuation_ids + [run_id]
             doc["continuation_run_id"] = run_id
             doc["continuation_run_attempt"] = run_attempt
             doc["continuation_started_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -326,6 +344,13 @@ def main() -> int:
         persist(doc, "lock one-shot batch")
 
     last_create = 0.0
+    for prior in doc.get("shots", {}).values():
+        stamp = prior.get("submitted_at")
+        if stamp:
+            try:
+                last_create = max(last_create, datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp())
+            except (TypeError, ValueError):
+                raise StopRun("A prior create timestamp is malformed; refusing to violate provider spacing.")
     for shot in shots:
         sid = shot["id"]
         row = doc.setdefault("shots", {}).setdefault(sid, {"id": sid, "request_sha256": shot["request_sha256"]})
@@ -372,7 +397,13 @@ def main() -> int:
                         "submitted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
             persist(doc, f"submitted {sid}")
 
-        final, video_url = poll(key, str(video_id), shot, base_url)
+        try:
+            final, video_url = poll(key, str(video_id), shot, base_url)
+        except StopRun as exc:
+            row["last_poll_error"] = str(exc)[:500]
+            row["last_poll_failed_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            persist(doc, f"poll stopped {sid}; existing task ID retained")
+            raise
         if not video_url:
             row.update({"status": "failed", "provider_status": str(final.get("status", "failed"))})
             persist(doc, f"failed {sid}")
