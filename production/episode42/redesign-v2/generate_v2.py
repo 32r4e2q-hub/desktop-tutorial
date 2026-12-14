@@ -343,6 +343,8 @@ def main() -> int:
         doc["submission_started_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         persist(doc, "lock one-shot batch")
 
+    # Phase 1: create every missing clip exactly once; never wait on a task before submitting the next.
+    # This keeps one approved 30-shot batch together and lets rendering happen in parallel.
     last_create = 0.0
     for prior in doc.get("shots", {}).values():
         stamp = prior.get("submitted_at")
@@ -360,43 +362,52 @@ def main() -> int:
         if row.get("status") == "completed" and target.is_file() and file_digest(target) == row.get("sha256"):
             print(f"{sid}: verified completed clip; reusing within this same batch.", flush=True)
             continue
-        if row.get("status") in {"failed", "create_rejected", "unknown", "creating"} and not row.get("video_id"):
-            raise StopRun(f"{sid}: prior creation outcome is unresolved/rejected; no retry.")
+        video_id = row.get("video_id")
+        if video_id:
+            continue
+        if row.get("status") in {"creating", "unknown", "create_rejected", "failed", "download_failed", "completed", "submitted"}:
+            raise StopRun(f"{sid}: prior create outcome is unresolved/rejected; no retry.")
+        wait = CREATE_GAP_SECONDS - (time.time() - last_create) if last_create else 0
+        if wait > 0:
+            print(f"{sid}: respecting Agnes create spacing; waiting {wait:.0f}s.", flush=True)
+            time.sleep(wait)
+        row.update({"status": "creating", "seconds": 6, "request_sha256": shot["request_sha256"],
+                    "pre_create_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        persist(doc, f"pre-create checkpoint {sid}")
+        payload = payload_for(shot)
+        try:
+            code, body, text, _ = request("POST", base_url + "/v1/videos", key, payload, timeout=120)
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            row.update({"status": "unknown", "error": f"POST outcome ambiguous: {type(exc).__name__}; no retry."})
+            persist(doc, f"ambiguous create {sid}")
+            raise StopRun(f"{sid}: POST outcome ambiguous; stopping to prevent duplicate creation.") from exc
+        last_create = time.time()
+        if not 200 <= code < 300 or body is None:
+            row.update({"status": "create_rejected" if code < 500 else "unknown", "http_status": code, "error": text[:300]})
+            persist(doc, f"create stopped {sid}")
+            raise StopRun(f"{sid}: Agnes returned HTTP {code}; no retries; batch stopped.")
+        video_id = id_from(body, ("video_id", "videoId"))
+        task_id = id_from(body, ("id", "task_id", "taskId"))
+        if not video_id:
+            row.update({"status": "unknown", "task_id": task_id or None, "error": "Create response omitted video_id; no retry."})
+            persist(doc, f"unresolved create {sid}")
+            raise StopRun(f"{sid}: create response omitted video_id; no replacement request.")
+        row.update({"status": "submitted", "video_id": video_id, "task_id": task_id or None,
+                    "submitted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        persist(doc, f"submitted {sid}")
+        print(f"{sid}: submitted once; video_id recorded.", flush=True)
+
+    # Phase 2: poll only recorded IDs and download; this phase has no POST path.
+    for shot in shots:
+        sid = shot["id"]
+        row = doc.get("shots", {}).get(sid, {})
+        target = CLIPS / f"{sid}.mp4"
+        if row.get("status") == "completed" and target.is_file() and file_digest(target) == row.get("sha256"):
+            print(f"{sid}: verified completed clip; reusing within this same batch.", flush=True)
+            continue
         video_id = row.get("video_id")
         if not video_id:
-            wait = CREATE_GAP_SECONDS - (time.time() - last_create) if last_create else 0
-            if wait > 0:
-                print(f"{sid}: respecting Agnes create spacing; waiting {wait:.0f}s.", flush=True)
-                time.sleep(wait)
-            row.update({"status": "creating", "seconds": 6, "request_sha256": shot["request_sha256"],
-                        "pre_create_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-            persist(doc, f"pre-create checkpoint {sid}")
-            payload = {
-                "model": shot["model"], "prompt": shot["prompt"], "seconds": shot["seconds"],
-                "size": shot["size"], "aspect_ratio": shot["aspect_ratio"], "mode": shot["mode"],
-                "n": shot["n"], "seed": shot["seed"], "images": shot["reference_image_urls"],
-            }
-            try:
-                code, body, text, _ = request("POST", base_url + "/v1/videos", key, payload, timeout=120)
-            except (urllib.error.URLError, TimeoutError, OSError) as exc:
-                row.update({"status": "unknown", "error": f"POST outcome ambiguous: {type(exc).__name__}; no retry."})
-                persist(doc, f"ambiguous create {sid}")
-                raise StopRun(f"{sid}: POST outcome ambiguous; stopping to prevent duplicate creation.") from exc
-            last_create = time.time()
-            if not 200 <= code < 300 or body is None:
-                row.update({"status": "create_rejected" if code < 500 else "unknown", "http_status": code, "error": text[:300]})
-                persist(doc, f"create stopped {sid}")
-                raise StopRun(f"{sid}: Agnes returned HTTP {code}; no retries; batch stopped.")
-            video_id = id_from(body, ("video_id", "videoId"))
-            task_id = id_from(body, ("id", "task_id", "taskId"))
-            if not video_id:
-                row.update({"status": "unknown", "task_id": task_id or None, "error": "Create response omitted video_id; no retry."})
-                persist(doc, f"unresolved create {sid}")
-                raise StopRun(f"{sid}: create response omitted video_id; no replacement request.")
-            row.update({"status": "submitted", "video_id": video_id, "task_id": task_id or None,
-                        "submitted_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-            persist(doc, f"submitted {sid}")
-
+            raise StopRun(f"{sid}: no recorded task ID after create phase; refusing to submit during polling.")
         try:
             final, video_url = poll(key, str(video_id), shot, base_url)
         except StopRun as exc:
