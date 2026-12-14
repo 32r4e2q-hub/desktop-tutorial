@@ -303,12 +303,20 @@ def main() -> int:
     if doc.get("request_id") not in (None, request_id):
         raise StopRun("A different V2 request ID is already recorded; refusing any new tasks.")
     if doc.get("submission_run_id"):
-        attempt_changed = str(doc.get("submission_run_attempt", "1")) != run_attempt
-        run_changed = str(doc["submission_run_id"]) != run_id
-        incomplete = [s for s in shots if doc.get("shots", {}).get(s["id"], {}).get("status") != "completed"]
-        if incomplete and (run_changed or attempt_changed):
-            raise StopRun("A prior one-shot V2 run/attempt has started; reruns may not create missing/replacement tasks.")
-    if not doc.get("submission_run_id"):
+        same_run = str(doc["submission_run_id"]) == run_id and str(doc.get("submission_run_attempt", "1")) == run_attempt
+        if not same_run:
+            if doc.get("continuation_run_id"):
+                raise StopRun("The single safe continuation was already used; inspect task receipts before any further action.")
+            unresolved = [sid for sid, row in doc.get("shots", {}).items()
+                          if row.get("status") in {"creating", "unknown", "create_rejected", "failed", "download_failed"}
+                          and not row.get("video_id")]
+            if unresolved:
+                raise StopRun(f"Unresolved prior create outcomes for {', '.join(sorted(unresolved))}; no new task may be created.")
+            doc["continuation_run_id"] = run_id
+            doc["continuation_run_attempt"] = run_attempt
+            doc["continuation_started_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            persist(doc, "lock single safe continuation; poll known IDs before any pending creates")
+    else:
         doc["request_id"] = request_id
         doc["submission_run_id"] = run_id
         doc["submission_run_attempt"] = run_attempt

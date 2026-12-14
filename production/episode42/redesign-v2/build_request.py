@@ -130,7 +130,7 @@ def main() -> None:
     packet = {
         "project_id": "episode-42-wu-yitian-redesign-v2",
         "approval_status": "approved",
-        "prompt_approval_date": "2026-12-05",
+        "prompt_approval_date": "2026-12-14",
         "assets_status": "approved",
         "assets_commit": ASSET_COMMIT,
         "model": MODEL, "size": "720P", "aspect_ratio": "16:9",
