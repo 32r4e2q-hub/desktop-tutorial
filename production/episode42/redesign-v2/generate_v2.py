@@ -331,6 +331,10 @@ def main() -> int:
                           and not row.get("video_id")]
             if unresolved:
                 raise StopRun(f"Unresolved prior create outcomes for {', '.join(sorted(unresolved))}; no new task may be created.")
+            if marker.get("poll_existing_only") is True:
+                missing_ids = [s["id"] for s in shots if not doc.get("shots", {}).get(s["id"], {}).get("video_id")]
+                if missing_ids:
+                    raise StopRun(f"Poll-only continuation requires all task IDs first; missing {', '.join(missing_ids)}.")
             doc["continuation_run_ids"] = continuation_ids + [run_id]
             doc["continuation_run_id"] = run_id
             doc["continuation_run_attempt"] = run_attempt
@@ -365,6 +369,8 @@ def main() -> int:
         video_id = row.get("video_id")
         if video_id:
             continue
+        if marker.get("poll_existing_only") is True:
+            raise StopRun(f"{sid}: poll-only continuation has no recorded task ID; refusing all Agnes creates.")
         if row.get("status") in {"creating", "unknown", "create_rejected", "failed", "download_failed", "completed", "submitted"}:
             raise StopRun(f"{sid}: prior create outcome is unresolved/rejected; no retry.")
         wait = CREATE_GAP_SECONDS - (time.time() - last_create) if last_create else 0
