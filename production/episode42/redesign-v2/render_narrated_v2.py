@@ -73,7 +73,7 @@ def build_narration(work: Path) -> tuple[Path, list[dict]]:
         reports.append(row)
         report_path.write_text(json.dumps({"clips_checked": len(reports), "clips": reports}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"VO_PREFLIGHT {source.name} source={source_seconds:.3f}s trimmed={speech_seconds:.3f}s speed={speed:.3f}x", flush=True)
-        if speech_seconds <= 0 or source_seconds > 8.0:
+        if speech_seconds <= 0 or source_seconds > 15.0:
             raise RenderError(f"{source.name}: unexpected source or trimmed duration.")
         if speed > MAX_ATEMPO:
             raise RenderError(f"{source.name}: {speed:.2f}x exceeds the approved {MAX_ATEMPO:.2f}x fit limit.")
