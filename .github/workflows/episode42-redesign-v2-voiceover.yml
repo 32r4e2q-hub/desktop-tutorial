@@ -1,0 +1,97 @@
+name: 第42期吴易甜案 · V2 普通话旁白成片
+run-name: 第42期吴易甜案 · V2 旁白混音与技术质检
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/redesign-v2/VOICEOVER_REQUEST
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: episode42-redesign-v2-voiceover-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    steps:
+      - name: Checkout approved V2 script and narration
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install ffmpeg tools
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/media-tools/bin/ffmpeg" -version | head -1
+          "$RUNNER_TEMP/media-tools/bin/ffprobe" -version | head -1
+
+      - name: Validate approvals, visual result, artifact pointer, and 30 voice clips
+        id: request
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          base = Path('production/episode42/redesign-v2')
+          marker = json.loads((base / 'VOICEOVER_REQUEST').read_text(encoding='utf-8'))
+          approval = json.loads((base / 'approval.json').read_text(encoding='utf-8'))
+          results = json.loads((base / 'results.json').read_text(encoding='utf-8'))
+          assert marker.get('approval') == 'approved'
+          assert marker.get('voiceover_status') == 'approved'
+          assert marker.get('visual_run_id') == '49226269923'
+          assert marker.get('visual_artifact_name') == 'episode42-redesign-v2-agnes-5'
+          assert approval.get('status') == 'approved'
+          assert approval.get('voiceover', {}).get('voice_id') == 'voice-09'
+          assert results.get('phase') == 'v2_visual_cut_ready'
+          assert len(results.get('shots', {})) == 30
+          assert all(results['shots'].get(f'S{i:02d}', {}).get('status') == 'completed' for i in range(1,31))
+          assert len(list((base / 'audio').glob('S*.mp3'))) == 30
+          print(f"visual_run_id={marker['visual_run_id']}")
+          print(f"visual_artifact_name={marker['visual_artifact_name']}")
+          PY
+
+      - name: Download the completed V2 silent visual cut
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.request.outputs.visual_artifact_name }}
+          run-id: ${{ steps.request.outputs.visual_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-v2-visual-artifact
+
+      - name: Build approved subtitles and mix narration with technical QC
+        run: |
+          set -euo pipefail
+          python3 -m py_compile production/episode42/redesign-v2/build_subtitles_v2.py production/episode42/redesign-v2/render_narrated_v2.py
+          python3 production/episode42/redesign-v2/build_subtitles_v2.py
+          git diff --exit-code -- production/episode42/redesign-v2/voiceover-v2.srt
+          mkdir -p "$RUNNER_TEMP/episode42-v2-final"
+          python3 production/episode42/redesign-v2/render_narrated_v2.py \
+            --artifact-root "$RUNNER_TEMP/episode42-v2-visual-artifact" \
+            --output "$RUNNER_TEMP/episode42-v2-final/episode42-wu-yitian-redesign-v2_180s_普通话旁白版.mp4"
+
+      - name: Upload narrated film, subtitle sidecar, preflight, and QC report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-redesign-v2-narrated-${{ github.run_number }}
+          path: ${{ runner.temp }}/episode42-v2-final/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 7
