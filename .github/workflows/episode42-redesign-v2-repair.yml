@@ -57,6 +57,7 @@ jobs:
           req=json.loads(Path('production/episode42/redesign-v2/REPAIR_REQUEST').read_text(encoding='utf-8'))
           assert req.get('source_run_id') == '49443746470'
           assert req.get('source_artifact_name') == 'episode42-redesign-v2-narrated-2'
+          assert req.get('repair_revision') == 2
           assert req.get('repairs') == ['inpaint_S22_us_flag','stabilize_S25_ghost_transition','burn_in_ai_disclaimer']
           assert req.get('no_agnes_calls') is True
           print(f"run_id={req['source_run_id']}")

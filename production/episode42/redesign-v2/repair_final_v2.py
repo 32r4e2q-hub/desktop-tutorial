@@ -50,9 +50,9 @@ def main()->int:
     frames=sorted(in_dir.glob('*.png'))
     if len(frames)!=108: raise RuntimeError(f"Expected 108 S22 frames to patch, got {len(frames)}")
     # Coordinates are tracked against the reviewed 960x540 samples; the encoded frames are 1920x1080.
-    key_t=np.array([0.0,0.5,1.5,2.5,3.5,4.0,4.5],dtype=float)
-    key_x=np.array([367,343,305,237,112,42,-18],dtype=float)
-    key_y_top=np.array([90,82,65,48,42,35,25],dtype=float)
+    key_t=np.array([0.0,0.5,1.5,2.5,3.0,3.5,4.0,4.5],dtype=float)
+    key_x=np.array([367,343,305,237,190,124,42,-18],dtype=float)
+    key_y_top=np.array([90,82,65,48,45,42,35,25],dtype=float)
     for idx,path in enumerate(frames):
         frame=cv2.imread(str(path),cv2.IMREAD_COLOR)
         if frame is None: raise RuntimeError(f"Cannot read {path}")
@@ -64,9 +64,9 @@ def main()->int:
         # Track only the visible pole and cloth (not the surrounding courtroom); all geometry is image-relative.
         if cx > -40:
             cv2.line(mask,(cx,y_top),(cx,420),255,5,lineType=cv2.LINE_AA)
-            cloth_top=int(round(112*2))
-            cloth_bottom=int(round(207*2))
-            poly=np.array([[(cx-4,cloth_top),(cx+20,cloth_top+13),(cx+19,cloth_bottom),(cx-3,cloth_bottom-9)]],dtype=np.int32)
+            cloth_top=int(round(103*2))
+            cloth_bottom=int(round(219*2))
+            poly=np.array([[(cx-9,cloth_top),(cx+42,cloth_top+18),(cx+40,cloth_bottom),(cx-7,cloth_bottom-12)]],dtype=np.int32)
             cv2.fillPoly(mask,poly,255)
             mask=cv2.dilate(mask,np.ones((5,5),dtype=np.uint8),iterations=1)
         cleaned=cv2.inpaint(frame,mask,6,cv2.INPAINT_TELEA)
