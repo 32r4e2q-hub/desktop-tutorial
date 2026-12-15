@@ -1,0 +1,115 @@
+name: 第42期吴易甜案 · V2 画面与音画同步质检
+run-name: 第42期吴易甜案 · V2 30镜 QC
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/redesign-v2/QC_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-redesign-v2-qc-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  qc:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    steps:
+      - name: Checkout V2 QC request and visual storyboard
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install ffmpeg tools
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+
+      - name: Validate the exact technical-QC source
+        id: source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          req=json.loads(Path('production/episode42/redesign-v2/QC_REQUEST').read_text(encoding='utf-8'))
+          assert req.get('run_id') == '49443746470'
+          assert req.get('artifact_name') == 'episode42-redesign-v2-narrated-2'
+          assert req.get('scope') == 'av_sync_duration_frames'
+          print(f"run_id={req['run_id']}")
+          print(f"artifact_name={req['artifact_name']}")
+          PY
+
+      - name: Download the completed narrated film and six-second audio segments
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.source.outputs.artifact_name }}
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-v2-qc-source
+
+      - name: Check stream timing, segment lengths, subtitles, black/freeze spans, and sample frames
+        id: qc
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 -m py_compile production/episode42/redesign-v2/run_qc_v2.py
+          python3 production/episode42/redesign-v2/run_qc_v2.py \
+            --artifact-root "$RUNNER_TEMP/episode42-v2-qc-source" \
+            --out production/episode42/redesign-v2/qa
+
+      - name: Commit frame samples and machine QC report for review
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -d production/episode42/redesign-v2/qa ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- production/episode42/redesign-v2/qa
+            if ! git diff --cached --quiet; then
+              git commit -m "episode42: save V2 frame and sync QC evidence"
+              git push origin HEAD:refs/heads/arena/315d3a6a-desktop-tutorial
+            fi
+          fi
+
+      - name: Upload QC evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-redesign-v2-qc-${{ github.run_number }}
+          path: production/episode42/redesign-v2/qa/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 7
+
+      - name: Fail if technical sync checks did not pass
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f production/episode42/redesign-v2/qa/technical-qc.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path('production/episode42/redesign-v2/qa/technical-qc.json').read_text(encoding='utf-8'))
+          problems=report.get('problems', [])
+          if problems:
+              raise SystemExit('\n'.join(problems))
+          print('TECHNICAL_SYNC_QC_PASS; visual samples still require human review.')
+          PY
