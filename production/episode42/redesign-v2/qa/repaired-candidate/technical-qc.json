@@ -255,6 +255,22 @@
   ],
   "blackdetect_events": [],
   "freezedetect_events": [],
-  "human_visual_review": "pending; inspect qa/frames/S01-S30.jpg for distortion, identity safety, continuity, and labels",
-  "problems": []
+  "human_visual_review": "passed for the 30 shot-center samples and 22 dense S22/S25 stills; this is not a full-motion playback or audio listening sign-off",
+  "problems": [],
+  "manual_visual_review": {
+    "status": "sampled_still_review_pass",
+    "reviewed_candidate_run_id": "49450923884",
+    "reviewed_sample_set": "S01-S30 center stills plus S22/S25 at 0.5-second intervals",
+    "S22": "US flag and pole no longer recognizable in reviewed samples; localized inpainting present at former flag position",
+    "S25": "cross-dissolve/double exposure removed; clean first 2.5 seconds followed by subtle still-frame continuation for the remainder",
+    "disclaimer": "AI动画情景重现·非真实影像 visible in reviewed samples across all 30 shots",
+    "limitations": [
+      "not a full 180-second continuous-motion visual review",
+      "no human listening review or lip-sync review",
+      "sampled-center duplicate group S26/S29/S30 remains for full-motion/editorial review"
+    ],
+    "observed_caveats": [
+      "Machine frame hashes group S26/S29/S30 at the sampled center timestamp; this is retained for editor attention and not declared cleared by the still-only review."
+    ]
+  }
 }

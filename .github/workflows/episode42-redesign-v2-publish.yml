@@ -1,5 +1,5 @@
 name: 第42期吴易甜案 · 发布 V2 技术质检版下载
-run-name: 第42期吴易甜案 · V2 普通话旁白版发布
+run-name: 第42期吴易甜案 · 发布修复候选预发布版
 
 on:
   push:
@@ -21,75 +21,110 @@ jobs:
     if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
     runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     steps:
-      - name: Checkout approved publication request
+      - name: Checkout reviewed publication request
         uses: actions/checkout@v4
         with:
           ref: arena/315d3a6a-desktop-tutorial
           fetch-depth: 1
 
-      - name: Validate source run, artifact, and technical QC
+      - name: Validate repaired candidate source and both review gates
         id: source
         run: |
           set -euo pipefail
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           from pathlib import Path
-          request = json.loads(Path('production/episode42/redesign-v2/PUBLISH_V2_REQUEST').read_text(encoding='utf-8'))
-          run_id = str(request.get('visual_voiceover_run_id') or '')
-          artifact = str(request.get('artifact_name') or '')
-          if run_id != '49443746470' or artifact != 'episode42-redesign-v2-narrated-2':
-              raise SystemExit('Unexpected source run or artifact; refusing publication')
-          if request.get('technical_qc') != 'passed' or request.get('prerelease') is not True:
-              raise SystemExit('Technical QC or prerelease gate is missing')
-          print(f'run_id={run_id}')
-          print(f'artifact_name={artifact}')
+          request=json.loads(Path('production/episode42/redesign-v2/PUBLISH_V2_REQUEST').read_text(encoding='utf-8'))
+          assert request.get('approval') == 'approved'
+          assert request.get('source_type') == 'repaired_candidate'
+          assert str(request.get('source_run_id')) == '49450923884'
+          assert request.get('artifact_name') == 'episode42-redesign-v2-repaired-candidate-4'
+          assert request.get('technical_qc') == 'passed'
+          assert request.get('human_sample_review') == 'passed'
+          assert request.get('prerelease') is True
+          assert request.get('release_tag') == 'episode42-wu-yitian-redesign-v2-technical-qc'
+          print(f"run_id={request['source_run_id']}")
+          print(f"artifact_name={request['artifact_name']}")
           PY
 
-      - name: Download the QC-passed narrated V2 artifact
+      - name: Download exact repaired candidate artifact
         uses: actions/download-artifact@v4
         with:
           name: ${{ steps.source.outputs.artifact_name }}
           run-id: ${{ steps.source.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/episode42-v2-release-source
+          path: ${{ runner.temp }}/episode42-v2-reviewed-candidate
 
-      - name: Publish direct MP4, subtitles, and technical report as a prerelease
+      - name: Validate reviewed candidate assets and prepare transparent release report
+        id: validate
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/episode42-v2-reviewed-candidate"
+          mp4="$(find "$src" -type f -name 'episode42-wu-yitian-redesign-v2_180s_普通话旁白版.mp4' -print -quit)"
+          srt="$(find "$src" -type f -name 'episode42-wu-yitian-redesign-v2_180s_普通话旁白版.srt' -print -quit)"
+          repair="$(find "$src" -type f -name 'repair-report.json' -print -quit)"
+          qc="$(find "$src" -type f -name 'technical-qc.json' -print -quit)"
+          test -s "$mp4" && test -s "$srt" && test -s "$repair" && test -s "$qc"
+          python3 - "$repair" "$qc" production/episode42/redesign-v2/PUBLISH_V2_REQUEST "$RUNNER_TEMP/episode42-wu-yitian-redesign-v2_180s_.technical-report.json" <<'PY'
+          import json,sys
+          from pathlib import Path
+          repair=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          qc=json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))
+          request=json.loads(Path(sys.argv[3]).read_text(encoding='utf-8'))
+          problems=qc.get('problems',[])
+          if problems: raise SystemExit('Technical QC problems: '+ '; '.join(problems))
+          if abs(float(qc.get('duration_seconds',0))-180)>0.15: raise SystemExit('Container is not 180 seconds')
+          if abs(float(qc.get('video_duration_seconds',0))-180)>0.15 or abs(float(qc.get('audio_duration_seconds',0))-180)>0.15:
+              raise SystemExit('Audio/video stream duration mismatch')
+          if int(qc.get('subtitle_cues',0)) != 30: raise SystemExit('Expected 30 subtitle cues')
+          if qc.get('blackdetect_events') or qc.get('freezedetect_events'): raise SystemExit('Unexpected black/freeze detector event')
+          if repair.get('agnes_calls') != 0: raise SystemExit('Repair report does not prove zero Agnes calls')
+          repair['status']='sampled still review passed; full-motion/editorial review pending'
+          repair['needs_human_review']=[
+            'full 180-second continuous-motion visual review',
+            'human voice listening and frame-accurate lip-sync review',
+            'inspect the S26/S29/S30 identical sampled-center group',
+          ]
+          report={
+            'title':'Episode 42 V2 post-production repair candidate',
+            'technical_qc':qc,
+            'post_production':repair,
+            'human_sample_review':{
+              'status':'passed for the reviewed still-frame samples',
+              'scope':request.get('review_scope'),
+              'not_claimed':['full 180-second continuous-motion visual approval','human voice listening sign-off','frame-accurate lip-sync review'],
+            },
+            'prerelease_notice':'This is an AI reenactment, not real footage or evidence. Prerelease status is retained pending full-motion/editorial sign-off.'
+          }
+          Path(sys.argv[4]).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('REPAIRED_CANDIDATE_QC_AND_SAMPLED_REVIEW_VALIDATED')
+          PY
+          echo "mp4=$mp4" >> "$GITHUB_OUTPUT"
+          echo "srt=$srt" >> "$GITHUB_OUTPUT"
+
+      - name: Replace prerelease assets with reviewed repair candidate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          src="$RUNNER_TEMP/episode42-v2-release-source"
-          mp4="$(find "$src" -type f -name 'episode42-wu-yitian-redesign-v2_180s_普通话旁白版.mp4' -print -quit)"
-          srt="$(find "$src" -type f -name 'episode42-wu-yitian-redesign-v2_180s_普通话旁白版.srt' -print -quit)"
-          report="$(find "$src" -type f -name 'episode42-wu-yitian-redesign-v2_180s_普通话旁白版.technical-report.json' -print -quit)"
-          test -s "$mp4"
-          test -s "$srt"
-          test -s "$report"
-          python3 - "$report" <<'PY'
-          import json,sys
-          report=json.load(open(sys.argv[1],encoding='utf-8'))
-          final=report.get('final',{})
-          streams=final.get('streams',{})
-          if abs(float(final.get('duration_seconds',0))-180)>0.2:
-              raise SystemExit('Final video duration is not 180 seconds')
-          if not {'h264','aac','mov_text'}.issubset(set(streams.values())):
-              raise SystemExit(f'Expected H.264/AAC/mov_text streams; got {streams}')
-          if report.get('visual_review','').find('pending human review') < 0:
-              raise SystemExit('Human-review prerelease warning missing')
-          print('Validated 180-second H.264/AAC/subtitled technical-QC prerelease')
-          PY
           tag='episode42-wu-yitian-redesign-v2-technical-qc'
-          title='第42期吴易甜案｜V2 普通话旁白版（技术质检，待人工审片）'
+          mp4='${{ steps.validate.outputs.mp4 }}'
+          srt='${{ steps.validate.outputs.srt }}'
+          report="$RUNNER_TEMP/episode42-wu-yitian-redesign-v2_180s_.technical-report.json"
+          release_mp4="$RUNNER_TEMP/episode42-wu-yitian-redesign-v2_180s_.mp4"
+          release_srt="$RUNNER_TEMP/episode42-wu-yitian-redesign-v2_180s_.srt"
+          cp "$mp4" "$release_mp4"
+          cp "$srt" "$release_srt"
+          test -s "$release_mp4" && test -s "$release_srt" && test -s "$report"
           notes="$(cat <<'NOTES'
-          V2 三分钟普通话旁白版（180秒），含 MP4、SRT 字幕与技术报告。
+          第42期 V2 三分钟普通话旁白版，180 秒。
 
-          已通过自动技术质检；人工逐镜画面审查仍待完成，因此以预发布形式提供。画面为虚构 AI 情景重现，不是现场影像或真实证据。
+          修复：S22 去除美国国旗；S25 去除交叉叠化/双曝光；全片加入“AI动画情景重现·非真实影像”常驻标识。保留原旁白与字幕，未重新生成任何 Agnes 镜头。
+
+          自动技术 QC 通过。人工复核范围为 30 个镜头中心帧及 S22/S25 每 0.5 秒抽帧；这不等同于完整连续播放审片、人工听检或逐帧口型确认。中心帧哈希还列出 S26/S29/S30 相同，需在完整播放时复核。本资源仍为预发布版。
           NOTES
           )"
-          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$tag" "$mp4" "$srt" "$report" --repo "$GITHUB_REPOSITORY" --clobber
-          else
-            gh release create "$tag" "$mp4" "$srt" "$report" \
-              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-              --title "$title" --notes "$notes" --prerelease
-          fi
+          gh release upload "$tag" "$release_mp4" "$release_srt" "$report" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" \
+            --title '第42期吴易甜案｜V2 修复候选（抽帧复核预发布版）' \
+            --notes "$notes" --prerelease
