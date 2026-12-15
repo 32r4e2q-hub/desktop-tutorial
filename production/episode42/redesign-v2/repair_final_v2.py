@@ -62,11 +62,11 @@ def main()->int:
         y_top=int(round(np.interp(t,key_t,key_y_top)*2))
         mask=np.zeros((h,w),dtype=np.uint8)
         # Track only the visible pole and cloth (not the surrounding courtroom); all geometry is image-relative.
-        if cx > -40:
-            cv2.line(mask,(cx,y_top),(cx,420),255,5,lineType=cv2.LINE_AA)
-            cloth_top=int(round(103*2))
-            cloth_bottom=int(round(219*2))
-            poly=np.array([[(cx-9,cloth_top),(cx+42,cloth_top+18),(cx+40,cloth_bottom),(cx-7,cloth_bottom-12)]],dtype=np.int32)
+        if cx > -20:
+            cv2.line(mask,(cx,y_top),(cx,520),255,5,lineType=cv2.LINE_AA)
+            cloth_top=int(round(70*2))
+            cloth_bottom=int(round(258*2))
+            poly=np.array([[(cx-44,cloth_top),(cx+48,cloth_top+20),(cx+44,cloth_bottom),(cx-40,cloth_bottom-16)]],dtype=np.int32)
             cv2.fillPoly(mask,poly,255)
             mask=cv2.dilate(mask,np.ones((5,5),dtype=np.uint8),iterations=1)
         cleaned=cv2.inpaint(frame,mask,6,cv2.INPAINT_TELEA)
