@@ -1,0 +1,95 @@
+name: 第42期吴易甜案 · 发布 V2 技术质检版下载
+run-name: 第42期吴易甜案 · V2 普通话旁白版发布
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/redesign-v2/PUBLISH_V2_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-redesign-v2-publish-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout approved publication request
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Validate source run, artifact, and technical QC
+        id: source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          request = json.loads(Path('production/episode42/redesign-v2/PUBLISH_V2_REQUEST').read_text(encoding='utf-8'))
+          run_id = str(request.get('visual_voiceover_run_id') or '')
+          artifact = str(request.get('artifact_name') or '')
+          if run_id != '49443746470' or artifact != 'episode42-redesign-v2-narrated-2':
+              raise SystemExit('Unexpected source run or artifact; refusing publication')
+          if request.get('technical_qc') != 'passed' or request.get('prerelease') is not True:
+              raise SystemExit('Technical QC or prerelease gate is missing')
+          print(f'run_id={run_id}')
+          print(f'artifact_name={artifact}')
+          PY
+
+      - name: Download the QC-passed narrated V2 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.source.outputs.artifact_name }}
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-v2-release-source
+
+      - name: Publish direct MP4, subtitles, and technical report as a prerelease
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/episode42-v2-release-source"
+          mp4="$(find "$src" -type f -name 'episode42-wu-yitian-redesign-v2_180s_普通话旁白版.mp4' -print -quit)"
+          srt="$(find "$src" -type f -name 'episode42-wu-yitian-redesign-v2_180s_普通话旁白版.srt' -print -quit)"
+          report="$(find "$src" -type f -name 'episode42-wu-yitian-redesign-v2_180s_普通话旁白版.technical-report.json' -print -quit)"
+          test -s "$mp4"
+          test -s "$srt"
+          test -s "$report"
+          python3 - "$report" <<'PY'
+          import json,sys
+          report=json.load(open(sys.argv[1],encoding='utf-8'))
+          final=report.get('final',{})
+          streams=final.get('streams',{})
+          if abs(float(final.get('duration_seconds',0))-180)>0.2:
+              raise SystemExit('Final video duration is not 180 seconds')
+          if not {'h264','aac','mov_text'}.issubset(set(streams.values())):
+              raise SystemExit(f'Expected H.264/AAC/mov_text streams; got {streams}')
+          if report.get('visual_review','').find('pending human review') < 0:
+              raise SystemExit('Human-review prerelease warning missing')
+          print('Validated 180-second H.264/AAC/subtitled technical-QC prerelease')
+          PY
+          tag='episode42-wu-yitian-redesign-v2-technical-qc'
+          title='第42期吴易甜案｜V2 普通话旁白版（技术质检，待人工审片）'
+          notes="$(cat <<'NOTES'
+          V2 三分钟普通话旁白版（180秒），含 MP4、SRT 字幕与技术报告。
+
+          已通过自动技术质检；人工逐镜画面审查仍待完成，因此以预发布形式提供。画面为虚构 AI 情景重现，不是现场影像或真实证据。
+          NOTES
+          )"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "$mp4" "$srt" "$report" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" "$mp4" "$srt" "$report" \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "$title" --notes "$notes" --prerelease
+          fi
