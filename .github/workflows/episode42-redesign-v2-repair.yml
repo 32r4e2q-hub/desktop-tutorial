@@ -1,0 +1,142 @@
+name: 第42期吴易甜案 · V2 后期修复候选
+run-name: 第42期吴易甜案 · 修正 S22、S25 并补免责声明
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/redesign-v2/REPAIR_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-redesign-v2-repair-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repair request and QC scripts
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install ffmpeg, CJK watermark font, and inpainting dependency
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk
+          python3 -m pip install --disable-pip-version-check --no-cache-dir opencv-python-headless==4.10.0.84
+          font="$(fc-match -f '%{file}' 'Noto Sans CJK SC')"
+          test -s "$font"
+          echo "V2_WATERMARK_FONT=$font" >> "$GITHUB_ENV"
+          echo "Using CJK watermark font: $font"
+
+      - name: Validate the exact source artifact and approved post fixes
+        id: source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          req=json.loads(Path('production/episode42/redesign-v2/REPAIR_REQUEST').read_text(encoding='utf-8'))
+          assert req.get('source_run_id') == '49443746470'
+          assert req.get('source_artifact_name') == 'episode42-redesign-v2-narrated-2'
+          assert req.get('repairs') == ['inpaint_S22_us_flag','stabilize_S25_ghost_transition','burn_in_ai_disclaimer']
+          assert req.get('no_agnes_calls') is True
+          print(f"run_id={req['source_run_id']}")
+          print(f"artifact_name={req['source_artifact_name']}")
+          PY
+
+      - name: Download approved narrated master (no Agnes generation)
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.source.outputs.artifact_name }}
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-v2-repair-source
+
+      - name: Apply S22/S25 post fixes and AI reenactment label
+        run: |
+          set -euo pipefail
+          python3 -m py_compile production/episode42/redesign-v2/repair_final_v2.py production/episode42/redesign-v2/run_qc_v2.py
+          python3 production/episode42/redesign-v2/repair_final_v2.py \
+            --artifact-root "$RUNNER_TEMP/episode42-v2-repair-source" \
+            --output-root "$RUNNER_TEMP/episode42-v2-repair-output" \
+            --fontfile "$V2_WATERMARK_FONT"
+
+      - name: Run repaired-master timing, segment, subtitle, black/freeze, and frame QC
+        id: qc
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 production/episode42/redesign-v2/run_qc_v2.py \
+            --artifact-root "$RUNNER_TEMP/episode42-v2-repair-output" \
+            --out production/episode42/redesign-v2/qa/repaired-candidate
+
+      - name: Commit repaired-candidate frame evidence for inspection
+        if: always()
+        run: |
+          set -euo pipefail
+          report=production/episode42/redesign-v2/qa/repaired-candidate/technical-qc.json
+          if [ -f "$report" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- production/episode42/redesign-v2/qa/repaired-candidate
+            if ! git diff --cached --quiet; then
+              git commit -m "episode42: add post-repair V2 sample frames and QC"
+              git push origin HEAD:refs/heads/arena/315d3a6a-desktop-tutorial
+            fi
+          fi
+
+      - name: Create small repaired-candidate bundle
+        if: always()
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/episode42-v2-repaired-candidate"
+          mkdir -p "$bundle"
+          for f in "$RUNNER_TEMP/episode42-v2-repair-output"/episode42-wu-yitian-redesign-v2_180s_普通话旁白版.mp4 \
+                   "$RUNNER_TEMP/episode42-v2-repair-output"/episode42-wu-yitian-redesign-v2_180s_普通话旁白版.srt; do
+            [ -s "$f" ] && cp "$f" "$bundle/"
+          done
+          cp "$RUNNER_TEMP/episode42-v2-repair-output/repair-work"/repair-report.json "$bundle/" 2>/dev/null || true
+          cp production/episode42/redesign-v2/qa/repaired-candidate/technical-qc.json "$bundle/" 2>/dev/null || true
+
+      - name: Upload repaired candidate; do not overwrite prerelease until reviewed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-redesign-v2-repaired-candidate-${{ github.run_number }}
+          path: ${{ runner.temp }}/episode42-v2-repaired-candidate/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 7
+
+      - name: Fail if repaired technical checks did not pass
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f production/episode42/redesign-v2/qa/repaired-candidate/technical-qc.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path('production/episode42/redesign-v2/qa/repaired-candidate/technical-qc.json').read_text(encoding='utf-8'))
+          problems=report.get('problems', [])
+          if problems: raise SystemExit('\n'.join(problems))
+          print('REPAIRED_TECHNICAL_QC_PASS; inspect S22/S25 and watermark samples before release update.')
+          PY
