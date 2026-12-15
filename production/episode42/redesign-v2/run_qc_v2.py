@@ -104,6 +104,16 @@ def main() -> int:
         run(["ffmpeg","-hide_banner","-loglevel","error","-ss",f"{t:.3f}","-i",str(film),"-frames:v","1","-vf","scale=640:360","-q:v","3","-y",str(dest)])
         hashes[hashlib.sha256(dest.read_bytes()).hexdigest()]=hashes.get(hashlib.sha256(dest.read_bytes()).hexdigest(),[])+[f"S{i:02d}"]
     duplicate_groups=[v for v in hashes.values() if len(v)>1]
+    # Denser inspection samples for the two flagged shots, still sourced from the one approved generation.
+    detail_dir=frames/"detail"
+    detail_dir.mkdir(parents=True,exist_ok=True)
+    detail_times=[]
+    for shot in (22,25):
+        for offset in (0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5):
+            t=(shot-1)*6+offset
+            dest=detail_dir/f"S{shot:02d}_{offset:.1f}s.jpg"
+            run(["ffmpeg","-hide_banner","-loglevel","error","-ss",f"{t:.3f}","-i",str(film),"-frames:v","1","-vf","scale=960:540","-q:v","2","-y",str(dest)])
+            detail_times.append({"shot":f"S{shot:02d}","offset_seconds":offset,"file":dest.name})
     # Automated black/freeze indicators are advisory; human review remains the visual-quality gate.
     detect=run(["ffmpeg","-hide_banner","-i",str(film),"-vf","blackdetect=d=0.25:pix_th=0.08,freezedetect=n=-45dB:d=2.5","-an","-f","null","-"],check=False)
     log=detect.stderr or ""
@@ -117,7 +127,7 @@ def main() -> int:
         "fps":fps,"video_start_seconds":starts.get("video"),"audio_start_seconds":starts.get("audio"),
         "video_duration_seconds":round(vdur,4),"audio_duration_seconds":round(adur,4),
         "pre_mux_narration_seconds":round(wav_duration,4),"shot_locked_segments":segment_report,
-        "subtitle_cues":len(cues),"sampled_frames":30,"duplicate_sample_groups":duplicate_groups,
+        "subtitle_cues":len(cues),"sampled_frames":30,"detailed_issue_samples":detail_times,"duplicate_sample_groups":duplicate_groups,
         "blackdetect_events":[[float(a),float(b),float(c)] for a,b,c in black_events],
         "freezedetect_events":[[float(a),float(b)] for a,b in freeze_events],
         "human_visual_review":"pending; inspect qa/frames/S01-S30.jpg for distortion, identity safety, continuity, and labels",
