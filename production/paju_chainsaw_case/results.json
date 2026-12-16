@@ -284,9 +284,9 @@
     "S11": {
       "id": "S11",
       "request_hash": "c6f665e222cdcfe17d32c268e4b2ae42658e61a7f8d920576ac58884ac7be8e3",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-16T14:25:03Z",
+      "updated_at": "2026-12-16T14:26:05Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】电影级写实3D动画情景重现，韩国京畿道坡州与仁川南洞工业区，2014年前后的城市与工业边缘；克制冷峻的犯罪纪实质感，35mm细颗粒、浅景深、长焦压缩，低饱和冷蓝灰底色，平均亮度偏暗但保留暗部细节，不过曝，暖黄只用于室内台灯和人物回忆；真实人体比例与自然皮肤纹理，人物均为虚构演员式形象，受害者只出现背影、手部或远景，不生成可辨认正脸；嫌疑人只用背影/侧影，不对应真实肖像；90年代末至2014年韩国街区、普通公寓、汽车旅馆走廊、工业区巷道与朴素办公室，场景有使用痕迹、墙面轻微旧化、潮湿地面、旧灯具、线缆与无字文件夹；每镜两个连贯动作节拍，脚步、雨丝、呼吸、灯光等有真实微动；慢推、慢摇、跟背影，不甩镜；16:9横屏，人物置于三分线，底部六分之一留字幕安全区；所有文字由后期烧录，AI源片不得生成可读文字；常驻免责声明由后期添加。\n\n【C03锚点】虚构的四十岁韩国男性刑警，短发、普通面容、深色便装外套，神情专注克制；侧脸或背影为主，不对应真实警员。\n\n调查室里数名虚构警员围着无字地图，桌上摆着车道草图与照片背面；镜头从门口缓慢移入，避免真实证物特写。 真实连续运动贯穿全镜，镜头运镜：门口缓移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，动漫，夸张表情，网红脸，真实人物肖像，真实姓名，可读文字，字幕，水印，标牌，过曝，过饱和，强烈韩剧滤镜，血腥，伤口，血液，遗体，尸体，肢解画面，行凶过程，武器使用特写，性行为，性化服装，羞辱受害者，精神疾病标签，畸形手指，多余肢体，脸部崩坏，低清晰度，画面闪烁，风格突变，竖屏，黑边，拼版，静态图加推拉，幻灯片，误导性新闻字幕。",
@@ -301,10 +301,14 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/df3ee1522a32703aa4cf7fdc3506cf2629f832a5/production/paju_chainsaw_case/reference/P07.png"
         ]
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 20261216142502957650037eA8H9LOm) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 3,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0
+      "applied_cooldown_seconds": 30.0,
+      "video_id": "task_t7AOivMGFlpdZ4KIDzKMoyqHmrVJPdZ4",
+      "task_id": "task_t7AOivMGFlpdZ4KIDzKMoyqHmrVJPdZ4",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S12": {
       "id": "S12",
@@ -492,15 +496,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-16T14:25:03Z",
+  "updated_at": "2026-12-16T14:26:05Z",
   "run_id": "49817638264",
-  "previous_results": {},
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 20261216142502957650037eA8H9LOm) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 30.0,
-    "last_seen": "2026-12-16T14:25:03Z"
-  }
+  "previous_results": {}
 }
