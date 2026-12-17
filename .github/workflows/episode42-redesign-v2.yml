@@ -7,6 +7,7 @@ on:
       - arena/315d3a6a-desktop-tutorial
     paths:
       - production/episode42/redesign-v2/GEN_REQUEST
+      - production/episode42/redesign-v3/GEN_REQUEST
   workflow_dispatch:
     inputs:
       execute:
@@ -25,7 +26,7 @@ concurrency:
 
 jobs:
   generate:
-    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && (github.event_name != 'workflow_dispatch' || inputs.execute)
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && ((github.event_name == 'workflow_dispatch' && inputs.execute) || (github.event_name == 'push' && (contains(github.event.head_commit.added, 'production/episode42/redesign-v2/GEN_REQUEST') || contains(github.event.head_commit.modified, 'production/episode42/redesign-v2/GEN_REQUEST'))))
     runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     timeout-minutes: 360
     steps:
@@ -85,3 +86,64 @@ jobs:
           if-no-files-found: warn
           compression-level: 0
           retention-days: 7
+
+  generate-v3:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && github.event_name == 'push' && (contains(github.event.head_commit.added, 'production/episode42/redesign-v3/GEN_REQUEST') || contains(github.event.head_commit.modified, 'production/episode42/redesign-v3/GEN_REQUEST'))
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - name: Checkout approved V3 script, prompts, and cast references
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install ffmpeg tools
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/media-tools/bin/ffmpeg" -version | head -1
+          "$RUNNER_TEMP/media-tools/bin/ffprobe" -version | head -1
+
+      - name: Validate V3 user authorization, 138-second quota, prompts, and cast references
+        run: |
+          set -euo pipefail
+          if [ -f production/episode42/redesign-v3/CANCEL_REQUEST ]; then
+            echo 'V3 CANCEL_REQUEST exists; stop before any Agnes API call.'
+            exit 1
+          fi
+          python3 production/episode42/redesign-v3/build_v3_package.py
+          git diff --exit-code -- \
+            production/episode42/redesign-v3/storyboard-v3.md \
+            production/episode42/redesign-v3/shots-v3.json
+          python3 -m py_compile production/episode42/redesign-v3/generate_v3.py
+          python3 production/episode42/redesign-v3/generate_v3.py --validate-only
+
+      - name: Submit the approved V3 23 clips once, with no create retries
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL }}
+          GITHUB_ACTIONS: "true"
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: python3 -u production/episode42/redesign-v3/generate_v3.py --execute
+
+      - name: Upload V3 clips and task receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-redesign-v3-agnes-${{ github.run_number }}
+          path: |
+            work/episode-42-wu-yitian-v3/clips/
+            production/episode42/redesign-v3/results-v3.json
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
