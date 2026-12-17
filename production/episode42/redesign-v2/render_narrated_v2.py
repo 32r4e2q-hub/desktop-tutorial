@@ -82,6 +82,12 @@ def edge_trim_filter() -> str:
     )
 
 
+def segment_pad_filter() -> str:
+    # Mono output: the legacy Actions ffmpeg (N-47683) supports adelay without `all=`.
+    return (f"adelay={round(VOICE_LEAD * 1000)},apad=pad_len=288000,"
+            "atrim=duration=6,asetpts=PTS-STARTPTS")
+
+
 def voice_bounds(samples: array.array, rate: int, label: str,
                  threshold_db: float = ACTIVITY_THRESHOLD_DB) -> tuple[float, float]:
     """Return first/last active 10 ms windows from mono signed-16 PCM samples."""
@@ -237,7 +243,7 @@ def build_narration(work: Path) -> tuple[Path, list[dict]]:
         # Delay in a second pass. atempo may emit negative initial PTS; normalizing
         # inside a single filter graph can otherwise shorten or erase the lead-in.
         run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(tempo_file),
-             "-af", f"adelay={round(VOICE_LEAD * 1000)}:all=1,apad=pad_len=288000,atrim=duration=6,asetpts=PTS-STARTPTS",
+             "-af", segment_pad_filter(),
              "-ar", "48000", "-ac", "1", "-c:a", "pcm_s16le", "-t", "6", str(segment)])
         voice_start, voice_end = pcm_voice_bounds(segment)
         end_gap = SHOT_SECONDS - voice_end

@@ -23,6 +23,12 @@ class AudioSyncTests(unittest.TestCase):
         self.assertNotIn("stop_periods=-1", filt)
         self.assertIn("start_periods=1", filt)
 
+    def test_legacy_ffmpeg_delay_filter_syntax(self):
+        filt = RENDERER.segment_pad_filter()
+        self.assertTrue(filt.startswith("adelay=120,"))
+        self.assertNotIn("all=", filt)
+        self.assertIn("atrim=duration=6", filt)
+
     def test_activity_bounds_detect_voice_window(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "synthetic.wav"

@@ -83,9 +83,17 @@ jobs:
           set -euo pipefail
           python3 -m py_compile production/episode42/redesign-v2/render_narrated_v2.py
           mkdir -p "$RUNNER_TEMP/episode42-v2-sync-corrected"
+          set +e
           python3 production/episode42/redesign-v2/render_narrated_v2.py \
             --artifact-root "$RUNNER_TEMP/episode42-v2-reviewed-repaired-candidate" \
-            --output "$RUNNER_TEMP/episode42-v2-sync-corrected/episode42-wu-yitian-redesign-v2_180s_音画同步修订版.mp4"
+            --output "$RUNNER_TEMP/episode42-v2-sync-corrected/episode42-wu-yitian-redesign-v2_180s_音画同步修订版.mp4" \
+            2>&1 | tee "$RUNNER_TEMP/episode42-v2-sync-corrected/render.log"
+          render_status=${PIPESTATUS[0]}
+          set -e
+          if [ "$render_status" -ne 0 ]; then
+            echo "::error::Audio sync render failed with exit code $render_status; render.log is in the uploaded artifact."
+            exit "$render_status"
+          fi
 
       - name: Upload sync-corrected film, aligned subtitles, and timing reports
         if: always()
