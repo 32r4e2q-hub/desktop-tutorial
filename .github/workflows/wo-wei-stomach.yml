@@ -218,6 +218,8 @@ jobs:
       - name: Assemble final film
         run: |
           set -euo pipefail
+          echo "=== Clips dir before assemble ==="
+          ls -la production/wo-wei-stomach/clips/ 2>&1 || echo "clips dir missing"
           python3 production/wo-wei-stomach/assemble.py 2>&1 | tee production/wo-wei-stomach/qa/assemble.log
           ls -la production/wo-wei-stomach/交付/
 
