@@ -40,7 +40,7 @@ jobs:
           fc-list :lang=zh | head -3
           echo "--- tools ready ---"
 
-      - name: Generate shots with Agnes
+      - name: Generate shots with Agnes (2.5 Flash)
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           SHOTS_INPUT: ${{ inputs.shots }}
@@ -63,45 +63,138 @@ jobs:
           echo "Shots to generate:"
           cat /tmp/shotlist.txt
 
-          NEG="text, letters, words, watermark, subtitles, logo, deformed, distorted, extra organs, grotesque"
+          # 2.5 Flash 兼容的生成脚本（不使用 agnes_video.py，因为其字段形状为 v2.0，2.5 Flash 禁止 width/height/num_frames/frame_rate/negative_prompt）
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request, urllib.error, urllib.parse
 
-          generate_one() {
-            local sid="$1" prompt="$2" dur="$3"
-            local log="production/wo-wei-stomach/qa/${sid}.log"
-            echo "[$sid] start ($dur s)"
-            if python3 production/agnes_video.py \
-                --prompt "$prompt" \
-                --negative-prompt "$NEG" \
-                --aspect 9:16 --resolution 720p --frame-rate 24 \
-                --seconds "$dur" \
-                --model agnes-video-2.5-flash \
-                --output "production/wo-wei-stomach/clips/${sid}.mp4" \
-                > "$log" 2>&1; then
-              local sz
-              sz=$(stat -c%s "production/wo-wei-stomach/clips/${sid}.mp4" 2>/dev/null || echo 0)
-              echo "[$sid] OK (${sz} bytes)"
-            else
-              echo "[$sid] FAILED; last 20 log lines:"
-              tail -20 "$log"
-              echo "$sid" >> /tmp/failed.txt
-            fi
-          }
-          export -f generate_one
-          export NEG
+          API_KEY = os.environ["AGNES_API_KEY"]
+          BASE = "https://apihub.agnes-ai.com"
+          MODEL = "agnes-video-2.5-flash"
+          SIZE = "720P"
+          ASPECT = "9:16"
 
-          : > /tmp/failed.txt
-          # 并行（xargs -P）
-          cat /tmp/shotlist.txt | xargs -P "${WORKERS:-3}" -I{} bash -c '
-            IFS=$'"'"'\t'"'"' read -r sid prompt dur <<< "$1"
-            generate_one "$sid" "$prompt" "$dur"
-          ' _ {}
+          def http(method, path, payload=None, timeout=120):
+              url = BASE + path
+              data = None
+              headers = {
+                  "Authorization": f"Bearer {API_KEY}",
+                  "Accept": "application/json",
+                  "User-Agent": "wo-wei-stomach/1.0",
+              }
+              if payload is not None:
+                  data = json.dumps(payload).encode()
+                  headers["Content-Type"] = "application/json"
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              try:
+                  r = urllib.request.urlopen(req, timeout=timeout)
+                  body = r.read()
+                  try:
+                      return r.status, json.loads(body) if body else {}, ""
+                  except json.JSONDecodeError:
+                      return r.status, {}, body.decode(errors="replace")
+              except urllib.error.HTTPError as e:
+                  body = e.read()
+                  try:
+                      return e.code, json.loads(body) if body else {}, ""
+                  except json.JSONDecodeError:
+                      return e.code, {}, body.decode(errors="replace")
+              except Exception as e:
+                  return None, {}, str(e)
+
+          def create_task(prompt, seconds):
+              payload = {
+                  "model": MODEL,
+                  "prompt": prompt,
+                  "seconds": str(int(seconds)),
+                  "size": SIZE,
+                  "aspect_ratio": ASPECT,
+              }
+              code, body, text = http("POST", "/v1/videos", payload)
+              if code is None:
+                  raise RuntimeError(f"Network error: {text}")
+              if 200 <= code < 300:
+                  vid = body.get("video_id") or body.get("task_id") or body.get("id")
+                  if not vid:
+                      raise RuntimeError(f"Create succeeded but no video_id in response: {body}")
+                  return vid
+              raise RuntimeError(f"Create failed HTTP {code}: {body} {text}")
+
+          def poll(video_id, timeout=300):
+              start = time.time()
+              while time.time() - start < timeout:
+                  path = f"/agnesapi?{urllib.parse.urlencode({'video_id': video_id, 'model_name': MODEL})}"
+                  code, body, text = http("GET", path, timeout=60)
+                  if code is None:
+                      time.sleep(5)
+                      continue
+                  if 200 <= code < 300:
+                      status = str(body.get("status") or "").lower()
+                      if status in ("completed", "complete", "succeeded", "success", "done", "finished"):
+                          # 找视频 URL
+                          url = None
+                          md = body.get("metadata") or {}
+                          for k in ("url", "video_url", "download_url"):
+                              if md.get(k):
+                                  url = md[k]; break
+                          if not url:
+                              for k in ("url", "video_url", "download_url"):
+                                  if body.get(k):
+                                      url = body[k]; break
+                          if not url:
+                              raise RuntimeError(f"Completed but no URL: {body}")
+                          return url
+                      elif status in ("failed", "failure", "error", "cancelled", "canceled", "expired", "rejected"):
+                          raise RuntimeError(f"Task failed: {body}")
+                      time.sleep(5)
+                  else:
+                      time.sleep(5)
+              raise RuntimeError(f"Poll timed out for {video_id}")
+
+          def download(url, out_path):
+              req = urllib.request.Request(url, headers={"User-Agent": "wo-wei-stomach/1.0"})
+              with urllib.request.urlopen(req, timeout=300) as r, open(out_path, "wb") as f:
+                  while True:
+                      chunk = r.read(1 << 16)
+                      if not chunk:
+                          break
+                      f.write(chunk)
+
+          # 读取镜头列表
+          shots = []
+          with open("/tmp/shotlist.txt") as f:
+              for line in f:
+                  line = line.strip()
+                  if not line:
+                      continue
+                  parts = line.split("\t")
+                  if len(parts) >= 3:
+                      shots.append((parts[0], parts[1], float(parts[2])))
+
+          failed = []
+          for sid, prompt, dur in shots:
+              log = f"production/wo-wei-stomach/qa/{sid}.log"
+              print(f"[{sid}] start ({dur}s)")
+              try:
+                  vid = create_task(prompt, dur)
+                  print(f"[{sid}] created task {vid}")
+                  url = poll(vid)
+                  print(f"[{sid}] download {url}")
+                  download(url, f"production/wo-wei-stomach/clips/{sid}.mp4")
+                  sz = os.path.getsize(f"production/wo-wei-stomach/clips/{sid}.mp4")
+                  print(f"[{sid}] OK ({sz} bytes)")
+              except Exception as e:
+                  print(f"[{sid}] FAILED: {e}")
+                  with open(log, "w") as lf:
+                      lf.write(str(e) + "\n")
+                  failed.append(sid)
+
+          if failed:
+              print(f"::warning::Failed shots: {', '.join(failed)}")
+              sys.exit(1)
+          print("All shots generated.")
+          PY
 
           echo "--- generation summary ---"
-          if [ -s /tmp/failed.txt ]; then
-            echo "::warning::Failed shots: $(tr '\n' ' ' < /tmp/failed.txt)"
-          else
-            echo "All requested shots generated."
-          fi
           ls -la production/wo-wei-stomach/clips/
 
       - name: Assemble final film
