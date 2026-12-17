@@ -74,7 +74,9 @@ jobs:
               for s in data['shots']:
                   if s['id'] in ids:
                       full_prompt = s["prompt"].rstrip() + "\n\n【NEGATIVE】" + NEG
-                      print(f"{s['id']}\t{full_prompt}\t{s['duration']}")
+                      # shotlist 是制表符分隔的文本文件，prompt 中的换行会破坏格式，需先替换
+                      safe_prompt = full_prompt.replace("\n", " ").replace("\r", " ")
+                      print(f"{s['id']}\t{safe_prompt}\t{s['duration']}")
                       count+=1
               print(f"DEBUG: wrote {count} lines to shotlist", file=sys.stderr)
           except Exception as e:
