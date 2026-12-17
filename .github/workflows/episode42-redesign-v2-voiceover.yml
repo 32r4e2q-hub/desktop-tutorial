@@ -55,43 +55,44 @@ jobs:
           results = json.loads((base / 'results.json').read_text(encoding='utf-8'))
           assert marker.get('approval') == 'approved'
           assert marker.get('voiceover_status') == 'approved'
-          assert marker.get('visual_run_id') == '49226269923'
-          assert marker.get('visual_artifact_name') == 'episode42-redesign-v2-agnes-5'
+          assert marker.get('source_type') == 'reviewed_repaired_candidate'
+          assert str(marker.get('source_run_id')) == '49450923884'
+          assert marker.get('source_artifact_name') == 'episode42-redesign-v2-repaired-candidate-4'
+          assert marker.get('visual_stream_immutable') is True
+          assert marker.get('no_agnes_calls') is True
           assert approval.get('status') == 'approved'
           assert approval.get('voiceover', {}).get('voice_id') == 'voice-09'
           assert results.get('phase') == 'v2_visual_cut_ready'
           assert len(results.get('shots', {})) == 30
           assert all(results['shots'].get(f'S{i:02d}', {}).get('status') == 'completed' for i in range(1,31))
           assert len(list((base / 'audio').glob('S*.mp3'))) == 30
-          print(f"visual_run_id={marker['visual_run_id']}")
-          print(f"visual_artifact_name={marker['visual_artifact_name']}")
+          print(f"source_run_id={marker['source_run_id']}")
+          print(f"source_artifact_name={marker['source_artifact_name']}")
           PY
 
-      - name: Download the completed V2 silent visual cut
+      - name: Download the reviewed repaired candidate (video only will be retained)
         uses: actions/download-artifact@v4
         with:
-          name: ${{ steps.request.outputs.visual_artifact_name }}
-          run-id: ${{ steps.request.outputs.visual_run_id }}
+          name: ${{ steps.request.outputs.source_artifact_name }}
+          run-id: ${{ steps.request.outputs.source_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ${{ runner.temp }}/episode42-v2-visual-artifact
+          path: ${{ runner.temp }}/episode42-v2-reviewed-repaired-candidate
 
-      - name: Build approved subtitles and mix narration with technical QC
+      - name: Refit the existing voice clips and rebuild synchronized subtitles
         run: |
           set -euo pipefail
-          python3 -m py_compile production/episode42/redesign-v2/build_subtitles_v2.py production/episode42/redesign-v2/render_narrated_v2.py
-          python3 production/episode42/redesign-v2/build_subtitles_v2.py
-          git diff --exit-code -- production/episode42/redesign-v2/voiceover-v2.srt
-          mkdir -p "$RUNNER_TEMP/episode42-v2-final"
+          python3 -m py_compile production/episode42/redesign-v2/render_narrated_v2.py
+          mkdir -p "$RUNNER_TEMP/episode42-v2-sync-corrected"
           python3 production/episode42/redesign-v2/render_narrated_v2.py \
-            --artifact-root "$RUNNER_TEMP/episode42-v2-visual-artifact" \
-            --output "$RUNNER_TEMP/episode42-v2-final/episode42-wu-yitian-redesign-v2_180s_普通话旁白版.mp4"
+            --artifact-root "$RUNNER_TEMP/episode42-v2-reviewed-repaired-candidate" \
+            --output "$RUNNER_TEMP/episode42-v2-sync-corrected/episode42-wu-yitian-redesign-v2_180s_音画同步修订版.mp4"
 
-      - name: Upload narrated film, subtitle sidecar, preflight, and QC report
+      - name: Upload sync-corrected film, aligned subtitles, and timing reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: episode42-redesign-v2-narrated-${{ github.run_number }}
-          path: ${{ runner.temp }}/episode42-v2-final/
+          name: episode42-redesign-v2-sync-corrected-${{ github.run_number }}
+          path: ${{ runner.temp }}/episode42-v2-sync-corrected/
           if-no-files-found: warn
           compression-level: 0
-          retention-days: 7
+          retention-days: 30
