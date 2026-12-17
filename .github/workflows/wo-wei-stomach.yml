@@ -52,6 +52,8 @@ jobs:
           mkdir -p production/wo-wei-stomach/clips production/wo-wei-stomach/work production/wo-wei-stomach/qa
           echo "=== Working directory ==="
           pwd
+          echo "=== Directory tree (production/) ==="
+          find production/ -type f 2>/dev/null || echo "production/ not found"
           echo "=== Find shots.json ==="
           find . -name "shots.json" 2>/dev/null || echo "shots.json not found"
           echo "=== shots.json content ==="
@@ -59,7 +61,7 @@ jobs:
 
           # 构造镜头列表（带完整 prompt，含 NEGATIVE 内联）
           NEG="text, letters, words, watermark, subtitles, logo, deformed, distorted, extra organs, grotesque"
-          python3 - <<'PY' > /tmp/shotlist.txt 2>&1
+          python3 - <<'PY' > production/wo-wei-stomach/qa/shotlist_debug.txt 2>&1
           import json, os, sys
           try:
               data=json.load(open('production/wo-wei-stomach/shots.json'))
@@ -79,8 +81,9 @@ jobs:
               print(f"DEBUG ERROR: {e}", file=sys.stderr)
               sys.exit(1)
           PY
-          echo "=== shotlist.txt ==="
-          cat /tmp/shotlist.txt
+          cp production/wo-wei-stomach/qa/shotlist_debug.txt /tmp/shotlist.txt
+          echo "=== shotlist_debug.txt ==="
+          cat production/wo-wei-stomach/qa/shotlist_debug.txt
           echo "=== shotlist line count ==="
           wc -l /tmp/shotlist.txt
 
