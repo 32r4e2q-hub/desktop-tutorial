@@ -44,6 +44,7 @@ jobs:
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           SHOTS_INPUT: ${{ inputs.shots }}
+          GITHUB_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           test -n "$AGNES_API_KEY" || { echo "::error::AGNES_API_KEY secret is missing"; exit 1; }
@@ -69,6 +70,7 @@ jobs:
           # 2.5 Flash 生成脚本：严格遵循仓库已验证的 reference 模式（参考：production/<案名>/generate.py）
           # payload 白名单：model/prompt/seconds(字符串)/size/aspect_ratio/mode/n/seed/images
           # 黑名单：width/height/num_frames/frame_rate/fps/duration/resolution/negative_prompt/quality/num_inference_steps
+          # 速率限制：每分钟最多5次创建，创建间隔≥12.1秒；同一任务轮询间隔≥45秒
           python3 - <<'PY'
           import json, os, sys, time, urllib.request, urllib.error, urllib.parse
 
@@ -78,9 +80,15 @@ jobs:
           SIZE = "720P"
           ASPECT = "9:16"
 
-          # 40 位 commit SHA（raw.githubusercontent.com 不可变链接，必须包含 commit）
-          REV = "e637e08097e68d38a2106c37dc2a8d852bdd0efb"
+          # 动态使用当前运行的 commit SHA，确保参考图片URL可访问
+          REV = os.environ.get("GITHUB_SHA", "")
+          if not REV:
+              raise RuntimeError("GITHUB_SHA environment variable is not set")
           REF_BASE = f"https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/{REV}/production/wo-wei-stomach/reference"
+          print(f"Using commit SHA: {REV}")
+
+          CREATE_INTERVAL = 12.1  # 秒，每分钟最多5次创建
+          POLL_INTERVAL = 45      # 秒，同一任务最少间隔
 
           def http(method, path, payload=None, timeout=120):
               url = BASE + path
@@ -124,6 +132,7 @@ jobs:
               if image_url:
                   payload["images"] = [image_url]
               code, body, text = http("POST", "/v1/videos", payload)
+              print(f"  create HTTP {code}: {body} {text[:200]}")
               if code is None:
                   raise RuntimeError(f"Network error: {text}")
               if 200 <= code < 300:
@@ -136,7 +145,12 @@ jobs:
           def poll(video_id, timeout=1500):
               start = time.time()
               last_status = None
+              last_poll = 0
               while time.time() - start < timeout:
+                  now = time.time()
+                  if now - last_poll < POLL_INTERVAL:
+                      time.sleep(POLL_INTERVAL - (now - last_poll))
+                  last_poll = time.time()
                   path = f"/agnesapi?{urllib.parse.urlencode({'video_id': video_id, 'model_name': MODEL})}"
                   code, body, text = http("GET", path, timeout=60)
                   if code is None:
@@ -164,6 +178,7 @@ jobs:
                           raise RuntimeError(f"Task failed: {body}")
                       time.sleep(45)
                   else:
+                      print(f"  poll HTTP {code}: {text[:200]}")
                       time.sleep(45)
               raise RuntimeError(f"Poll timed out for {video_id}")
 
@@ -187,11 +202,22 @@ jobs:
                   if len(parts) >= 3:
                       shots.append((parts[0], parts[1], float(parts[2])))
 
+          print(f"Total shots to generate: {len(shots)}")
+          last_create = 0
           failed = []
-          for sid, prompt, dur in shots:
+          for idx, (sid, prompt, dur) in enumerate(shots):
               image_url = f"{REF_BASE}/{sid}.png"
               log = f"production/wo-wei-stomach/qa/{sid}.log"
-              print(f"[{sid}] start ({dur}s)")
+              print(f"[{sid}] start ({dur}s) [{idx+1}/{len(shots)}]")
+
+              # 速率限制：两次创建间隔至少 CREATE_INTERVAL 秒
+              elapsed = time.time() - last_create
+              if elapsed < CREATE_INTERVAL:
+                  wait = CREATE_INTERVAL - elapsed
+                  print(f"  rate limit: waiting {wait:.1f}s before create")
+                  time.sleep(wait)
+              last_create = time.time()
+
               try:
                   vid = create_task(prompt, dur, image_url)
                   print(f"[{sid}] created task {vid}")
@@ -206,14 +232,23 @@ jobs:
                       lf.write(str(e) + "\n")
                   failed.append(sid)
 
+          # 验证：必须所有镜头都生成成功
           if failed:
-              print(f"::warning::Failed shots: {', '.join(failed)}")
+              print(f"::error::Failed shots: {', '.join(failed)}")
+              sys.exit(1)
+
+          # 验证：clips 目录必须有文件
+          import glob
+          clip_files = glob.glob("production/wo-wei-stomach/clips/*.mp4")
+          print(f"--- generation summary: {len(clip_files)} clips found ---")
+          for cf in sorted(clip_files):
+              sz = os.path.getsize(cf)
+              print(f"  {cf} ({sz} bytes)")
+          if len(clip_files) != len(shots):
+              print(f"::error::Expected {len(shots)} clips but found {len(clip_files)}")
               sys.exit(1)
           print("All shots generated.")
           PY
-
-          echo "--- generation summary ---"
-          ls -la production/wo-wei-stomach/clips/
 
       - name: Assemble final film
         run: |
