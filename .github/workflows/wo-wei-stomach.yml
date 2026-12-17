@@ -47,32 +47,49 @@ jobs:
           GITHUB_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
+          set -x
           test -n "$AGNES_API_KEY" || { echo "::error::AGNES_API_KEY secret is missing"; exit 1; }
           mkdir -p production/wo-wei-stomach/clips production/wo-wei-stomach/work production/wo-wei-stomach/qa
+          echo "=== Working directory ==="
+          pwd
+          echo "=== Find shots.json ==="
+          find . -name "shots.json" 2>/dev/null || echo "shots.json not found"
+          echo "=== shots.json content ==="
+          cat production/wo-wei-stomach/shots.json 2>/dev/null || echo "Cannot read shots.json"
 
           # 构造镜头列表（带完整 prompt，含 NEGATIVE 内联）
           NEG="text, letters, words, watermark, subtitles, logo, deformed, distorted, extra organs, grotesque"
-          python3 - <<'PY' > /tmp/shotlist.txt
-          import json, os
-          data=json.load(open('production/wo-wei-stomach/shots.json'))
-          NEG=os.environ.get('NEG','text, letters, words, watermark, subtitles, logo, deformed, distorted, extra organs, grotesque')
-          sel=os.environ.get('SHOTS_INPUT','').strip()
-          ids=[s.strip() for s in sel.split(',') if s.strip()] if sel else [s['id'] for s in data['shots']]
-          for s in data['shots']:
-              if s['id'] in ids:
-                  # 2.5 Flash：negative_prompt 是黑名单字段，必须内联进 prompt 末尾（【NEGATIVE】段）
-                  full_prompt = s["prompt"].rstrip() + "\n\n【NEGATIVE】" + NEG
-                  print(f"{s['id']}\t{full_prompt}\t{s['duration']}")
+          python3 - <<'PY' > /tmp/shotlist.txt 2>&1
+          import json, os, sys
+          try:
+              data=json.load(open('production/wo-wei-stomach/shots.json'))
+              print(f"DEBUG: loaded {len(data.get('shots',[]))} shots from JSON", file=sys.stderr)
+              NEG=os.environ.get('NEG','text, letters, words, watermark, subtitles, logo, deformed, distorted, extra organs, grotesque')
+              sel=os.environ.get('SHOTS_INPUT','').strip()
+              ids=[s.strip() for s in sel.split(',') if s.strip()] if sel else [s['id'] for s in data['shots']]
+              print(f"DEBUG: selected ids={ids}", file=sys.stderr)
+              count=0
+              for s in data['shots']:
+                  if s['id'] in ids:
+                      full_prompt = s["prompt"].rstrip() + "\n\n【NEGATIVE】" + NEG
+                      print(f"{s['id']}\t{full_prompt}\t{s['duration']}")
+                      count+=1
+              print(f"DEBUG: wrote {count} lines to shotlist", file=sys.stderr)
+          except Exception as e:
+              print(f"DEBUG ERROR: {e}", file=sys.stderr)
+              sys.exit(1)
           PY
-          echo "Shots to generate:"
+          echo "=== shotlist.txt ==="
           cat /tmp/shotlist.txt
+          echo "=== shotlist line count ==="
+          wc -l /tmp/shotlist.txt
 
           # 2.5 Flash 生成脚本：严格遵循仓库已验证的 reference 模式（参考：production/<案名>/generate.py）
           # payload 白名单：model/prompt/seconds(字符串)/size/aspect_ratio/mode/n/seed/images
           # 黑名单：width/height/num_frames/frame_rate/fps/duration/resolution/negative_prompt/quality/num_inference_steps
           # 速率限制：每分钟最多5次创建，创建间隔≥12.1秒；同一任务轮询间隔≥45秒
-          python3 - <<'PY'
-          import json, os, sys, time, urllib.request, urllib.error, urllib.parse
+          python3 - <<'PY' > production/wo-wei-stomach/qa/generate.log 2>&1
+          import json, os, sys, time, glob, urllib.request, urllib.error, urllib.parse
 
           API_KEY = os.environ["AGNES_API_KEY"]
           BASE = "https://apihub.agnes-ai.com"
@@ -85,7 +102,7 @@ jobs:
           if not REV:
               raise RuntimeError("GITHUB_SHA environment variable is not set")
           REF_BASE = f"https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/{REV}/production/wo-wei-stomach/reference"
-          print(f"Using commit SHA: {REV}")
+          print(f"Using commit SHA: {REV}", flush=True)
 
           CREATE_INTERVAL = 12.1  # 秒，每分钟最多5次创建
           POLL_INTERVAL = 45      # 秒，同一任务最少间隔
@@ -132,7 +149,7 @@ jobs:
               if image_url:
                   payload["images"] = [image_url]
               code, body, text = http("POST", "/v1/videos", payload)
-              print(f"  create HTTP {code}: {body} {text[:200]}")
+              print(f"  create HTTP {code}: {body} {text[:200]}", flush=True)
               if code is None:
                   raise RuntimeError(f"Network error: {text}")
               if 200 <= code < 300:
@@ -159,7 +176,7 @@ jobs:
                   if 200 <= code < 300:
                       status = str(body.get("status") or "").lower()
                       if status != last_status:
-                          print(f"  poll {video_id}: status={status} (elapsed {int(time.time()-start)}s)")
+                          print(f"  poll {video_id}: status={status} (elapsed {int(time.time()-start)}s)", flush=True)
                           last_status = status
                       if status in ("completed", "complete", "succeeded", "success", "done", "finished"):
                           url = None
@@ -178,7 +195,7 @@ jobs:
                           raise RuntimeError(f"Task failed: {body}")
                       time.sleep(45)
                   else:
-                      print(f"  poll HTTP {code}: {text[:200]}")
+                      print(f"  poll HTTP {code}: {text[:200]}", flush=True)
                       time.sleep(45)
               raise RuntimeError(f"Poll timed out for {video_id}")
 
@@ -202,53 +219,57 @@ jobs:
                   if len(parts) >= 3:
                       shots.append((parts[0], parts[1], float(parts[2])))
 
-          print(f"Total shots to generate: {len(shots)}")
+          print(f"Total shots to generate: {len(shots)}", flush=True)
           last_create = 0
           failed = []
           for idx, (sid, prompt, dur) in enumerate(shots):
               image_url = f"{REF_BASE}/{sid}.png"
               log = f"production/wo-wei-stomach/qa/{sid}.log"
-              print(f"[{sid}] start ({dur}s) [{idx+1}/{len(shots)}]")
+              print(f"[{sid}] start ({dur}s) [{idx+1}/{len(shots)}]", flush=True)
 
               # 速率限制：两次创建间隔至少 CREATE_INTERVAL 秒
               elapsed = time.time() - last_create
               if elapsed < CREATE_INTERVAL:
                   wait = CREATE_INTERVAL - elapsed
-                  print(f"  rate limit: waiting {wait:.1f}s before create")
+                  print(f"  rate limit: waiting {wait:.1f}s before create", flush=True)
                   time.sleep(wait)
               last_create = time.time()
 
               try:
                   vid = create_task(prompt, dur, image_url)
-                  print(f"[{sid}] created task {vid}")
+                  print(f"[{sid}] created task {vid}", flush=True)
                   url = poll(vid)
-                  print(f"[{sid}] download {url}")
+                  print(f"[{sid}] download {url}", flush=True)
                   download(url, f"production/wo-wei-stomach/clips/{sid}.mp4")
                   sz = os.path.getsize(f"production/wo-wei-stomach/clips/{sid}.mp4")
-                  print(f"[{sid}] OK ({sz} bytes)")
+                  print(f"[{sid}] OK ({sz} bytes)", flush=True)
               except Exception as e:
-                  print(f"[{sid}] FAILED: {e}")
+                  print(f"[{sid}] FAILED: {e}", flush=True)
                   with open(log, "w") as lf:
                       lf.write(str(e) + "\n")
                   failed.append(sid)
 
           # 验证：必须所有镜头都生成成功
           if failed:
-              print(f"::error::Failed shots: {', '.join(failed)}")
+              print(f"::error::Failed shots: {', '.join(failed)}", flush=True)
               sys.exit(1)
 
           # 验证：clips 目录必须有文件
-          import glob
           clip_files = glob.glob("production/wo-wei-stomach/clips/*.mp4")
-          print(f"--- generation summary: {len(clip_files)} clips found ---")
+          print(f"--- generation summary: {len(clip_files)} clips found ---", flush=True)
           for cf in sorted(clip_files):
               sz = os.path.getsize(cf)
-              print(f"  {cf} ({sz} bytes)")
+              print(f"  {cf} ({sz} bytes)", flush=True)
           if len(clip_files) != len(shots):
-              print(f"::error::Expected {len(shots)} clips but found {len(clip_files)}")
+              print(f"::error::Expected {len(shots)} clips but found {len(clip_files)}", flush=True)
               sys.exit(1)
-          print("All shots generated.")
+          print("All shots generated.", flush=True)
           PY
+
+          echo "=== generate.log ==="
+          cat production/wo-wei-stomach/qa/generate.log 2>/dev/null || echo "generate.log not found"
+          echo "=== clips dir ==="
+          ls -la production/wo-wei-stomach/clips/ 2>&1 || echo "clips dir missing"
 
       - name: Assemble final film
         run: |
