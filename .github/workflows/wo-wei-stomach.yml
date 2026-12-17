@@ -44,26 +44,31 @@ jobs:
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           SHOTS_INPUT: ${{ inputs.shots }}
-          WORKERS: ${{ inputs.workers }}
         run: |
           set -euo pipefail
           test -n "$AGNES_API_KEY" || { echo "::error::AGNES_API_KEY secret is missing"; exit 1; }
           mkdir -p production/wo-wei-stomach/clips production/wo-wei-stomach/work production/wo-wei-stomach/qa
 
-          # 构造镜头列表
+          # 构造镜头列表（带完整 prompt，含 NEGATIVE 内联）
+          NEG="text, letters, words, watermark, subtitles, logo, deformed, distorted, extra organs, grotesque"
           python3 - <<'PY' > /tmp/shotlist.txt
           import json, os
           data=json.load(open('production/wo-wei-stomach/shots.json'))
+          NEG=os.environ.get('NEG','text, letters, words, watermark, subtitles, logo, deformed, distorted, extra organs, grotesque')
           sel=os.environ.get('SHOTS_INPUT','').strip()
           ids=[s.strip() for s in sel.split(',') if s.strip()] if sel else [s['id'] for s in data['shots']]
           for s in data['shots']:
               if s['id'] in ids:
-                  print(f"{s['id']}\t{s['prompt']}\t{s['duration']}")
+                  # 2.5 Flash：negative_prompt 是黑名单字段，必须内联进 prompt 末尾（【NEGATIVE】段）
+                  full_prompt = s["prompt"].rstrip() + "\n\n【NEGATIVE】" + NEG
+                  print(f"{s['id']}\t{full_prompt}\t{s['duration']}")
           PY
           echo "Shots to generate:"
           cat /tmp/shotlist.txt
 
-          # 2.5 Flash 兼容的生成脚本（不使用 agnes_video.py，因为其字段形状为 v2.0，2.5 Flash 禁止 width/height/num_frames/frame_rate/negative_prompt）
+          # 2.5 Flash 生成脚本：严格遵循仓库已验证的 reference 模式（参考：production/<案名>/generate.py）
+          # payload 白名单：model/prompt/seconds(字符串)/size/aspect_ratio/mode/n/seed/images
+          # 黑名单：width/height/num_frames/frame_rate/fps/duration/resolution/negative_prompt/quality/num_inference_steps
           python3 - <<'PY'
           import json, os, sys, time, urllib.request, urllib.error, urllib.parse
 
@@ -72,6 +77,10 @@ jobs:
           MODEL = "agnes-video-2.5-flash"
           SIZE = "720P"
           ASPECT = "9:16"
+
+          # 40 位 commit SHA（raw.githubusercontent.com 不可变链接，必须包含 commit）
+          REV = "e637e08097e68d38a2106c37dc2a8d852bdd0efb"
+          REF_BASE = f"https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/{REV}/production/wo-wei-stomach/reference"
 
           def http(method, path, payload=None, timeout=120):
               url = BASE + path
@@ -109,6 +118,8 @@ jobs:
                   "size": SIZE,
                   "aspect_ratio": ASPECT,
                   "mode": "reference",
+                  "n": 1,
+                  "seed": 20161017,
               }
               if image_url:
                   payload["images"] = [image_url]
@@ -122,18 +133,21 @@ jobs:
                   return vid
               raise RuntimeError(f"Create failed HTTP {code}: {body} {text}")
 
-          def poll(video_id, timeout=900):
+          def poll(video_id, timeout=1500):
               start = time.time()
+              last_status = None
               while time.time() - start < timeout:
                   path = f"/agnesapi?{urllib.parse.urlencode({'video_id': video_id, 'model_name': MODEL})}"
                   code, body, text = http("GET", path, timeout=60)
                   if code is None:
-                      time.sleep(5)
+                      time.sleep(45)
                       continue
                   if 200 <= code < 300:
                       status = str(body.get("status") or "").lower()
+                      if status != last_status:
+                          print(f"  poll {video_id}: status={status} (elapsed {int(time.time()-start)}s)")
+                          last_status = status
                       if status in ("completed", "complete", "succeeded", "success", "done", "finished"):
-                          # 找视频 URL
                           url = None
                           md = body.get("metadata") or {}
                           for k in ("url", "video_url", "download_url"):
@@ -148,9 +162,9 @@ jobs:
                           return url
                       elif status in ("failed", "failure", "error", "cancelled", "canceled", "expired", "rejected"):
                           raise RuntimeError(f"Task failed: {body}")
-                      time.sleep(5)
+                      time.sleep(45)
                   else:
-                      time.sleep(5)
+                      time.sleep(45)
               raise RuntimeError(f"Poll timed out for {video_id}")
 
           def download(url, out_path):
@@ -161,8 +175,6 @@ jobs:
                       if not chunk:
                           break
                       f.write(chunk)
-
-          REF_BASE = "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/main/production/wo-wei-stomach/reference"
 
           # 读取镜头列表
           shots = []
