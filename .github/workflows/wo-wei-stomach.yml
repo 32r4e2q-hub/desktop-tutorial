@@ -140,7 +140,8 @@ jobs:
               except Exception as e:
                   return None, {}, str(e)
 
-          def create_task(prompt, seconds, image_url=None):
+          def create_task_with_retry(prompt, seconds, image_url=None, max_retries=15):
+              """带429重试的创建任务：Agnes 月卡用户配额用完后限制每5分钟1次请求。"""
               payload = {
                   "model": MODEL,
                   "prompt": prompt,
@@ -153,16 +154,30 @@ jobs:
               }
               if image_url:
                   payload["images"] = [image_url]
-              code, body, text = http("POST", "/v1/videos", payload)
-              print(f"  create HTTP {code}: {body} {text[:200]}", flush=True)
-              if code is None:
-                  raise RuntimeError(f"Network error: {text}")
-              if 200 <= code < 300:
-                  vid = body.get("video_id") or body.get("task_id") or body.get("id")
-                  if not vid:
-                      raise RuntimeError(f"Create succeeded but no video_id in response: {body}")
-                  return vid
-              raise RuntimeError(f"Create failed HTTP {code}: {body} {text}")
+              for attempt in range(max_retries):
+                  code, body, text = http("POST", "/v1/videos", payload)
+                  print(f"  create HTTP {code} (attempt {attempt+1}/{max_retries}): {body} {text[:200]}", flush=True)
+                  if code is None:
+                      raise RuntimeError(f"Network error: {text}")
+                  if 200 <= code < 300:
+                      vid = body.get("video_id") or body.get("task_id") or body.get("id")
+                      if not vid:
+                          raise RuntimeError(f"Create succeeded but no video_id in response: {body}")
+                      return vid
+                  if code == 429:
+                      # 解析错误消息中的“Try after HH:MM:SS”
+                      import re
+                      m = re.search(r'Try again after (\d{2}:\d{2}:\d{2})', text)
+                      if m:
+                          h, mm, ss = map(int, m.group(1).split(':'))
+                          wait_seconds = h * 3600 + mm * 60 + ss
+                      else:
+                          wait_seconds = 300  # 默认等待5分钟
+                      print(f"  rate limited: waiting {wait_seconds}s before retry...", flush=True)
+                      time.sleep(min(wait_seconds, 300))  # 最多等5分钟一次
+                      continue
+                  raise RuntimeError(f"Create failed HTTP {code}: {body} {text}")
+              raise RuntimeError(f"Create failed after {max_retries} retries (last HTTP {code})")
 
           def poll(video_id, timeout=1500):
               start = time.time()
@@ -241,7 +256,7 @@ jobs:
               last_create = time.time()
 
               try:
-                  vid = create_task(prompt, dur, image_url)
+                  vid = create_task_with_retry(prompt, dur, image_url)
                   print(f"[{sid}] created task {vid}", flush=True)
                   url = poll(vid)
                   print(f"[{sid}] download {url}", flush=True)
