@@ -101,7 +101,7 @@ jobs:
               except Exception as e:
                   return None, {}, str(e)
 
-          def create_task(prompt, seconds):
+          def create_task(prompt, seconds, image_url=None):
               payload = {
                   "model": MODEL,
                   "prompt": prompt,
@@ -110,6 +110,8 @@ jobs:
                   "aspect_ratio": ASPECT,
                   "mode": "reference",
               }
+              if image_url:
+                  payload["images"] = [image_url]
               code, body, text = http("POST", "/v1/videos", payload)
               if code is None:
                   raise RuntimeError(f"Network error: {text}")
@@ -160,6 +162,8 @@ jobs:
                           break
                       f.write(chunk)
 
+          REF_BASE = "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/main/production/wo-wei-stomach/reference"
+
           # 读取镜头列表
           shots = []
           with open("/tmp/shotlist.txt") as f:
@@ -173,10 +177,11 @@ jobs:
 
           failed = []
           for sid, prompt, dur in shots:
+              image_url = f"{REF_BASE}/{sid}.png"
               log = f"production/wo-wei-stomach/qa/{sid}.log"
               print(f"[{sid}] start ({dur}s)")
               try:
-                  vid = create_task(prompt, dur)
+                  vid = create_task(prompt, dur, image_url)
                   print(f"[{sid}] created task {vid}")
                   url = poll(vid)
                   print(f"[{sid}] download {url}")
