@@ -1,0 +1,124 @@
+name: 我是我的胃 · Agnes 科普短片
+run-name: 我是我的胃 · 12镜科普短片制作
+
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: '要生成的镜头，逗号分隔（如 S01,S02）；留空=全部12镜'
+        type: string
+        default: ''
+      workers:
+        description: '并行生成数'
+        type: string
+        default: '3'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wo-wei-stomach
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install media tools, fonts and edge-tts
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk >/dev/null
+          python3 -m pip install --quiet edge-tts
+          ffmpeg -version | head -1
+          fc-list :lang=zh | head -3
+          echo "--- tools ready ---"
+
+      - name: Generate shots with Agnes
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          SHOTS_INPUT: ${{ inputs.shots }}
+          WORKERS: ${{ inputs.workers }}
+        run: |
+          set -euo pipefail
+          test -n "$AGNES_API_KEY" || { echo "::error::AGNES_API_KEY secret is missing"; exit 1; }
+          mkdir -p production/wo-wei-stomach/clips production/wo-wei-stomach/work production/wo-wei-stomach/qa
+
+          # 构造镜头列表
+          python3 - <<'PY' > /tmp/shotlist.txt
+          import json, os
+          data=json.load(open('production/wo-wei-stomach/shots.json'))
+          sel=os.environ.get('SHOTS_INPUT','').strip()
+          ids=[s.strip() for s in sel.split(',') if s.strip()] if sel else [s['id'] for s in data['shots']]
+          for s in data['shots']:
+              if s['id'] in ids:
+                  print(f"{s['id']}\t{s['prompt']}\t{s['duration']}")
+          PY
+          echo "Shots to generate:"
+          cat /tmp/shotlist.txt
+
+          NEG="text, letters, words, watermark, subtitles, logo, deformed, distorted, extra organs, grotesque"
+
+          generate_one() {
+            local sid="$1" prompt="$2" dur="$3"
+            local log="production/wo-wei-stomach/qa/${sid}.log"
+            echo "[$sid] start ($dur s)"
+            if python3 production/agnes_video.py \
+                --prompt "$prompt" \
+                --negative-prompt "$NEG" \
+                --aspect 9:16 --resolution 720p --frame-rate 24 \
+                --seconds "$dur" \
+                --output "production/wo-wei-stomach/clips/${sid}.mp4" \
+                > "$log" 2>&1; then
+              local sz
+              sz=$(stat -c%s "production/wo-wei-stomach/clips/${sid}.mp4" 2>/dev/null || echo 0)
+              echo "[$sid] OK (${sz} bytes)"
+            else
+              echo "[$sid] FAILED; last 20 log lines:"
+              tail -20 "$log"
+              echo "$sid" >> /tmp/failed.txt
+            fi
+          }
+          export -f generate_one
+          export NEG
+
+          : > /tmp/failed.txt
+          # 并行（xargs -P）
+          cat /tmp/shotlist.txt | xargs -P "${WORKERS:-3}" -I{} bash -c '
+            IFS=$'"'"'\t'"'"' read -r sid prompt dur <<< "$1"
+            generate_one "$sid" "$prompt" "$dur"
+          ' _ {}
+
+          echo "--- generation summary ---"
+          if [ -s /tmp/failed.txt ]; then
+            echo "::warning::Failed shots: $(tr '\n' ' ' < /tmp/failed.txt)"
+          else
+            echo "All requested shots generated."
+          fi
+          ls -la production/wo-wei-stomach/clips/
+
+      - name: Assemble final film
+        run: |
+          set -euo pipefail
+          python3 production/wo-wei-stomach/assemble.py 2>&1 | tee production/wo-wei-stomach/qa/assemble.log
+          ls -la production/wo-wei-stomach/交付/
+
+      - name: Upload clips, QA and final film
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wo-wei-stomach-${{ github.run_number }}
+          path: |
+            production/wo-wei-stomach/交付/
+            production/wo-wei-stomach/clips/
+            production/wo-wei-stomach/work/
+            production/wo-wei-stomach/qa/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
