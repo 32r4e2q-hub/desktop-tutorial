@@ -1332,7 +1332,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1379,11 +1379,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-16T15:46:21Z",
   "run_id": "49817638264",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/paju_chainsaw_case/clips/坡州电锯案_一场约见，三十年刑期_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/paju_chainsaw_case/clips/坡州电锯案_一场约见，三十年刑期_Cover.jpg",
+    "delivered": {
+      "坡州电锯案_一场约见，三十年刑期_三分钟_带声音.mp4": {
+        "bytes": 69874792,
+        "sha256": "9a01ce4fd1a7ec7a4f533c074195ceed545d6fb13741772d0a55cc2e6997d5cb"
+      },
+      "坡州电锯案_一场约见，三十年刑期_Cover.jpg": {
+        "bytes": 297387,
+        "sha256": "cd322da72b09991dfb2a591107c19a80e556b1856cfdf36302625db8e6255e23"
+      },
+      "坡州电锯案_一场约见，三十年刑期_Subtitles.srt": {
+        "bytes": 2930,
+        "sha256": "d5db79964bac72e04a6f23615917d3823c9839380125d924cf710b162c23f659"
+      },
+      "坡州电锯案_一场约见，三十年刑期_Technical_Report.json": {
+        "bytes": 11186,
+        "sha256": "5dd87c37a56286fdc4c3824fd7db623f95b1197a4430c9bdd70d44e53236b00f"
+      }
+    }
+  }
 }
