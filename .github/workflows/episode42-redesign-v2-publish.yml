@@ -21,6 +21,12 @@ jobs:
     if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
     runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     steps:
+      - name: Checkout approved sync-correction request
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
       - name: Validate sync-correction artifact pointer
         id: source
         run: |
