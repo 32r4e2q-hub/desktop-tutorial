@@ -122,7 +122,7 @@ jobs:
                   return vid
               raise RuntimeError(f"Create failed HTTP {code}: {body} {text}")
 
-          def poll(video_id, timeout=300):
+          def poll(video_id, timeout=900):
               start = time.time()
               while time.time() - start < timeout:
                   path = f"/agnesapi?{urllib.parse.urlencode({'video_id': video_id, 'model_name': MODEL})}"
