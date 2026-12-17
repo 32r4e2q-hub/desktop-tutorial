@@ -108,7 +108,7 @@ jobs:
                   "seconds": str(int(seconds)),
                   "size": SIZE,
                   "aspect_ratio": ASPECT,
-                  "mode": "ti2vid",
+                  "mode": "reference",
               }
               code, body, text = http("POST", "/v1/videos", payload)
               if code is None:
