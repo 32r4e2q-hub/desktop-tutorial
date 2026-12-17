@@ -1,0 +1,38 @@
+{
+  "project_id": "episode-42-wu-yitian-redesign-v3",
+  "status": "creative_plan_and_138_seconds_quota_confirmed_by_user; one_shot_execution_authorized",
+  "user_approval": {
+    "approved_option": "revise_23_shots_after_capacity_confirmation",
+    "scope": "retime and rewrite the complete 30-segment narration; reuse seven V2 visuals and regenerate the other 23 shots",
+    "approval_recorded": "2026-12-05",
+    "no_automatic_retries": true
+  },
+  "provider": "Agnes Video 2.5 Flash",
+  "model_seconds_requested": 138,
+  "monthly_quota_seconds_reported_in_v2_approval": 500,
+  "v1_seconds_reported": 180,
+  "v2_seconds_requested": 180,
+  "estimated_remaining_from_old_approval_only": 140,
+  "live_quota_verified": "user-confirmed-in-chat; not independently queryable from repository",
+  "old_approval_covers_v3": false,
+  "execution_authorized": true,
+  "quota_confirmation_seconds": 138,
+  "quota_confirmation_recorded": "2026-12-05",
+  "reuse_shots": ["S02", "S03", "S04", "S08", "S11", "S16", "S24"],
+  "regenerate_shots": ["S01", "S05", "S06", "S07", "S09", "S10", "S12", "S13", "S14", "S15", "S17", "S18", "S19", "S20", "S21", "S22", "S23", "S25", "S26", "S27", "S28", "S29", "S30"],
+  "voiceover": {
+    "new_script": "production/episode42/redesign-v3/storyboard-v3.md",
+    "synthesis_required": true,
+    "all_segments": 30,
+    "voice_id_from_existing_approval": "voice-09",
+    "synthesis_status": "not_submitted"
+  },
+  "constraints": [
+    "Quota confirmation was explicitly provided by the user for at least 138 seconds on 2026-12-05; do not exceed the authorized 138 seconds.",
+    "Do not treat the old V2 approval as approval for V3 prompts.",
+    "No automatic create retries.",
+    "All generated imagery must remain clearly labeled as AI reenactment, not authentic footage or evidence.",
+    "Do not portray violence, injury, crime-scene detail, or unverified real-person expressions.",
+    "Keep legal terminology accurate and have the Malay-law translation reviewed before publication."
+  ]
+}

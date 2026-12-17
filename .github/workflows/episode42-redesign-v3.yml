@@ -1,0 +1,95 @@
+name: 第42期吴易甜案 · V3 23镜创意重制
+run-name: 第42期吴易甜案 · V3 单次生成23镜（138秒）
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/redesign-v3/GEN_REQUEST
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 确认执行V3的23镜单次生成（用户已授权）
+        type: boolean
+        required: true
+        default: false
+      quota_confirmed:
+        description: 确认当前至少有138秒Agnes月额度
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-redesign-v3-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && (github.event_name == 'push' || (inputs.execute && inputs.quota_confirmed))
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - name: Checkout approved V3 script, prompts, and references
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install ffmpeg tools
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/media-tools/bin/ffmpeg" -version | head -1
+          "$RUNNER_TEMP/media-tools/bin/ffprobe" -version | head -1
+
+      - name: Validate authorization, 138-second limit, prompts, and cast references without API calls
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            test "${{ inputs.quota_confirmed }}" = "true"
+            test "${{ inputs.execute }}" = "true"
+          fi
+          if [ -f production/episode42/redesign-v3/CANCEL_REQUEST ]; then
+            echo 'V3 CANCEL_REQUEST exists; stop before any Agnes API call.'
+            exit 1
+          fi
+          python3 production/episode42/redesign-v3/build_v3_package.py
+          git diff --exit-code -- \
+            production/episode42/redesign-v3/storyboard-v3.md \
+            production/episode42/redesign-v3/shots-v3.json
+          python3 -m py_compile production/episode42/redesign-v3/generate_v3.py
+          python3 production/episode42/redesign-v3/generate_v3.py --validate-only
+
+      - name: Submit the approved 23 reference-guided clips once, with no create retries
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL }}
+          GITHUB_ACTIONS: "true"
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: python3 -u production/episode42/redesign-v3/generate_v3.py --execute
+
+      - name: Upload V3 clips and receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-redesign-v3-agnes-${{ github.run_number }}
+          path: |
+            work/episode-42-wu-yitian-v3/clips/
+            production/episode42/redesign-v3/results-v3.json
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
