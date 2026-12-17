@@ -1,1 +1,12 @@
-{"approval":"approved","source_type":"repaired_candidate","source_run_id":"49450923884","artifact_name":"episode42-redesign-v2-repaired-candidate-4","technical_qc":"passed","human_sample_review":"passed","prerelease":true,"release_tag":"episode42-wu-yitian-redesign-v2-technical-qc","review_scope":"30 shot-center stills plus S22/S25 0.5-second samples; not full-motion/audio sign-off","reason":"Replace the older technical-only prerelease assets with the manually sampled-reviewed post-repair candidate; keep prerelease status and disclose review scope."}
+{
+  "approval": "approved",
+  "source_type": "audio_sync_correction",
+  "source_run_id": "50035060715",
+  "artifact_name": "episode42-redesign-v2-sync-corrected-4",
+  "audio_sync_qc": "passed",
+  "visual_stream_immutable": true,
+  "prerelease": true,
+  "release_tag": "episode42-wu-yitian-redesign-v2-technical-qc",
+  "review_scope": "30/30 decoded AAC voice windows end at least 0.25 seconds before their matched shot cut; video packet hash unchanged. Full-motion and human listening review still pending.",
+  "reason": "Replace the previous prerelease audio with the measured sync-corrected voice track and shot-matched subtitle timing; preserve the approved visual stream and retain prerelease status."
+}
