@@ -74,7 +74,7 @@ jobs:
                 --negative-prompt "$NEG" \
                 --aspect 9:16 --resolution 720p --frame-rate 24 \
                 --seconds "$dur" \
-                --model agnes-video-v2.5 \
+                --model agnes-video-2.5-flash \
                 --output "production/wo-wei-stomach/clips/${sid}.mp4" \
                 > "$log" 2>&1; then
               local sz
