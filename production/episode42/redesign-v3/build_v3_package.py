@@ -124,6 +124,16 @@ def main() -> None:
         "用户已确认创意路径、至少138秒可用额度并授权单次提交：保留7镜、重做23镜（138秒），无自动重试。当前实时余额无法独立查询；新旁白需对30镜重新合成，仍需复核法律术语及声音演绎。", 
     ])
     (ROOT / "storyboard-v3.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    def stamp(seconds: int) -> str:
+        return f"00:{seconds // 60:02d}:{seconds % 60:02d},000"
+
+    subtitle_blocks = []
+    for i, shot_id in enumerate(ids):
+        subtitle_blocks.append(
+            f"{i + 1}\n{stamp(i * 6)} --> {stamp((i + 1) * 6)}\n{narration[shot_id][0]}\n"
+        )
+    (ROOT / "voiceover-v3.srt").write_text("\n".join(subtitle_blocks) + "\n", encoding="utf-8")
     print(f"Prepared {len(request['shots'])} offline shot requests ({request['planned_video_seconds']} seconds); no external calls made.")
 
 
