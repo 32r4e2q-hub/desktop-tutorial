@@ -67,12 +67,11 @@ def main() -> None:
                 frame = Path(tmp) / f"{sid}-{sec}.jpg"
                 result = subprocess.run([
                     "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-                    "-ss", str(sec), "-i", str(clip), "-frames:v", "1",
-                    "-vf", f"scale={CELL_W}:{CELL_H}:force_original_aspect_ratio=decrease,pad={CELL_W}:{CELL_H}:(ow-iw)/2:(oh-ih)/2",
+                    "-i", str(clip), "-ss", str(sec), "-an", "-frames:v", "1",
                     "-q:v", "3", str(frame),
                 ], capture_output=True, text=True)
                 if result.returncode != 0 or not frame.is_file():
-                    detail = (result.stderr.strip().splitlines() or ["frame extraction failed"])[-1]
+                    detail = " | ".join((result.stderr.strip().splitlines() or ["frame extraction failed"])[-3:])
                     extraction_errors.append(f"{sid} @ {sec}s: {detail[:200]}")
                     cells.append((f"{sid} @ {sec}s - EXTRACTION ERROR", placeholder("Frame extraction failed", detail)))
                     continue
