@@ -19,7 +19,7 @@ concurrency:
 jobs:
   continue-production:
     if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     timeout-minutes: 15
     steps:
       - name: Check out the production branch
