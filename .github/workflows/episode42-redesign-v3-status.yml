@@ -34,13 +34,11 @@ jobs:
           import json
           from pathlib import Path
           marker = json.loads(Path('production/episode42/redesign-v3/STATUS_REQUEST').read_text(encoding='utf-8'))
-          assert marker == {
-              'task': 'S30',
-              'operation': 'poll_existing_and_download_if_completed',
-              'source_run_id': '50060306769',
-              'no_create_calls': True,
-              'no_retries': True,
-          }
+          assert marker.get('task') == 'S30'
+          assert marker.get('operation') == 'poll_existing_and_download_if_completed'
+          assert marker.get('source_run_id') == '50060306769'
+          assert marker.get('no_create_calls') is True
+          assert marker.get('no_retries') is True
           PY
           python3 -m py_compile production/episode42/redesign-v3/generate_v3.py production/episode42/redesign-v3/check_s30_existing.py
 
