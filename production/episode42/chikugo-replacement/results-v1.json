@@ -55,10 +55,11 @@
     },
     "S06": {
       "id": "S06",
-      "status": "not_submitted",
+      "status": "unknown",
       "seconds": 6,
       "prompt_sha256": "df441b3a16d9a83d230f05d32c78b8a29cd51173b4f93070ac5d93fa9ea37898",
-      "note": "Batch stopped before this shot; do not submit without fresh user authorization."
+      "note": "Excluded from further generation to avoid duplicating a possibly created task.",
+      "error": "First continuation workflow failed immediately after entering the create step; remote outcome is unavailable. Do not retry."
     },
     "S07": {
       "id": "S07",
@@ -269,11 +270,12 @@
     "workflow_conclusion": "failure",
     "validation": "passed",
     "execution_step": "failed immediately after starting; detailed logs and uploaded receipt could not be retrieved in this environment",
-    "first_shot_outcome": "S06 unknown_or_rejected; do not retry",
-    "remaining_shots": "S07-S30 not confirmed submitted; no further requests were sent after S06 failed",
+    "first_shot_outcome": "S06 unknown; the single authorized attempt may have reached the provider; never retry",
+    "remaining_shots": "S07-S30 confirmed not submitted in this attempt; can use only the unused portion of the same 150-second cap",
     "artifact_name": "episode42-chikugo-remaining-25-1",
     "artifact_size_bytes": 897,
     "automatic_retries": false,
-    "note": "Continuation request marker is now considered consumed. No additional generation is authorized by this one-pass continuation."
+    "note": "S01-S04 and S05/S06 remain excluded. The original one-pass authorization covers at most 144 seconds for S07-S30 after conservatively counting S06 as a full 6-second attempt.",
+    "remaining_authorized_seconds": 144
   }
 }

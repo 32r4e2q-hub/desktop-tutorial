@@ -1,5 +1,5 @@
 name: 第42期筑后案 · 剩余25镜单次续生成
-run-name: 第42期筑后案 · S06–S30 · 最多150秒 · 不重试
+run-name: 第42期筑后案 · S07–S30 · 剩余最多144秒 · 不重试
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
           python3 -m py_compile production/episode42/chikugo-replacement/generate_remaining_once.py
           python3 production/episode42/chikugo-replacement/generate_remaining_once.py --validate-only
 
-      - name: Submit S06–S30 at most once each; never retry creation
+      - name: Submit S07–S30 at most once each; never retry creation
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL }}

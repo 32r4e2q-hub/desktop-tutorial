@@ -45,16 +45,17 @@ def validate() -> tuple[list[dict], dict]:
     approval = json.loads(approval_bytes)
     prior = json.loads(prior_bytes)
 
-    expected_ids = [f"S{i:02d}" for i in range(6, 31)]
-    if marker.get("request_id") != "episode42-chikugo-remaining-s06-s30-v1":
+    expected_ids = [f"S{i:02d}" for i in range(7, 31)]
+    if marker.get("request_id") != "episode42-chikugo-remaining-s07-s30-v2":
         raise ContinuationError("Continuation request ID mismatch.")
-    if marker.get("authorization") != "user selected remaining_once in response to capped-budget clarification":
+    if marker.get("authorization") != "user selected remaining_once: one pass up to 150 seconds; S06 outcome now uncertain":
         raise ContinuationError("No matching user authorization record.")
-    if marker.get("approved") is not True or marker.get("maximum_seconds") != 150:
-        raise ContinuationError("Continuation must have the user's exact 150-second cap.")
+    if (marker.get("approved") is not True or marker.get("total_authorized_seconds") != 150
+            or marker.get("previously_attempted_seconds") != 6 or marker.get("maximum_seconds") != 144):
+        raise ContinuationError("Continuation exceeds the remaining 144 seconds of the user's 150-second cap.")
     if marker.get("shot_ids") != expected_ids or marker.get("automatic_retries") is not False:
-        raise ContinuationError("Only S06–S30 once each are authorized; no retries.")
-    if marker.get("excluded_uncertain_shot") != "S05" or marker.get("excluded_submitted_shots") != ["S01", "S02", "S03", "S04"]:
+        raise ContinuationError("Only S07–S30 once each are authorized; no retries.")
+    if marker.get("excluded_uncertain_shots") != ["S05", "S06"] or marker.get("excluded_submitted_shots") != ["S01", "S02", "S03", "S04"]:
         raise ContinuationError("Previously submitted or ambiguous shots must be excluded.")
     if marker.get("plan_sha256") != hashlib.sha256(plan_bytes).hexdigest():
         raise ContinuationError("Approved shot plan changed after continuation approval.")
@@ -72,9 +73,14 @@ def validate() -> tuple[list[dict], dict]:
         row = prior.get("shots", {}).get(f"S{i:02d}", {})
         if row.get("status") != "submitted" or not row.get("video_id"):
             raise ContinuationError(f"S{i:02d} is not a confirmed submitted shot; refusing continuation.")
-    uncertain = prior.get("shots", {}).get("S05", {})
-    if uncertain.get("status") != "unknown":
-        raise ContinuationError("S05 must remain excluded with unknown status.")
+    for sid in ("S05", "S06"):
+        uncertain = prior.get("shots", {}).get(sid, {})
+        if uncertain.get("status") != "unknown":
+            raise ContinuationError(f"{sid} must remain excluded with unknown status.")
+    previous_attempt = prior.get("continuation_attempt", {})
+    if (previous_attempt.get("run_id") != "50320573918"
+            or previous_attempt.get("workflow_conclusion") != "failure"):
+        raise ContinuationError("The recorded first continuation attempt is missing or inconsistent.")
     for sid in expected_ids:
         if prior.get("shots", {}).get(sid, {}).get("status") != "not_submitted":
             raise ContinuationError(f"{sid} is not confirmed unsubmitted; refusing duplicate creation.")
@@ -84,8 +90,8 @@ def validate() -> tuple[list[dict], dict]:
         raise ContinuationError("Approved plan must contain S01–S30 in order.")
     by_id = {shot["id"]: shot for shot in shots}
     selected = [by_id[sid] for sid in expected_ids]
-    if sum(shot.get("seconds", 0) for shot in selected) != 150:
-        raise ContinuationError("Selected shot seconds exceed or differ from the authorized 150 seconds.")
+    if sum(shot.get("seconds", 0) for shot in selected) != 144:
+        raise ContinuationError("Selected shot seconds exceed or differ from the remaining 144-second cap.")
     for shot in selected:
         if (shot.get("seconds") != 6 or shot.get("model", api.MODEL) != api.MODEL
                 or shot.get("size", "720P") != "720P" or shot.get("aspect_ratio", "16:9") != "16:9"
@@ -106,7 +112,7 @@ def main() -> int:
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
     shots, marker = validate()
-    print("VALID_CONTINUATION shots=S06-S30 seconds=150 retries=0 excluded=S01-S05", flush=True)
+    print("VALID_CONTINUATION shots=S07-S30 seconds=144 retries=0 excluded=S01-S06", flush=True)
     if args.validate_only:
         return 0
     if not args.execute:
@@ -128,12 +134,13 @@ def main() -> int:
 
     doc = {
         "request_id": marker["request_id"],
-        "authorization_seconds": 150,
-        "submitted_seconds_cap": 150,
+        "total_authorization_seconds": 150,
+        "previous_attempted_seconds": 6,
+        "remaining_submitted_seconds_cap": 144,
         "run_id": run_id,
         "run_attempt": "1",
         "status": "in_progress",
-        "excluded_shots": ["S01", "S02", "S03", "S04", "S05"],
+        "excluded_shots": ["S01", "S02", "S03", "S04", "S05", "S06"],
         "shots": {},
     }
     write_checkpoint(doc)
@@ -150,39 +157,41 @@ def main() -> int:
             if delay > 0:
                 print(f"{sid}: waiting {delay:.0f}s for create spacing", flush=True)
                 time.sleep(delay)
+        last_create = time.time()
         try:
             code, body, text, _ = api.request("POST", base_url + "/v1/videos", key, api.payload_for(shot), timeout=120)
         except Exception as exc:
-            row.update({"status": "unknown", "error": f"POST outcome ambiguous ({type(exc).__name__}); never retry."})
-            doc["status"] = "stopped_ambiguous_no_retry"
+            row.update({"status": "unknown", "error": f"POST outcome ambiguous ({type(exc).__name__}); never retry this shot."})
             write_checkpoint(doc)
-            raise ContinuationError(f"{sid}: create outcome ambiguous; stopping all later requests.") from exc
-        last_create = time.time()
+            print(f"{sid}: create outcome unknown; moving to the next distinct shot without retry", flush=True)
+            continue
         if not 200 <= code < 300 or body is None:
             row.update({"status": "unknown" if code >= 500 else "create_rejected",
-                        "http_status": code, "error": text[:300] + "; never retry."})
-            doc["status"] = "stopped_create_error_no_retry"
+                        "http_status": code, "error": text[:300] + "; never retry this shot."})
             write_checkpoint(doc)
-            raise ContinuationError(f"{sid}: provider returned HTTP {code}; no later create requests sent.")
+            print(f"{sid}: provider returned HTTP {code}; moving on without retry", flush=True)
+            continue
         video_id = api.nested_id(body, ("video_id", "videoId"))
         task_id = api.nested_id(body, ("id", "task_id", "taskId"))
         if not video_id:
             row.update({"status": "unknown", "task_id": task_id or None,
-                        "error": "Create response omitted video ID; outcome unresolved; never retry."})
-            doc["status"] = "stopped_ambiguous_no_retry"
+                        "error": "Create response omitted video ID; outcome unresolved; never retry this shot."})
             write_checkpoint(doc)
-            raise ContinuationError(f"{sid}: response has no video ID; stopping to prevent duplicates.")
+            print(f"{sid}: missing task video ID; moving on without retry", flush=True)
+            continue
         row.update({"status": "submitted", "video_id": video_id,
                     "task_id": task_id or None,
                     "submitted_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")})
         write_checkpoint(doc)
         print(f"{sid}: submitted once; no create retry", flush=True)
 
-    doc["status"] = "all_25_submitted_polling"
+    doc["status"] = "all_24_create_attempts_finished_polling_confirmed_tasks"
     write_checkpoint(doc)
     for shot in shots:
         sid = shot["id"]
         row = doc["shots"][sid]
+        if row.get("status") != "submitted":
+            continue
         try:
             final, video_url = api.poll(key, row["video_id"], shot, base_url)
             if not video_url:
@@ -203,10 +212,12 @@ def main() -> int:
             doc["status"] = "stopped_poll_or_download_error_no_retry"
             write_checkpoint(doc)
             raise
-    doc["status"] = "all_25_clips_completed"
-    doc["note"] = "These S06-S30 clips do not constitute a full 180-second film; S01-S04 were not downloaded as source clips and S05 is ambiguous. No publication authorization is implied."
+    completed = sum(row.get("status") == "completed" for row in doc["shots"].values())
+    doc["status"] = "all_24_create_attempts_finished"
+    doc["completed_clip_count"] = completed
+    doc["note"] = "This 144-second continuation is not a full 180-second film. S01-S04 are submitted in the prior run; S05 and S06 are ambiguous and excluded. No publication authorization is implied."
     write_checkpoint(doc)
-    print(f"CONTINUATION_COMPLETE shots={len(shots)} seconds=150", flush=True)
+    print(f"CONTINUATION_FINISHED shots={len(shots)} seconds_cap=144 downloaded={completed}", flush=True)
     return 0
 
 
