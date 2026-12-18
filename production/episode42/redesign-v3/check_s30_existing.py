@@ -27,7 +27,7 @@ def main() -> int:
     plan, shots, _marker = v3.read_approved()
     shot = next(s for s in shots if s["id"] == "S30")
     video_id = str(row["video_id"])
-    base = os.getenv("AGNES_BASE_URL", "https://apihub.agnes-ai.com").strip().rstrip("/")
+    base = (os.getenv("AGNES_BASE_URL", "").strip() or "https://apihub.agnes-ai.com").rstrip("/")
     if base.endswith("/v1"):
         base = base[:-3]
 
@@ -36,6 +36,7 @@ def main() -> int:
         final, video_url = v3.poll(os.environ["AGNES_API_KEY"].strip(), video_id, shot, base)
     except Exception as exc:
         row["last_poll_error_type"] = type(exc).__name__
+        row["last_poll_error"] = str(exc).replace(os.getenv("AGNES_API_KEY", ""), "[REDACTED]")[:250]
         row["last_poll_failed_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         record(doc, row, "S30 read-only poll errored; existing task ID retained; no create call.")
         raise
