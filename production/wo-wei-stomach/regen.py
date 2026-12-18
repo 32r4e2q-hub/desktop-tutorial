@@ -97,11 +97,11 @@ def gen_reference_image(prompt, max_retries=12):
     raise RuntimeError("生图失败：超过最大重试次数")
 
 
-def create_video(prompt, image_url, max_retries=15):
+def create_video(prompt, image_url, seconds=6, max_retries=15):
     payload = {
         "model": VID_MODEL,
         "prompt": prompt,
-        "seconds": "6",
+        "seconds": str(int(seconds)),
         "size": SIZE,
         "aspect_ratio": ASPECT,
         "mode": "reference",
@@ -201,7 +201,7 @@ def main():
 
             # 阶段 B: 生视频
             print(f"[{sid}] 创建视频任务...", flush=True)
-            vid = create_video(shot["prompt"], ref_url)
+            vid = create_video(shot["prompt"], ref_url, seconds=float(shot["duration"]))
             last_create = time.time()
             print(f"[{sid}] 任务 {vid}，轮询中...", flush=True)
             url = poll(vid)
