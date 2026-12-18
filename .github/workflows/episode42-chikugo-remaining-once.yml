@@ -1,0 +1,60 @@
+name: 第42期筑后案 · 剩余25镜单次续生成
+run-name: 第42期筑后案 · S06–S30 · 最多150秒 · 不重试
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/chikugo-replacement/GEN_CONTINUATION_REQUEST
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: episode42-chikugo-remaining-once
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && github.run_attempt == 1
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - name: Checkout the fixed approved branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Validate the exact remaining-shot authorization
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$AGNES_API_KEY"
+          python3 -m py_compile production/episode42/chikugo-replacement/generate_remaining_once.py
+          python3 production/episode42/chikugo-replacement/generate_remaining_once.py --validate-only
+
+      - name: Submit S06–S30 at most once each; never retry creation
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL }}
+          GITHUB_ACTIONS: "true"
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: python3 -u production/episode42/chikugo-replacement/generate_remaining_once.py --execute
+
+      - name: Preserve continuation receipts and generated clips
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-chikugo-remaining-25-${{ github.run_number }}
+          path: |
+            production/episode42/chikugo-replacement/results-continuation-v1.json
+            work/episode42-chikugo-continuation/clips/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
