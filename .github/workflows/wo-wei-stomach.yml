@@ -1,17 +1,13 @@
-name: 我是我的胃 · Agnes 科普短片
-run-name: 我是我的胃 · 12镜科普短片制作
+name: 我是我的胃 · Agnes 全新生图生视频
+run-name: 我是我的胃 · Agnes 重做（生图→生视频→合成）
 
 on:
   workflow_dispatch:
     inputs:
       shots:
-        description: '要生成的镜头，逗号分隔（如 S01,S02）；留空=全部12镜'
+        description: '要重做的镜头，逗号分隔（如 S05,S06,S07）；留空=全部7镜'
         type: string
         default: ''
-      workers:
-        description: '并行生成数'
-        type: string
-        default: '3'
 
 permissions:
   contents: read
@@ -23,7 +19,7 @@ concurrency:
 jobs:
   produce:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 360
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,262 +36,26 @@ jobs:
           fc-list :lang=zh | head -3
           echo "--- tools ready ---"
 
-      - name: Generate shots with Agnes (2.5 Flash)
+      - name: Regenerate clips (Agnes Image -> Agnes Video)
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           SHOTS_INPUT: ${{ inputs.shots }}
-          GITHUB_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          set -x
           test -n "$AGNES_API_KEY" || { echo "::error::AGNES_API_KEY secret is missing"; exit 1; }
           mkdir -p production/wo-wei-stomach/clips production/wo-wei-stomach/work production/wo-wei-stomach/qa
-          echo "=== Working directory ==="
-          pwd
-          echo "=== Directory tree (production/) ==="
-          find production/ -type f 2>/dev/null || echo "production/ not found"
-          echo "=== Find shots.json ==="
-          find . -name "shots.json" 2>/dev/null || echo "shots.json not found"
-          echo "=== shots.json content ==="
-          cat production/wo-wei-stomach/shots.json 2>/dev/null || echo "Cannot read shots.json"
-
-          # 构造镜头列表（带完整 prompt，含 NEGATIVE 内联）
-          NEG="text, letters, words, watermark, subtitles, logo, deformed, distorted, extra organs, grotesque"
-          python3 - <<'PY' > production/wo-wei-stomach/qa/shotlist_debug.txt 2>&1
-          import json, os, sys
-          try:
-              data=json.load(open('production/wo-wei-stomach/shots.json'))
-              print(f"DEBUG: loaded {len(data.get('shots',[]))} shots from JSON", file=sys.stderr)
-              NEG=os.environ.get('NEG','text, letters, words, watermark, subtitles, logo, deformed, distorted, extra organs, grotesque')
-              sel=os.environ.get('SHOTS_INPUT','').strip()
-              ids=[s.strip() for s in sel.split(',') if s.strip()] if sel else [s['id'] for s in data['shots']]
-              print(f"DEBUG: selected ids={ids}", file=sys.stderr)
-              count=0
-              for s in data['shots']:
-                  if s['id'] in ids:
-                      full_prompt = s["prompt"].rstrip() + "\n\n【NEGATIVE】" + NEG
-                      # shotlist 是制表符分隔的文本文件，prompt 中的换行会破坏格式，需先替换
-                      safe_prompt = full_prompt.replace("\n", " ").replace("\r", " ")
-                      print(f"{s['id']}\t{safe_prompt}\t{s['duration']}")
-                      count+=1
-              print(f"DEBUG: wrote {count} lines to shotlist", file=sys.stderr)
-          except Exception as e:
-              print(f"DEBUG ERROR: {e}", file=sys.stderr)
-              sys.exit(1)
-          PY
-          cp production/wo-wei-stomach/qa/shotlist_debug.txt /tmp/shotlist.txt
-          echo "=== shotlist_debug.txt ==="
-          cat production/wo-wei-stomach/qa/shotlist_debug.txt
-          echo "=== shotlist line count ==="
-          wc -l /tmp/shotlist.txt
-
-          # 2.5 Flash 生成脚本：严格遵循仓库已验证的 reference 模式（参考：production/<案名>/generate.py）
-          # payload 白名单：model/prompt/seconds(字符串)/size/aspect_ratio/mode/n/seed/images
-          # 黑名单：width/height/num_frames/frame_rate/fps/duration/resolution/negative_prompt/quality/num_inference_steps
-          # 速率限制：每分钟最多5次创建，创建间隔≥12.1秒；同一任务轮询间隔≥45秒
-          python3 - <<'PY' > production/wo-wei-stomach/qa/generate.log 2>&1
-          import json, os, sys, time, glob, urllib.request, urllib.error, urllib.parse
-
-          API_KEY = os.environ["AGNES_API_KEY"]
-          BASE = "https://apihub.agnes-ai.com"
-          MODEL = "agnes-video-2.5-flash"
-          SIZE = "720P"
-          ASPECT = "9:16"
-
-          # 动态使用当前运行的 commit SHA，确保参考图片URL可访问
-          REV = os.environ.get("GITHUB_SHA", "")
-          if not REV:
-              raise RuntimeError("GITHUB_SHA environment variable is not set")
-          REF_BASE = f"https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/{REV}/production/wo-wei-stomach/reference"
-          print(f"Using commit SHA: {REV}", flush=True)
-
-          CREATE_INTERVAL = 12.1  # 秒，每分钟最多5次创建
-          POLL_INTERVAL = 45      # 秒，同一任务最少间隔
-
-          def http(method, path, payload=None, timeout=120):
-              url = BASE + path
-              data = None
-              headers = {
-                  "Authorization": f"Bearer {API_KEY}",
-                  "Accept": "application/json",
-                  "User-Agent": "wo-wei-stomach/1.0",
-              }
-              if payload is not None:
-                  data = json.dumps(payload).encode()
-                  headers["Content-Type"] = "application/json"
-              req = urllib.request.Request(url, data=data, headers=headers, method=method)
-              try:
-                  r = urllib.request.urlopen(req, timeout=timeout)
-                  body = r.read()
-                  try:
-                      return r.status, json.loads(body) if body else {}, ""
-                  except json.JSONDecodeError:
-                      return r.status, {}, body.decode(errors="replace")
-              except urllib.error.HTTPError as e:
-                  body = e.read()
-                  try:
-                      return e.code, json.loads(body) if body else {}, ""
-                  except json.JSONDecodeError:
-                      return e.code, {}, body.decode(errors="replace")
-              except Exception as e:
-                  return None, {}, str(e)
-
-          def create_task_with_retry(prompt, seconds, image_url=None, max_retries=15):
-              """带429重试的创建任务：Agnes 月卡用户配额用完后限制每5分钟1次请求。"""
-              payload = {
-                  "model": MODEL,
-                  "prompt": prompt,
-                  "seconds": str(int(seconds)),
-                  "size": SIZE,
-                  "aspect_ratio": ASPECT,
-                  "mode": "reference",
-                  "n": 1,
-                  "seed": 20161017,
-              }
-              if image_url:
-                  payload["images"] = [image_url]
-              for attempt in range(max_retries):
-                  code, body, text = http("POST", "/v1/videos", payload)
-                  print(f"  create HTTP {code} (attempt {attempt+1}/{max_retries}): {body} {text[:200]}", flush=True)
-                  if code is None:
-                      raise RuntimeError(f"Network error: {text}")
-                  if 200 <= code < 300:
-                      vid = body.get("video_id") or body.get("task_id") or body.get("id")
-                      if not vid:
-                          raise RuntimeError(f"Create succeeded but no video_id in response: {body}")
-                      return vid
-                  if code == 429:
-                      # 解析错误消息中的“Try after HH:MM:SS”
-                      import re
-                      m = re.search(r'Try again after (\d{2}:\d{2}:\d{2})', text)
-                      if m:
-                          h, mm, ss = map(int, m.group(1).split(':'))
-                          wait_seconds = h * 3600 + mm * 60 + ss
-                      else:
-                          wait_seconds = 300  # 默认等待5分钟
-                      print(f"  rate limited: waiting {wait_seconds}s before retry...", flush=True)
-                      time.sleep(min(wait_seconds, 300))  # 最多等5分钟一次
-                      continue
-                  raise RuntimeError(f"Create failed HTTP {code}: {body} {text}")
-              raise RuntimeError(f"Create failed after {max_retries} retries (last HTTP {code})")
-
-          def poll(video_id, timeout=1500):
-              start = time.time()
-              last_status = None
-              last_poll = 0
-              while time.time() - start < timeout:
-                  now = time.time()
-                  if now - last_poll < POLL_INTERVAL:
-                      time.sleep(POLL_INTERVAL - (now - last_poll))
-                  last_poll = time.time()
-                  path = f"/agnesapi?{urllib.parse.urlencode({'video_id': video_id, 'model_name': MODEL})}"
-                  code, body, text = http("GET", path, timeout=60)
-                  if code is None:
-                      time.sleep(45)
-                      continue
-                  if 200 <= code < 300:
-                      status = str(body.get("status") or "").lower()
-                      if status != last_status:
-                          print(f"  poll {video_id}: status={status} (elapsed {int(time.time()-start)}s)", flush=True)
-                          last_status = status
-                      if status in ("completed", "complete", "succeeded", "success", "done", "finished"):
-                          url = None
-                          md = body.get("metadata") or {}
-                          for k in ("url", "video_url", "download_url"):
-                              if md.get(k):
-                                  url = md[k]; break
-                          if not url:
-                              for k in ("url", "video_url", "download_url"):
-                                  if body.get(k):
-                                      url = body[k]; break
-                          if not url:
-                              raise RuntimeError(f"Completed but no URL: {body}")
-                          return url
-                      elif status in ("failed", "failure", "error", "cancelled", "canceled", "expired", "rejected"):
-                          raise RuntimeError(f"Task failed: {body}")
-                      time.sleep(45)
-                  else:
-                      print(f"  poll HTTP {code}: {text[:200]}", flush=True)
-                      time.sleep(45)
-              raise RuntimeError(f"Poll timed out for {video_id}")
-
-          def download(url, out_path):
-              req = urllib.request.Request(url, headers={"User-Agent": "wo-wei-stomach/1.0"})
-              with urllib.request.urlopen(req, timeout=300) as r, open(out_path, "wb") as f:
-                  while True:
-                      chunk = r.read(1 << 16)
-                      if not chunk:
-                          break
-                      f.write(chunk)
-
-          # 读取镜头列表
-          shots = []
-          with open("/tmp/shotlist.txt") as f:
-              for line in f:
-                  line = line.strip()
-                  if not line:
-                      continue
-                  parts = line.split("\t")
-                  if len(parts) >= 3:
-                      shots.append((parts[0], parts[1], float(parts[2])))
-
-          print(f"Total shots to generate: {len(shots)}", flush=True)
-          last_create = 0
-          failed = []
-          for idx, (sid, prompt, dur) in enumerate(shots):
-              image_url = f"{REF_BASE}/{sid}.png"
-              log = f"production/wo-wei-stomach/qa/{sid}.log"
-              print(f"[{sid}] start ({dur}s) [{idx+1}/{len(shots)}]", flush=True)
-
-              # 速率限制：两次创建间隔至少 CREATE_INTERVAL 秒
-              elapsed = time.time() - last_create
-              if elapsed < CREATE_INTERVAL:
-                  wait = CREATE_INTERVAL - elapsed
-                  print(f"  rate limit: waiting {wait:.1f}s before create", flush=True)
-                  time.sleep(wait)
-              last_create = time.time()
-
-              try:
-                  vid = create_task_with_retry(prompt, dur, image_url)
-                  print(f"[{sid}] created task {vid}", flush=True)
-                  url = poll(vid)
-                  print(f"[{sid}] download {url}", flush=True)
-                  download(url, f"production/wo-wei-stomach/clips/{sid}.mp4")
-                  sz = os.path.getsize(f"production/wo-wei-stomach/clips/{sid}.mp4")
-                  print(f"[{sid}] OK ({sz} bytes)", flush=True)
-              except Exception as e:
-                  print(f"[{sid}] FAILED: {e}", flush=True)
-                  with open(log, "w") as lf:
-                      lf.write(str(e) + "\n")
-                  failed.append(sid)
-
-          # 验证：必须所有镜头都生成成功
-          if failed:
-              print(f"::error::Failed shots: {', '.join(failed)}", flush=True)
-              sys.exit(1)
-
-          # 验证：clips 目录必须有文件
-          clip_files = glob.glob("production/wo-wei-stomach/clips/*.mp4")
-          print(f"--- generation summary: {len(clip_files)} clips found ---", flush=True)
-          for cf in sorted(clip_files):
-              sz = os.path.getsize(cf)
-              print(f"  {cf} ({sz} bytes)", flush=True)
-          if len(clip_files) != len(shots):
-              print(f"::error::Expected {len(shots)} clips but found {len(clip_files)}", flush=True)
-              sys.exit(1)
-          print("All shots generated.", flush=True)
-          PY
-
-          echo "=== generate.log ==="
-          cat production/wo-wei-stomach/qa/generate.log 2>/dev/null || echo "generate.log not found"
-          echo "=== clips dir ==="
-          ls -la production/wo-wei-stomach/clips/ 2>&1 || echo "clips dir missing"
+          echo "=== shots.json ==="
+          cat production/wo-wei-stomach/shots.json
+          echo "=== regen start ==="
+          python3 -u production/wo-wei-stomach/regen.py 2>&1 | tee production/wo-wei-stomach/qa/regen.log
+          echo "=== clips after regen ==="
+          ls -la production/wo-wei-stomach/clips/
 
       - name: Assemble final film
         run: |
           set -euo pipefail
           echo "=== Clips dir before assemble ==="
-          ls -la production/wo-wei-stomach/clips/ 2>&1 || echo "clips dir missing"
+          ls -la production/wo-wei-stomach/clips/
           python3 production/wo-wei-stomach/assemble.py 2>&1 | tee production/wo-wei-stomach/qa/assemble.log
           ls -la production/wo-wei-stomach/交付/
 
