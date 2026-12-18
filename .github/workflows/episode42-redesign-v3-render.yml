@@ -36,7 +36,11 @@ jobs:
           from pathlib import Path
           root = Path('production/episode42/redesign-v3')
           request = json.loads((root / 'RENDER_REQUEST').read_text(encoding='utf-8'))
+          assert request.get('authorized_render') is True
           assert request.get('voice_id') == 'voice-11'
+          assert request.get('duration_seconds') == 180
+          assert request.get('no_generation_calls_during_render') is True
+          assert request.get('no_release_replacement') is True
           assert request.get('video_run_id') == '50060306769'
           assert request.get('video_artifact_name') == 'episode42-redesign-v3-agnes-1'
           assert request.get('s30_run_id') == '50290322095'
@@ -47,6 +51,15 @@ jobs:
           missing = [f'S{i:02d}.mp3' for i in range(1,31) if not (audio / f'S{i:02d}.mp3').is_file()]
           if missing:
               raise SystemExit('Missing V3 narration files: ' + ', '.join(missing))
+          manifest = json.loads((audio / 'voice-v3.json').read_text(encoding='utf-8'))
+          assert manifest.get('voice_id') == 'voice-11'
+          assert manifest.get('clip_count') == 30
+          for row in manifest.get('clips', []):
+              path = Path('production/episode42/redesign-v3') / row['file']
+              import hashlib
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              if digest != row.get('sha256'):
+                  raise SystemExit(f"Audio hash mismatch for {row['shot']}")
           print(f"video_run_id={request['video_run_id']}")
           print(f"video_artifact_name={request['video_artifact_name']}")
           print(f"s30_run_id={request['s30_run_id']}")

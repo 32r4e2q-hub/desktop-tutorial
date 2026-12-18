@@ -55,7 +55,7 @@ def main() -> None:
         "quota_confirmed_by_user": True,
         "quota_confirmed_seconds": 138,
         "voice_id": "voice-11",
-        "voiceover_status": "voice-11; fresh 30-segment synthesis in progress (10/30 local clips)",
+        "voiceover_status": "all 30 V3 narration segments synthesized with user-selected voice-11; mix and QC pending",
         "reused_visual_shots": sorted(REUSE),
         "quota_note": "The user explicitly confirmed at least 138 seconds are available and authorized one submission; the provider balance is not independently queryable here.", 
         "api_mode_note": "Reference-image mode reuses the approved V2 cast bundle. This V3 request is one-shot and user-authorized; no automatic retries.",
@@ -102,7 +102,7 @@ def main() -> None:
     lines = [
         "# 第42期吴易甜案｜V3旁白与分镜（创意方案与138秒配额已确认）",
         "",
-        "全片30镜，每镜6秒，总长180秒。旁白为新稿；7镜沿用现有画面，23镜拟重做。法律译名、日期及出版表述仍须复核。该文件不代表供应商任务已提交。",
+        "全片30镜，每镜6秒，总长180秒。7镜沿用V2画面，23镜V3生成片段均已完成；30段voice-11新旁白已合成，混音、同步与人工审查待完成。法律译名、日期及出版表述仍须复核；此为渲染前母版，不是最终成片。",
         "",
         "| 镜头 | 时间 | 旁白 | 画面处理 |",
         "|---|---|---|---|",
@@ -121,7 +121,7 @@ def main() -> None:
         "",
         "## 执行状态",
         "",
-        "用户已确认创意路径、至少138秒可用额度并授权单次提交：保留7镜、重做23镜（138秒），无自动重试。当前实时余额无法独立查询；新旁白需对30镜重新合成，仍需复核法律术语及声音演绎。", 
+        "用户已确认创意路径、至少138秒可用额度并授权单次提交：保留7镜、重做23镜（138秒），无自动重试；S30已从既有任务完成，无重复生成。30段新旁白已用用户试听选择的voice-11合成，待混音、音画同步、法律术语与听感复核。",
     ])
     (ROOT / "storyboard-v3.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
