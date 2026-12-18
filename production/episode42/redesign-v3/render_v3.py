@@ -112,12 +112,15 @@ def assemble_silent(clips: list[Path], output: Path, font: Path, label_file: Pat
                 f"drawtext=fontfile='{font_arg}':textfile='{text_arg}':"
                 "fontcolor=white:fontsize=26:x=28:y=20:shadowcolor=black@0.75:shadowx=1:shadowy=1,"
             )
-        filters.append(
+        base_filter = (
             f"[{i}:v:0]trim=duration=6,setpts=PTS-STARTPTS,fps=24,"
             "scale=1920:1080:force_original_aspect_ratio=decrease,"
-            "pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,"
-            f"{label_filter}[v{i}]"
+            "pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p"
         )
+        # Reused shots intentionally have no AI reenactment label; avoid leaving
+        # an empty filter segment (`,[vN]`) in their filtergraph.
+        suffix = f",{label_filter[:-1]}" if label_filter else ""
+        filters.append(f"{base_filter}{suffix}[v{i}]")
     joined = "".join(f"[v{i}]" for i in range(len(clips)))
     filters.append(f"{joined}concat=n=30:v=1:a=0[outv]")
     output.parent.mkdir(parents=True, exist_ok=True)
