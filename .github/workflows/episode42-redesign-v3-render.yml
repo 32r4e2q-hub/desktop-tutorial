@@ -112,13 +112,39 @@ jobs:
           python3 -m py_compile \
             production/episode42/redesign-v2/render_narrated_v2.py \
             production/episode42/redesign-v3/render_v3.py
+          set +e
           python3 production/episode42/redesign-v3/render_v3.py \
             --v3-artifact "$RUNNER_TEMP/episode42-v3-clips" \
             --s30-artifact "$RUNNER_TEMP/episode42-v3-s30" \
             --v2-video "$RUNNER_TEMP/episode42-v2-source/episode42-wu-yitian-redesign-v2_180s_.mp4" \
             --audio-dir production/episode42/redesign-v3/audio \
             --subtitle production/episode42/redesign-v3/voiceover-v3.srt \
-            --output "$RUNNER_TEMP/episode42-v3-final/第42期吴易甜案_V3_180秒旁白版.mp4"
+            --output "$RUNNER_TEMP/episode42-v3-final/第42期吴易甜案_V3_180秒旁白版.mp4" \
+            2>&1 | tee "$RUNNER_TEMP/episode42-v3-render.log"
+          render_status=${PIPESTATUS[0]}
+          set -e
+          if [ "$render_status" -ne 0 ]; then
+            echo "::error::V3 render failed with exit code $render_status; diagnostics will be preserved."
+            exit "$render_status"
+          fi
+
+      - name: Preserve V3 render diagnostics if technical QC fails
+        if: failure()
+        env:
+          BRANCH: arena/315d3a6a-desktop-tutorial
+        run: |
+          set -euo pipefail
+          mkdir -p production/episode42/redesign-v3/qa
+          if [ -f "$RUNNER_TEMP/episode42-v3-render.log" ]; then
+            cp "$RUNNER_TEMP/episode42-v3-render.log" production/episode42/redesign-v3/qa/final-render-failure.log
+            git add production/episode42/redesign-v3/qa/final-render-failure.log
+            if ! git diff --cached --quiet -- production/episode42/redesign-v3/qa/final-render-failure.log; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "episode42 V3: retain final render diagnostics"
+              git push origin "HEAD:refs/heads/$BRANCH"
+            fi
+          fi
 
       - name: Save technical report to current branch
         if: success()
