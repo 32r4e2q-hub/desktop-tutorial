@@ -7,6 +7,7 @@ on:
       - arena/315d3a6a-desktop-tutorial
     paths:
       - production/episode42/GEN_REQUEST
+      - production/episode42/redesign-v3/REVIEW_REQUEST
   workflow_dispatch:
     inputs:
       execute:
@@ -25,7 +26,7 @@ concurrency:
 
 jobs:
   generate:
-    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && (github.event_name != 'workflow_dispatch' || inputs.execute)
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && ((github.event_name == 'workflow_dispatch' && inputs.execute) || (github.event_name == 'push' && (contains(github.event.head_commit.added, 'production/episode42/GEN_REQUEST') || contains(github.event.head_commit.modified, 'production/episode42/GEN_REQUEST'))))
     runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     timeout-minutes: 360
     steps:
@@ -130,3 +131,83 @@ jobs:
           if-no-files-found: warn
           compression-level: 0
           retention-days: 7
+
+  review-v3:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && github.event_name == 'push' && (contains(github.event.head_commit.added, 'production/episode42/redesign-v3/REVIEW_REQUEST') || contains(github.event.head_commit.modified, 'production/episode42/redesign-v3/REVIEW_REQUEST'))
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout V3 results and offline review helper
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Read fixed source artifact pointer
+        id: source
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          request = json.loads(Path('production/episode42/redesign-v3/REVIEW_REQUEST').read_text(encoding='utf-8'))
+          assert request.get('source_run_id') == '50060306769'
+          assert request.get('source_artifact_name') == 'episode42-redesign-v3-agnes-1'
+          assert request.get('expected_completed_shots') == 22
+          assert request.get('pending_shot') == 'S30'
+          assert request.get('no_generation_calls') is True
+          print(f"run_id={request['source_run_id']}")
+          print(f"artifact_name={request['source_artifact_name']}")
+          PY
+
+      - name: Download existing V3 clips only
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.source.outputs.artifact_name }}
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-v3-artifact
+
+      - name: Install ffmpeg and Pillow for offline frame extraction
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+          python3 -m pip install --user Pillow
+
+      - name: Create 22-clip preview; no Agnes generation
+        run: |
+          set -euo pipefail
+          python3 production/episode42/redesign-v3/make_review_sheet.py \
+            --artifact "$RUNNER_TEMP/episode42-v3-artifact" \
+            --results production/episode42/redesign-v3/results-v3.json \
+            --output production/episode42/redesign-v3/qa/v3-contact-sheet-22-of-23.jpg \
+            --report production/episode42/redesign-v3/qa/visual-review-quick.md
+
+      - name: Save lightweight QA preview to current branch
+        env:
+          BRANCH: arena/315d3a6a-desktop-tutorial
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/episode42/redesign-v3/qa/v3-contact-sheet-22-of-23.jpg \
+            production/episode42/redesign-v3/qa/visual-review-quick.md
+          git commit -m "episode42 V3: save generated-shot review preview"
+          git push origin "HEAD:refs/heads/$BRANCH"
+
+      - name: Upload quick visual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-v3-quick-visual-review-${{ github.run_number }}
+          path: |
+            production/episode42/redesign-v3/qa/v3-contact-sheet-22-of-23.jpg
+            production/episode42/redesign-v3/qa/visual-review-quick.md
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30
