@@ -176,12 +176,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         s = sec % 60
         return f"{h:d}:{m:02d}:{s:05.2f}"
 
-    # 字幕逐镜
+    # 字幕逐镜：按标点断句，一句一句依次出现（不同时挤成一排）
+    import re
+
+    def split_caption(text: str):
+        # 按中英文标点断句，保留标点；过滤空白
+        parts = re.split(r"(?<=[，。！？；、：,.!?;:])", text)
+        return [p.strip() for p in parts if p.strip()]
+
     for shot in DATA["shots"]:
         st = float(shot["start"])
         en = st + float(shot["duration"])
-        cap = shot["caption"].replace("\n", "\\N")
-        events.append(f"Dialogue: 0,{ts(st)},{ts(en)},Cap,,0,0,0,,{cap}")
+        cap = shot["caption"].strip()
+        sentences = split_caption(cap)
+        if not sentences:
+            sentences = [cap]
+        # 按每句字数比例分配该镜头内的时间，句间留 0.12s 空隙
+        weights = [len(s) for s in sentences]
+        total_w = sum(weights) or 1
+        span = en - st
+        gap = 0.12
+        usable = span - gap * (len(sentences) - 1)
+        cursor = st
+        for s, w in zip(sentences, weights):
+            seg = usable * w / total_w
+            seg_end = cursor + seg
+            txt = s.replace("\n", "\\N")
+            events.append(f"Dialogue: 0,{ts(cursor)},{ts(seg_end)},Cap,,0,0,0,,{txt}")
+            cursor = seg_end + gap
     # 免责声明常驻（顶部两行）
     disc = DATA["disclaimer"].replace("\n", "\\N")
     events.append(f"Dialogue: 0,{ts(0)},{ts(999)},Disc,,0,0,0,,{disc}")
