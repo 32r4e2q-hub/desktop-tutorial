@@ -35,11 +35,18 @@ def duration(path: Path) -> float:
 
 
 def find_font() -> str:
-    import glob
+    import glob, sys
     candidates = [
         "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
         "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
         str(Path.home() / ".local/share/fonts/NotoSansCJKsc-Regular.otf"),
+        # Windows 字体
+        "/c/Windows/Fonts/msyh.ttc",
+        "/c/Windows/Fonts/simhei.ttf",
+        "/c/Windows/Fonts/simsun.ttc",
+        "C:\\Windows\\Fonts\\msyh.ttc",
+        "C:\\Windows\\Fonts\\simhei.ttf",
+        "C:\\Windows\\Fonts\\simsun.ttc",
     ]
     candidates += glob.glob("/usr/share/fonts/**/*CJK*.ttc", recursive=True)
     candidates += glob.glob("/usr/share/fonts/**/*CJK*.otc", recursive=True)
@@ -57,6 +64,9 @@ def build_narration() -> None:
     async def synth_one(shot):
         text = shot["narration"].strip()
         out = WORK / f"{shot['id']}.mp3"
+        if out.exists() and out.stat().st_size > 1000:
+            print(f"tts {shot['id']}: skipped (existing MP3)", flush=True)
+            return
         if not text:
             # 无旁白镜头生成极短静音
             run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
@@ -125,7 +135,7 @@ def build_audio_track() -> Path:
         speed = min(speed, 1.6)
         start_ms = int(float(shot["start"]) * 1000)
         filters.append(
-            f"[{i+1:a}]atempo={speed:.4f},aresample=24000,"
+            f"[{i+1}]atempo={speed:.4f},aresample=24000,"
             f"adelay={start_ms}|{start_ms}[a{i}]"
         )
     mix_inputs = "[0:a]" + "".join(f"[a{i}]" for i in range(len(inputs) - 1))
@@ -184,9 +194,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 def burn_in(video: Path, audio: Path, ass: Path) -> Path:
     DELIVERY.mkdir(parents=True, exist_ok=True)
     out = DELIVERY / "我是我的胃.mp4"
-    fontsdir = str(Path(font_dir := find_font()).parent)
+    font_path = Path(find_font())
+    # 将字体复制到工作目录，避免 Windows 路径冒号与 ffmpeg filter 解析器冲突
+    font_dir = WORK / "fonts"
+    font_dir.mkdir(parents=True, exist_ok=True)
+    import shutil
+    shutil.copy2(font_path, font_dir / font_path.name)
+    fontsdir = str(font_dir)
     run(["ffmpeg", "-y", "-i", str(video), "-i", str(audio),
-         "-vf", f"subtitles={str(ass)}:fontsdir={fontsdir!r}",
+         "-vf", f"subtitles={str(ass)}:fontsdir={fontsdir}",
          "-c:v", "libx264", "-preset", "medium", "-crf", "19",
          "-c:a", "aac", "-b:a", "192k", "-shortest",
          "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)])
