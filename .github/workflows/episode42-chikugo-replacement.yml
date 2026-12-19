@@ -1,0 +1,74 @@
+name: 第42期筑后回收店事件 · Agnès 视频生成
+run-name: 第42期替换案 · 30镜单次生成
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/chikugo-replacement/GEN_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-chikugo-replacement-one-shot
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - name: Checkout approved replacement project
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install ffmpeg tools
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/media-tools/bin/ffmpeg" -version | head -1
+          "$RUNNER_TEMP/media-tools/bin/ffprobe" -version | head -1
+
+      - name: Validate exact approval, sealed prompts, quota and one-shot marker
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$AGNES_API_KEY"
+          python3 -m py_compile production/episode42/chikugo-replacement/generate_chikugo.py
+          python3 production/episode42/chikugo-replacement/generate_chikugo.py --validate-only
+
+      - name: Submit the 30 approved clips once; never retry creation
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL }}
+          GITHUB_ACTIONS: "true"
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: python3 -u production/episode42/chikugo-replacement/generate_chikugo.py --execute
+
+      - name: Upload Chikugo source clips, silent labelled cut, and receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-chikugo-replacement-${{ github.run_number }}
+          path: |
+            work/episode42-chikugo-replacement/
+            production/episode42/chikugo-replacement/results-v1.json
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14

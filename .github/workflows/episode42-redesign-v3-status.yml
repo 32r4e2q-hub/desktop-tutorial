@@ -1,0 +1,65 @@
+name: 第42期吴易甜案 · 查询S30既有任务
+run-name: 第42期吴易甜案 · S30只读状态查询（不新建任务）
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/redesign-v3/STATUS_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-redesign-v3-s30-status-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  poll-existing:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 180
+    steps:
+      - name: Checkout V3 task receipt and read-only poller
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Validate S30 existing-task request; forbid creation and retries
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          marker = json.loads(Path('production/episode42/redesign-v3/STATUS_REQUEST').read_text(encoding='utf-8'))
+          assert marker.get('task') == 'S30'
+          assert marker.get('operation') == 'poll_existing_and_download_if_completed'
+          assert marker.get('source_run_id') == '50060306769'
+          assert marker.get('no_create_calls') is True
+          assert marker.get('no_retries') is True
+          PY
+          python3 -m py_compile production/episode42/redesign-v3/generate_v3.py production/episode42/redesign-v3/check_s30_existing.py
+
+      - name: Query only the previously submitted S30 ID and download it if complete
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL }}
+          GITHUB_ACTIONS: "true"
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: python3 -u production/episode42/redesign-v3/check_s30_existing.py
+
+      - name: Upload existing S30 task receipt and clip if retrieved
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-v3-s30-status-${{ github.run_number }}
+          path: |
+            work/episode-42-wu-yitian-v3/clips/S30.mp4
+            production/episode42/redesign-v3/results-v3.json
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
