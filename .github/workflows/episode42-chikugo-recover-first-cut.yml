@@ -72,6 +72,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/chikugo-receipts/final-five-shot-attempt
 
+      - name: Download the two-shot completion attempt and first-cut receipts
+        uses: actions/download-artifact@v4
+        with:
+          name: episode42-chikugo-first-cut-2
+          run-id: 50503094468
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/chikugo-receipts/final-two-shot-attempt
+
       - name: Poll only recorded task IDs and render if all 30 exist
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}

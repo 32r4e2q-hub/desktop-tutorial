@@ -70,7 +70,7 @@ def main() -> int:
     report = {
         "project_id": plan["project_id"],
         "mode": "read-only recovery; no video creation requests are sent",
-        "source_runs": ["50314526860", "50321353014", "50427786834", "50493697059"],
+        "source_runs": ["50314526860", "50321353014", "50427786834", "50493697059", "50503094468"],
         "receipt_files_found": [str(p) for p in receipt_files],
         "generation_runs": [
             {"request_id": doc.get("request_id"), "run_id": doc.get("run_id"),
