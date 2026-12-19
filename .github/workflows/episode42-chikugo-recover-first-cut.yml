@@ -1,0 +1,78 @@
+name: 第42期筑后案 · 回收既有任务并尝试首版成片
+run-name: 第42期筑后案 · 只读回收旧任务 · 不新建视频
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/chikugo-replacement/RECOVERY_REQUEST
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: episode42-chikugo-existing-task-recovery
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && github.run_attempt == 1
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - name: Checkout fixed branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install ffmpeg tools for possible final assembly
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+
+      - name: Download receipts and any existing clips; no new generation
+        uses: actions/download-artifact@v4
+        with:
+          name: episode42-chikugo-replacement-1
+          run-id: 50314526860
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/chikugo-receipts/initial
+
+      - name: Download remaining-shot receipts and any existing clips
+        uses: actions/download-artifact@v4
+        with:
+          name: episode42-chikugo-remaining-25-2
+          run-id: 50321353014
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/chikugo-receipts/continuation
+
+      - name: Poll only recorded task IDs and render if all 30 exist
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL }}
+        run: |
+          set -euo pipefail
+          python3 -m py_compile production/episode42/chikugo-replacement/recover_and_render.py
+          python3 production/episode42/chikugo-replacement/recover_and_render.py \
+            --receipt-root "$RUNNER_TEMP/chikugo-receipts" \
+            --output-root "$RUNNER_TEMP/chikugo-recovery-output"
+
+      - name: Upload recovered source clips, per-shot report, and first cut if complete
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-chikugo-recovered-first-cut-${{ github.run_number }}
+          path: ${{ runner.temp }}/chikugo-recovery-output/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
