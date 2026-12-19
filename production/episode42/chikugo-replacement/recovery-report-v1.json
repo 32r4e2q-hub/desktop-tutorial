@@ -199,6 +199,21 @@
     "S28"
   ],
   "finished_at": "2026-12-19T15:18:06+00:00",
-  "status": "missing_visuals_no_first_cut",
-  "note": "First cut not assembled because one or more source shots are missing. This workflow sent no create requests."
+  "status": "PROVISIONAL_FIRST_CUT_READY_WITH_PLACEHOLDERS",
+  "note": "The review-only 180-second first cut is available in the linked GitHub Actions artifact. It has two disclosed placeholders; replace them and complete human review before publication.",
+  "provisional_first_cut": {
+    "run_id": "50504184756",
+    "run_url": "https://github.com/32r4e2q-hub/desktop-tutorial/actions/runs/50504184756",
+    "workflow_conclusion": "success",
+    "artifact_name": "episode42-chikugo-provisional-first-cut-1",
+    "artifact_size_bytes": 210677775,
+    "duration_seconds": 180,
+    "technical_qc": "passed",
+    "temporary_visual_substitutions": {
+      "S24": "Same-case provisional reuse of S23 empty-court judgment-folder visual.",
+      "S28": "FFmpeg editorial diagram labelled 示意图·非案件证据; not generated footage or case evidence."
+    },
+    "human_review": "pending",
+    "publication_authorized": false
+  }
 }
