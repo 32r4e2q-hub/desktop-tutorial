@@ -59,9 +59,9 @@
     "S03": {
       "id": "S03",
       "request_hash": "6905d92dad1192f39ee4e345a88e9a0aded4e7f5f0ccb04d034aa43a81c90654",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-19T14:21:53Z",
+      "updated_at": "2026-12-19T14:22:04Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九七九年香港九龙观塘：康利道的旧式唐楼与金豪阁住宅楼、狭窄的电梯间与铁栅门、逼仄的楼梯间、潮湿的后巷、二十楼与七楼的走廊、昏黄的楼梯灯、码头与货柜场的雨夜、警局的档案室；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给家的记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，一九七九年的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、脚步、风吹窗帘、灯光闪烁、雨落），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（晾衣、铁窗、旧报纸、搪瓷杯、楼梯扶手、积水、招牌空白无字），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n旧楼二十楼的走廊：斑驳的墙皮、搪瓷门牌（空白无字）、楼梯口的铁栅门半开，一户人家的门虚掩着透出暖光；画面中无人；镜头沿走廊平缓前推 真实连续运动贯穿全镜，镜头运镜：走廊平缓前推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，刀刃，切割，刺伤，酷刑，肢解，行凶过程，武器特写，绳缚，窒息，性相关内容，暴力过程，婴儿，幼童，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
@@ -75,7 +75,10 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/df7952914ad9fc71913e9f2677831da30a3dd749/production/wang1979_case/reference/P03.png"
         ]
       },
-      "error": null
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 14:26:52. (request id: 20261219142204644645630VMfGsUGM) (code=rate_limit_exceeded)",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 288.0
     },
     "S04": {
       "id": "S04",
@@ -319,7 +322,15 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-19T14:21:53Z",
+  "updated_at": "2026-12-19T14:22:04Z",
   "run_id": "50497676760",
-  "previous_results": {}
+  "previous_results": {},
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 14:26:52. (request id: 20261219142204644645630VMfGsUGM) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 288.0,
+    "last_seen": "2026-12-19T14:22:04Z"
+  }
 }
