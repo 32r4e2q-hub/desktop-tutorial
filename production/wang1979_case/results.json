@@ -1344,7 +1344,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1391,11 +1391,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-19T16:48:42Z",
   "run_id": "50497676760",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/wang1979_case/clips/消失在电梯里的人_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/wang1979_case/clips/消失在电梯里的人_Cover.jpg",
+    "delivered": {
+      "消失在电梯里的人_三分钟_带声音.mp4": {
+        "bytes": 56023731,
+        "sha256": "466065d3b3217e687abb475f652124ec3bc58ff95667b623024abd40b2e22479"
+      },
+      "消失在电梯里的人_Cover.jpg": {
+        "bytes": 128756,
+        "sha256": "5a44f52bde4dc4927b6690bd6f09308b8fb3dee8faac68082c4365af7aa3d994"
+      },
+      "消失在电梯里的人_Subtitles.srt": {
+        "bytes": 3359,
+        "sha256": "a807cd6935140aab7d37d457990095b92d7d3207e1357b83337e36e676ca3fbe"
+      },
+      "消失在电梯里的人_Technical_Report.json": {
+        "bytes": 11132,
+        "sha256": "5d64ff9ebc70faaa96611908b71d3ff82e1d298896b190fa17958ebe506d7210"
+      }
+    }
+  }
 }
