@@ -50,6 +50,7 @@ def main() -> int:
         list(args.receipt_root.rglob("results-v1.json"))
         + list(args.receipt_root.rglob("results-continuation-v1.json"))
         + list(args.receipt_root.rglob("results-continuation-v2.json"))
+        + list(args.receipt_root.rglob("results-missing-v1.json"))
     )
     receipts = [read_json(path) for path in receipt_files]
     receipts = [doc for doc in receipts if isinstance(doc, dict)]
@@ -69,8 +70,14 @@ def main() -> int:
     report = {
         "project_id": plan["project_id"],
         "mode": "read-only recovery; no video creation requests are sent",
-        "source_runs": ["50314526860", "50321353014", "50427786834"],
+        "source_runs": ["50314526860", "50321353014", "50427786834", "50493697059"],
         "receipt_files_found": [str(p) for p in receipt_files],
+        "generation_runs": [
+            {"request_id": doc.get("request_id"), "run_id": doc.get("run_id"),
+             "status": doc.get("status"), "missing_shots": doc.get("missing_shots"),
+             "render_exit_code": doc.get("render_exit_code"), "first_cut_file": doc.get("first_cut_file")}
+            for doc in receipts if doc.get("request_id")
+        ],
         "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "shots": {},
     }
