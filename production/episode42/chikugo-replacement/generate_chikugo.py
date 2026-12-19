@@ -232,13 +232,13 @@ def assemble_visual(shots: list[dict]) -> None:
     font = ROOT / "production/mystery-cover-template/NotoSerifCJKsc-Common.otf"
     if not font.is_file() or not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         raise StopRun("Renderer/font unavailable; completed source clips remain intact.")
-    label_file = WORK / "ai-reenactment-label.txt"
-    label_file.write_text(LABEL, encoding="utf-8")
     filters, inputs = [], []
     for index, shot in enumerate(shots):
         clip = CLIPS / f"{shot['id']}.mp4"
         if not clip.is_file():
             raise StopRun(f"Missing clip {clip.name}; no partial sequence will be assembled.")
+        label_file = WORK / f"label-{shot['id']}.txt"
+        label_file.write_text(shot.get("visual_label", LABEL), encoding="utf-8")
         inputs += ["-i", str(clip)]
         filters.append(
             f"[{index}:v:0]trim=duration=6,setpts=PTS-STARTPTS,fps=24,"
