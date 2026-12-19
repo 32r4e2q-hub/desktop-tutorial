@@ -56,6 +56,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/chikugo-receipts/continuation
 
+      - name: Download corrected first-cut generation receipts and source clips
+        uses: actions/download-artifact@v4
+        with:
+          name: episode42-chikugo-remaining-25-3
+          run-id: 50427786834
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/chikugo-receipts/corrected-generation
+
       - name: Poll only recorded task IDs and render if all 30 exist
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}

@@ -46,7 +46,11 @@ def main() -> int:
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     shots = plan["shots"]
     by_id = {s["id"]: s for s in shots}
-    receipt_files = list(args.receipt_root.rglob("results-v1.json")) + list(args.receipt_root.rglob("results-continuation-v1.json"))
+    receipt_files = (
+        list(args.receipt_root.rglob("results-v1.json"))
+        + list(args.receipt_root.rglob("results-continuation-v1.json"))
+        + list(args.receipt_root.rglob("results-continuation-v2.json"))
+    )
     receipts = [read_json(path) for path in receipt_files]
     receipts = [doc for doc in receipts if isinstance(doc, dict)]
     primary = read_json(PRIMARY_RESULTS) or {}
@@ -65,7 +69,7 @@ def main() -> int:
     report = {
         "project_id": plan["project_id"],
         "mode": "read-only recovery; no video creation requests are sent",
-        "source_runs": ["50314526860", "50321353014"],
+        "source_runs": ["50314526860", "50321353014", "50427786834"],
         "receipt_files_found": [str(p) for p in receipt_files],
         "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "shots": {},
