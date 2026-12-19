@@ -50,6 +50,12 @@ jobs:
             'repos/notofonts/noto-cjk/contents/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf?ref=f8d157532fbfaeda587e826d4cd5b21a49186f7c' \
             > "$HOME/.local/share/fonts/NotoSansCJKsc-Regular.otf"
           if command -v fc-cache >/dev/null; then fc-cache -f "$HOME/.local/share/fonts"; fi
+          # npm 的 @ffprobe-installer 二进制偶发不可用；兜底用系统 apt 安装
+          if ! ffprobe -version >/dev/null 2>&1; then
+            echo "npm ffprobe unavailable; installing via apt"
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          export PATH="$RUNNER_TEMP/media-tools/bin:$PATH"
           ffmpeg -hide_banner -filters 2>&1 | grep -q subtitles
           ffprobe -version | head -1
           python3 -m pip install --break-system-packages --no-input --disable-pip-version-check numpy pillow av edge-tts
@@ -263,8 +269,11 @@ jobs:
         with:
           name: wang1979_case-${{ github.run_number }}
           path: |
-            work/wang1979_case/
-            交付/
+            work/wang1979_case/clips/
+            work/wang1979_case/sources/
+            交付/消失在电梯里的人_*.mp4
+            交付/消失在电梯里的人_*.srt
+            交付/消失在电梯里的人_*.jpg
             production/wang1979_case/results.json
             production/wang1979_case/qa/
           if-no-files-found: warn
