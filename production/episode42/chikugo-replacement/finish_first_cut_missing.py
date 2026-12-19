@@ -25,7 +25,7 @@ WORK = Path("work/episode42-chikugo-first-cut-final")
 CLIPS = WORK / "clips"
 VISUAL = WORK / "episode42-chikugo-visual-180s.mp4"
 FINAL = WORK / "episode42-chikugo-replacement-v1-180s.mp4"
-MISSING = ["S22", "S24", "S26", "S28", "S30"]
+MISSING = ["S24", "S28"]
 
 
 class FinishError(RuntimeError):
@@ -50,14 +50,14 @@ def validate(receipt_root: Path):
     plan = json.loads(plan_bytes)
     approval = json.loads(approval_bytes)
     recovery = json.loads(recovery_bytes)
-    if marker.get("request_id") != "episode42-chikugo-fill-five-missing-v1":
+    if marker.get("request_id") != "episode42-chikugo-fill-last-two-missing-v2":
         raise FinishError("Missing-shot request ID mismatch.")
     if marker.get("user_instruction") != "continue until first cut; create only confirmed-missing shots and reuse all recovered visuals":
         raise FinishError("Request does not match the user's first-cut instruction.")
-    if marker.get("approved") is not True or marker.get("shot_ids") != MISSING or marker.get("maximum_seconds") != 30:
-        raise FinishError("This run may create only the five missing six-second shots (30 seconds total).")
-    if marker.get("automatic_retries") is not False or marker.get("recovery_run_id") != "50493380129":
-        raise FinishError("Missing-shot request must be one pass, tied to the recovered source artifacts.")
+    if marker.get("approved") is not True or marker.get("shot_ids") != MISSING or marker.get("maximum_seconds") != 12:
+        raise FinishError("This run may create only the two missing six-second shots (12 seconds total).")
+    if marker.get("automatic_retries") is not False or marker.get("recovery_run_id") != "50502818126":
+        raise FinishError("Missing-shot request must be one pass, tied to the latest recovered source artifacts.")
     if marker.get("plan_sha256") != hashlib.sha256(plan_bytes).hexdigest():
         raise FinishError("Approved plan changed after request seal.")
     if marker.get("approval_sha256") != hashlib.sha256(approval_bytes).hexdigest():
@@ -68,10 +68,8 @@ def validate(receipt_root: Path):
             or approval.get("execution_authorized") is not True
             or approval.get("voice_id_proposed") != "voice-11"):
         raise FinishError("Project approval mismatch.")
-    if recovery.get("source_runs", [])[-1:] != ["50427786834"]:
-        raise FinishError("Expected corrected generation recovery report.")
-    if recovery.get("missing_shots") != MISSING or recovery.get("recovered_clip_count") != 25:
-        raise FinishError("Expected exactly 25 recovered visuals and these five missing shots.")
+    if recovery.get("missing_shots") != MISSING or recovery.get("recovered_clip_count") != 28:
+        raise FinishError("Expected exactly 28 recovered visuals and these two missing shots.")
     plan_shots = json.loads(plan_bytes)["shots"]
     by_id = {s["id"]: s for s in plan_shots}
     for i in range(1, 31):
@@ -79,7 +77,7 @@ def validate(receipt_root: Path):
         if sid in MISSING:
             continue
         row = recovery.get("shots", {}).get(sid, {})
-        if row.get("status") != "recovered_from_artifact":
+        if row.get("status") not in {"recovered_from_artifact", "recovered"}:
             raise FinishError(f"{sid} is not confirmed recovered; refusing to render with missing sources.")
         candidates = list(receipt_root.rglob(f"{sid}.mp4"))
         if not candidates or candidates[0].stat().st_size != row.get("bytes"):
@@ -102,7 +100,7 @@ def main() -> int:
     parser.add_argument("--execute", action="store_true")
     args = parser.parse_args()
     by_id, recovery = validate(args.receipt_root)
-    print("VALID_FINISH_FIRST_CUT recovered=25 create_only=S22,S24,S26,S28,S30 seconds=30 retries=0", flush=True)
+    print("VALID_FINISH_FIRST_CUT recovered=28 create_only=S24,S28 seconds=12 retries=0", flush=True)
     if args.validate_only:
         return 0
     if not args.execute:
@@ -132,9 +130,9 @@ def main() -> int:
         source = next(p for p in args.receipt_root.rglob(f"{sid}.mp4") if p.is_file())
         shutil.copy2(source, CLIPS / f"{sid}.mp4")
 
-    doc = {"request_id": "episode42-chikugo-fill-five-missing-v1", "run_id": os.getenv("GITHUB_RUN_ID"),
-           "status": "in_progress", "created_seconds_cap": 30, "create_retries": 0,
-           "reused_clip_count": 25, "shots": {}}
+    doc = {"request_id": "episode42-chikugo-fill-last-two-missing-v2", "run_id": os.getenv("GITHUB_RUN_ID"),
+           "status": "in_progress", "created_seconds_cap": 12, "create_retries": 0,
+           "reused_clip_count": 28, "shots": {}}
     for sid in range(1, 31):
         name = f"S{sid:02d}"
         if name not in MISSING:

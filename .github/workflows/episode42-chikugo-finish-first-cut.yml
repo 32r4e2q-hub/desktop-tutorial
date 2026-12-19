@@ -1,5 +1,5 @@
 name: 第42期筑后案 · 补齐5个确认缺失镜头并渲染首版
-run-name: 第42期筑后案 · 补S22/S24/S26/S28/S30 · 30秒上限
+run-name: 第42期筑后案 · 补S24/S28并渲染首版 · 12秒上限
 
 on:
   push:
@@ -43,12 +43,12 @@ jobs:
       - name: Download the 25 recovered source clips
         uses: actions/download-artifact@v4
         with:
-          name: episode42-chikugo-recovered-first-cut-3
-          run-id: 50493380129
+          name: episode42-chikugo-recovered-first-cut-4
+          run-id: 50502818126
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/chikugo-recovered-source
 
-      - name: Validate and generate only the five missing shots once
+      - name: Validate and generate only the two missing shots once
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL || 'https://apihub.agnes-ai.com' }}
