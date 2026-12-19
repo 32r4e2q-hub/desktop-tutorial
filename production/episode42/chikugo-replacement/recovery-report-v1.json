@@ -4,14 +4,60 @@
   "source_runs": [
     "50314526860",
     "50321353014",
-    "50427786834"
+    "50427786834",
+    "50493697059"
   ],
   "receipt_files_found": [
     "/home/runner/work/_temp/chikugo-receipts/initial/production/episode42/chikugo-replacement/results-v1.json",
     "/home/runner/work/_temp/chikugo-receipts/continuation/production/episode42/chikugo-replacement/results-continuation-v1.json",
-    "/home/runner/work/_temp/chikugo-receipts/corrected-generation/production/episode42/chikugo-replacement/results-continuation-v2.json"
+    "/home/runner/work/_temp/chikugo-receipts/corrected-generation/production/episode42/chikugo-replacement/results-continuation-v2.json",
+    "/home/runner/work/_temp/chikugo-receipts/final-five-shot-attempt/production/episode42/chikugo-replacement/results-missing-v1.json"
   ],
-  "started_at": "2026-12-19T13:32:23+00:00",
+  "generation_runs": [
+    {
+      "request_id": "episode42-chikugo-replacement-v1-180s-one-shot",
+      "run_id": "50314526860",
+      "status": null,
+      "missing_shots": null,
+      "render_exit_code": null,
+      "first_cut_file": null
+    },
+    {
+      "request_id": "episode42-chikugo-remaining-s07-s30-v2",
+      "run_id": "50321353014",
+      "status": "all_24_create_attempts_finished",
+      "missing_shots": null,
+      "render_exit_code": null,
+      "first_cut_file": null
+    },
+    {
+      "request_id": "episode42-chikugo-first-cut-missing-s06-s30-v3",
+      "run_id": "50427786834",
+      "status": "missing_shots_no_first_cut",
+      "missing_shots": [
+        "S22",
+        "S24",
+        "S26",
+        "S28",
+        "S30"
+      ],
+      "render_exit_code": null,
+      "first_cut_file": null
+    },
+    {
+      "request_id": "episode42-chikugo-fill-five-missing-v1",
+      "run_id": "50493697059",
+      "status": "missing_shots_no_first_cut",
+      "missing_shots": [
+        "S24",
+        "S28",
+        "S30"
+      ],
+      "render_exit_code": null,
+      "first_cut_file": null
+    }
+  ],
+  "started_at": "2026-12-19T15:08:35+00:00",
   "shots": {
     "S01": {
       "status": "recovered_from_artifact",
@@ -97,6 +143,10 @@
       "status": "recovered_from_artifact",
       "bytes": 1192443
     },
+    "S22": {
+      "status": "recovered_from_artifact",
+      "bytes": 932682
+    },
     "S23": {
       "status": "recovered_from_artifact",
       "bytes": 1518306
@@ -104,6 +154,10 @@
     "S25": {
       "status": "recovered_from_artifact",
       "bytes": 1359524
+    },
+    "S26": {
+      "status": "recovered_from_artifact",
+      "bytes": 1299057
     },
     "S27": {
       "status": "recovered_from_artifact",
@@ -113,15 +167,7 @@
       "status": "recovered_from_artifact",
       "bytes": 2533600
     },
-    "S22": {
-      "status": "create_rejected",
-      "note": "No recorded task ID; no creation or retry attempted."
-    },
     "S24": {
-      "status": "create_rejected",
-      "note": "No recorded task ID; no creation or retry attempted."
-    },
-    "S26": {
       "status": "create_rejected",
       "note": "No recorded task ID; no creation or retry attempted."
     },
@@ -130,19 +176,19 @@
       "note": "No recorded task ID; no creation or retry attempted."
     },
     "S30": {
-      "status": "create_rejected",
-      "note": "No recorded task ID; no creation or retry attempted."
+      "status": "recovered",
+      "video_id": "task_iLI5xBD2cVTwt12RIbQKZKp4lblp9p6M",
+      "bytes": 1317100,
+      "sha256": "5137de3d2bf0e3b86d18173f71996b1b69afb66fe678e780e0e96a5552930c61",
+      "provider_status": "completed"
     }
   },
-  "recovered_clip_count": 25,
+  "recovered_clip_count": 28,
   "missing_shots": [
-    "S22",
     "S24",
-    "S26",
-    "S28",
-    "S30"
+    "S28"
   ],
-  "finished_at": "2026-12-19T13:32:23+00:00",
+  "finished_at": "2026-12-19T15:08:36+00:00",
   "status": "missing_visuals_no_first_cut",
   "note": "First cut not assembled because one or more source shots are missing. This workflow sent no create requests."
 }
