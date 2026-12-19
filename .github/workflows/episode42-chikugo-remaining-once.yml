@@ -1,5 +1,5 @@
 name: 第42期筑后案 · 剩余25镜单次续生成
-run-name: 第42期筑后案 · S07–S30 · 剩余最多144秒 · 不重试
+run-name: 第42期筑后案 · 复用S01–S05，生成S06–S30 · 首版成片
 
 on:
   push:
@@ -28,6 +28,18 @@ jobs:
           ref: arena/315d3a6a-desktop-tutorial
           fetch-depth: 1
 
+      - name: Install ffmpeg for the first-cut render
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+
       - name: Validate the exact remaining-shot authorization
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
@@ -37,10 +49,10 @@ jobs:
           python3 -m py_compile production/episode42/chikugo-replacement/generate_remaining_once.py
           python3 production/episode42/chikugo-replacement/generate_remaining_once.py --validate-only
 
-      - name: Submit S07–S30 at most once each; never retry creation
+      - name: Generate only missing S06–S30 once, reuse S01–S05, then attempt first cut
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
-          AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL }}
+          AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL || 'https://apihub.agnes-ai.com' }}
           GITHUB_ACTIONS: "true"
           GITHUB_REF: ${{ github.ref }}
           GITHUB_RUN_ID: ${{ github.run_id }}
@@ -53,8 +65,8 @@ jobs:
         with:
           name: episode42-chikugo-remaining-25-${{ github.run_number }}
           path: |
-            production/episode42/chikugo-replacement/results-continuation-v1.json
-            work/episode42-chikugo-continuation/clips/
+            production/episode42/chikugo-replacement/results-continuation-v2.json
+            work/episode42-chikugo-first-cut/
           if-no-files-found: warn
           compression-level: 0
           retention-days: 30

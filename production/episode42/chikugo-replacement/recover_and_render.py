@@ -37,7 +37,9 @@ def main() -> int:
     key = os.getenv("AGNES_API_KEY", "")
     if not key:
         raise RuntimeError("AGNES_API_KEY unavailable; no task polling attempted.")
-    base = os.getenv("AGNES_BASE_URL", "https://apihub.agnes-ai.com").strip().rstrip("/")
+    base = (os.getenv("AGNES_BASE_URL", "") or "https://apihub.agnes-ai.com").strip().rstrip("/")
+    if not base:
+        base = "https://apihub.agnes-ai.com"
     if base.endswith("/v1"):
         base = base[:-3]
 
