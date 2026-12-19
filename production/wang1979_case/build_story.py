@@ -297,7 +297,7 @@ END_FADES = {30: 1.6}
 PRESENTATION_TEXTS = {
     "end_title": "香港观塘 · 王氏兄妹失踪案",
     "end_subtitle": "1979 – 至今 · 悬而未破",
-    "cover_text": "他们下楼时\\n说了句十一点回来",
+    "cover_text": "他们下楼时，说了句十一点回来",
     "publish_title": "兄妹下楼后再没回家，赎金没人来取，警方却说相信他们还活着",
     "publish_intro": (
         "一九七九年三月二十五日，香港观塘金豪阁，十二岁的王家伦和八岁的王思琪下楼到七楼干爹家，"
