@@ -41,9 +41,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          mp4="$RUNNER_TEMP/chikugo-first-cut/work/episode42-chikugo-provisional-first-cut/episode42-chikugo-replacement-v1-first-cut-provisional.mp4"
-          report="$RUNNER_TEMP/chikugo-first-cut/work/episode42-chikugo-provisional-first-cut/episode42-chikugo-replacement-v1-first-cut-provisional.technical-report.json"
-          test -s "$mp4"
+          mp4="$(find "$RUNNER_TEMP/chikugo-first-cut" -type f -name 'episode42-chikugo-replacement-v1-first-cut-provisional.mp4' -print -quit)"
+          report="$(find "$RUNNER_TEMP/chikugo-first-cut" -type f -name 'episode42-chikugo-replacement-v1-first-cut-provisional.technical-report.json' -print -quit)"
+          test -n "$mp4" && test -s "$mp4"
+          test -n "$report" && test -s "$report"
           python3 - "$mp4" "$report" <<'PY'
           import json, os, sys
           mp4, report = sys.argv[1:]
