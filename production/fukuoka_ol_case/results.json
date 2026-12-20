@@ -484,9 +484,9 @@
     "S18": {
       "id": "S18",
       "request_hash": "3b3dd008024d67b5982dbdb3f693f03a3a55b82c5a05cd025cbf68c8c8039b9d",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T11:10:06Z",
+      "updated_at": "2026-12-20T11:10:15Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nMap of Hakata Bay with multiple drop points marked, cold blue lighting, cinematic composition, investigative atmosphere, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
@@ -501,7 +501,10 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P16.png"
         ]
       },
-      "error": null
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 11:15:03. (request id: 2026122011101572576706YvQYdBIP) (code=rate_limit_exceeded)",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 289.0
     },
     "S19": {
       "id": "S19",
@@ -640,7 +643,15 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T11:10:06Z",
+  "updated_at": "2026-12-20T11:10:15Z",
   "run_id": "50615746860",
-  "previous_results": {}
+  "previous_results": {},
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 11:15:03. (request id: 2026122011101572576706YvQYdBIP) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 289.0,
+    "last_seen": "2026-12-20T11:10:15Z"
+  }
 }
