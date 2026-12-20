@@ -1,0 +1,38 @@
+OK S01 40752B :: 2010年3月5日，傍晚六点。福冈市，一
+OK S02 30240B :: 诸贺礼子，三十二岁，和往常一样下班。
+OK S03 26640B :: 她和同事约好次日一起打高尔夫。
+OK S04 22464B :: 可那天晚上，她再也没有出来。
+OK S05 24336B :: 电话打不通，上门也无人应答。
+OK S06 23904B :: 家属报案，警方搜查她的住处。
+OK S07 24912B :: 房间里，没有打斗，没有流血。
+OK S08 25920B :: 像是她只是暂时出门，随时会回来。
+OK S09 28224B :: 邻居说，曾看到她与一个不明男子争吵。
+OK S10 30672B :: 还有“交通纠纷”等可疑点，但都没有形成定
+OK S11 29808B :: 3月15日，海岸发现一具臀部残骸。
+OK S12 26496B :: DNA鉴定确认，属于失踪的诸贺礼子。
+OK S13 30672B :: 随后，遗体其他部位陆续在不同海域被发现。
+OK S14 29232B :: 双臂装进垃圾袋，在竞艇场遮蔽壁旁被找到。
+OK S15 28656B :: 头部浮在海面，被男性作业员偶然发现。
+OK S16 31968B :: 颈部被锐利刃器切断，切断面与躯干吻合。
+OK S17 33120B :: 尸体腐败严重，死亡时间估计在发现前一两个
+OK S18 30096B :: 凶手把遗体分成多块，分散抛入博多湾。
+OK S19 27936B :: 每个垃圾袋，装着一块无法拼合的谜团。
+OK S20 22176B :: 司法解剖，依然查不出死因。
+OK S21 27936B :: 4月28日，一块手表被典当换钱。
+OK S22 33552B :: 一个三十多岁的打工男子，因另一起盗窃案被
+OK S23 18288B :: 他说，手表是“捡来的”。
+OK S24 23760B :: 但手表序列号，属于诸贺礼子。
+OK S25 29520B :: 然而，这条线索，没有锁定分尸案的凶手。
+OK S26 25344B :: 事发十二年，案件至今未破。
+OK S27 26640B :: 凶手是谁？第一现场在哪里？
+OK S28 27216B :: 一个活生生的人，就这样消失在深夜。
+OK S29 19728B :: 无血，无声，无解。
+OK S30 20592B :: 凶手，至今逍遥法外。
+Traceback (most recent call last):
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/build_audio_manifest.py", line 45, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/build_audio_manifest.py", line 33, in main
+    'voice_id':voice,'voice_description':story['narration_spec']['description'],
+                                         ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'description'
