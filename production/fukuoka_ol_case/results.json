@@ -4,1340 +4,213 @@
   "shots": {
     "S01": {
       "id": "S01",
-      "request_hash": "6047c9f1acb0470877604e905d3c5082bc93e865be1960063a992dacd8f0c349",
-      "status": "completed",
+      "request_hash": "13cb150421aa780e91ef29433b43eac03e2fbd21c6c796c6dddc1b7ff2c052d4",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:17:31Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nOffice interior at dusk, 35mm film, cold teal lighting, a Japanese female office worker packing her bag at a desk, cinematic composition, shallow depth of field, moody atmosphere, no text, no blood, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032501,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P01.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_Vqfzt0tmds2JkZWVNtM7ucur3nS9Oyqd",
-      "task_id": "task_Vqfzt0tmds2JkZWVNtM7ucur3nS9Oyqd",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_Vqfzt0tmds2JkZWVNtM7ucur3nS9Oyqd.mp4",
-      "bytes": 1696458,
-      "sha256": "b652a10daf06f4d92e76fe64b9865aa7bed132d326cb398901edf985e81e5a12",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1696458,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S01.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S02": {
       "id": "S02",
-      "request_hash": "c007a73ea640039a7f4cf621d1281e38b201b871f6b90420df8931470801462d",
-      "status": "completed",
+      "request_hash": "3e9bda517ba0b67fed78c8ca8b36ae14d49cc2668dcb34a0448e982870fa1a8f",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:15:41Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nFukuoka city street at twilight, Japanese woman in business suit walking alone, street lamps turning on, cold blue hour lighting, cinematic anime style, shallow depth of field, mysterious, no text, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032502,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P02.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_8UAOWy3fSzbpm7UkKPWENhxVf6wkzkDz",
-      "task_id": "task_8UAOWy3fSzbpm7UkKPWENhxVf6wkzkDz",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_8UAOWy3fSzbpm7UkKPWENhxVf6wkzkDz.mp4",
-      "bytes": 1579833,
-      "sha256": "62b7c47850ff48d941b61a7ac55a9668b747f2d00c0c14cacb9939412574a85e",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1579833,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S02.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S03": {
       "id": "S03",
-      "request_hash": "d89a5c55b4116ed01f735e586e7cf011bee823ff587885744a3f805dd50e0ba4",
-      "status": "completed",
+      "request_hash": "3634931985bf342d202ba07acb7ad1916ab9b0f0370d8a76e34e43b21f5b9f76",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:15:54Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nApartment building exterior at night, Fukuoka residential area, cold teal lighting, windows dimly lit, cinematic composition, mysterious noir atmosphere, no text, no blood, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032503,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P03.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 3,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0,
-      "video_id": "task_rRfwH1YG8rK5gXIDwibkI5Ov27GXZJZe",
-      "task_id": "task_rRfwH1YG8rK5gXIDwibkI5Ov27GXZJZe",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_rRfwH1YG8rK5gXIDwibkI5Ov27GXZJZe.mp4",
-      "bytes": 1489819,
-      "sha256": "62de8d820648182c3dc1b71653897adad1be9c24fa84f837c06bd32bbb15dc71",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1489819,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S03.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S04": {
       "id": "S04",
-      "request_hash": "4c1c8a2bbe739ee307a4e1b13233e157c860df1ff03992d85c124d8f6b17ae0b",
-      "status": "completed",
+      "request_hash": "83bc92c936f837ea4e1b95d03e46a0b1e2f3b49450a06bce4a4d6cd736bc98ac",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:16:06Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nApartment entrance door, key turning in lock, door slightly ajar, dark interior beyond, cold blue lighting, suspense, cinematic lighting, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032504,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P04.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_vjPCfLN9zJVIvj9IJuqzBSzy3Hx9SQUi",
-      "task_id": "task_vjPCfLN9zJVIvj9IJuqzBSzy3Hx9SQUi",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_vjPCfLN9zJVIvj9IJuqzBSzy3Hx9SQUi.mp4",
-      "bytes": 2026095,
-      "sha256": "322f92c8a3c73b2e46b3586ed647cb1078d4e21c2cd1605b23fb64fda0f5048c",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2026095,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S04.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S05": {
       "id": "S05",
-      "request_hash": "4a74488c67029d6b1cb4e49f5b6033c36ad5db33c4da76735ef2b521eb1febcf",
-      "status": "completed",
+      "request_hash": "1a20ca53978527d788c30133be5a03b756a1e859d7304ef933e90cc5ae7d6274",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:16:19Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nApartment window at night, single light flickering then going out, cold teal moonlight, silhouette inside, cinematic composition, mysterious suspense, no text, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032505,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P05.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 3,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0,
-      "video_id": "task_NyIivbnw60fLEJJJbGltA5nyBh1fxVqp",
-      "task_id": "task_NyIivbnw60fLEJJJbGltA5nyBh1fxVqp",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_NyIivbnw60fLEJJJbGltA5nyBh1fxVqp.mp4",
-      "bytes": 1825579,
-      "sha256": "895843fbf9d4883f64ffdec910b2f621f1e98ed52593354c50aafc56252b4701",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1825579,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S05.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S06": {
       "id": "S06",
-      "request_hash": "f2f00928b35fb148406a2b6494e5b2ad3d86b2216a7b8d68afd9002fb0d3c690",
-      "status": "completed",
+      "request_hash": "8bb3066148e480bbb8d8575756f920e32fc0dad96c0efeaa87a0193e1a844f91",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:16:30Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nPolice detective, male, uniform, flashlight, investigation\n\nPolice entering apartment, detective with flashlight, cold blue light, forensic investigation atmosphere, cinematic noir, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032506,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P06.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_1d9To7nfuobegnqaMMJ5L8ZppIl6IcOt",
-      "task_id": "task_1d9To7nfuobegnqaMMJ5L8ZppIl6IcOt",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_1d9To7nfuobegnqaMMJ5L8ZppIl6IcOt.mp4",
-      "bytes": 2144745,
-      "sha256": "ddc9c33b4757761a1a6c8ad5c1b5177e90801609020a5a6f9520bab5d4911626",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2144745,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S06.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S07": {
       "id": "S07",
-      "request_hash": "a615ef81345b87d377296876dfa851b872cfca45a2bbd21081ee3ba086a20168",
-      "status": "completed",
+      "request_hash": "5d062a952ced5dfefd91de4101b227eb786c432a35ea0d37783a8882cfb7b62e",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:16:42Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nLiving room interior, furniture neatly arranged, no signs of struggle, cold teal lighting, cinematic composition, mysterious emptiness, no text, no blood, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032507,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P06.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 3,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0,
-      "video_id": "task_UEYmvjzrs6ClJerClgwGJHUBWMjrh7gy",
-      "task_id": "task_UEYmvjzrs6ClJerClgwGJHUBWMjrh7gy",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_UEYmvjzrs6ClJerClgwGJHUBWMjrh7gy.mp4",
-      "bytes": 1514012,
-      "sha256": "7702f5b9969ab421eeaeab746bb5fc22ae4430164aad70ea459eb9cfe3e05f73",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1514012,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S07.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S08": {
       "id": "S08",
-      "request_hash": "64245271bfcc9ea09b715c64e821b650e8b9d4578dfa6d0710e12a5ca1e0d9d1",
-      "status": "completed",
+      "request_hash": "3fd64cabd8a0fc383fa5c5274b45a035237e5270ce5b0139e849cf9de156079b",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:16:54Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nBedroom interior, bed neatly made, personal items on desk, cold blue moonlight, cinematic composition, still life, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032508,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P07.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_gzherbCkHvBMENQRgPtblsuVFRz55dVV",
-      "task_id": "task_gzherbCkHvBMENQRgPtblsuVFRz55dVV",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_gzherbCkHvBMENQRgPtblsuVFRz55dVV.mp4",
-      "bytes": 1507504,
-      "sha256": "e6038ac024d1b0e458185242ef8792b6f62641ed8a27d2b6f7a1b346ca945556",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1507504,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S08.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S09": {
       "id": "S09",
-      "request_hash": "12912223af4e2d8821cf4f5e8e7012c868782da7ba88d01553a7a3b2bd68a1bd",
-      "status": "completed",
+      "request_hash": "f38459d3fbb1b7bfe385be7cc2c6dc0e482c467a0398ae405bac7a4e02cd389b",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:17:07Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nJapanese female neighbor, middle-aged, worried, apartment hallway\n\nUnknown man, shadowy silhouette, trench coat, face obscured\n\nPolice detective, male, uniform, flashlight, investigation\n\nApartment hallway at night, female neighbor silhouette talking to police, cold teal lighting, shadowy man in background, cinematic suspense, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032509,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C03.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C04.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P08.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 3,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0,
-      "video_id": "task_Egf7UGgVrVa6jTKBDf0YBAjkiLzQTAlh",
-      "task_id": "task_Egf7UGgVrVa6jTKBDf0YBAjkiLzQTAlh",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_Egf7UGgVrVa6jTKBDf0YBAjkiLzQTAlh.mp4",
-      "bytes": 2105343,
-      "sha256": "148336a205de228fd7aa425863ecb3e11bcf2c088d97bee7aa40a683019821de",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2105343,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S09.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S10": {
       "id": "S10",
-      "request_hash": "1c0745305e151e57d61f0722164c9f8c179c61bef50e0ce0213432d0d3aac77d",
-      "status": "completed",
+      "request_hash": "65174c8040b147f413d41dfa2501967ff839800687e6267d80e689c3845e396e",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:17:19Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nUnknown man, shadowy silhouette, trench coat, face obscured\n\nStreet scene at night, car taillights, traffic dispute atmosphere, cold blue lighting, cinematic noir, mystery, no text, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032510,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C04.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P09.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_lqG5ecOnDcpHF6gPzI53ljGg3RYXExqd",
-      "task_id": "task_lqG5ecOnDcpHF6gPzI53ljGg3RYXExqd",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_lqG5ecOnDcpHF6gPzI53ljGg3RYXExqd.mp4",
-      "bytes": 1811401,
-      "sha256": "4cd07607ed09a2883e73ebf369890e0a6ce484c53d7b5c341885111b560cf94c",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1811401,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S10.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S11": {
       "id": "S11",
-      "request_hash": "2137dfc6c8a010f8280fbbb6dab8eb6148ec0d168b2d6876a67b1bba6aa513a1",
-      "status": "completed",
+      "request_hash": "b15b4c5c08030f2c832eff7ad41ab188584203cec2823be82a4d42c9202995a7",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:17:55Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCivilian worker, male, work uniform, discovering remains by the sea\n\nHakata Bay coastline at dawn, thick fog, cold teal lighting, human remains fragment on beach discovered by civilian, cinematic suspense, no text, no blood, no gore, abstract silhouette\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032511,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C05.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P10.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 3,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0,
-      "video_id": "task_eZyi14pdH6hBRsOXtWIbO817X09ee25i",
-      "task_id": "task_eZyi14pdH6hBRsOXtWIbO817X09ee25i",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_eZyi14pdH6hBRsOXtWIbO817X09ee25i.mp4",
-      "bytes": 1488091,
-      "sha256": "075ad900635b583a7ab4b979718178edd215042f3b564a98b9f67b487710f7f8",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1488091,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S11.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S12": {
       "id": "S12",
-      "request_hash": "838974ebd982664778a3e9b07b69768dbb73d2a5ea27f3cfb3a41d66659e307d",
-      "status": "completed",
+      "request_hash": "2aa10aa2b739d09917aad10963aa131005ad9e92389ae395827652ded5f4baa4",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:17:43Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nForensic doctor, white lab coat, laboratory, cold lighting\n\nForensic laboratory, cold blue lighting, scientist with microscope, DNA analysis atmosphere, cinematic composition, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032512,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C08.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P11.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_GlqdK2AJuACJmsYkaAHeWTVE5I8opz6I",
-      "task_id": "task_GlqdK2AJuACJmsYkaAHeWTVE5I8opz6I",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_GlqdK2AJuACJmsYkaAHeWTVE5I8opz6I.mp4",
-      "bytes": 1687016,
-      "sha256": "7f3ee6667cf6560b88fcc71c99ec4bcf87d3288019680b63c35e51765730e572",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1687016,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S12.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S13": {
       "id": "S13",
-      "request_hash": "d9e35bc4523cd6ed426afcc7c2b7b0b30fc6b69513e3c4758d3b141bd0910591",
-      "status": "completed",
+      "request_hash": "1dcf3ae6c209e99f6aa676507b2c0442edd6f8ebce500e56b522a35ccbf39c75",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:18:31Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCivilian worker, male, work uniform, discovering remains by the sea\n\nNoko Island coastline, foggy sea, cold blue hour lighting, lonely atmosphere, cinematic composition, mysterious, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032513,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C05.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P12.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 3,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0,
-      "video_id": "task_AhJZ7osxpCELSOBNFfsRbWI5CaxpZypt",
-      "task_id": "task_AhJZ7osxpCELSOBNFfsRbWI5CaxpZypt",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_AhJZ7osxpCELSOBNFfsRbWI5CaxpZypt.mp4",
-      "bytes": 1576379,
-      "sha256": "9102643acf77823bae9faa1c727d9d6a315d7a44482e3c75d26ef71d5ab5507e",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1576379,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S13.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S14": {
       "id": "S14",
-      "request_hash": "4d93af3adc4f4e93df0a0d000842ebeabce40c137d244e9c5896f39aa950e60a",
-      "status": "completed",
+      "request_hash": "48fd094047887bf1128f55305cfd16b6b282395c7e43756cf7f228863cf09cec",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:18:07Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCivilian worker, male, work uniform, discovering remains by the sea\n\nPolice detective, male, uniform, flashlight, investigation\n\nFukuoka racecourse at night, artificial lights, garbage bag near retaining wall, cold teal lighting, cinematic suspense, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032514,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C05.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P13.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 3,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0,
-      "video_id": "task_4RQQ3Jz8OZbTWRTASEmYIiNCpD2x7hyT",
-      "task_id": "task_4RQQ3Jz8OZbTWRTASEmYIiNCpD2x7hyT",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_4RQQ3Jz8OZbTWRTASEmYIiNCpD2x7hyT.mp4",
-      "bytes": 2171261,
-      "sha256": "8bc16a42788650ed04954035e8d593c410e88c372ab5389e88d9ebee6b9bb2b3",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2171261,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S14.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S15": {
       "id": "S15",
-      "request_hash": "35bdbbf4000e756198c8e0112e240ebd287911e6724b83bb3879c117b2f37824",
-      "status": "completed",
+      "request_hash": "fd7c05a2e8356f6a9cdef6ed6d856721d37df09269b6cca52a4de3efb03394f4",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:18:19Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCivilian worker, male, work uniform, discovering remains by the sea\n\nPort dock at dawn, foggy water, head silhouette floating on surface, cold blue lighting, worker discovering, cinematic noir, no text, no blood, no gore, abstract\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032515,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C05.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P14.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0,
-      "video_id": "task_7dBCPgTUPhx2A2vhi0Nel0OZNlXXLWkC",
-      "task_id": "task_7dBCPgTUPhx2A2vhi0Nel0OZNlXXLWkC",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_7dBCPgTUPhx2A2vhi0Nel0OZNlXXLWkC.mp4",
-      "bytes": 1367382,
-      "sha256": "e605a97c15b0042c9712bca859ce75986badcc5ea6ebadcb2a3d6b5b19a9e6fa",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1367382,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S15.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S16": {
       "id": "S16",
-      "request_hash": "407d98ab043abb0328e2c9b1338026a307ca74c6c23cee20cb065769dfc93690",
-      "status": "completed",
+      "request_hash": "5834e903524573de999e3047c4a473ad819f126c55129b7fdf946fd37b5d69da",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:19:44Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nForensic doctor, white lab coat, laboratory, cold lighting\n\nForensic autopsy laboratory, cold clinical lighting, doctor examining remains, cinematic composition, mystery, no text, no gore, no blood, abstract silhouette\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032516,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C08.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P15.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0,
-      "video_id": "task_QIjdEeWZvRDUUkHi7PtHh5iq19NBbLSO",
-      "task_id": "task_QIjdEeWZvRDUUkHi7PtHh5iq19NBbLSO",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_QIjdEeWZvRDUUkHi7PtHh5iq19NBbLSO.mp4",
-      "bytes": 1951049,
-      "sha256": "ca9c1c82b0430ee48a9d4bb61e2076c0fb8c1c5861b0621fd373993ab70cd405",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1951049,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S16.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S17": {
       "id": "S17",
-      "request_hash": "e8a4cf60568bfa60d1217df41ba83137c7421ffd3a58ada28e973a9bf33c45de",
-      "status": "completed",
+      "request_hash": "3f84e802e5af8e54afdff83b7bf6388ca609dd063e393d47079786a7917caa50",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:18:43Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nTime-lapse calendar pages flipping, decay atmosphere, cold teal lighting, cinematic composition, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032517,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P18.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 3,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 257.0,
-      "video_id": "task_HIGnU61OF6PdFWZRwKFHWZ3ogO6jOMp6",
-      "task_id": "task_HIGnU61OF6PdFWZRwKFHWZ3ogO6jOMp6",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_HIGnU61OF6PdFWZRwKFHWZ3ogO6jOMp6.mp4",
-      "bytes": 1930269,
-      "sha256": "e8483da17c781bb40619fddb248f380eeab5e1bdec9a6c4fd49e39f676eb432c",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1930269,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S17.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S18": {
       "id": "S18",
-      "request_hash": "3b3dd008024d67b5982dbdb3f693f03a3a55b82c5a05cd025cbf68c8c8039b9d",
-      "status": "completed",
+      "request_hash": "99fc3d1e70cafaab17a4e5b36218778cc3b63c7e9b6174b06e4064ae161c32b9",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:18:55Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nMap of Hakata Bay with multiple drop points marked, cold blue lighting, cinematic composition, investigative atmosphere, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032518,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C07.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P16.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 289.0,
-      "video_id": "task_Pz8OpnnDgLkNxWOUUQUfZL0QqH5fkbnl",
-      "task_id": "task_Pz8OpnnDgLkNxWOUUQUfZL0QqH5fkbnl",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_Pz8OpnnDgLkNxWOUUQUfZL0QqH5fkbnl.mp4",
-      "bytes": 1810281,
-      "sha256": "031015623cef46d90086376efe674e4f2b9ab17f86dd7a13c72b0ef923c9faa8",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1810281,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S18.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S19": {
       "id": "S19",
-      "request_hash": "3f954b3780c2b1b68b0f29364fecc6f821fe89be0322db46ce07ba4de5962a09",
-      "status": "completed",
+      "request_hash": "4d9d5824bf720d42bbc773340fd71726f69749568c7990614889fc9346cffbe0",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:19:07Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nBlack garbage bags stacked in shadow, cold teal lighting, cinematic suspense, mystery, no text, no gore, no blood, abstract\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032519,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C07.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P17.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_Iz6EMuEbUg4PUqH78HxT864TDiWiMuUo",
-      "task_id": "task_Iz6EMuEbUg4PUqH78HxT864TDiWiMuUo",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_Iz6EMuEbUg4PUqH78HxT864TDiWiMuUo.mp4",
-      "bytes": 1496551,
-      "sha256": "c5d2ebaf743414a6f30bd7f285c5c81d8972bd125b3e1934f15defa50fc9ad90",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1496551,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S19.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S20": {
       "id": "S20",
-      "request_hash": "6297e429853c5e3adecb08b69c9ce860e9b7a611be3961bdfb40dc1460bb41a9",
-      "status": "completed",
+      "request_hash": "2fd950a4f8ac2d0b6ad5a1bce19f060a2bade471e7d73ccfdb2a8b751d894d8b",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:19:19Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nForensic doctor, white lab coat, laboratory, cold lighting\n\nForensic doctor shaking head in laboratory, cold blue lighting, cinematic composition, mystery, unresolved, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032520,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C08.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P15.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 289.0,
-      "video_id": "task_RcWOyV9xPOvvTqsRVJytlADCwFm4JGPB",
-      "task_id": "task_RcWOyV9xPOvvTqsRVJytlADCwFm4JGPB",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_RcWOyV9xPOvvTqsRVJytlADCwFm4JGPB.mp4",
-      "bytes": 2132638,
-      "sha256": "fcc6cc33ad0ce2bfe880a9b4353df78f1d86b06be0da6c0229194b5a274a645c",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2132638,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S20.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S21": {
       "id": "S21",
-      "request_hash": "a7c9653d05a9bbaacc39f8bffc157bf085808ba28b29035d2281b3f1dbd4d519",
-      "status": "completed",
+      "request_hash": "c78ed87d2b6bf053356b0c8ab38017b8ddc0a2901aef70183e12a15050fe3ed9",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:19:32Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nWristwatch close-up on wooden table, serial number visible, cold teal lighting, cinematic composition, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032521,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P19.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_9XtburtcUGaStlS1L6LkmvoCmPi1L9yB",
-      "task_id": "task_9XtburtcUGaStlS1L6LkmvoCmPi1L9yB",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_9XtburtcUGaStlS1L6LkmvoCmPi1L9yB.mp4",
-      "bytes": 1994539,
-      "sha256": "e4aac546519a8c31690b8efae5279d5f6d3283b80783645baf5229cee4106c45",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1994539,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S21.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S22": {
       "id": "S22",
-      "request_hash": "f0d336a1133acc8038378ea9960cd64d08ad951a14eb34517658ce326cbba9ad",
-      "status": "completed",
+      "request_hash": "c9d8afa874c75fb7b2111c4c2677d3e3d7fdf3d9e1ac54c28009800694fb03f7",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:19:56Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nUnknown man, shadowy silhouette, trench coat, face obscured\n\nPolice detective, male, uniform, flashlight, investigation\n\nMale suspect silhouette in shadow, police station background, cold blue lighting, cinematic noir, mystery, no text, no gore, no blood, face obscured\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032522,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C04.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P20.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_5oOLIZTNT2Y39ELBPhwNzTEaDEP7s93d",
-      "task_id": "task_5oOLIZTNT2Y39ELBPhwNzTEaDEP7s93d",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_5oOLIZTNT2Y39ELBPhwNzTEaDEP7s93d.mp4",
-      "bytes": 1910438,
-      "sha256": "8250b8a18ba347d585e646eaa2572aba98637de84d37b0e75cf3a86c364c13da",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1910438,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S22.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S23": {
       "id": "S23",
-      "request_hash": "f31381c3a59a99b66828720d792d754dc9913b7759a018fa97e9979362f76ea4",
-      "status": "completed",
+      "request_hash": "bf89b872f2f34c662a5f35bfecf4160c06f01fe80e65b25da2c913e350901526",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:21:08Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nUnknown man, shadowy silhouette, trench coat, face obscured\n\nPolice detective, male, uniform, flashlight, investigation\n\nInterrogation room, cold fluorescent lighting, suspect speaking, cinematic composition, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032523,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C04.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P21.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_9eHQPz0eCJcEi8n7WgVvgDCnw1FkVOpf",
-      "task_id": "task_9eHQPz0eCJcEi8n7WgVvgDCnw1FkVOpf",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_9eHQPz0eCJcEi8n7WgVvgDCnw1FkVOpf.mp4",
-      "bytes": 1673212,
-      "sha256": "16285c8e211e2c61f7dc8a807c9bc3295bd2836a07331419c837470a74c78e4b",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1673212,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S23.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S24": {
       "id": "S24",
-      "request_hash": "1aa9cbb3c1fc20bc670bd2a2ed62f7ec2d4925ebfba12e09b8d1e3602b33d50c",
-      "status": "completed",
+      "request_hash": "1b83db80063000d4efe9647f7674252c399e1c7f52305e30cf3cdf59b8270100",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:20:08Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nPolice detective, male, uniform, flashlight, investigation\n\nWatch serial number close-up, magnifying glass, cold teal lighting, cinematic composition, investigative, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032524,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P22.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_QJdiFBNzgKJVhmU57oSI48bkQIak66WM",
-      "task_id": "task_QJdiFBNzgKJVhmU57oSI48bkQIak66WM",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_QJdiFBNzgKJVhmU57oSI48bkQIak66WM.mp4",
-      "bytes": 2209468,
-      "sha256": "2821a01847dded57b853dcf21f05fc470b470fe9f9b8629090fd73a7cd77c9e8",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2209468,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S24.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S25": {
       "id": "S25",
-      "request_hash": "a45640e51ce5e2736f63ef96c9a3d9ac30964e9c50dd8554bf3161522f4b8b83",
-      "status": "completed",
+      "request_hash": "c7355ae4dc647901fdbdbb1d0406a7107263748be91664aa0c597a0f04e5632c",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:20:20Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nPolice detective, male, uniform, flashlight, investigation\n\nCase file folder closing, cold blue lighting, police desk, cinematic composition, mystery, unresolved, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032525,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P23.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_QIVh3rlFX2oMwSJ0PNHK1vSny0qaS9bf",
-      "task_id": "task_QIVh3rlFX2oMwSJ0PNHK1vSny0qaS9bf",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_QIVh3rlFX2oMwSJ0PNHK1vSny0qaS9bf.mp4",
-      "bytes": 1816979,
-      "sha256": "a1353ee84dd3a65909cd8f6c3fed8337f1147db7d8babc5fdb7939bfddb54666",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1816979,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S25.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S26": {
       "id": "S26",
-      "request_hash": "0e9917132d600912a0d6ee096cfbe28aac79c4bff685f22f85565b8d79eeca63",
-      "status": "completed",
+      "request_hash": "294324ee4097910118269c24f665a1044c037bdebfe863c1b9a53ce817049046",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:20:33Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCalendar pages flipping rapidly, years passing, cold teal lighting, cinematic composition, time passage, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032526,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P24.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_bCbhrcMmFt0Fojk0EQKAAc64UJ7vO4Sy",
-      "task_id": "task_bCbhrcMmFt0Fojk0EQKAAc64UJ7vO4Sy",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_bCbhrcMmFt0Fojk0EQKAAc64UJ7vO4Sy.mp4",
-      "bytes": 3291771,
-      "sha256": "026f45a977d8bd51a89319e6909f51537ff0f7a8307dbf734b128aa606c4d535",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 3291771,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S26.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S27": {
       "id": "S27",
-      "request_hash": "d5c9ef6d7da75f74d57752cac758a668e23b6d93eaeb6796db08f6e3fe2c2ed3",
-      "status": "completed",
+      "request_hash": "3653b0b98c2d41ee2d5a403cd8be00edfc282c6f559da24aa941f22123cb8daf",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:20:44Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nHakata Bay empty shoreline at night, cold blue lighting, fog, cinematic composition, lonely, mysterious, unresolved, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032527,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P25.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_FVlt7Sb7OzeIuHmR7VIt0tgZcqHI0xcF",
-      "task_id": "task_FVlt7Sb7OzeIuHmR7VIt0tgZcqHI0xcF",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_FVlt7Sb7OzeIuHmR7VIt0tgZcqHI0xcF.mp4",
-      "bytes": 1462938,
-      "sha256": "afccb8e7978077cb67b86b48152285e86faa3e22efe465b15b604e518df8b911",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1462938,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S27.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S28": {
       "id": "S28",
-      "request_hash": "710ba890b04a49ee87f9eb3bf1763a229899ce198680c3e789844eb700344281",
-      "status": "completed",
+      "request_hash": "2c50d12fa145793718dba799ad99b6b776d98d9040a2ee9e9c7917a78305fdf0",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:20:57Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nOld photograph of young Japanese woman, warm amber lighting, cinematic composition, nostalgic, mysterious, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032528,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P26.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_ryoHRJOVeJsEzFrS19mgNedHQDom3kSx",
-      "task_id": "task_ryoHRJOVeJsEzFrS19mgNedHQDom3kSx",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_ryoHRJOVeJsEzFrS19mgNedHQDom3kSx.mp4",
-      "bytes": 1803970,
-      "sha256": "fca1c0e24aa77ce93891c658b2c7c4159dc81e1ded0cb01ac0b9d9f3ce7a7890",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1803970,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S28.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S29": {
       "id": "S29",
-      "request_hash": "60d63f9bb6ecd2c60adec6ae29e1a39061924566eafd24e91c29fab2ab368699",
-      "status": "completed",
+      "request_hash": "8f72d105424ba3c35555eb7f26ebf114f2eb3c157544ed0f752d57b63d25805a",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:21:20Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nDark room, single cold blue light source, mysterious silhouette, cinematic noir, suspense, unresolved, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032529,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C07.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P27.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_0x2T5TFGYjToJaZSNdTPUdpfKSsh4lhc",
-      "task_id": "task_0x2T5TFGYjToJaZSNdTPUdpfKSsh4lhc",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_0x2T5TFGYjToJaZSNdTPUdpfKSsh4lhc.mp4",
-      "bytes": 1139560,
-      "sha256": "0241f98399e8299d6c8d07aeac9efe718d5a65b11560c1c88f0d326d2aedcb75",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1139560,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S29.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     },
     "S30": {
       "id": "S30",
-      "request_hash": "045ff753d1ea5d33ffe48e9d998d42ac47a251375b0f5e30e08c7fb239d04757",
-      "status": "completed",
+      "request_hash": "5994ba4b5496bdde4c0084ab0a4a89d70e1d477d8fe031518eb97f18999573e1",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:21:33Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nBlack screen, faint shadow silhouette in distance, cold blue lighting, cinematic noir, mystery, unresolved ending, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1979032530,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C07.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P28.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_ErWEHuf3gfJF9cFkqEpu33yVnTO4lExX",
-      "task_id": "task_ErWEHuf3gfJF9cFkqEpu33yVnTO4lExX",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_ErWEHuf3gfJF9cFkqEpu33yVnTO4lExX.mp4",
-      "bytes": 1491166,
-      "sha256": "e037294b2b85623c0d36d86725ddf70eeaedf0526ce9efd11734d5d1375b37a7",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1491166,
-        "decoded_ok": true,
-        "contact_sheet": "production/fukuoka_ol_case/qa/S30.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-20T12:26:09Z"
     }
   },
   "source_size": "720P",
@@ -1392,7 +265,1405 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T12:26:07Z",
+  "updated_at": "2026-12-20T12:26:10Z",
   "run_id": "50624680377",
-  "previous_results": {}
+  "previous_results": {
+    "S01": [
+      {
+        "id": "S01",
+        "request_hash": "6047c9f1acb0470877604e905d3c5082bc93e865be1960063a992dacd8f0c349",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:17:31Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nOffice interior at dusk, 35mm film, cold teal lighting, a Japanese female office worker packing her bag at a desk, cinematic composition, shallow depth of field, moody atmosphere, no text, no blood, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032501,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P01.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_Vqfzt0tmds2JkZWVNtM7ucur3nS9Oyqd",
+        "task_id": "task_Vqfzt0tmds2JkZWVNtM7ucur3nS9Oyqd",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_Vqfzt0tmds2JkZWVNtM7ucur3nS9Oyqd.mp4",
+        "bytes": 1696458,
+        "sha256": "b652a10daf06f4d92e76fe64b9865aa7bed132d326cb398901edf985e81e5a12",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1696458,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S01.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S02": [
+      {
+        "id": "S02",
+        "request_hash": "c007a73ea640039a7f4cf621d1281e38b201b871f6b90420df8931470801462d",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:15:41Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nFukuoka city street at twilight, Japanese woman in business suit walking alone, street lamps turning on, cold blue hour lighting, cinematic anime style, shallow depth of field, mysterious, no text, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032502,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P02.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_8UAOWy3fSzbpm7UkKPWENhxVf6wkzkDz",
+        "task_id": "task_8UAOWy3fSzbpm7UkKPWENhxVf6wkzkDz",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_8UAOWy3fSzbpm7UkKPWENhxVf6wkzkDz.mp4",
+        "bytes": 1579833,
+        "sha256": "62b7c47850ff48d941b61a7ac55a9668b747f2d00c0c14cacb9939412574a85e",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1579833,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S02.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S03": [
+      {
+        "id": "S03",
+        "request_hash": "d89a5c55b4116ed01f735e586e7cf011bee823ff587885744a3f805dd50e0ba4",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:15:54Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nApartment building exterior at night, Fukuoka residential area, cold teal lighting, windows dimly lit, cinematic composition, mysterious noir atmosphere, no text, no blood, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032503,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P03.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 3,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 30.0,
+        "video_id": "task_rRfwH1YG8rK5gXIDwibkI5Ov27GXZJZe",
+        "task_id": "task_rRfwH1YG8rK5gXIDwibkI5Ov27GXZJZe",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_rRfwH1YG8rK5gXIDwibkI5Ov27GXZJZe.mp4",
+        "bytes": 1489819,
+        "sha256": "62de8d820648182c3dc1b71653897adad1be9c24fa84f837c06bd32bbb15dc71",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1489819,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S03.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S04": [
+      {
+        "id": "S04",
+        "request_hash": "4c1c8a2bbe739ee307a4e1b13233e157c860df1ff03992d85c124d8f6b17ae0b",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:16:06Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nApartment entrance door, key turning in lock, door slightly ajar, dark interior beyond, cold blue lighting, suspense, cinematic lighting, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032504,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P04.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_vjPCfLN9zJVIvj9IJuqzBSzy3Hx9SQUi",
+        "task_id": "task_vjPCfLN9zJVIvj9IJuqzBSzy3Hx9SQUi",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_vjPCfLN9zJVIvj9IJuqzBSzy3Hx9SQUi.mp4",
+        "bytes": 2026095,
+        "sha256": "322f92c8a3c73b2e46b3586ed647cb1078d4e21c2cd1605b23fb64fda0f5048c",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2026095,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S04.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S05": [
+      {
+        "id": "S05",
+        "request_hash": "4a74488c67029d6b1cb4e49f5b6033c36ad5db33c4da76735ef2b521eb1febcf",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:16:19Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nApartment window at night, single light flickering then going out, cold teal moonlight, silhouette inside, cinematic composition, mysterious suspense, no text, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032505,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P05.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 3,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 30.0,
+        "video_id": "task_NyIivbnw60fLEJJJbGltA5nyBh1fxVqp",
+        "task_id": "task_NyIivbnw60fLEJJJbGltA5nyBh1fxVqp",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_NyIivbnw60fLEJJJbGltA5nyBh1fxVqp.mp4",
+        "bytes": 1825579,
+        "sha256": "895843fbf9d4883f64ffdec910b2f621f1e98ed52593354c50aafc56252b4701",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1825579,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S05.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S06": [
+      {
+        "id": "S06",
+        "request_hash": "f2f00928b35fb148406a2b6494e5b2ad3d86b2216a7b8d68afd9002fb0d3c690",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:16:30Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nPolice detective, male, uniform, flashlight, investigation\n\nPolice entering apartment, detective with flashlight, cold blue light, forensic investigation atmosphere, cinematic noir, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032506,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P06.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_1d9To7nfuobegnqaMMJ5L8ZppIl6IcOt",
+        "task_id": "task_1d9To7nfuobegnqaMMJ5L8ZppIl6IcOt",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_1d9To7nfuobegnqaMMJ5L8ZppIl6IcOt.mp4",
+        "bytes": 2144745,
+        "sha256": "ddc9c33b4757761a1a6c8ad5c1b5177e90801609020a5a6f9520bab5d4911626",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2144745,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S06.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S07": [
+      {
+        "id": "S07",
+        "request_hash": "a615ef81345b87d377296876dfa851b872cfca45a2bbd21081ee3ba086a20168",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:16:42Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nLiving room interior, furniture neatly arranged, no signs of struggle, cold teal lighting, cinematic composition, mysterious emptiness, no text, no blood, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032507,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P06.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 3,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 30.0,
+        "video_id": "task_UEYmvjzrs6ClJerClgwGJHUBWMjrh7gy",
+        "task_id": "task_UEYmvjzrs6ClJerClgwGJHUBWMjrh7gy",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_UEYmvjzrs6ClJerClgwGJHUBWMjrh7gy.mp4",
+        "bytes": 1514012,
+        "sha256": "7702f5b9969ab421eeaeab746bb5fc22ae4430164aad70ea459eb9cfe3e05f73",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1514012,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S07.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S08": [
+      {
+        "id": "S08",
+        "request_hash": "64245271bfcc9ea09b715c64e821b650e8b9d4578dfa6d0710e12a5ca1e0d9d1",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:16:54Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nBedroom interior, bed neatly made, personal items on desk, cold blue moonlight, cinematic composition, still life, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032508,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P07.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_gzherbCkHvBMENQRgPtblsuVFRz55dVV",
+        "task_id": "task_gzherbCkHvBMENQRgPtblsuVFRz55dVV",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_gzherbCkHvBMENQRgPtblsuVFRz55dVV.mp4",
+        "bytes": 1507504,
+        "sha256": "e6038ac024d1b0e458185242ef8792b6f62641ed8a27d2b6f7a1b346ca945556",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1507504,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S08.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S09": [
+      {
+        "id": "S09",
+        "request_hash": "12912223af4e2d8821cf4f5e8e7012c868782da7ba88d01553a7a3b2bd68a1bd",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:17:07Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nJapanese female neighbor, middle-aged, worried, apartment hallway\n\nUnknown man, shadowy silhouette, trench coat, face obscured\n\nPolice detective, male, uniform, flashlight, investigation\n\nApartment hallway at night, female neighbor silhouette talking to police, cold teal lighting, shadowy man in background, cinematic suspense, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032509,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C03.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C04.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P08.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 3,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 30.0,
+        "video_id": "task_Egf7UGgVrVa6jTKBDf0YBAjkiLzQTAlh",
+        "task_id": "task_Egf7UGgVrVa6jTKBDf0YBAjkiLzQTAlh",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_Egf7UGgVrVa6jTKBDf0YBAjkiLzQTAlh.mp4",
+        "bytes": 2105343,
+        "sha256": "148336a205de228fd7aa425863ecb3e11bcf2c088d97bee7aa40a683019821de",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2105343,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S09.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S10": [
+      {
+        "id": "S10",
+        "request_hash": "1c0745305e151e57d61f0722164c9f8c179c61bef50e0ce0213432d0d3aac77d",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:17:19Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nUnknown man, shadowy silhouette, trench coat, face obscured\n\nStreet scene at night, car taillights, traffic dispute atmosphere, cold blue lighting, cinematic noir, mystery, no text, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032510,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C04.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P09.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_lqG5ecOnDcpHF6gPzI53ljGg3RYXExqd",
+        "task_id": "task_lqG5ecOnDcpHF6gPzI53ljGg3RYXExqd",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_lqG5ecOnDcpHF6gPzI53ljGg3RYXExqd.mp4",
+        "bytes": 1811401,
+        "sha256": "4cd07607ed09a2883e73ebf369890e0a6ce484c53d7b5c341885111b560cf94c",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1811401,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S10.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S11": [
+      {
+        "id": "S11",
+        "request_hash": "2137dfc6c8a010f8280fbbb6dab8eb6148ec0d168b2d6876a67b1bba6aa513a1",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:17:55Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCivilian worker, male, work uniform, discovering remains by the sea\n\nHakata Bay coastline at dawn, thick fog, cold teal lighting, human remains fragment on beach discovered by civilian, cinematic suspense, no text, no blood, no gore, abstract silhouette\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032511,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C05.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P10.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 3,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 30.0,
+        "video_id": "task_eZyi14pdH6hBRsOXtWIbO817X09ee25i",
+        "task_id": "task_eZyi14pdH6hBRsOXtWIbO817X09ee25i",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_eZyi14pdH6hBRsOXtWIbO817X09ee25i.mp4",
+        "bytes": 1488091,
+        "sha256": "075ad900635b583a7ab4b979718178edd215042f3b564a98b9f67b487710f7f8",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1488091,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S11.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S12": [
+      {
+        "id": "S12",
+        "request_hash": "838974ebd982664778a3e9b07b69768dbb73d2a5ea27f3cfb3a41d66659e307d",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:17:43Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nForensic doctor, white lab coat, laboratory, cold lighting\n\nForensic laboratory, cold blue lighting, scientist with microscope, DNA analysis atmosphere, cinematic composition, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032512,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C08.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P11.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_GlqdK2AJuACJmsYkaAHeWTVE5I8opz6I",
+        "task_id": "task_GlqdK2AJuACJmsYkaAHeWTVE5I8opz6I",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_GlqdK2AJuACJmsYkaAHeWTVE5I8opz6I.mp4",
+        "bytes": 1687016,
+        "sha256": "7f3ee6667cf6560b88fcc71c99ec4bcf87d3288019680b63c35e51765730e572",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1687016,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S12.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S13": [
+      {
+        "id": "S13",
+        "request_hash": "d9e35bc4523cd6ed426afcc7c2b7b0b30fc6b69513e3c4758d3b141bd0910591",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:18:31Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCivilian worker, male, work uniform, discovering remains by the sea\n\nNoko Island coastline, foggy sea, cold blue hour lighting, lonely atmosphere, cinematic composition, mysterious, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032513,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C05.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P12.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 3,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 30.0,
+        "video_id": "task_AhJZ7osxpCELSOBNFfsRbWI5CaxpZypt",
+        "task_id": "task_AhJZ7osxpCELSOBNFfsRbWI5CaxpZypt",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_AhJZ7osxpCELSOBNFfsRbWI5CaxpZypt.mp4",
+        "bytes": 1576379,
+        "sha256": "9102643acf77823bae9faa1c727d9d6a315d7a44482e3c75d26ef71d5ab5507e",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1576379,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S13.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S14": [
+      {
+        "id": "S14",
+        "request_hash": "4d93af3adc4f4e93df0a0d000842ebeabce40c137d244e9c5896f39aa950e60a",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:18:07Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCivilian worker, male, work uniform, discovering remains by the sea\n\nPolice detective, male, uniform, flashlight, investigation\n\nFukuoka racecourse at night, artificial lights, garbage bag near retaining wall, cold teal lighting, cinematic suspense, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032514,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C05.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P13.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 3,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 30.0,
+        "video_id": "task_4RQQ3Jz8OZbTWRTASEmYIiNCpD2x7hyT",
+        "task_id": "task_4RQQ3Jz8OZbTWRTASEmYIiNCpD2x7hyT",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_4RQQ3Jz8OZbTWRTASEmYIiNCpD2x7hyT.mp4",
+        "bytes": 2171261,
+        "sha256": "8bc16a42788650ed04954035e8d593c410e88c372ab5389e88d9ebee6b9bb2b3",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2171261,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S14.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S15": [
+      {
+        "id": "S15",
+        "request_hash": "35bdbbf4000e756198c8e0112e240ebd287911e6724b83bb3879c117b2f37824",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:18:19Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCivilian worker, male, work uniform, discovering remains by the sea\n\nPort dock at dawn, foggy water, head silhouette floating on surface, cold blue lighting, worker discovering, cinematic noir, no text, no blood, no gore, abstract\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032515,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C05.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P14.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 30.0,
+        "video_id": "task_7dBCPgTUPhx2A2vhi0Nel0OZNlXXLWkC",
+        "task_id": "task_7dBCPgTUPhx2A2vhi0Nel0OZNlXXLWkC",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_7dBCPgTUPhx2A2vhi0Nel0OZNlXXLWkC.mp4",
+        "bytes": 1367382,
+        "sha256": "e605a97c15b0042c9712bca859ce75986badcc5ea6ebadcb2a3d6b5b19a9e6fa",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1367382,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S15.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S16": [
+      {
+        "id": "S16",
+        "request_hash": "407d98ab043abb0328e2c9b1338026a307ca74c6c23cee20cb065769dfc93690",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:19:44Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nForensic doctor, white lab coat, laboratory, cold lighting\n\nForensic autopsy laboratory, cold clinical lighting, doctor examining remains, cinematic composition, mystery, no text, no gore, no blood, abstract silhouette\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032516,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C08.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P15.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 30.0,
+        "video_id": "task_QIjdEeWZvRDUUkHi7PtHh5iq19NBbLSO",
+        "task_id": "task_QIjdEeWZvRDUUkHi7PtHh5iq19NBbLSO",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_QIjdEeWZvRDUUkHi7PtHh5iq19NBbLSO.mp4",
+        "bytes": 1951049,
+        "sha256": "ca9c1c82b0430ee48a9d4bb61e2076c0fb8c1c5861b0621fd373993ab70cd405",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1951049,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S16.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S17": [
+      {
+        "id": "S17",
+        "request_hash": "e8a4cf60568bfa60d1217df41ba83137c7421ffd3a58ada28e973a9bf33c45de",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:18:43Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nTime-lapse calendar pages flipping, decay atmosphere, cold teal lighting, cinematic composition, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032517,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P18.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 3,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 257.0,
+        "video_id": "task_HIGnU61OF6PdFWZRwKFHWZ3ogO6jOMp6",
+        "task_id": "task_HIGnU61OF6PdFWZRwKFHWZ3ogO6jOMp6",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_HIGnU61OF6PdFWZRwKFHWZ3ogO6jOMp6.mp4",
+        "bytes": 1930269,
+        "sha256": "e8483da17c781bb40619fddb248f380eeab5e1bdec9a6c4fd49e39f676eb432c",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1930269,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S17.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S18": [
+      {
+        "id": "S18",
+        "request_hash": "3b3dd008024d67b5982dbdb3f693f03a3a55b82c5a05cd025cbf68c8c8039b9d",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:18:55Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nMap of Hakata Bay with multiple drop points marked, cold blue lighting, cinematic composition, investigative atmosphere, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032518,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C07.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P16.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 289.0,
+        "video_id": "task_Pz8OpnnDgLkNxWOUUQUfZL0QqH5fkbnl",
+        "task_id": "task_Pz8OpnnDgLkNxWOUUQUfZL0QqH5fkbnl",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_Pz8OpnnDgLkNxWOUUQUfZL0QqH5fkbnl.mp4",
+        "bytes": 1810281,
+        "sha256": "031015623cef46d90086376efe674e4f2b9ab17f86dd7a13c72b0ef923c9faa8",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1810281,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S18.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S19": [
+      {
+        "id": "S19",
+        "request_hash": "3f954b3780c2b1b68b0f29364fecc6f821fe89be0322db46ce07ba4de5962a09",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:19:07Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nBlack garbage bags stacked in shadow, cold teal lighting, cinematic suspense, mystery, no text, no gore, no blood, abstract\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032519,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C07.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P17.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_Iz6EMuEbUg4PUqH78HxT864TDiWiMuUo",
+        "task_id": "task_Iz6EMuEbUg4PUqH78HxT864TDiWiMuUo",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_Iz6EMuEbUg4PUqH78HxT864TDiWiMuUo.mp4",
+        "bytes": 1496551,
+        "sha256": "c5d2ebaf743414a6f30bd7f285c5c81d8972bd125b3e1934f15defa50fc9ad90",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1496551,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S19.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S20": [
+      {
+        "id": "S20",
+        "request_hash": "6297e429853c5e3adecb08b69c9ce860e9b7a611be3961bdfb40dc1460bb41a9",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:19:19Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nForensic doctor, white lab coat, laboratory, cold lighting\n\nForensic doctor shaking head in laboratory, cold blue lighting, cinematic composition, mystery, unresolved, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032520,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C08.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P15.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 289.0,
+        "video_id": "task_RcWOyV9xPOvvTqsRVJytlADCwFm4JGPB",
+        "task_id": "task_RcWOyV9xPOvvTqsRVJytlADCwFm4JGPB",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_RcWOyV9xPOvvTqsRVJytlADCwFm4JGPB.mp4",
+        "bytes": 2132638,
+        "sha256": "fcc6cc33ad0ce2bfe880a9b4353df78f1d86b06be0da6c0229194b5a274a645c",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2132638,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S20.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S21": [
+      {
+        "id": "S21",
+        "request_hash": "a7c9653d05a9bbaacc39f8bffc157bf085808ba28b29035d2281b3f1dbd4d519",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:19:32Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nWristwatch close-up on wooden table, serial number visible, cold teal lighting, cinematic composition, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032521,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P19.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_9XtburtcUGaStlS1L6LkmvoCmPi1L9yB",
+        "task_id": "task_9XtburtcUGaStlS1L6LkmvoCmPi1L9yB",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_9XtburtcUGaStlS1L6LkmvoCmPi1L9yB.mp4",
+        "bytes": 1994539,
+        "sha256": "e4aac546519a8c31690b8efae5279d5f6d3283b80783645baf5229cee4106c45",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1994539,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S21.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S22": [
+      {
+        "id": "S22",
+        "request_hash": "f0d336a1133acc8038378ea9960cd64d08ad951a14eb34517658ce326cbba9ad",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:19:56Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nUnknown man, shadowy silhouette, trench coat, face obscured\n\nPolice detective, male, uniform, flashlight, investigation\n\nMale suspect silhouette in shadow, police station background, cold blue lighting, cinematic noir, mystery, no text, no gore, no blood, face obscured\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032522,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C04.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P20.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_5oOLIZTNT2Y39ELBPhwNzTEaDEP7s93d",
+        "task_id": "task_5oOLIZTNT2Y39ELBPhwNzTEaDEP7s93d",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_5oOLIZTNT2Y39ELBPhwNzTEaDEP7s93d.mp4",
+        "bytes": 1910438,
+        "sha256": "8250b8a18ba347d585e646eaa2572aba98637de84d37b0e75cf3a86c364c13da",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1910438,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S22.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S23": [
+      {
+        "id": "S23",
+        "request_hash": "f31381c3a59a99b66828720d792d754dc9913b7759a018fa97e9979362f76ea4",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:21:08Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nUnknown man, shadowy silhouette, trench coat, face obscured\n\nPolice detective, male, uniform, flashlight, investigation\n\nInterrogation room, cold fluorescent lighting, suspect speaking, cinematic composition, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032523,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C04.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P21.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_9eHQPz0eCJcEi8n7WgVvgDCnw1FkVOpf",
+        "task_id": "task_9eHQPz0eCJcEi8n7WgVvgDCnw1FkVOpf",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_9eHQPz0eCJcEi8n7WgVvgDCnw1FkVOpf.mp4",
+        "bytes": 1673212,
+        "sha256": "16285c8e211e2c61f7dc8a807c9bc3295bd2836a07331419c837470a74c78e4b",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1673212,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S23.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S24": [
+      {
+        "id": "S24",
+        "request_hash": "1aa9cbb3c1fc20bc670bd2a2ed62f7ec2d4925ebfba12e09b8d1e3602b33d50c",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:20:08Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nPolice detective, male, uniform, flashlight, investigation\n\nWatch serial number close-up, magnifying glass, cold teal lighting, cinematic composition, investigative, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032524,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P22.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_QJdiFBNzgKJVhmU57oSI48bkQIak66WM",
+        "task_id": "task_QJdiFBNzgKJVhmU57oSI48bkQIak66WM",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_QJdiFBNzgKJVhmU57oSI48bkQIak66WM.mp4",
+        "bytes": 2209468,
+        "sha256": "2821a01847dded57b853dcf21f05fc470b470fe9f9b8629090fd73a7cd77c9e8",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2209468,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S24.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S25": [
+      {
+        "id": "S25",
+        "request_hash": "a45640e51ce5e2736f63ef96c9a3d9ac30964e9c50dd8554bf3161522f4b8b83",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:20:20Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nPolice detective, male, uniform, flashlight, investigation\n\nCase file folder closing, cold blue lighting, police desk, cinematic composition, mystery, unresolved, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032525,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P23.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_QIVh3rlFX2oMwSJ0PNHK1vSny0qaS9bf",
+        "task_id": "task_QIVh3rlFX2oMwSJ0PNHK1vSny0qaS9bf",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_QIVh3rlFX2oMwSJ0PNHK1vSny0qaS9bf.mp4",
+        "bytes": 1816979,
+        "sha256": "a1353ee84dd3a65909cd8f6c3fed8337f1147db7d8babc5fdb7939bfddb54666",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1816979,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S25.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S26": [
+      {
+        "id": "S26",
+        "request_hash": "0e9917132d600912a0d6ee096cfbe28aac79c4bff685f22f85565b8d79eeca63",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:20:33Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCalendar pages flipping rapidly, years passing, cold teal lighting, cinematic composition, time passage, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032526,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P24.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_bCbhrcMmFt0Fojk0EQKAAc64UJ7vO4Sy",
+        "task_id": "task_bCbhrcMmFt0Fojk0EQKAAc64UJ7vO4Sy",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_bCbhrcMmFt0Fojk0EQKAAc64UJ7vO4Sy.mp4",
+        "bytes": 3291771,
+        "sha256": "026f45a977d8bd51a89319e6909f51537ff0f7a8307dbf734b128aa606c4d535",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 3291771,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S26.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S27": [
+      {
+        "id": "S27",
+        "request_hash": "d5c9ef6d7da75f74d57752cac758a668e23b6d93eaeb6796db08f6e3fe2c2ed3",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:20:44Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nHakata Bay empty shoreline at night, cold blue lighting, fog, cinematic composition, lonely, mysterious, unresolved, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032527,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P25.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_FVlt7Sb7OzeIuHmR7VIt0tgZcqHI0xcF",
+        "task_id": "task_FVlt7Sb7OzeIuHmR7VIt0tgZcqHI0xcF",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_FVlt7Sb7OzeIuHmR7VIt0tgZcqHI0xcF.mp4",
+        "bytes": 1462938,
+        "sha256": "afccb8e7978077cb67b86b48152285e86faa3e22efe465b15b604e518df8b911",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1462938,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S27.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S28": [
+      {
+        "id": "S28",
+        "request_hash": "710ba890b04a49ee87f9eb3bf1763a229899ce198680c3e789844eb700344281",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:20:57Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nOld photograph of young Japanese woman, warm amber lighting, cinematic composition, nostalgic, mysterious, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032528,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P26.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_ryoHRJOVeJsEzFrS19mgNedHQDom3kSx",
+        "task_id": "task_ryoHRJOVeJsEzFrS19mgNedHQDom3kSx",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_ryoHRJOVeJsEzFrS19mgNedHQDom3kSx.mp4",
+        "bytes": 1803970,
+        "sha256": "fca1c0e24aa77ce93891c658b2c7c4159dc81e1ded0cb01ac0b9d9f3ce7a7890",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1803970,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S28.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S29": [
+      {
+        "id": "S29",
+        "request_hash": "60d63f9bb6ecd2c60adec6ae29e1a39061924566eafd24e91c29fab2ab368699",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:21:20Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nDark room, single cold blue light source, mysterious silhouette, cinematic noir, suspense, unresolved, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032529,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C07.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P27.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_0x2T5TFGYjToJaZSNdTPUdpfKSsh4lhc",
+        "task_id": "task_0x2T5TFGYjToJaZSNdTPUdpfKSsh4lhc",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_0x2T5TFGYjToJaZSNdTPUdpfKSsh4lhc.mp4",
+        "bytes": 1139560,
+        "sha256": "0241f98399e8299d6c8d07aeac9efe718d5a65b11560c1c88f0d326d2aedcb75",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1139560,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S29.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S30": [
+      {
+        "id": "S30",
+        "request_hash": "045ff753d1ea5d33ffe48e9d998d42ac47a251375b0f5e30e08c7fb239d04757",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-20T12:21:33Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nBlack screen, faint shadow silhouette in distance, cold blue lighting, cinematic noir, mystery, unresolved ending, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1979032530,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C07.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P28.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_ErWEHuf3gfJF9cFkqEpu33yVnTO4lExX",
+        "task_id": "task_ErWEHuf3gfJF9cFkqEpu33yVnTO4lExX",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_ErWEHuf3gfJF9cFkqEpu33yVnTO4lExX.mp4",
+        "bytes": 1491166,
+        "sha256": "e037294b2b85623c0d36d86725ddf70eeaedf0526ce9efd11734d5d1375b37a7",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1491166,
+          "decoded_ok": true,
+          "contact_sheet": "production/fukuoka_ol_case/qa/S30.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ]
+  }
 }
