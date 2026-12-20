@@ -143,9 +143,24 @@
     "S06": {
       "id": "S06",
       "request_hash": "f2f00928b35fb148406a2b6494e5b2ad3d86b2216a7b8d68afd9002fb0d3c690",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T10:53:42Z"
+      "updated_at": "2026-12-20T10:56:38Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nPolice detective, male, uniform, flashlight, investigation\n\nPolice entering apartment, detective with flashlight, cold blue light, forensic investigation atmosphere, cinematic noir, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 1979032506,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P06.png"
+        ]
+      },
+      "error": null
     },
     "S07": {
       "id": "S07",
@@ -368,7 +383,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T10:56:37Z",
+  "updated_at": "2026-12-20T10:56:38Z",
   "run_id": "50615746860",
   "previous_results": {}
 }
