@@ -80,6 +80,52 @@ def srt_time(seconds: float) -> str:
     return f"{h:02}:{m:02}:{s:02},{ms:03}"
 
 
+# 字幕断句：一处停顿一条字幕，不把整句长旁白堆在同一屏。
+# 按中文标点断句；过短的残片并入相邻片段，避免出现只有一两个字的闪屏字幕。
+CAPTION_BREAKS = "，。！？；：、"
+_MIN_CAPTION_CHARS = 2
+
+
+def split_caption(text: str) -> list[str]:
+    """Split one narration line into short, breath-sized caption fragments.
+
+    Punctuation stays attached to the fragment it terminates so the on-screen
+    rhythm matches the spoken pauses. Fragments shorter than _MIN_CAPTION_CHARS
+    (ignoring punctuation) are folded into the neighbouring fragment.
+    """
+    raw: list[str] = []
+    buf = ""
+    i = 0
+    while i < len(text):
+        ch = text[i]
+        buf += ch
+        if ch in CAPTION_BREAKS:
+            raw.append(buf)
+            buf = ""
+            i += 1
+            continue
+        if ch == "—" and i + 1 < len(text) and text[i + 1] == "—":
+            buf += text[i + 1]
+            raw.append(buf)
+            buf = ""
+            i += 2
+            continue
+        i += 1
+    if buf.strip():
+        raw.append(buf)
+    merged: list[str] = []
+    strip_chars = CAPTION_BREAKS + "—"
+    for seg in raw:
+        if merged and len(merged[-1].rstrip(strip_chars)) < _MIN_CAPTION_CHARS:
+            merged[-1] += seg
+        else:
+            merged.append(seg)
+    if len(merged) > 1 and len(merged[-1].rstrip(strip_chars)) < _MIN_CAPTION_CHARS:
+        merged[-2] += merged.pop()
+    return [s for s in merged if s.strip()] or [text]
+
+
+
 def ffmpeg_escape(path: Path) -> str:
     return str(path.resolve()).replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
 
@@ -223,8 +269,22 @@ def main() -> int:
         if abs(segment_seconds - target) > 0.02:
             raise RuntimeError(f"{sid}: narration segment is {segment_seconds:.3f}s, expected {target:.3f}s")
         audio_entries.append(f"file '{wav.resolve()}'")
-        cues.append((float(shot["start"]),
-                     float(shot["start"]) + min(target - 0.04, speech_seconds), shot["narration"]))
+        # One caption per breath: split the shot's single narration line at its
+        # natural punctuation pauses, then spread the fragments across the exact
+        # window this shot's speech occupies (same window the old single cue used).
+        # Every fragment stays inside its own shot window, so no caption drifts.
+        parts = split_caption(shot["narration"])
+        weights = [len(p.rstrip(CAPTION_BREAKS + "—")) for p in parts]
+        total_chars = sum(weights) or 1
+        window_start = float(shot["start"])
+        window_end = window_start + min(target - 0.04, speech_seconds)
+        window_len = window_end - window_start
+        cursor = window_start
+        for idx_part, (part, weight) in enumerate(zip(parts, weights)):
+            part_end = (window_end if idx_part == len(parts) - 1
+                        else cursor + window_len * weight / total_chars)
+            cues.append((cursor, part_end, part))
+            cursor = part_end
         technical.append({"id": sid, "target_seconds": target, "target_frames": frames,
                           "source_seconds": round(source_duration, 3), "source_size": [width, height],
                           "source_sha256": record["sha256"], "narration_seconds": round(raw_duration, 3),
