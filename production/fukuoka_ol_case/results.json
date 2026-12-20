@@ -398,9 +398,24 @@
     "S15": {
       "id": "S15",
       "request_hash": "35bdbbf4000e756198c8e0112e240ebd287911e6724b83bb3879c117b2f37824",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T10:53:42Z"
+      "updated_at": "2026-12-20T11:03:36Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nCivilian worker, male, work uniform, discovering remains by the sea\n\nPort dock at dawn, foggy water, head silhouette floating on surface, cold blue lighting, worker discovering, cinematic noir, no text, no blood, no gore, abstract\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 1979032515,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C05.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P14.png"
+        ]
+      },
+      "error": null
     },
     "S16": {
       "id": "S16",
@@ -560,7 +575,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T11:03:34Z",
+  "updated_at": "2026-12-20T11:03:36Z",
   "run_id": "50615746860",
   "previous_results": {}
 }
