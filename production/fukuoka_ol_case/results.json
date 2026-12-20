@@ -225,9 +225,26 @@
     "S09": {
       "id": "S09",
       "request_hash": "12912223af4e2d8821cf4f5e8e7012c868782da7ba88d01553a7a3b2bd68a1bd",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T10:53:42Z"
+      "updated_at": "2026-12-20T10:58:16Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nJapanese female neighbor, middle-aged, worried, apartment hallway\n\nUnknown man, shadowy silhouette, trench coat, face obscured\n\nPolice detective, male, uniform, flashlight, investigation\n\nApartment hallway at night, female neighbor silhouette talking to police, cold teal lighting, shadowy man in background, cinematic suspense, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 1979032509,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C03.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C04.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/C06.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P08.png"
+        ]
+      },
+      "error": null
     },
     "S10": {
       "id": "S10",
@@ -429,7 +446,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T10:58:14Z",
+  "updated_at": "2026-12-20T10:58:16Z",
   "run_id": "50615746860",
   "previous_results": {}
 }
