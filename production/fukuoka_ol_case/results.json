@@ -384,9 +384,9 @@
     "S10": {
       "id": "S10",
       "request_hash": "1c0745305e151e57d61f0722164c9f8c179c61bef50e0ce0213432d0d3aac77d",
-      "status": "queued",
+      "status": "downloaded",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T10:59:41Z",
+      "updated_at": "2026-12-20T12:17:17Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nUnknown man, shadowy silhouette, trench coat, face obscured\n\nStreet scene at night, car taillights, traffic dispute atmosphere, cold blue lighting, cinematic noir, mystery, no text, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
@@ -406,7 +406,12 @@
       "video_id": "task_lqG5ecOnDcpHF6gPzI53ljGg3RYXExqd",
       "task_id": "task_lqG5ecOnDcpHF6gPzI53ljGg3RYXExqd",
       "requested_seconds": 6.0,
-      "requested_size": "720P"
+      "requested_size": "720P",
+      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_lqG5ecOnDcpHF6gPzI53ljGg3RYXExqd.mp4",
+      "bytes": 1811401,
+      "sha256": "4cd07607ed09a2883e73ebf369890e0a6ce484c53d7b5c341885111b560cf94c",
+      "reported_size": "720P",
+      "reported_seconds": "6"
     },
     "S11": {
       "id": "S11",
@@ -1040,7 +1045,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T12:17:07Z",
+  "updated_at": "2026-12-20T12:17:17Z",
   "run_id": "50615746860",
   "previous_results": {}
 }
