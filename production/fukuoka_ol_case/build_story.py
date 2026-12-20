@@ -638,7 +638,7 @@ def build_story():
             "camera": r["camera"],
             "sound_design": r["sound_design"],
             "color_grade": r["color_grade"],
-            "reference_ids": r["reference_ids"],
+            "reference_ids": "+".join(r["reference_ids"]),
         })
 
     story = {
