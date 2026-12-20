@@ -207,26 +207,45 @@ def main() -> int:
                 if abs(audio_seconds - DURATION) > 0.06:
                     hard_failures.append(
                         f"Final audio stream is {audio_seconds:.3f}s, expected {DURATION}s (narration clipped)")
-                # Subtitle timing gate: one cue per shot, inside its own shot window and over real speech.
+                # Subtitle timing gate: captions are breath-sized fragments. A shot may
+                # carry several short cues, but every cue must sit inside exactly one
+                # shot window, every shot must carry at least one cue, and each shot's
+                # combined caption span must overlay real narration speech. Speech is
+                # checked per shot (not per fragment) because the tiny pauses between
+                # fragments legitimately carry no energy.
                 cues = read_srt_cues(film.with_suffix(".srt"))
                 meta["subtitle_cues"] = len(cues)
-                if len(cues) != len(story["shots"]):
-                    hard_failures.append(
-                        f"Subtitle cue count is {len(cues)}, expected {len(story['shots'])}")
                 shot_spans = [(float(s["start"]), float(s["start"]) + float(s["duration"]))
                               for s in story["shots"]]
-                for index, ((cue_start, cue_end), (shot_start, shot_end)) in enumerate(
-                        zip(cues, shot_spans), 1):
-                    if cue_start < shot_start - 0.02 or cue_end > shot_end + 0.02:
+                if len(cues) < len(shot_spans):
+                    hard_failures.append(
+                        f"Subtitle cue count is {len(cues)}, expected at least {len(shot_spans)} "
+                        f"(one per shot)")
+                by_shot: dict[int, list[tuple[float, float]]] = {i: [] for i in range(len(shot_spans))}
+                for index, (cue_start, cue_end) in enumerate(cues, 1):
+                    owner = next((i for i, (ss, se) in enumerate(shot_spans)
+                                  if cue_start >= ss - 0.02 and cue_end <= se + 0.02), None)
+                    if owner is None:
                         hard_failures.append(
-                            f"Subtitle cue {index} {cue_start:.2f}-{cue_end:.2f}s runs outside its shot "
-                            f"{shot_start:.2f}-{shot_end:.2f}s")
+                            f"Subtitle cue {index} {cue_start:.2f}-{cue_end:.2f}s does not lie "
+                            f"inside any single shot window")
+                        continue
+                    by_shot[owner].append((cue_start, cue_end))
+                empty_shots = [story["shots"][i]["id"] for i, spans in by_shot.items() if not spans]
+                if empty_shots:
+                    hard_failures.append(f"Shots with no subtitle caption: {empty_shots}")
                 active = speech_activity(film)
-                missed = [i for i, (a, b) in enumerate(cues, 1)
-                          if not active(int(a * 100), int(min(b, DURATION) * 100) + 1)]
-                meta["cues_without_speech"] = missed
+                missed = []
+                for i, spans in by_shot.items():
+                    if not spans:
+                        continue
+                    lo = int(min(a for a, _ in spans) * 100)
+                    hi = int(min(max(b for _, b in spans), DURATION) * 100) + 1
+                    if not active(lo, hi):
+                        missed.append(story["shots"][i]["id"])
+                meta["shots_without_speech"] = missed
                 if missed:
-                    hard_failures.append(f"Subtitle cues with no speech energy: {missed}")
+                    hard_failures.append(f"Shots whose captions have no speech energy: {missed}")
         if not film.with_suffix(".srt").is_file():
             hard_failures.append("Subtitle sidecar is missing")
         if meta is not None:
