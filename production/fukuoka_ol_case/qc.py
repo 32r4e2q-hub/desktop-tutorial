@@ -138,7 +138,7 @@ def speech_activity(film: Path):
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sources", type=Path, default=ROOT / "work" / "fukuoka_ol_case" / "sources")
-    parser.add_argument("--film", type=Path, default=ROOT / "交付" / "消失在电梯里的人_三分钟_带声音.mp4")
+    parser.add_argument("--film", type=Path, default=ROOT / "交付" / "福冈OL悬案_三分钟_带声音.mp4")
     parser.add_argument("--sources-only", action="store_true", help="decode and sample all sources without requiring a rendered film")
     args = parser.parse_args()
     results_path = HERE / "results.json"
