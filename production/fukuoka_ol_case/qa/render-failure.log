@@ -28,11 +28,11 @@ OK S27 26640B :: 凶手是谁？第一现场在哪里？
 OK S28 27216B :: 一个活生生的人，就这样消失在深夜。
 OK S29 19728B :: 无血，无声，无解。
 OK S30 20592B :: 凶手，至今逍遥法外。
+Wrote manifest for 30 shot-locked clips; max atempo=1.132x
 Traceback (most recent call last):
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/build_audio_manifest.py", line 45, in <module>
-    if __name__=='__main__': main()
-                             ~~~~^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/build_audio_manifest.py", line 33, in main
-    'voice_id':voice,'voice_description':story['narration_spec']['description'],
-                                         ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-KeyError: 'description'
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/generate.py", line 1179, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/generate.py", line 747, in main
+    raise RuntimeError("Render requested but these clips are not completed: " + ", ".join(missing))
+RuntimeError: Render requested but these clips are not completed: S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27, S28, S29, S30
