@@ -702,9 +702,9 @@
     "S25": {
       "id": "S25",
       "request_hash": "c7355ae4dc647901fdbdbb1d0406a7107263748be91664aa0c597a0f04e5632c",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T14:36:22Z",
+      "updated_at": "2026-12-20T14:36:23Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nPolice detective, male, uniform, flashlight, investigation\n\nCase file folder closing, cold blue lighting, police desk, cinematic composition, mystery, unresolved, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
@@ -719,10 +719,10 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aeb90a760a2e8ddc7b51f89a2cf54d81e1f95031/production/fukuoka_ol_case/reference/P23.png"
         ]
       },
-      "error": null,
-      "create_attempts": 1,
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 14:36:34. (request id: 20261220143623455884667Am7x3XFP) (code=rate_limit_exceeded)",
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0
+      "applied_cooldown_seconds": 30.0
     },
     "S26": {
       "id": "S26",
@@ -812,7 +812,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T14:36:22Z",
+  "updated_at": "2026-12-20T14:36:23Z",
   "run_id": "50638172673",
   "previous_results": {
     "S01": [
@@ -2212,5 +2212,13 @@
         "visual_review": "pending"
       }
     ]
+  },
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 14:36:34. (request id: 20261220143623455884667Am7x3XFP) (code=rate_limit_exceeded)",
+    "create_attempts": 2,
+    "retry_interval_seconds": 30.0,
+    "last_seen": "2026-12-20T14:36:23Z"
   }
 }
