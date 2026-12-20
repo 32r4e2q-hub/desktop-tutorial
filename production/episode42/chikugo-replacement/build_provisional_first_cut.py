@@ -31,7 +31,13 @@ def run(args: list[str]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--audio-dir", type=Path, default=HERE / "audio")
+    parser.add_argument("--subtitle", type=Path, default=HERE / "voiceover-v1.srt")
+    parser.add_argument("--manifest", type=Path, default=HERE / "audio/voice-v1.json")
+    parser.add_argument("--voice-id", default="voice-11")
+    parser.add_argument("--output-name", default=FINAL.name)
     args = parser.parse_args()
+    output = WORK / args.output_name
     recovery = json.loads(RECOVERY.read_text(encoding="utf-8"))
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     if recovery.get("recovered_clip_count") != 28 or recovery.get("missing_shots") != MISSING:
@@ -82,13 +88,14 @@ def main() -> int:
 
     render = subprocess.run([
         sys.executable, str(HERE / "render_chikugo.py"),
-        "--visual-artifact", str(WORK), "--audio-dir", str(HERE / "audio"),
-        "--subtitle", str(HERE / "voiceover-v1.srt"),
-        "--manifest", str(HERE / "audio/voice-v1.json"), "--output", str(FINAL),
+        "--visual-artifact", str(WORK), "--audio-dir", str(args.audio_dir),
+        "--subtitle", str(args.subtitle),
+        "--manifest", str(args.manifest), "--expected-voice-id", args.voice_id,
+        "--output", str(output),
     ], capture_output=True, text=True, check=False)
     if render.returncode:
         raise RuntimeError(f"First-cut render failed: {(render.stderr or render.stdout)[-6000:]}")
-    tech = json.loads(FINAL.with_suffix(".technical-report.json").read_text(encoding="utf-8"))
+    tech = json.loads(output.with_suffix(".technical-report.json").read_text(encoding="utf-8"))
     tech["status"] = "PASS_WITH_PROVISIONAL_VISUAL_PLACEHOLDERS"
     tech["temporary_visual_substitutions"] = {
         "S24": "Reuses S23's same-case, empty-court judgment-folder visual temporarily; not a new generated shot.",
@@ -96,12 +103,13 @@ def main() -> int:
     }
     tech["human_review"] = "continuous playback, manual listening, visual review, placeholder replacement, and legal-language review pending"
     tech["publication_status"] = "not approved for public release"
-    FINAL.with_suffix(".technical-report.json").write_text(json.dumps(tech, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.with_suffix(".technical-report.json").write_text(json.dumps(tech, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     report = {
         "status": "PROVISIONAL_FIRST_CUT_READY",
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "final_file": FINAL.name,
+        "final_file": output.name,
+        "narration_voice_id": args.voice_id,
         "duration_seconds": 180,
         "recovered_generated_clips": 28,
         "temporary_placeholders": tech["temporary_visual_substitutions"],
@@ -111,7 +119,7 @@ def main() -> int:
         "render_log": (render.stdout + "\n" + render.stderr)[-8000:],
     }
     (WORK / "first-cut-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"PROVISIONAL_FIRST_CUT_READY {FINAL} duration=180 placeholders=S24,S28", flush=True)
+    print(f"PROVISIONAL_FIRST_CUT_READY {output} duration=180 voice={args.voice_id} placeholders=S24,S28", flush=True)
     return 0
 
 

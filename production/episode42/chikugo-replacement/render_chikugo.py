@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mix voice-11, sync 30 cues, and technically QC the Chikugo visual cut."""
+"""Mix a selected narration voice, sync 30 cues, and QC the Chikugo visual cut."""
 from __future__ import annotations
 
 import argparse
@@ -49,13 +49,13 @@ def find_visual(root: Path) -> Path:
     return matches[0]
 
 
-def validate_audio(audio_dir: Path, manifest_path: Path) -> None:
+def validate_audio(audio_dir: Path, manifest_path: Path, expected_voice_id: str = "voice-11") -> dict:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if (manifest.get("voice_id") != "voice-11"
+    if (manifest.get("voice_id") != expected_voice_id
             or manifest.get("status") != "complete"
             or manifest.get("completed_clip_count") != 30
             or len(manifest.get("clips", [])) != 30):
-        raise RenderError("Voice manifest is incomplete or does not match selected voice-11.")
+        raise RenderError(f"Voice manifest is incomplete or does not match selected {expected_voice_id}.")
     by_shot = {row.get("shot"): row for row in manifest["clips"]}
     if set(by_shot) != {f"S{i:02d}" for i in range(1, 31)}:
         raise RenderError("Voice manifest must contain exactly S01–S30.")
@@ -63,6 +63,7 @@ def validate_audio(audio_dir: Path, manifest_path: Path) -> None:
         path = audio_dir / f"{sid}.mp3"
         if not path.is_file() or path.stat().st_size != row.get("bytes") or sha(path) != row.get("sha256"):
             raise RenderError(f"{sid}: voice file is missing or differs from its approved SHA-256 receipt.")
+    return manifest
 
 
 def main() -> int:
@@ -71,11 +72,12 @@ def main() -> int:
     parser.add_argument("--audio-dir", type=Path, required=True)
     parser.add_argument("--subtitle", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--expected-voice-id", default="voice-11")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         raise RenderError("ffmpeg and ffprobe are required.")
-    validate_audio(args.audio_dir, args.manifest)
+    voice_manifest = validate_audio(args.audio_dir, args.manifest, args.expected_voice_id)
     visual = find_visual(args.visual_artifact)
     visual_probe = audio_sync.probe(visual)
     visual_duration = float(visual_probe.get("format", {}).get("duration", 0))
@@ -129,7 +131,7 @@ def main() -> int:
         "fps": 24,
         "generated_shots": 30,
         "generation_seconds": 180,
-        "narration_voice_id": "voice-11",
+        "narration_voice_id": voice_manifest["voice_id"],
         "narration_clips": 30,
         "subtitle_cues": len(cues),
         "ai_reenactment_label_burned_in": LABEL,
@@ -146,7 +148,7 @@ def main() -> int:
     }
     args.output.with_suffix(".technical-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copy2(synced_srt, args.output.with_suffix(".srt"))
-    print(f"CHIKUGO_RENDER_PASS {args.output} duration={duration:.3f}s voice=voice-11 captions={len(cues)}", flush=True)
+    print(f"CHIKUGO_RENDER_PASS {args.output} duration={duration:.3f}s voice={voice_manifest['voice_id']} captions={len(cues)}", flush=True)
     return 0
 
 
