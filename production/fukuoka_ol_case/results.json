@@ -667,9 +667,9 @@
     "S16": {
       "id": "S16",
       "request_hash": "407d98ab043abb0328e2c9b1338026a307ca74c6c23cee20cb065769dfc93690",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:19:42Z",
+      "updated_at": "2026-12-20T12:19:44Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nForensic doctor, white lab coat, laboratory, cold lighting\n\nForensic autopsy laboratory, cold clinical lighting, doctor examining remains, cinematic composition, mystery, no text, no gore, no blood, abstract silhouette\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
@@ -696,7 +696,18 @@
       "bytes": 1951049,
       "sha256": "ca9c1c82b0430ee48a9d4bb61e2076c0fb8c1c5861b0621fd373993ab70cd405",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1951049,
+        "decoded_ok": true,
+        "contact_sheet": "production/fukuoka_ol_case/qa/S16.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S17": {
       "id": "S17",
@@ -1237,7 +1248,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T12:19:42Z",
+  "updated_at": "2026-12-20T12:19:44Z",
   "run_id": "50615746860",
   "previous_results": {}
 }
