@@ -60,6 +60,10 @@ WIDTH = 1920
 HEIGHT = 1080
 FPS = 24
 
+# ---------- Agnes 规格（generate.py validate 所需） ----------
+MODEL = "agnes-video-2.5-flash"
+SOURCE_SIZE = "720P"
+
 # ---------- 旁白章节 ----------
 CHAPTERS = [
     {"id": "序章", "start": 0, "duration": 30, "text": "2010年3月5日，傍晚六点。福冈市，一家药品公司。诸贺礼子，三十二岁，和往常一样下班。她和同事约好次日一起打高尔夫。可那天晚上，她再也没有出来。电话打不通，上门也无人应答。"},
@@ -645,6 +649,8 @@ def build_story():
         "title": TITLE,
         "branch": BRANCH,
         "film_name": FILM_NAME,
+        "model": MODEL,
+        "source_size": SOURCE_SIZE,
         "target_duration": TARGET_DURATION,
         "target_fps": TARGET_FPS,
         "target_resolution": TARGET_RESOLUTION,
