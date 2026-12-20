@@ -676,10 +676,76 @@ def build_story():
 
 if __name__ == "__main__":
     import json, os
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "story.json")
+    HERE = os.path.dirname(os.path.abspath(__file__))
     story = build_story()
+
+    # 写 story.json（流水线核心数据文件）
+    out = os.path.join(HERE, "story.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(story, f, ensure_ascii=False, indent=2)
         f.write("\n")
     print(f"Wrote story.json: {len(story['shots'])} shots / {story['target_duration']}s / "
           f"narration chars={story['narration_spec']['total_chars']}")
+
+    # 生成 screenplay.md 和 抖音脚本.md（与 engine/build_story.py 格式一致，供 CI 一致性校验）
+    def ts(sec):
+        return f"{int(sec) // 60:02d}:{int(sec) % 60:02d}"
+
+    rows = [
+        f"# {TITLE}", "",
+        "抖音横屏｜1920×1080｜16:9｜24fps｜180秒｜30个Agnes Video 2.5 Flash动画片段｜无BGM。",
+        "", "| 镜头 / 时间 | 旁白 | 画面与运镜 | 参考图 | 音效/环境声备注 |", "|---|---|---|---|---|",
+    ]
+    for r in ROWS:
+        end = r["start"] + r["duration"]
+        scene_refs = "+".join(x for x in r["reference_ids"] if x.startswith("P"))
+        char_refs = "+".join(x for x in r["reference_ids"] if x.startswith("C"))
+        ref_line = f"{scene_refs} + {char_refs}" if char_refs else scene_refs
+        if not ref_line:
+            ref_line = "无参考图"
+        visual = f"{r['prompt']}（{r['camera']}；{r['color_grade']}）"
+        rows.append(
+            f"| {r['id']} / {ts(r['start'])}–{ts(end)} | {r['narration']} | {visual} | {ref_line} | {r['sound_design']} |"
+        )
+
+    # 钩子与解释字幕
+    rows += [
+        "", "## H1–H9 钩子与解释字幕", "",
+        "钩子字幕：白字黑边、大字、居中偏下，每条严格 2 秒；解释字幕：金色小字，画面中间偏下，只补充可核实事实。",
+        "", "| 钩子 | 时间 | 大字字幕 | 对应解释时间 / 金字 |", "|---|---:|---|---|",
+    ]
+    PRESENTATION = story["presentation"]
+
+    def stamp(seconds):
+        minutes, rest = divmod(float(seconds), 60)
+        return f"{int(minutes):02d}:{rest:05.2f}"
+
+    for hook in PRESENTATION["hooks"]:
+        explainer = min(PRESENTATION["explainers"], key=lambda item: abs(float(item["end"]) - float(hook["end"])))
+        explanation = f"{stamp(explainer['start'])}–{stamp(explainer['end'])} / {explainer['text']}"
+        rows.append(f"| {hook['id']} | {stamp(hook['start'])}–{stamp(hook['end'])} | {hook['text']} | {explanation} |")
+    rows += ["", "## 事实与安全口径", "",
+             "- 人物均为虚构演员式形象；片头与全片常驻“AI动画情景重现 · 非真实影像”。",
+             "- 施害过程不展示；不展示遗体、血迹、绑缚、窒息过程或性相关细节。",
+             "- 每个钩子有对应解释字幕；常规字幕白色黑边、关键词金色放大，均后期制作。",
+             ""]
+    screenplay = "\n".join(rows) + "\n"
+    with open(os.path.join(HERE, "screenplay.md"), "w", encoding="utf-8") as f:
+        f.write(screenplay)
+    with open(os.path.join(HERE, "抖音脚本.md"), "w", encoding="utf-8") as f:
+        f.write(screenplay)
+    print(f"Wrote screenplay.md / 抖音脚本.md: {len(ROWS)} shots")
+
+    # 生成 抖音发布文案.md
+    publish = "\n".join([
+        f"# {PRESENTATION['publish_title']}", "",
+        "## 抖音标题", "", PRESENTATION["publish_title"], "",
+        "## 简短介绍", "",
+        "2010年3月5日，福冈药品公司女职员诸贺礼子下班后失踪。遗体被肢解分散抛入博多湾，公寓无血无声，死因不明。事发十二年，凶手至今逍遥法外。AI动画情景重现，非真实影像。",
+        "", "## 提问读者一句话", "", "如果你是她的亲友，第几天会发现不对劲？", "",
+        "## 话题", "", PRESENTATION["hashtags"], "",
+        "## 片尾", f"{PRESENTATION['end_title']}｜{PRESENTATION['end_subtitle']}",
+    ]) + "\n"
+    with open(os.path.join(HERE, "抖音发布文案.md"), "w", encoding="utf-8") as f:
+        f.write(publish)
+    print(f"Wrote 抖音发布文案.md")
