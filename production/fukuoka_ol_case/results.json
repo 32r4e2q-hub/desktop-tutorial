@@ -496,9 +496,24 @@
     "S18": {
       "id": "S18",
       "request_hash": "99fc3d1e70cafaab17a4e5b36218778cc3b63c7e9b6174b06e4064ae161c32b9",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:26:09Z"
+      "updated_at": "2026-12-20T13:56:24Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nMap of Hakata Bay with multiple drop points marked, cold blue lighting, cinematic composition, investigative atmosphere, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 1979032518,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aeb90a760a2e8ddc7b51f89a2cf54d81e1f95031/production/fukuoka_ol_case/reference/C07.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aeb90a760a2e8ddc7b51f89a2cf54d81e1f95031/production/fukuoka_ol_case/reference/P16.png"
+        ]
+      },
+      "error": null
     },
     "S19": {
       "id": "S19",
@@ -637,7 +652,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T13:56:23Z",
+  "updated_at": "2026-12-20T13:56:24Z",
   "run_id": "50632464619",
   "previous_results": {
     "S01": [
