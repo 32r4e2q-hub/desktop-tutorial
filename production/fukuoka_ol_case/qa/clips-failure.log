@@ -1,9 +1,40 @@
 Wrote story.json: 30 shots / 180.0s / narration chars=499
-Traceback (most recent call last):
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/preflight.py", line 197, in <module>
-    raise SystemExit(main())
-                     ~~~~^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/preflight.py", line 163, in main
-    hooks = story["presentation"].get("hooks", [])
-            ~~~~~^^^^^^^^^^^^^^^^
-KeyError: 'presentation'
+Story: 30 shots / 180 sec / average 6.00 sec
+References: 38 expected; 38 approved
+
+HARD ERRORS:
+- story.json / screenplay.md / 抖音脚本.md 与 build_story.py 的输出不一致：请运行 `python3 <本项目>/build_story.py` 后提交，不要手改这三个生成物（2026-11-19 事故：手改被 CI 重跑覆盖，镜头静默复用旧资产）
+
+NOT READY (no Agnes requests permitted):
+- S01: pending references ['P01', 'C01']
+- S02: pending references ['P02', 'C01']
+- S03: pending references ['P03']
+- S04: pending references ['P04', 'C01']
+- S05: pending references ['P05']
+- S06: pending references ['P06', 'C06']
+- S07: pending references ['P06']
+- S08: pending references ['P07', 'C01']
+- S09: pending references ['P08', 'C03', 'C04', 'C06']
+- S10: pending references ['P09']
+- S11: pending references ['P10', 'C05']
+- S12: pending references ['P11', 'C08']
+- S13: pending references ['P12']
+- S14: pending references ['P13', 'C05', 'C06']
+- S15: pending references ['P14', 'C05']
+- S16: pending references ['P15', 'C08']
+- S17: pending references ['P18']
+- S18: pending references ['P16']
+- S19: pending references ['P17']
+- S20: pending references ['P15', 'C08']
+- S21: pending references ['P19', 'C01']
+- S22: pending references ['P20', 'C04', 'C06']
+- S23: pending references ['P21', 'C04', 'C06']
+- S24: pending references ['P22', 'C01', 'C06']
+- S25: pending references ['P23', 'C06']
+- S26: pending references ['P24']
+- S27: pending references ['P25']
+- S28: pending references ['P26', 'C01']
+- S29: pending references ['P27', 'C07']
+- S30: pending references ['P28', 'C07']
+
+PREFLIGHT: BLOCKED
