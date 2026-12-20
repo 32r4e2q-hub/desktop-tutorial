@@ -6,10 +6,14 @@
   "target_fps": 24,
   "target_resolution": "1920x1080",
   "target_shots": 30,
-  "style": "cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting",
-  "negative_prompt": "text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "style": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting",
+  "style_rumor_prefix": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, grainy film, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere",
+  "negative_prompt": "【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+  "style_prefix": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting",
   "sfx_only": true,
-  "style_prefix": "cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting",
   "narration_spec": {
     "voice_id": "edge-yunjian",
     "voice": "zh-CN-YunjianNeural",
@@ -50,6 +54,44 @@
       180,
       "尾声"
     ]
+  ],
+  "chapters": [
+    {
+      "id": "序章",
+      "start": 0,
+      "duration": 30,
+      "text": "2010年3月5日，傍晚六点。福冈市，一家药品公司。诸贺礼子，三十二岁，和往常一样下班。她和同事约好次日一起打高尔夫。可那天晚上，她再也没有出来。电话打不通，上门也无人应答。"
+    },
+    {
+      "id": "第一章",
+      "start": 30,
+      "duration": 30,
+      "text": "家属报案，警方搜查她的住处。房间里，没有打斗，没有流血。像是她只是暂时出门，随时会回来。邻居说，曾看到她与一个不明男子争吵。还有“交通纠纷”等可疑点，但都没有形成定论。"
+    },
+    {
+      "id": "第二章",
+      "start": 60,
+      "duration": 30,
+      "text": "3月15日，海岸发现一具臀部残骸。DNA鉴定确认，属于失踪的诸贺礼子。随后，遗体其他部位陆续在不同海域被发现。双臂装进垃圾袋，在竞艇场遮蔽壁旁被找到。头部浮在海面，被男性作业员偶然发现。"
+    },
+    {
+      "id": "第三章",
+      "start": 90,
+      "duration": 30,
+      "text": "颈部被锐利刃器切断，切断面与躯干吻合。尸体腐败严重，死亡时间估计在发现前一两个月。凶手把遗体分成多块，分散抛入博多湾。每个垃圾袋，装着一块无法拼合的谜团。司法解剖，依然查不出死因。"
+    },
+    {
+      "id": "第四章",
+      "start": 120,
+      "duration": 30,
+      "text": "4月28日，一块手表被典当换钱。一个三十多岁的打工男子，因另一起盗窃案被捕。他说，手表是“捡来的”。但手表序列号，属于诸贺礼子。然而，这条线索，没有锁定分尸案的凶手。"
+    },
+    {
+      "id": "尾声",
+      "start": 150,
+      "duration": 30,
+      "text": "事发十二年，案件至今未破。凶手是谁？第一现场在哪里？一个活生生的人，就这样消失在深夜。无血，无声，无解。凶手，至今逍遥法外。"
+    }
   ],
   "hooks": {
     "H1": "2010年3月5日，福冈市，一名32岁女职员下班后失踪。",
@@ -100,6 +142,126 @@
     "end_subtitle": "十二年未破 · 凶手成谜",
     "publish_title": "【X档案员】不可能的作案现场：日本福冈女白领悬案，三分钟悬疑动画",
     "publish_copy": "2010年3月5日，福冈药品公司女职员诸贺礼子下班后失踪。遗体被肢解分散抛入博多湾，公寓无血无声，死因不明。事发十二年，凶手至今逍遥法外。#悬疑案件 #日本冷案 #福冈分尸案 #未解之谜 #三分钟动画"
+  },
+  "presentation": {
+    "onscreen_label": "AI动画情景重现 · 非真实影像",
+    "hooks": [
+      {
+        "id": "H1",
+        "start": 0.0,
+        "end": 2.0,
+        "text": "2010年3月5日，福冈市，一名32岁女职员下班后失踪。",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H2",
+        "start": 30.0,
+        "end": 32.0,
+        "text": "警方搜查她的公寓，没有打斗，没有流血，无血无声。",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H3",
+        "start": 60.0,
+        "end": 62.0,
+        "text": "3月15日，博多湾海岸发现一具臀部残骸，DNA确认为诸贺礼子。",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H4",
+        "start": 90.0,
+        "end": 92.0,
+        "text": "遗体被肢解成多块，分散抛入博多湾不同海域，死因不明。",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H5",
+        "start": 120.0,
+        "end": 122.0,
+        "text": "一块手表被典当，嫌疑人被捕却辩称“捡来的”，线索未闭环。",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H6",
+        "start": 150.0,
+        "end": 152.0,
+        "text": "事发十二年，案件至今未破，凶手逍遥法外。",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H7",
+        "start": 6.0,
+        "end": 8.0,
+        "text": "诸贺礼子，三十二岁，和往常一样下班。",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H8",
+        "start": 36.0,
+        "end": 38.0,
+        "text": "房间里，没有打斗，没有流血。",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H9",
+        "start": 168.0,
+        "end": 170.0,
+        "text": "无血，无声，无解。",
+        "style": "big_white_black_outline"
+      }
+    ],
+    "explainers": [
+      {
+        "start": 5.0,
+        "end": 10.0,
+        "text": "受害者：诸贺礼子，32岁，药品公司女职员",
+        "color": "gold"
+      },
+      {
+        "start": 35.0,
+        "end": 40.0,
+        "text": "公寓无打斗痕迹，无血无声",
+        "color": "gold"
+      },
+      {
+        "start": 65.0,
+        "end": 70.0,
+        "text": "博多湾，残骸分散多地",
+        "color": "gold"
+      },
+      {
+        "start": 95.0,
+        "end": 100.0,
+        "text": "专业肢解，死因不明",
+        "color": "gold"
+      },
+      {
+        "start": 125.0,
+        "end": 130.0,
+        "text": "手表线索，嫌疑人未落网",
+        "color": "gold"
+      },
+      {
+        "start": 155.0,
+        "end": 160.0,
+        "text": "十二年悬案，至今未破",
+        "color": "gold"
+      }
+    ],
+    "cover_text": "无血，无声，无解 · 凶手至今逍遥",
+    "cover_concept": "封面只用本片已生成视频截图；禁止用参考图或另造图冒充本期视频帧。",
+    "end_title": "福冈OL分尸悬案",
+    "end_subtitle": "十二年未破 · 凶手成谜",
+    "title_start": 174.6,
+    "title_end": 179.5,
+    "publish_title": "【X档案员】不可能的作案现场：日本福冈女白领悬案，三分钟悬疑动画",
+    "hashtags": "#悬疑案件 #日本冷案 #福冈分尸案 #未解之谜 #三分钟动画",
+    "caption_policy": {
+      "regular": "白字黑边，底部居中安全区，逐镜与旁白逐句同步",
+      "hook": "白字黑边，大号字幕，居中偏下，每条停留2秒，不挡主体",
+      "explainer": "金色小字，画面中间偏下，只补充可核实事实"
+    },
+    "highlight_phrases": []
   },
   "reference_designs": {
     "characters": [
@@ -156,6 +318,16 @@
     "C07": "C07",
     "C08": "C08"
   },
+  "characters": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08"
+  ],
   "reference_images": {},
   "reference_revision": null,
   "shots": [
