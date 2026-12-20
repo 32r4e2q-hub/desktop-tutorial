@@ -660,9 +660,9 @@
     "S24": {
       "id": "S24",
       "request_hash": "1aa9cbb3c1fc20bc670bd2a2ed62f7ec2d4925ebfba12e09b8d1e3602b33d50c",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T11:40:15Z",
+      "updated_at": "2026-12-20T11:40:27Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nPolice detective, male, uniform, flashlight, investigation\n\nWatch serial number close-up, magnifying glass, cold teal lighting, cinematic composition, investigative, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
@@ -678,7 +678,10 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P22.png"
         ]
       },
-      "error": null
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 11:45:14. (request id: 20261220114027381545498d6hn0jyJ) (code=rate_limit_exceeded)",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 288.0
     },
     "S25": {
       "id": "S25",
@@ -775,7 +778,15 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T11:40:15Z",
+  "updated_at": "2026-12-20T11:40:27Z",
   "run_id": "50615746860",
-  "previous_results": {}
+  "previous_results": {},
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 11:45:14. (request id: 20261220114027381545498d6hn0jyJ) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 288.0,
+    "last_seen": "2026-12-20T11:40:27Z"
+  }
 }
