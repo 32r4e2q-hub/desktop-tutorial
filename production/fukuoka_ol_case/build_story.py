@@ -611,6 +611,7 @@ NARRATION_SPEC = {
     "rate": "-8%",
     "gender": "masculine",
     "use_case": "narration",
+    "description": "中文男性旁白，低沉磁性，适合悬疑纪录片",
     "total_chars": sum(len(r["narration"]) for r in ROWS),
 }
 
