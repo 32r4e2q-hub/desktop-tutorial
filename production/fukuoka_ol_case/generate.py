@@ -371,8 +371,16 @@ def style_for(project: dict, shot: dict) -> str:
 def full_prompt(project: dict, shot: dict) -> str:
     """Apply the requested prefix/character/negative rules to every generated shot."""
     parts = [style_for(project, shot)]
+    chars = project.get("characters", {})
     for role in shot.get("characters", []):
-        parts.append(project["characters"][role].strip())
+        if isinstance(chars, dict):
+            char_desc = chars.get(role, "")
+        elif isinstance(chars, list):
+            # 兼容旧格式：characters 是 role ID 列表而非 dict，无法取到描述文本，回退到角色代号
+            char_desc = role if role in chars else ""
+        else:
+            char_desc = ""
+        parts.append(str(char_desc).strip())
     parts.append(shot["prompt"].strip())
     parts.append(project["negative_prompt"].strip())
     return "\n\n".join(parts)
