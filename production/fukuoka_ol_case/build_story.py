@@ -672,7 +672,7 @@ def build_story():
         "presentation": PRESENTATION,
         "reference_designs": REFERENCE_DESIGNS,
         "character_reference_ids": {f"C{i:02d}": f"C{i:02d}" for i in range(1, 9)},
-        "characters": CHARACTERS_LIST,
+        "characters": CHARACTERS,
         "reference_images": {},
         "reference_revision": None,
         "shots": shots,
