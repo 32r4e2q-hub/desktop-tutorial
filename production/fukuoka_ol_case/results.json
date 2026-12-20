@@ -5,9 +5,9 @@
     "S01": {
       "id": "S01",
       "request_hash": "13cb150421aa780e91ef29433b43eac03e2fbd21c6c796c6dddc1b7ff2c052d4",
-      "status": "submitting",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T12:26:11Z",
+      "updated_at": "2026-12-20T12:26:13Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nReiko Moroga, 32-year-old Japanese female office worker, pharmaceutical company employee, long black hair, business suit, neutral expression, cinematic lighting\n\nOffice interior at dusk, 35mm film, cold teal lighting, a Japanese female office worker packing her bag at a desk, cinematic composition, shallow depth of field, moody atmosphere, no text, no blood, no gore\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
@@ -22,7 +22,12 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aeb90a760a2e8ddc7b51f89a2cf54d81e1f95031/production/fukuoka_ol_case/reference/P01.png"
         ]
       },
-      "error": null
+      "error": null,
+      "create_attempts": 1,
+      "video_id": "task_Ow0rGz64Wi4BB8dyw1w2esZJOMBlkk44",
+      "task_id": "task_Ow0rGz64Wi4BB8dyw1w2esZJOMBlkk44",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S02": {
       "id": "S02",
@@ -280,7 +285,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T12:26:11Z",
+  "updated_at": "2026-12-20T12:26:13Z",
   "run_id": "50624680377",
   "previous_results": {
     "S01": [
