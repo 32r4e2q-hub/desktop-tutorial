@@ -413,7 +413,7 @@ def request_hash(project: dict, shot: dict) -> str:
 
 
 DELIVERY_DIR = ROOT / "交付"
-DELIVERY_FILM = "消失在电梯里的人_三分钟_带声音.mp4"
+DELIVERY_FILM = "福冈OL悬案_三分钟_带声音.mp4"
 
 
 def publish_delivery(film: Path) -> dict:
@@ -422,9 +422,9 @@ def publish_delivery(film: Path) -> dict:
     work = ROOT / "work" / "fukuoka_ol_case" / "edit"
     sources = [
         (film, DELIVERY_FILM),
-        (film.parent / "消失在电梯里的人_Cover.jpg", "消失在电梯里的人_Cover.jpg"),
-        (film.with_suffix(".srt"), "消失在电梯里的人_Subtitles.srt"),
-        (work / "technical-report.json", "消失在电梯里的人_Technical_Report.json"),
+        (film.parent / "福冈OL悬案_Cover.jpg", "福冈OL悬案_Cover.jpg"),
+        (film.with_suffix(".srt"), "福冈OL悬案_Subtitles.srt"),
+        (work / "technical-report.json", "福冈OL悬案_Technical_Report.json"),
     ]
     copied = {}
     for source, name in sources:
@@ -694,9 +694,9 @@ def main() -> int:
         # QC-only run: verify the plan and the delivered film, refresh qa/ (contact sheets,
         # full-resolution stills, qc-report.json, qc-summary.md), never regenerate footage.
         validate(project, require_audio=True)
-        film = DELIVERY_DIR / "消失在电梯里的人_三分钟_带声音.mp4"
+        film = DELIVERY_DIR / project["film_name"]
         if not film.is_file():
-            raise RuntimeError("QC requested but 交付/消失在电梯里的人_三分钟_带声音.mp4 不存在")
+            raise RuntimeError("QC requested but 交付/福冈OL悬案_三分钟_带声音.mp4 不存在")
         if os.getenv("GITHUB_ACTIONS") == "true":
             git("config", "user.name", "github-actions[bot]")
             git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
@@ -769,7 +769,7 @@ def main() -> int:
                          "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."}
         doc["delivery"] = {"film": str(output.relative_to(ROOT)), "duration_seconds": 180,
                            "width": 1920, "height": 1080, "fps": 24,
-                           "cover": str((output.parent / "消失在电梯里的人_Cover.jpg").relative_to(ROOT)),
+                           "cover": str((output.parent / "福冈OL悬案_Cover.jpg").relative_to(ROOT)),
                            "delivered": delivered}
         RESULTS.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if args.publish:
@@ -1161,15 +1161,15 @@ def main() -> int:
                      "note": "First cut rendered; a human must inspect all 30 contact sheets and final playback."}
     doc["delivery"] = {"film": str(output.relative_to(ROOT)), "duration_seconds": 180,
                        "width": 1920, "height": 1080, "fps": 24,
-                       "cover": str((output.parent / "消失在电梯里的人_Cover.jpg").relative_to(ROOT)),
-                       "delivered": publish_delivery(output)}
+                      "cover": str((output.parent / "福冈OL悬案_Cover.jpg").relative_to(ROOT)),
+                      "delivered": publish_delivery(output)}
     checkpoint("fukuoka_ol_case 180-second first cut ready", publish=False)
     if args.publish:
         commit_delivery("fukuoka_ol_case: 180秒成片、封面、字幕与交付报告")
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as stream:
-            stream.write("## 消失在电梯里的人：她死了105天，丈夫用她的微信聊了105天\n\n")
+            stream.write("## 不可能的作案现场：日本福冈女白领悬案，三分钟悬疑动画\n\n")
             stream.write("30个Agnes Video 2.5 Flash动态镜头（720P源片后期放大）；1920×1080；16:9；24fps；180秒。\n\n")
             stream.write("初版已渲染。逐镜接触表和成片仍需人工视觉/听觉复核。\n")
     return 0
