@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""《消失在电梯里的人》—— 确定性 180 秒成片（模板由 production/templates/render.py 生成；内容只写在 build_story.py 里）。
+"""《不可能的作案现场》—— 确定性 180 秒成片（模板由 production/templates/render.py 生成；内容只写在 build_story.py 里）。
 
 只接受 results.json 里登记过、SHA-256 对得上的 Agnes 2.5 Flash 720P 片段 + 每镜一条 TTS；
 缺任何一镜都直接报错，绝不用静帧/幻灯片顶替。输出成片、SRT、Technical_Report.json 与 QA 抽帧。
