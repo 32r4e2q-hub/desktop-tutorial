@@ -1,0 +1,875 @@
+{
+  "title": "不可能的作案现场",
+  "branch": "arena/fukuoka-ol-desktop-tutorial",
+  "film_name": "福冈OL悬案_三分钟_带声音.mp4",
+  "target_duration": 180.0,
+  "target_fps": 24,
+  "target_resolution": "1920x1080",
+  "target_shots": 30,
+  "style": "cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting",
+  "negative_prompt": "text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
+  "sfx_only": true,
+  "style_prefix": "cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting",
+  "narration_spec": {
+    "voice_id": "edge-yunjian",
+    "voice": "zh-CN-YunjianNeural",
+    "language": "zh-CN",
+    "rate": "-8%",
+    "gender": "masculine",
+    "use_case": "narration",
+    "total_chars": 499
+  },
+  "chapter_bounds": [
+    [
+      0,
+      30,
+      "序章"
+    ],
+    [
+      30,
+      60,
+      "第一章"
+    ],
+    [
+      60,
+      90,
+      "第二章"
+    ],
+    [
+      90,
+      120,
+      "第三章"
+    ],
+    [
+      120,
+      150,
+      "第四章"
+    ],
+    [
+      150,
+      180,
+      "尾声"
+    ]
+  ],
+  "hooks": {
+    "H1": "2010年3月5日，福冈市，一名32岁女职员下班后失踪。",
+    "H2": "警方搜查她的公寓，没有打斗，没有流血，无血无声。",
+    "H3": "3月15日，博多湾海岸发现一具臀部残骸，DNA确认为诸贺礼子。",
+    "H4": "遗体被肢解成多块，分散抛入博多湾不同海域，死因不明。",
+    "H5": "一块手表被典当，嫌疑人被捕却辩称“捡来的”，线索未闭环。",
+    "H6": "事发十二年，案件至今未破，凶手逍遥法外。",
+    "CTA": "点赞关注，更多未解悬案持续更新。"
+  },
+  "explainers": {
+    "E1": {
+      "t": 5.0,
+      "text": "受害者：诸贺礼子，32岁，药品公司女职员",
+      "color": "gold"
+    },
+    "E2": {
+      "t": 35.0,
+      "text": "公寓无打斗痕迹，无血无声",
+      "color": "gold"
+    },
+    "E3": {
+      "t": 65.0,
+      "text": "博多湾，残骸分散多地",
+      "color": "gold"
+    },
+    "E4": {
+      "t": 95.0,
+      "text": "专业肢解，死因不明",
+      "color": "gold"
+    },
+    "E5": {
+      "t": 125.0,
+      "text": "手表线索，嫌疑人未落网",
+      "color": "gold"
+    },
+    "E6": {
+      "t": 155.0,
+      "text": "十二年悬案，至今未破",
+      "color": "gold"
+    }
+  },
+  "presentation_texts": {
+    "cover_title": "不可能的作案现场",
+    "cover_subtitle": "日本福冈OL分尸悬案 · 三分钟悬疑动画",
+    "cover_text": "无血，无声，无解 · 凶手至今逍遥",
+    "end_title": "福冈OL分尸悬案",
+    "end_subtitle": "十二年未破 · 凶手成谜",
+    "publish_title": "【X档案员】不可能的作案现场：日本福冈女白领悬案，三分钟悬疑动画",
+    "publish_copy": "2010年3月5日，福冈药品公司女职员诸贺礼子下班后失踪。遗体被肢解分散抛入博多湾，公寓无血无声，死因不明。事发十二年，凶手至今逍遥法外。#悬疑案件 #日本冷案 #福冈分尸案 #未解之谜 #三分钟动画"
+  },
+  "reference_designs": {
+    "characters": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "scenes": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30"
+    ],
+    "props": []
+  },
+  "character_reference_ids": {
+    "C01": "C01",
+    "C02": "C02",
+    "C03": "C03",
+    "C04": "C04",
+    "C05": "C05",
+    "C06": "C06",
+    "C07": "C07",
+    "C08": "C08"
+  },
+  "reference_images": {},
+  "reference_revision": null,
+  "shots": [
+    {
+      "id": "S01",
+      "kind": "agnes",
+      "start": 0.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "序章",
+      "narration": "2010年3月5日，傍晚六点。福冈市，一家药品公司。",
+      "prompt": "Office interior at dusk, 35mm film, cold teal lighting, a Japanese female office worker packing her bag at a desk, cinematic composition, shallow depth of field, moody atmosphere, no text, no blood, no gore",
+      "purpose": "受害者下班前的办公室日常",
+      "characters": [
+        "C01"
+      ],
+      "seed": 1979032501,
+      "camera": "slow dolly-in",
+      "sound_design": "office ambient, distant traffic, pen clicking",
+      "color_grade": "cold teal-blue, 35mm film grain",
+      "reference_ids": [
+        "P01",
+        "C01"
+      ]
+    },
+    {
+      "id": "S02",
+      "kind": "agnes",
+      "start": 6.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "序章",
+      "narration": "诸贺礼子，三十二岁，和往常一样下班。",
+      "prompt": "Fukuoka city street at twilight, Japanese woman in business suit walking alone, street lamps turning on, cold blue hour lighting, cinematic anime style, shallow depth of field, mysterious, no text, no gore",
+      "purpose": "受害者独自走在下班街道上",
+      "characters": [
+        "C01"
+      ],
+      "seed": 1979032502,
+      "camera": "tracking shot, follow from behind",
+      "sound_design": "footsteps on pavement, distant city hum, wind",
+      "color_grade": "blue hour, cold teal, film grain",
+      "reference_ids": [
+        "P02",
+        "C01"
+      ]
+    },
+    {
+      "id": "S03",
+      "kind": "agnes",
+      "start": 12.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "序章",
+      "narration": "她和同事约好次日一起打高尔夫。",
+      "prompt": "Apartment building exterior at night, Fukuoka residential area, cold teal lighting, windows dimly lit, cinematic composition, mysterious noir atmosphere, no text, no blood, no gore",
+      "purpose": "受害者住所外观，冷色夜景",
+      "characters": [],
+      "seed": 1979032503,
+      "camera": "slow push-in",
+      "sound_design": "distant siren, night insects, building ambient",
+      "color_grade": "cold blue, noir shadow",
+      "reference_ids": [
+        "P03"
+      ]
+    },
+    {
+      "id": "S04",
+      "kind": "agnes",
+      "start": 18.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "序章",
+      "narration": "可那天晚上，她再也没有出来。",
+      "prompt": "Apartment entrance door, key turning in lock, door slightly ajar, dark interior beyond, cold blue lighting, suspense, cinematic lighting, no text, no gore, no blood",
+      "purpose": "受害者进门后门关上，象征失踪",
+      "characters": [
+        "C01"
+      ],
+      "seed": 1979032504,
+      "camera": "slow zoom-in on door",
+      "sound_design": "key turning, door latch, silence",
+      "color_grade": "deep blue, high contrast shadow",
+      "reference_ids": [
+        "P04",
+        "C01"
+      ]
+    },
+    {
+      "id": "S05",
+      "kind": "agnes",
+      "start": 24.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "序章",
+      "narration": "电话打不通，上门也无人应答。",
+      "prompt": "Apartment window at night, single light flickering then going out, cold teal moonlight, silhouette inside, cinematic composition, mysterious suspense, no text, no gore",
+      "purpose": "窗户灯光熄灭，暗示失踪",
+      "characters": [
+        "C01"
+      ],
+      "seed": 1979032505,
+      "camera": "slow zoom-out",
+      "sound_design": "wind, window creak, silence",
+      "color_grade": "cold moonlight blue, noir",
+      "reference_ids": [
+        "P05"
+      ]
+    },
+    {
+      "id": "S06",
+      "kind": "agnes",
+      "start": 30.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第一章",
+      "narration": "家属报案，警方搜查她的住处。",
+      "prompt": "Police entering apartment, detective with flashlight, cold blue light, forensic investigation atmosphere, cinematic noir, no text, no gore, no blood",
+      "purpose": "警方进入公寓搜查",
+      "characters": [
+        "C06"
+      ],
+      "seed": 1979032506,
+      "camera": "handheld, slightly shaky",
+      "sound_design": "flashlight click, radio chatter, footsteps",
+      "color_grade": "cold blue, forensic lighting",
+      "reference_ids": [
+        "P06",
+        "C06"
+      ]
+    },
+    {
+      "id": "S07",
+      "kind": "agnes",
+      "start": 36.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第一章",
+      "narration": "房间里，没有打斗，没有流血。",
+      "prompt": "Living room interior, furniture neatly arranged, no signs of struggle, cold teal lighting, cinematic composition, mysterious emptiness, no text, no blood, no gore",
+      "purpose": "公寓内无打斗痕迹，无血无声",
+      "characters": [],
+      "seed": 1979032507,
+      "camera": "slow pan across room",
+      "sound_design": "silence, clock ticking, ambient",
+      "color_grade": "cold teal-blue, high contrast",
+      "reference_ids": [
+        "P06"
+      ]
+    },
+    {
+      "id": "S08",
+      "kind": "agnes",
+      "start": 42.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第一章",
+      "narration": "像是她只是暂时出门，随时会回来。",
+      "prompt": "Bedroom interior, bed neatly made, personal items on desk, cold blue moonlight, cinematic composition, still life, no text, no gore, no blood",
+      "purpose": "卧室物品摆放正常，暗示突发失踪",
+      "characters": [
+        "C01"
+      ],
+      "seed": 1979032508,
+      "camera": "slow dolly-in",
+      "sound_design": "silence, fabric rustle, distant wind",
+      "color_grade": "cold moonlight blue, noir",
+      "reference_ids": [
+        "P07",
+        "C01"
+      ]
+    },
+    {
+      "id": "S09",
+      "kind": "agnes",
+      "start": 48.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第一章",
+      "narration": "邻居说，曾看到她与一个不明男子争吵。",
+      "prompt": "Apartment hallway at night, female neighbor silhouette talking to police, cold teal lighting, shadowy man in background, cinematic suspense, no text, no gore, no blood",
+      "purpose": "邻居证词，不明男子出现",
+      "characters": [
+        "C03",
+        "C04",
+        "C06"
+      ],
+      "seed": 1979032509,
+      "camera": "over-the-shoulder, rack focus",
+      "sound_design": "neighbor speaking, footsteps, door closing",
+      "color_grade": "cold teal, shadowy silhouette",
+      "reference_ids": [
+        "P08",
+        "C03",
+        "C04",
+        "C06"
+      ]
+    },
+    {
+      "id": "S10",
+      "kind": "agnes",
+      "start": 54.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第一章",
+      "narration": "还有“交通纠纷”等可疑点，但都没有形成定论。",
+      "prompt": "Street scene at night, car taillights, traffic dispute atmosphere, cold blue lighting, cinematic noir, mystery, no text, no gore",
+      "purpose": "交通纠纷线索，模糊不清",
+      "characters": [
+        "C04"
+      ],
+      "seed": 1979032510,
+      "camera": "long shot, shallow depth",
+      "sound_design": "car engine, horn, city noise",
+      "color_grade": "cold blue, neon reflections",
+      "reference_ids": [
+        "P09"
+      ]
+    },
+    {
+      "id": "S11",
+      "kind": "agnes",
+      "start": 60.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第二章",
+      "narration": "3月15日，海岸发现一具臀部残骸。",
+      "prompt": "Hakata Bay coastline at dawn, thick fog, cold teal lighting, human remains fragment on beach discovered by civilian, cinematic suspense, no text, no blood, no gore, abstract silhouette",
+      "purpose": "海岸发现残骸，悬疑开篇",
+      "characters": [
+        "C05"
+      ],
+      "seed": 1979032511,
+      "camera": "wide shot, foggy atmosphere",
+      "sound_design": "waves, fog horn, distant sirens",
+      "color_grade": "cold foggy teal, desaturated",
+      "reference_ids": [
+        "P10",
+        "C05"
+      ]
+    },
+    {
+      "id": "S12",
+      "kind": "agnes",
+      "start": 66.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第二章",
+      "narration": "DNA鉴定确认，属于失踪的诸贺礼子。",
+      "prompt": "Forensic laboratory, cold blue lighting, scientist with microscope, DNA analysis atmosphere, cinematic composition, mystery, no text, no gore, no blood",
+      "purpose": "DNA鉴定确认身份",
+      "characters": [
+        "C08"
+      ],
+      "seed": 1979032512,
+      "camera": "slow push-in on lab equipment",
+      "sound_design": "lab equipment hum, microscope, pen writing",
+      "color_grade": "cold clinical blue, sterile",
+      "reference_ids": [
+        "P11",
+        "C08"
+      ]
+    },
+    {
+      "id": "S13",
+      "kind": "agnes",
+      "start": 72.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第二章",
+      "narration": "随后，遗体其他部位陆续在不同海域被发现。",
+      "prompt": "Noko Island coastline, foggy sea, cold blue hour lighting, lonely atmosphere, cinematic composition, mysterious, no text, no gore, no blood",
+      "purpose": "其他部位在不同海域发现",
+      "characters": [
+        "C05"
+      ],
+      "seed": 1979032513,
+      "camera": "long shot, misty",
+      "sound_design": "waves, seagulls, wind",
+      "color_grade": "cold blue, foggy",
+      "reference_ids": [
+        "P12"
+      ]
+    },
+    {
+      "id": "S14",
+      "kind": "agnes",
+      "start": 78.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第二章",
+      "narration": "双臂装进垃圾袋，在竞艇场遮蔽壁旁被找到。",
+      "prompt": "Fukuoka racecourse at night, artificial lights, garbage bag near retaining wall, cold teal lighting, cinematic suspense, mystery, no text, no gore, no blood",
+      "purpose": "双臂在竞艇场被发现",
+      "characters": [
+        "C05",
+        "C06"
+      ],
+      "seed": 1979032514,
+      "camera": "medium shot, shallow depth",
+      "sound_design": "racecourse ambient, distant crowd, plastic rustle",
+      "color_grade": "cold teal, artificial light contrast",
+      "reference_ids": [
+        "P13",
+        "C05",
+        "C06"
+      ]
+    },
+    {
+      "id": "S15",
+      "kind": "agnes",
+      "start": 84.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第二章",
+      "narration": "头部浮在海面，被男性作业员偶然发现。",
+      "prompt": "Port dock at dawn, foggy water, head silhouette floating on surface, cold blue lighting, worker discovering, cinematic noir, no text, no blood, no gore, abstract",
+      "purpose": "头部在港口被发现",
+      "characters": [
+        "C05"
+      ],
+      "seed": 1979032515,
+      "camera": "slow push-in on water",
+      "sound_design": "water lapping, fog, worker footsteps",
+      "color_grade": "cold dawn blue, misty",
+      "reference_ids": [
+        "P14",
+        "C05"
+      ]
+    },
+    {
+      "id": "S16",
+      "kind": "agnes",
+      "start": 90.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第三章",
+      "narration": "颈部被锐利刃器切断，切断面与躯干吻合。",
+      "prompt": "Forensic autopsy laboratory, cold clinical lighting, doctor examining remains, cinematic composition, mystery, no text, no gore, no blood, abstract silhouette",
+      "purpose": "法医解剖，专业肢解手法",
+      "characters": [
+        "C08"
+      ],
+      "seed": 1979032516,
+      "camera": "medium shot, clinical",
+      "sound_design": "lab equipment, metallic sounds, silence",
+      "color_grade": "cold clinical blue, sterile",
+      "reference_ids": [
+        "P15",
+        "C08"
+      ]
+    },
+    {
+      "id": "S17",
+      "kind": "agnes",
+      "start": 96.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第三章",
+      "narration": "尸体腐败严重，死亡时间估计在发现前一两个月。",
+      "prompt": "Time-lapse calendar pages flipping, decay atmosphere, cold teal lighting, cinematic composition, mystery, no text, no gore, no blood",
+      "purpose": "尸体腐败，时间推断",
+      "characters": [],
+      "seed": 1979032517,
+      "camera": "macro, shallow depth",
+      "sound_design": "calendar flipping, ticking clock, wind",
+      "color_grade": "cold teal, desaturated",
+      "reference_ids": [
+        "P18"
+      ]
+    },
+    {
+      "id": "S18",
+      "kind": "agnes",
+      "start": 102.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第三章",
+      "narration": "凶手把遗体分成多块，分散抛入博多湾。",
+      "prompt": "Map of Hakata Bay with multiple drop points marked, cold blue lighting, cinematic composition, investigative atmosphere, mystery, no text, no gore, no blood",
+      "purpose": "遗体分散抛弃地点",
+      "characters": [
+        "C07"
+      ],
+      "seed": 1979032518,
+      "camera": "slow zoom-in on map",
+      "sound_design": "map rustle, pen marking, ambient",
+      "color_grade": "cold blue, investigative",
+      "reference_ids": [
+        "P16"
+      ]
+    },
+    {
+      "id": "S19",
+      "kind": "agnes",
+      "start": 108.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第三章",
+      "narration": "每个垃圾袋，装着一块无法拼合的谜团。",
+      "prompt": "Black garbage bags stacked in shadow, cold teal lighting, cinematic suspense, mystery, no text, no gore, no blood, abstract",
+      "purpose": "垃圾袋装着残缺遗体",
+      "characters": [
+        "C07"
+      ],
+      "seed": 1979032519,
+      "camera": "slow dolly-in",
+      "sound_design": "plastic rustle, silence, heartbeat",
+      "color_grade": "deep shadow, cold teal",
+      "reference_ids": [
+        "P17"
+      ]
+    },
+    {
+      "id": "S20",
+      "kind": "agnes",
+      "start": 114.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第三章",
+      "narration": "司法解剖，依然查不出死因。",
+      "prompt": "Forensic doctor shaking head in laboratory, cold blue lighting, cinematic composition, mystery, unresolved, no text, no gore, no blood",
+      "purpose": "死因不明，无解",
+      "characters": [
+        "C08"
+      ],
+      "seed": 1979032520,
+      "camera": "medium shot, shallow depth",
+      "sound_design": "lab ambient, sigh, pen dropping",
+      "color_grade": "cold clinical blue, sterile",
+      "reference_ids": [
+        "P15",
+        "C08"
+      ]
+    },
+    {
+      "id": "S21",
+      "kind": "agnes",
+      "start": 120.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第四章",
+      "narration": "4月28日，一块手表被典当换钱。",
+      "prompt": "Wristwatch close-up on wooden table, serial number visible, cold teal lighting, cinematic composition, mystery, no text, no gore, no blood",
+      "purpose": "手表线索出现",
+      "characters": [
+        "C01"
+      ],
+      "seed": 1979032521,
+      "camera": "macro, rack focus on serial number",
+      "sound_design": "watch ticking, table tap, silence",
+      "color_grade": "cold teal, metallic reflections",
+      "reference_ids": [
+        "P19",
+        "C01"
+      ]
+    },
+    {
+      "id": "S22",
+      "kind": "agnes",
+      "start": 126.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第四章",
+      "narration": "一个三十多岁的打工男子，因另一起盗窃案被捕。",
+      "prompt": "Male suspect silhouette in shadow, police station background, cold blue lighting, cinematic noir, mystery, no text, no gore, no blood, face obscured",
+      "purpose": "嫌疑人被捕，但身份不明",
+      "characters": [
+        "C04",
+        "C06"
+      ],
+      "seed": 1979032522,
+      "camera": "low angle, shadowy",
+      "sound_design": "police radio, handcuffs, footsteps",
+      "color_grade": "cold blue, high contrast shadow",
+      "reference_ids": [
+        "P20",
+        "C04",
+        "C06"
+      ]
+    },
+    {
+      "id": "S23",
+      "kind": "agnes",
+      "start": 132.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第四章",
+      "narration": "他说，手表是“捡来的”。",
+      "prompt": "Interrogation room, cold fluorescent lighting, suspect speaking, cinematic composition, mystery, no text, no gore, no blood",
+      "purpose": "嫌疑人辩解，手表来源不明",
+      "characters": [
+        "C04",
+        "C06"
+      ],
+      "seed": 1979032523,
+      "camera": "over-the-shoulder, two-shot",
+      "sound_design": "interrogation room ambient, speaking, chair creak",
+      "color_grade": "cold fluorescent, sterile",
+      "reference_ids": [
+        "P21",
+        "C04",
+        "C06"
+      ]
+    },
+    {
+      "id": "S24",
+      "kind": "agnes",
+      "start": 138.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第四章",
+      "narration": "但手表序列号，属于诸贺礼子。",
+      "prompt": "Watch serial number close-up, magnifying glass, cold teal lighting, cinematic composition, investigative, mystery, no text, no gore, no blood",
+      "purpose": "序列号匹配受害者",
+      "characters": [
+        "C01",
+        "C06"
+      ],
+      "seed": 1979032524,
+      "camera": "extreme close-up, rack focus",
+      "sound_design": "magnifying glass, watch ticking, pen writing",
+      "color_grade": "cold teal, metallic",
+      "reference_ids": [
+        "P22",
+        "C01",
+        "C06"
+      ]
+    },
+    {
+      "id": "S25",
+      "kind": "agnes",
+      "start": 144.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "第四章",
+      "narration": "然而，这条线索，没有锁定分尸案的凶手。",
+      "prompt": "Case file folder closing, cold blue lighting, police desk, cinematic composition, mystery, unresolved, no text, no gore, no blood",
+      "purpose": "线索未闭环，凶手未落网",
+      "characters": [
+        "C06"
+      ],
+      "seed": 1979032525,
+      "camera": "slow push-in on folder",
+      "sound_design": "folder closing, stamp, silence",
+      "color_grade": "cold blue, bureaucratic",
+      "reference_ids": [
+        "P23",
+        "C06"
+      ]
+    },
+    {
+      "id": "S26",
+      "kind": "agnes",
+      "start": 150.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "尾声",
+      "narration": "事发十二年，案件至今未破。",
+      "prompt": "Calendar pages flipping rapidly, years passing, cold teal lighting, cinematic composition, time passage, mystery, no text, no gore, no blood",
+      "purpose": "十二年时间流逝",
+      "characters": [],
+      "seed": 1979032526,
+      "camera": "macro, time-lapse",
+      "sound_design": "calendar flipping fast, ticking clock, wind",
+      "color_grade": "cold teal, desaturated",
+      "reference_ids": [
+        "P24"
+      ]
+    },
+    {
+      "id": "S27",
+      "kind": "agnes",
+      "start": 156.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "尾声",
+      "narration": "凶手是谁？第一现场在哪里？",
+      "prompt": "Hakata Bay empty shoreline at night, cold blue lighting, fog, cinematic composition, lonely, mysterious, unresolved, no text, no gore, no blood",
+      "purpose": "博多湾空镜头，悬念",
+      "characters": [],
+      "seed": 1979032527,
+      "camera": "slow pan across empty shore",
+      "sound_design": "waves, fog horn, silence",
+      "color_grade": "cold blue, foggy",
+      "reference_ids": [
+        "P25"
+      ]
+    },
+    {
+      "id": "S28",
+      "kind": "agnes",
+      "start": 162.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "尾声",
+      "narration": "一个活生生的人，就这样消失在深夜。",
+      "prompt": "Old photograph of young Japanese woman, warm amber lighting, cinematic composition, nostalgic, mysterious, no text, no gore, no blood",
+      "purpose": "受害者生前照片，暖色对比",
+      "characters": [
+        "C01"
+      ],
+      "seed": 1979032528,
+      "camera": "slow zoom-in on photo",
+      "sound_design": "photo paper rustle, nostalgic music box, silence",
+      "color_grade": "warm amber, nostalgic",
+      "reference_ids": [
+        "P26",
+        "C01"
+      ]
+    },
+    {
+      "id": "S29",
+      "kind": "agnes",
+      "start": 168.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "尾声",
+      "narration": "无血，无声，无解。",
+      "prompt": "Dark room, single cold blue light source, mysterious silhouette, cinematic noir, suspense, unresolved, no text, no gore, no blood",
+      "purpose": "无血无声无解，核心主题",
+      "characters": [
+        "C07"
+      ],
+      "seed": 1979032529,
+      "camera": "slow dolly-in on shadow",
+      "sound_design": "heartbeat, silence, distant wind",
+      "color_grade": "deep shadow, cold blue, high contrast",
+      "reference_ids": [
+        "P27",
+        "C07"
+      ]
+    },
+    {
+      "id": "S30",
+      "kind": "agnes",
+      "start": 174.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "尾声",
+      "narration": "凶手，至今逍遥法外。",
+      "prompt": "Black screen, faint shadow silhouette in distance, cold blue lighting, cinematic noir, mystery, unresolved ending, no text, no gore, no blood",
+      "purpose": "黑屏结尾，凶手逍遥",
+      "characters": [
+        "C07"
+      ],
+      "seed": 1979032530,
+      "camera": "static, slow fade to black",
+      "sound_design": "silence, faint footsteps fading",
+      "color_grade": "pure black, cold blue edge",
+      "reference_ids": [
+        "P28",
+        "C07"
+      ]
+    }
+  ]
+}
