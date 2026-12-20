@@ -1309,9 +1309,9 @@
     "S30": {
       "id": "S30",
       "request_hash": "5994ba4b5496bdde4c0084ab0a4a89d70e1d477d8fe031518eb97f18999573e1",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T15:08:52Z",
+      "updated_at": "2026-12-20T15:08:53Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nThe killer, pure shadow silhouette, face never revealed, menacing\n\nBlack screen, faint shadow silhouette in distance, cold blue lighting, cinematic noir, mystery, unresolved ending, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
@@ -1338,7 +1338,18 @@
       "bytes": 1457410,
       "sha256": "a340c4a6b6d1f45951f5e37e639f1035d77104026a93facaf494c3ec79c0538c",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1457410,
+        "decoded_ok": true,
+        "contact_sheet": "production/fukuoka_ol_case/qa/S30.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     }
   },
   "source_size": "720P",
@@ -1393,7 +1404,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T15:08:52Z",
+  "updated_at": "2026-12-20T15:08:53Z",
   "run_id": "50639384414",
   "previous_results": {
     "S01": [
