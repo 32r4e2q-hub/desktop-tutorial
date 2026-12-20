@@ -456,9 +456,9 @@
     "S17": {
       "id": "S17",
       "request_hash": "e8a4cf60568bfa60d1217df41ba83137c7421ffd3a58ada28e973a9bf33c45de",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-20T11:05:14Z",
+      "updated_at": "2026-12-20T11:10:04Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】cinematic anime, 1970s-2010s Japanese noir, 35mm film grain, cold teal-blue and amber contrast, shallow depth of field, mysterious suspense atmosphere, moody lighting, high contrast shadows, dramatic camera movement, moebius-inspired composition, detective thriller aesthetic, subdued color palette, film noir, slow dolly-in, rack focus, cinematic lighting\n\nTime-lapse calendar pages flipping, decay atmosphere, cold teal lighting, cinematic composition, mystery, no text, no gore, no blood\n\n【NEGATIVE】text, watermark, logo, signature, subtitle, caption, realistic photo, photorealistic, gore, blood, corpse, dead body, violence, brutal, mutilation, distorted hands, extra fingers, mutated limbs, vertical screen, letterbox, black bars, static shot, no camera movement, oversaturated, neon, cartoon, 3d render, cgi, blurry low quality, jpeg artifacts",
@@ -472,10 +472,14 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/aa7f1d78884f35277cbe021009336c228501ec30/production/fukuoka_ol_case/reference/P18.png"
         ]
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 2026122011051428422845qftId7GC) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 3,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0
+      "applied_cooldown_seconds": 257.0,
+      "video_id": "task_HIGnU61OF6PdFWZRwKFHWZ3ogO6jOMp6",
+      "task_id": "task_HIGnU61OF6PdFWZRwKFHWZ3ogO6jOMp6",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S18": {
       "id": "S18",
@@ -621,15 +625,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T11:05:14Z",
+  "updated_at": "2026-12-20T11:10:04Z",
   "run_id": "50615746860",
-  "previous_results": {},
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: Too many requests. Please try again in a moment. (request id: 2026122011051428422845qftId7GC) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 30.0,
-    "last_seen": "2026-12-20T11:05:14Z"
-  }
+  "previous_results": {}
 }
