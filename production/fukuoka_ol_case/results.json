@@ -655,8 +655,8 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-20T13:56:35Z",
-  "run_id": "50632464619",
+  "updated_at": "2026-12-20T13:59:50Z",
+  "run_id": "50633212840",
   "previous_results": {
     "S01": [
       {
@@ -2055,13 +2055,5 @@
         "visual_review": "pending"
       }
     ]
-  },
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 14:01:23. (request id: 20261220135635298147310PAzzcA7l) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 288.0,
-    "last_seen": "2026-12-20T13:56:35Z"
   }
 }
