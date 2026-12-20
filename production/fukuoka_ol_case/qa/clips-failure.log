@@ -2,16 +2,80 @@ Wrote story.json: 30 shots / 180.0s / narration chars=499
 Wrote screenplay.md / 抖音脚本.md: 30 shots
 Wrote 抖音发布文案.md
 Story: 30 shots / 180 sec / average 6.00 sec
-References: 38 expected; 38 approved
+References: 38 expected; 0 approved
 
-PREFLIGHT: READY (offline only; API has not been called)
-Traceback (most recent call last):
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/generate.py", line 1179, in <module>
-    raise SystemExit(main())
-                     ~~~~^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/generate.py", line 733, in main
-    validate(project, require_audio=(render_now or args.render_only))
-    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/fukuoka_ol_case/generate.py", line 518, in validate
-    raise ValueError("The required source model/size is Agnes Video 2.5 Flash at 720P")
-ValueError: The required source model/size is Agnes Video 2.5 Flash at 720P
+HARD ERRORS:
+- story.json / screenplay.md / 抖音脚本.md 与 build_story.py 的输出不一致：请运行 `python3 <本项目>/build_story.py` 后提交，不要手改这三个生成物（2026-11-19 事故：手改被 CI 重跑覆盖，镜头静默复用旧资产）
+
+NOT READY (no Agnes requests permitted):
+- C01: no approval record
+- C02: no approval record
+- C03: no approval record
+- C04: no approval record
+- C05: no approval record
+- C06: no approval record
+- C07: no approval record
+- C08: no approval record
+- P01: no approval record
+- P02: no approval record
+- P03: no approval record
+- P04: no approval record
+- P05: no approval record
+- P06: no approval record
+- P07: no approval record
+- P08: no approval record
+- P09: no approval record
+- P10: no approval record
+- P11: no approval record
+- P12: no approval record
+- P13: no approval record
+- P14: no approval record
+- P15: no approval record
+- P16: no approval record
+- P17: no approval record
+- P18: no approval record
+- P19: no approval record
+- P20: no approval record
+- P21: no approval record
+- P22: no approval record
+- P23: no approval record
+- P24: no approval record
+- P25: no approval record
+- P26: no approval record
+- P27: no approval record
+- P28: no approval record
+- P29: no approval record
+- P30: no approval record
+- S01: pending references C01,P01
+- S02: pending references C01,P02
+- S03: pending references P03
+- S04: pending references C01,P04
+- S05: pending references C01,P05
+- S06: pending references C06,P06
+- S07: pending references P06
+- S08: pending references C01,P07
+- S09: pending references C03,C04,C06,P08
+- S10: pending references C04,P09
+- S11: pending references C05,P10
+- S12: pending references C08,P11
+- S13: pending references C05,P12
+- S14: pending references C05,C06,P13
+- S15: pending references C05,P14
+- S16: pending references C08,P15
+- S17: pending references P18
+- S18: pending references C07,P16
+- S19: pending references C07,P17
+- S20: pending references C08,P15
+- S21: pending references C01,P19
+- S22: pending references C04,C06,P20
+- S23: pending references C04,C06,P21
+- S24: pending references C01,C06,P22
+- S25: pending references C06,P23
+- S26: pending references P24
+- S27: pending references P25
+- S28: pending references C01,P26
+- S29: pending references C07,P27
+- S30: pending references C07,P28
+- reference/revision.txt: commit is not available in this checkout
+
+PREFLIGHT: BLOCKED
