@@ -949,9 +949,9 @@
     "S23": {
       "id": "S23",
       "request_hash": "9a85d16ac0a3805c9a4def251500fd367bdd45e80ef95c6798e259f52c8f88d4",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-21T05:25:22Z",
+      "updated_at": "2026-12-21T05:25:24Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】北海道日高町冬季纪实情景重现，二零二五年末至二零二六年初；克制的新闻电影质感，室内钨丝灯暖黄与室外雪冷蓝形成对照，胶片微颗粒、真实杂物、压低饱和度；人物均为虚构演员，不还原真实人物肖像，优先背影、侧影、手部与肩部特写；全片横屏16:9，底部字幕安全区低干扰，真实连续运镜，任何招牌与纸面均不可读。\n\n【C04锚点】数名虚构成年顾客，冬季日常服装，仅远景背影与局部动作，不出现可辨认面孔。\n\n【C03锚点】虚构成年男性演员，代表酒吧经营者；深色围裙、短发，仅背影或肩部以下，不还原真实人物。\n\n新年夜色中的同一家虚构酒吧重新亮灯，几位顾客脱下外套走向吧台，木墙在背景里保持安静。 真实连续运动贯穿全镜，镜头运镜：门外跟拍入店，掠过挂衣钩后推进吧台；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，绑缚，勒颈过程，性相关内容，暴力过程，武器，枪械，真实警徽，真实医院标识，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，伪造监控界面，屏幕文字，案卷可读文字。",
@@ -978,7 +978,18 @@
       "bytes": 3327172,
       "sha256": "992dda431e8dead75b3b4a97b0589f73ca8bc929e1148eb5c92ccf6b65f35479",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 3327172,
+        "decoded_ok": true,
+        "contact_sheet": "production/hidaka_bar_wall_case/qa/S23.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S24": {
       "id": "S24",
@@ -1230,7 +1241,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-21T05:25:22Z",
+  "updated_at": "2026-12-21T05:25:24Z",
   "run_id": "50722269581",
   "previous_results": {}
 }
