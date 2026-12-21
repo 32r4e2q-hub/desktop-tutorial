@@ -642,9 +642,9 @@
     "S24": {
       "id": "S24",
       "request_hash": "7bc8ae4738564428c9166e1823fa5e98c7cc124a4f8b79cfde23f78678701d0a",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-21T04:45:45Z",
+      "updated_at": "2026-12-21T04:45:55Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】北海道日高町冬季纪实情景重现，二零二五年末至二零二六年初；克制的新闻电影质感，室内钨丝灯暖黄与室外雪冷蓝形成对照，胶片微颗粒、真实杂物、压低饱和度；人物均为虚构演员，不还原真实人物肖像，优先背影、侧影、手部与肩部特写；全片横屏16:9，底部字幕安全区低干扰，真实连续运镜，任何招牌与纸面均不可读。\n\n【C04锚点】数名虚构成年顾客，冬季日常服装，仅远景背影与局部动作，不出现可辨认面孔。\n\n吧台附近排列几台无品牌空气净化器，虚构顾客侧影停顿并交换眼神，画面不出现可辨认脸。 真实连续运动贯穿全镜，镜头运镜：浅景深从机器指示灯移到顾客停住的手；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，绑缚，勒颈过程，性相关内容，暴力过程，武器，枪械，真实警徽，真实医院标识，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，伪造监控界面，屏幕文字，案卷可读文字。",
@@ -658,7 +658,10 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/792173b4134b3754b66ddca9cdbc087974980be5/production/hidaka_bar_wall_case/reference/C04.png"
         ]
       },
-      "error": null
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 04:50:43. (request id: 20261221044555888023085cFwux6A5) (code=rate_limit_exceeded)",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 288.0
     },
     "S25": {
       "id": "S25",
@@ -755,7 +758,15 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-21T04:45:45Z",
+  "updated_at": "2026-12-21T04:45:55Z",
   "run_id": "50722269581",
-  "previous_results": {}
+  "previous_results": {},
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 04:50:43. (request id: 20261221044555888023085cFwux6A5) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 288.0,
+    "last_seen": "2026-12-21T04:45:55Z"
+  }
 }
