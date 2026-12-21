@@ -12,4 +12,4 @@
 | SC01 | approved | 空置法庭，无可读标识 |
 | SC02 | approved | 冬夜桌面与空白桌历，无日期文字 |
 
-下一步：先提交包含上述PNG的参考快照，再将该提交SHA写入 `revision.txt` 与审批记录；之后重建 story 并复核 `preflight.py` / `generate.py --validate`。即使技术闸门通过，实际画面与语义仍须人工签收。
+参考快照已固定为 `792173b4134b3754b66ddca9cdbc087974980be5`，并写入 `revision.txt` 与各资产记录。story 已据此重建；下一步复核 `preflight.py` / `generate.py --validate`。即使技术闸门通过，实际画面与语义仍须人工签收。
