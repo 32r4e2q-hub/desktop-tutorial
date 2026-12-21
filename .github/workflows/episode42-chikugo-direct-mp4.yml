@@ -1,0 +1,74 @@
+name: 第42期筑后案 · 提供首版 MP4 直链（私有草稿）
+run-name: 第42期筑后案 · 上传审阅草稿 MP4
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/chikugo-replacement/DIRECT_MP4_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-chikugo-direct-mp4-draft
+  cancel-in-progress: false
+
+jobs:
+  direct_mp4:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && github.run_attempt == 1
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout fixed branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Download the first-cut artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: episode42-chikugo-provisional-first-cut-1
+          run-id: 50504184756
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/chikugo-first-cut
+
+      - name: Validate MP4 and create a draft-only release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mp4="$(find "$RUNNER_TEMP/chikugo-first-cut" -type f -name 'episode42-chikugo-replacement-v1-first-cut-provisional.mp4' -print -quit)"
+          report="$(find "$RUNNER_TEMP/chikugo-first-cut" -type f -name 'episode42-chikugo-replacement-v1-first-cut-provisional.technical-report.json' -print -quit)"
+          test -n "$mp4" && test -s "$mp4"
+          test -n "$report" && test -s "$report"
+          python3 - "$mp4" "$report" <<'PY'
+          import json, os, sys
+          mp4, report = sys.argv[1:]
+          data = json.load(open(report, encoding='utf-8'))
+          assert data.get('status') == 'PASS_WITH_PROVISIONAL_VISUAL_PLACEHOLDERS'
+          assert data.get('duration_seconds') == 180.0
+          assert data.get('publication_status') == 'not approved for public release'
+          assert os.path.getsize(mp4) > 1_000_000
+          print(f"Validated provisional MP4: {os.path.getsize(mp4)} bytes")
+          PY
+          tag="episode42-chikugo-first-cut-v1-draft"
+          notes="$RUNNER_TEMP/chikugo-draft-notes.md"
+          cat > "$notes" <<'EOF'
+          Private draft asset for review only; this is not a public release.
+
+          180-second first-cut MP4. S24 temporarily reuses the same-case S23 courtroom visual; S28 is a labelled editorial diagram, not generated footage or case evidence. Human playback, listening, visual, and legal-language review remain pending. Public release is not authorized.
+          EOF
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$mp4" --clobber
+          else
+            gh release create "$tag" "$mp4" \
+              --draft \
+              --title "第42期筑后案｜首版 MP4（仅供审阅）" \
+              --notes-file "$notes" \
+              --target "$GITHUB_SHA"
+          fi
+          gh release view "$tag" --json isDraft,url,assets --jq '{isDraft,url,assets:[.assets[]|{name,browserDownloadUrl,size}]}'

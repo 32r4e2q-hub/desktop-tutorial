@@ -1,0 +1,121 @@
+name: 第42期吴易甜案 · 发布音画同步修订候选
+run-name: 第42期吴易甜案 · 替换音画同步修订预发布版
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/redesign-v2/PUBLISH_V2_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-redesign-v2-publish-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout approved sync-correction request
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Validate sync-correction artifact pointer
+        id: source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          request=json.loads(Path('production/episode42/redesign-v2/PUBLISH_V2_REQUEST').read_text(encoding='utf-8'))
+          assert request.get('approval') == 'approved'
+          assert request.get('source_type') == 'audio_sync_correction'
+          assert request.get('audio_sync_qc') == 'passed'
+          assert request.get('visual_stream_immutable') is True
+          assert request.get('prerelease') is True
+          assert request.get('release_tag') == 'episode42-wu-yitian-redesign-v2-technical-qc'
+          assert str(request.get('source_run_id', '')).isdigit()
+          assert request.get('artifact_name', '').startswith('episode42-redesign-v2-sync-corrected-')
+          print(f"run_id={request['source_run_id']}")
+          print(f"artifact_name={request['artifact_name']}")
+          print(f"release_tag={request['release_tag']}")
+          PY
+
+      - name: Download sync-corrected film artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.source.outputs.artifact_name }}
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-v2-sync-corrected
+
+      - name: Validate voice-to-shot boundaries and unchanged picture stream
+        id: validate
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/episode42-v2-sync-corrected"
+          mp4="$(find "$src" -type f -name '*_音画同步修订版.mp4' -print -quit)"
+          srt="$(find "$src" -type f -name '*_音画同步修订版.srt' -print -quit)"
+          report="$(find "$src" -type f -name '*_音画同步修订版.technical-report.json' -print -quit)"
+          sync="$(find "$src" -type f -name '*_音画同步修订版.audio-sync.json' -print -quit)"
+          test -s "$mp4" && test -s "$srt" && test -s "$report" && test -s "$sync"
+          python3 - "$report" "$sync" <<'PY'
+          import json,sys
+          from pathlib import Path
+          report=json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          sync=json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))
+          if sync.get('status') != 'PASS': raise SystemExit('Audio sync report is not PASS')
+          if sync.get('visual_stream_unchanged') is not True: raise SystemExit('Visual stream changed')
+          if sync.get('agnes_calls') != 0: raise SystemExit('Expected zero Agnes calls')
+          shots=sync.get('shots',[])
+          cues=sync.get('subtitle_cues',[])
+          if len(shots) != 30 or len(cues) != 30: raise SystemExit('Expected 30 aligned shots and subtitle cues')
+          if min(float(x.get('seconds_before_cut',0)) for x in shots) < 0.25:
+              raise SystemExit('A voice line approaches the next visual cut too closely')
+          if any(float(x['voice_end_seconds']) > float(x['shot_cut_seconds'])-0.25 for x in shots):
+              raise SystemExit('Voice continues into the next shot')
+          if any(float(c['start_seconds']) < float(c['shot_cut_seconds'])-6 or float(c['end_seconds']) >= float(c['shot_cut_seconds']) for c in cues):
+              raise SystemExit('A subtitle cue is outside its matched shot')
+          final=report.get('final',{})
+          if abs(float(final.get('duration_seconds',0))-180)>0.2: raise SystemExit('Final duration is not 180 seconds')
+          if report.get('audio_sync',{}).get('status') != 'PASS': raise SystemExit('Technical report sync gate failed')
+          if report.get('video_packet_sha256_unchanged') != sync.get('output_video_packet_sha256'):
+              raise SystemExit('Video packet hash differs across reports')
+          print('SYNC_GATE_PASS: 30/30 voice lines end at least 0.25s before their own shot cut; video stream hash unchanged')
+          PY
+          echo "mp4=$mp4" >> "$GITHUB_OUTPUT"
+          echo "srt=$srt" >> "$GITHUB_OUTPUT"
+          echo "report=$report" >> "$GITHUB_OUTPUT"
+
+      - name: Replace prerelease film, subtitles, and report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag='${{ steps.source.outputs.release_tag }}'
+          mp4="$RUNNER_TEMP/episode42-wu-yitian-redesign-v2_180s_.mp4"
+          srt="$RUNNER_TEMP/episode42-wu-yitian-redesign-v2_180s_.srt"
+          report="$RUNNER_TEMP/episode42-wu-yitian-redesign-v2_180s_.technical-report.json"
+          cp '${{ steps.validate.outputs.mp4 }}' "$mp4"
+          cp '${{ steps.validate.outputs.srt }}' "$srt"
+          cp '${{ steps.validate.outputs.report }}' "$report"
+          test -s "$mp4" && test -s "$srt" && test -s "$report"
+          notes="$(cat <<'NOTES'
+          第42期吴易甜案 V2 三分钟普通话旁白版，180秒，音画同步修订预发布版。
+
+          本次只重新适配已批准的 voice-09 旁白与字幕，没有重生成或修改任何视觉片段；源视频编码流哈希与修订版逐包一致。对白前后静音裁切保留句中停顿；每句依据解码后的语音活动测量并在所属六秒镜头切点前结束，字幕跟随对应语音窗口。
+
+          自动同步闸门：30/30 镜通过，所有语音至少提前0.25秒结束，视频画面流哈希未变。该检查不等同于完整连续播放、人工听感或逐帧口型签核；仍保持预发布状态。
+          NOTES
+          )"
+          gh release upload "$tag" "$mp4" "$srt" "$report" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" \
+            --title '第42期吴易甜案｜V2 音画同步修订（预发布版）' \
+            --notes "$notes" --prerelease

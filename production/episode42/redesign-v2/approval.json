@@ -1,0 +1,27 @@
+{
+  "status": "approved",
+  "approved_on": "2026-12-14",
+  "project_id": "episode-42-wu-yitian-redesign-v2",
+  "model": "agnes-video-2.5-flash",
+  "shot_count": 30,
+  "shot_seconds": 6,
+  "total_output_seconds": 180,
+  "monthly_quota_seconds_reported_by_user": 500,
+  "prior_v1_generated_seconds": 180,
+  "v2_requested_seconds": 180,
+  "planned_monthly_total_seconds": 360,
+  "auto_retry_create": false,
+  "visual_style": "branch-standard character-led three-minute cinematic reenactment",
+  "cast_reference_bundle": "production/episode42/redesign-v2/assets/approval-manifest.json",
+  "cast_reference_status": "user-approved as one complete bundle",
+  "storyboard": "production/episode42/redesign-v2/storyboard-v2.md",
+  "request_packet": "production/episode42/redesign-v2/shots-v2.json",
+  "voiceover": {
+    "status": "all_30_segments_synthesized; mix_and_review_pending",
+    "language": "zh-CN",
+    "voice_id": "voice-09",
+    "script": "production/episode42/redesign-v2/storyboard-v2.md",
+    "shot_locked_segments": 30
+  },
+  "user_instructions": "Regenerate all 30 clips once; use Agnes Video 2.5 Flash and the user's 500-second monthly quota; no automatic generation retries."
+}

@@ -1,0 +1,82 @@
+name: 第42期筑后案 · voice-12审阅版直链
+run-name: 第42期筑后案 · 发布用户要求的低沉旁白审阅直链
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/chikugo-replacement/VOICE12_PUBLIC_REVIEW_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-chikugo-low-voice-public-review
+  cancel-in-progress: false
+
+jobs:
+  publish_review_link:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && github.run_attempt == 1
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout fixed branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Download the successful voice-12 review artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: episode42-chikugo-low-voice-review-1
+          run-id: 50568921716
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/chikugo-voice12-review
+
+      - name: Verify review cut and publish a public prerelease asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mp4="$(find "$RUNNER_TEMP/chikugo-voice12-review" -type f -name 'episode42-chikugo-replacement-v2-low-voice-review.mp4' -print -quit)"
+          report="$(find "$RUNNER_TEMP/chikugo-voice12-review" -type f -name 'episode42-chikugo-replacement-v2-low-voice-review.technical-report.json' -print -quit)"
+          test -n "$mp4" && test -s "$mp4"
+          test -n "$report" && test -s "$report"
+          python3 - "$mp4" "$report" <<'PY'
+          import json, os, sys
+          mp4, report = sys.argv[1:]
+          data = json.load(open(report, encoding='utf-8'))
+          assert data.get('status') == 'PASS_WITH_PROVISIONAL_VISUAL_PLACEHOLDERS'
+          assert data.get('duration_seconds') == 180.0
+          assert data.get('narration_voice_id') == 'voice-12'
+          assert os.path.getsize(mp4) > 1_000_000
+          data['publication_status'] = 'user-authorized public prerelease for review only; final publication pending human review'
+          data['publication_authorization'] = 'User requested a direct download/viewing link for this lower-voice version.'
+          data['public_review_release_tag'] = 'episode42-chikugo-low-voice-v2-review'
+          with open(report, 'w', encoding='utf-8') as stream:
+              json.dump(data, stream, ensure_ascii=False, indent=2)
+              stream.write('\n')
+          print(f"Validated public review MP4: {os.path.getsize(mp4)} bytes")
+          PY
+          tag="episode42-chikugo-low-voice-v2-review"
+          notes="$RUNNER_TEMP/chikugo-voice12-public-review-notes.md"
+          cat > "$notes" <<'EOF'
+          Public review-only prerelease at the user's request. This is not a final approved release.
+
+          180-second Chikugo replacement cut with the newly selected lower voice. S24 temporarily reuses the same-case S23 empty-court visual; S28 is a labelled editorial diagram, not generated footage or case evidence. Continuous playback, manual listening, visual review, and legal-language review remain pending.
+          EOF
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "$mp4" "$report" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" "$mp4" "$report" \
+              --repo "$GITHUB_REPOSITORY" \
+              --prerelease \
+              --title "第42期筑后案｜低沉旁白审阅版（voice-12）" \
+              --notes-file "$notes" \
+              --target "$GITHUB_SHA"
+          fi
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,url,assets \
+            --jq '{isDraft,isPrerelease,url,assets:[.assets[]|{name,browserDownloadUrl,size}]}'

@@ -1,4 +1,4 @@
-# 模板：production/new_topic.py 会把 廿日市女高中生案 / hatsuichi_2004 / arena/e09bbf89-desktop-tutorial / e09bbf89-desktop-tutorial / 廿日市女高中生案_三分钟_带声音.mp4 换成新项目的值，
+# 模板：production/new_topic.py 会把 廿日市女高中生案 / hatsuichi_2004 / arena/315d3a6a-desktop-tutorial / 315d3a6a-desktop-tutorial / 廿日市女高中生案_三分钟_带声音.mp4 换成新项目的值，
 # 生成 production/<slug>/workflows/<slug>.yml；复制到 .github/workflows/ 后即可用 GEN_REQUEST marker push 触发。
 #
 # 触发方式：在分支上写 production/hatsuichi_2004/GEN_REQUEST（内容就是 JSON payload）并 push。
@@ -13,7 +13,7 @@ run-name: 廿日市女高中生案 · 30镜视频制作
 
 on:
   push:
-    branches: [arena/e09bbf89-desktop-tutorial]
+    branches: [arena/315d3a6a-desktop-tutorial]
     paths:
       # 只认 marker 文件：编辑本工作流自身不得触发出片（2026-11-21 裁决；自触发曾误跑并降级 results.json 元数据）。
       # 出片/重渲 = 写 GEN_REQUEST（或 workflow_dispatch）显式触发。
@@ -31,19 +31,19 @@ permissions:
   actions: read
 
 concurrency:
-  group: hatsuichi_2004-agnes-arena-e09bbf89-desktop-tutorial
+  group: hatsuichi_2004-agnes-arena-315d3a6a-desktop-tutorial
   cancel-in-progress: false
 
 jobs:
   produce:
-    if: github.ref == 'refs/heads/arena/e09bbf89-desktop-tutorial'
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
     runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     timeout-minutes: 300
     steps:
       - name: Checkout the production branch
         uses: actions/checkout@v4
         with:
-          ref: arena/e09bbf89-desktop-tutorial
+          ref: arena/315d3a6a-desktop-tutorial
           fetch-depth: 1
 
       - name: Install media tools and subtitle font
@@ -141,9 +141,9 @@ jobs:
             if ! git diff --cached --quiet; then
               git commit -m "hatsuichi_2004: reference images $n/40" || true
               for attempt in 1 2 3; do
-                git push origin HEAD:refs/heads/arena/e09bbf89-desktop-tutorial && break || {
-                  git fetch origin arena/e09bbf89-desktop-tutorial || true
-                  git pull --rebase origin arena/e09bbf89-desktop-tutorial || true
+                git push origin HEAD:refs/heads/arena/315d3a6a-desktop-tutorial && break || {
+                  git fetch origin arena/315d3a6a-desktop-tutorial || true
+                  git pull --rebase origin arena/315d3a6a-desktop-tutorial || true
                 }
               done
             fi
@@ -155,9 +155,9 @@ jobs:
             if ! git diff --cached --quiet; then
               git commit -m "hatsuichi_2004: image API probe result" || true
               for attempt in 1 2 3; do
-                git push origin HEAD:refs/heads/arena/e09bbf89-desktop-tutorial && break || {
-                  git fetch origin arena/e09bbf89-desktop-tutorial || true
-                  git pull --rebase origin arena/e09bbf89-desktop-tutorial || true
+                git push origin HEAD:refs/heads/arena/315d3a6a-desktop-tutorial && break || {
+                  git fetch origin arena/315d3a6a-desktop-tutorial || true
+                  git pull --rebase origin arena/315d3a6a-desktop-tutorial || true
                 }
               done
             fi
@@ -181,13 +181,13 @@ jobs:
                 # 先 rebase 到 origin 最新再 push；detached HEAD 也用 HEAD:<branch> 显式推。
                 pushed=0
                 for attempt in 1 2 3; do
-                  if git push origin HEAD:refs/heads/arena/e09bbf89-desktop-tutorial; then
+                  if git push origin HEAD:refs/heads/arena/315d3a6a-desktop-tutorial; then
                     pushed=1
                     break
                   fi
-                  echo "failure-log push attempt ${attempt} rejected; rebasing onto origin/arena/e09bbf89-desktop-tutorial"
-                  git fetch origin arena/e09bbf89-desktop-tutorial || true
-                  git pull --rebase origin arena/e09bbf89-desktop-tutorial || git rebase --abort || true
+                  echo "failure-log push attempt ${attempt} rejected; rebasing onto origin/arena/315d3a6a-desktop-tutorial"
+                  git fetch origin arena/315d3a6a-desktop-tutorial || true
+                  git pull --rebase origin arena/315d3a6a-desktop-tutorial || git rebase --abort || true
                 done
                 if [ "$pushed" != "1" ]; then
                   echo "::error title=failure log push rejected::render-failure.log 三次 push 均失败；最后 120 行已写入步骤摘要，请人工取回"
@@ -224,10 +224,10 @@ jobs:
                 git -c user.name=github-actions -c user.email=actions@github.com \
                   commit -m "hatsuichi_2004: clips failure diagnostics" -- production/hatsuichi_2004/qa/clips-failure.log || true
                 for attempt in 1 2 3; do
-                  if git push origin HEAD:refs/heads/arena/e09bbf89-desktop-tutorial; then break; fi
+                  if git push origin HEAD:refs/heads/arena/315d3a6a-desktop-tutorial; then break; fi
                   echo "failure-log push attempt ${attempt} rejected; rebasing"
-                  git fetch origin arena/e09bbf89-desktop-tutorial || true
-                  git pull --rebase origin arena/e09bbf89-desktop-tutorial || git rebase --abort || true
+                  git fetch origin arena/315d3a6a-desktop-tutorial || true
+                  git pull --rebase origin arena/315d3a6a-desktop-tutorial || git rebase --abort || true
                 done
               fi
               exit "$status"
@@ -266,9 +266,9 @@ jobs:
                 git -c user.name=github-actions -c user.email=actions@github.com \
                   commit -m "hatsuichi_2004: release failure diagnostics" -- production/hatsuichi_2004/qa/release-failure.log || true
                 for a in 1 2 3; do
-                  git push origin HEAD:refs/heads/arena/e09bbf89-desktop-tutorial && break || {
-                    git fetch origin arena/e09bbf89-desktop-tutorial || true
-                    git pull --rebase origin arena/e09bbf89-desktop-tutorial || git rebase --abort || true
+                  git push origin HEAD:refs/heads/arena/315d3a6a-desktop-tutorial && break || {
+                    git fetch origin arena/315d3a6a-desktop-tutorial || true
+                    git pull --rebase origin arena/315d3a6a-desktop-tutorial || git rebase --abort || true
                   }
                 done
               fi
@@ -284,8 +284,8 @@ jobs:
               git -c user.name=github-actions -c user.email=actions@github.com \
                 commit -m "hatsuichi_2004: QC contact sheets" || true
               for _ in 1 2 3; do
-                git push origin HEAD:refs/heads/arena/e09bbf89-desktop-tutorial && break || {
-                  echo "push 失败，先 rebase 再重试"; git pull --rebase -q origin arena/e09bbf89-desktop-tutorial || true; sleep 4
+                git push origin HEAD:refs/heads/arena/315d3a6a-desktop-tutorial && break || {
+                  echo "push 失败，先 rebase 再重试"; git pull --rebase -q origin arena/315d3a6a-desktop-tutorial || true; sleep 4
                 }
               done
             fi

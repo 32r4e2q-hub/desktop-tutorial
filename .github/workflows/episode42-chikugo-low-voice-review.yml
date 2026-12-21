@@ -1,0 +1,86 @@
+name: 第42期筑后案 · 低沉旁白换声审阅版
+run-name: 第42期筑后案 · voice-12换声并技术质检
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/chikugo-replacement/VOICE12_REVIEW_REQUEST
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: episode42-chikugo-low-voice-review
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && github.run_attempt == 1
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    steps:
+      - name: Checkout fixed branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install ffmpeg for first-cut assembly
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+
+      - name: Download the verified 28-shot source artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: episode42-chikugo-recovered-first-cut-4
+          run-id: 50502818126
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/chikugo-recovered-28
+
+      - name: Assemble and QC the voice-12 review cut
+        run: |
+          set -euo pipefail
+          python3 -m py_compile production/episode42/chikugo-replacement/build_provisional_first_cut.py
+          python3 -m py_compile production/episode42/chikugo-replacement/render_chikugo.py
+          python3 production/episode42/chikugo-replacement/build_provisional_first_cut.py \
+            --source-root "$RUNNER_TEMP/chikugo-recovered-28" \
+            --audio-dir production/episode42/chikugo-replacement/audio-v2/voice-12 \
+            --subtitle production/episode42/chikugo-replacement/audio-v2/voice-12.srt \
+            --manifest production/episode42/chikugo-replacement/audio-v2/voice-12.json \
+            --voice-id voice-12 \
+            --output-name episode42-chikugo-replacement-v2-low-voice-review.mp4
+          mp4=work/episode42-chikugo-provisional-first-cut/episode42-chikugo-replacement-v2-low-voice-review.mp4
+          report="${mp4%.mp4}.technical-report.json"
+          test -s "$mp4" && test -s "$report"
+          python3 - "$mp4" "$report" <<'PY'
+          import json, os, sys
+          mp4, report = sys.argv[1:]
+          data = json.load(open(report, encoding='utf-8'))
+          assert data.get('status') == 'PASS_WITH_PROVISIONAL_VISUAL_PLACEHOLDERS'
+          assert data.get('duration_seconds') == 180.0
+          assert data.get('narration_voice_id') == 'voice-12'
+          assert data.get('publication_status') == 'not approved for public release'
+          assert os.path.getsize(mp4) > 1_000_000
+          print(f"Validated voice-12 provisional MP4: {os.path.getsize(mp4)} bytes")
+          PY
+
+      - name: Upload review artifact only (no release publication)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-chikugo-low-voice-review-${{ github.run_number }}
+          path: work/episode42-chikugo-provisional-first-cut/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30
