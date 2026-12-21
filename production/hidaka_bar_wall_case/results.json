@@ -1320,7 +1320,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "selected_sources_ready",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1367,9 +1367,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-21T08:28:04Z",
   "run_id": "50758685398",
@@ -1908,5 +1908,31 @@
         "visual_review": "pending"
       }
     ]
+  },
+  "delivery": {
+    "film": "work/hidaka_bar_wall_case/clips/北海道日高町酒吧墙中藏尸案_新年派对隔墙之谜_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/hidaka_bar_wall_case/clips/北海道日高町酒吧墙中藏尸案_新年派对隔墙之谜_Cover.jpg",
+    "delivered": {
+      "北海道日高町酒吧墙中藏尸案_新年派对隔墙之谜_三分钟_带声音.mp4": {
+        "bytes": 72296203,
+        "sha256": "c1206b3b75234c32f7ecb7d1bf23888015b2b106d656154328a996d12b888af0"
+      },
+      "北海道日高町酒吧墙中藏尸案_新年派对隔墙之谜_Cover.jpg": {
+        "bytes": 184848,
+        "sha256": "c9bea1d5de683d1c19a9fc5daabeb663889356c7dbe1d5d35c20cedcd8945c00"
+      },
+      "北海道日高町酒吧墙中藏尸案_新年派对隔墙之谜_Subtitles.srt": {
+        "bytes": 3431,
+        "sha256": "1071c9ac3feb280483d83dcff5ad7c95abc4a849809fb5da0de10238303a08d9"
+      },
+      "北海道日高町酒吧墙中藏尸案_新年派对隔墙之谜_Technical_Report.json": {
+        "bytes": 11296,
+        "sha256": "11fa4faee20eb41528b13e65548fdd0255a8d08a5fe8b6a82451d8a72e350d22"
+      }
+    }
   }
 }
