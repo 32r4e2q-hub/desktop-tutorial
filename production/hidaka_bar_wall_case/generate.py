@@ -1169,7 +1169,7 @@ def main() -> int:
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as stream:
-            stream.write("## 北海道日高町酒吧墙中藏尸案_新年派对隔墙之谜：她死了105天，丈夫用她的微信聊了105天\n\n")
+            stream.write("## 北海道日高町酒吧墙内遗体案：跨年失踪与派对隔墙谜团\n\n")
             stream.write("30个Agnes Video 2.5 Flash动态镜头（720P源片后期放大）；1920×1080；16:9；24fps；180秒。\n\n")
             stream.write("初版已渲染。逐镜接触表和成片仍需人工视觉/听觉复核。\n")
     return 0
