@@ -74,9 +74,9 @@
     "S03": {
       "id": "S03",
       "request_hash": "57ee30beba30b2c63e41090b5574b28752529a258cf2c91429ac704e0df5d814",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-21T07:14:19Z",
+      "updated_at": "2026-12-21T07:14:29Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】北海道日高町冬季纪实情景重现，二零二五年末至二零二六年初；克制的新闻电影质感，室内钨丝灯暖黄与室外雪冷蓝形成对照，胶片微颗粒、真实杂物、压低饱和度；人物均为虚构演员，不还原真实人物肖像，优先背影、侧影、手部与肩部特写；全片横屏16:9，底部字幕安全区低干扰，真实连续运镜，任何招牌与纸面均不可读。\n\n冬日清晨的日式厨房，空椅、桌面朝下的手机与窗外雪光；没有人物，画面停留在无人回应的家中。 真实连续运动贯穿全镜，镜头运镜：从空椅缓慢推近到屏幕朝下的手机，不点亮屏幕；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，绑缚，勒颈过程，性相关内容，暴力过程，武器，枪械，真实警徽，真实医院标识，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，伪造监控界面，屏幕文字，案卷可读文字。",
@@ -90,7 +90,10 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/792173b4134b3754b66ddca9cdbc087974980be5/production/hidaka_bar_wall_case/reference/SC02.png"
         ]
       },
-      "error": null
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 07:19:17. (request id: 20261221071429693693301b7Cup1eU) (code=rate_limit_exceeded)",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 288.0
     },
     "S04": {
       "id": "S04",
@@ -1112,7 +1115,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-21T07:14:19Z",
+  "updated_at": "2026-12-21T07:14:29Z",
   "run_id": "50749252067",
   "previous_results": {
     "S01": [
@@ -1477,5 +1480,13 @@
         "visual_review": "pending"
       }
     ]
+  },
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 07:19:17. (request id: 20261221071429693693301b7Cup1eU) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 288.0,
+    "last_seen": "2026-12-21T07:14:29Z"
   }
 }
