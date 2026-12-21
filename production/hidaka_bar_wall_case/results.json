@@ -31,9 +31,24 @@
     "S02": {
       "id": "S02",
       "request_hash": "0211b084f52e14b3f72d54feaac3833cd47ed4dcefe443e011c6909a90359b21",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-21T03:37:53Z"
+      "updated_at": "2026-12-21T03:37:56Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】北海道日高町冬季纪实情景重现，二零二五年末至二零二六年初；克制的新闻电影质感，室内钨丝灯暖黄与室外雪冷蓝形成对照，胶片微颗粒、真实杂物、压低饱和度；人物均为虚构演员，不还原真实人物肖像，优先背影、侧影、手部与肩部特写；全片横屏16:9，底部字幕安全区低干扰，真实连续运镜，任何招牌与纸面均不可读。\n\n【C02锚点】虚构年长女性，仅出现手部、肩背与模糊侧影；朴素针织衫，不展示清晰面孔。\n\n【C01锚点】虚构成年女性演员，代表护士工藤日菜野；黑发束起、素色日常衣着，仅背影/侧影/手部，不还原任何真实肖像。\n\n朴素日式厨房里，祖母的手把两只茶杯放在桌上，年轻女性的外套搭在空椅背；不出现可读文字。 真实连续运动贯穿全镜，镜头运镜：桌面浅景深推近，焦点从空椅移到祖母微颤的手；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，绑缚，勒颈过程，性相关内容，暴力过程，武器，枪械，真实警徽，真实医院标识，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，伪造监控界面，屏幕文字，案卷可读文字。",
+        "seconds": "6",
+        "size": "720P",
+        "aspect_ratio": "16:9",
+        "mode": "reference",
+        "n": 1,
+        "seed": 20260103,
+        "images": [
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/792173b4134b3754b66ddca9cdbc087974980be5/production/hidaka_bar_wall_case/reference/C02.png",
+          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/792173b4134b3754b66ddca9cdbc087974980be5/production/hidaka_bar_wall_case/reference/C01.png"
+        ]
+      },
+      "error": null
     },
     "S03": {
       "id": "S03",
@@ -284,7 +299,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-21T03:37:55Z",
+  "updated_at": "2026-12-21T03:37:56Z",
   "run_id": "50722269581",
   "previous_results": {}
 }
