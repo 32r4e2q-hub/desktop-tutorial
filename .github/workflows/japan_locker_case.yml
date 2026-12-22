@@ -96,7 +96,7 @@ jobs:
           PY
 
       - name: Reuse upscaled footage from earlier renders
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: work/japan_locker_case/upscaled
           key: japan-locker-upscaled-${{ github.run_id }}
@@ -138,6 +138,18 @@ jobs:
             if ! git diff --cached --quiet; then git commit -m "japan_locker_case: narration audio"; fi
             push_branch
           }
+          # whisper 听写旁白，再和脚本逐字比对。只出报告：听错还是念错，由人看差异判断。
+          listen() {
+            if python3 -m pip install --break-system-packages --no-input --disable-pip-version-check \
+                "faster-whisper>=1.1,<2" zhconv \
+              && HF_HUB_DISABLE_XET=1 python3 -u production/japan_locker_case/listen_check.py "$@"; then
+              git add -f -- production/japan_locker_case/qa/listen-check.json
+              if ! git diff --cached --quiet; then git commit -m "japan_locker_case: narration listening report"; fi
+              push_branch
+            else
+              echo "::warning::听检没有跑成，报告未更新"
+            fi
+          }
           if [ "$mode" = "references" ]; then
             test -n "$AGNES_API_KEY"
             only="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("only", ""))' <<< "$payload")"
@@ -154,6 +166,7 @@ jobs:
             push_branch
           elif [ "$mode" = "voice" ]; then
             make_voice
+            listen
           elif [ "$mode" = "clips" ]; then
             test -n "$AGNES_API_KEY"
             make_voice
@@ -186,6 +199,7 @@ jobs:
               git add -f -- production/japan_locker_case/audio/ 2>/dev/null || true
               if ! git diff --cached --quiet; then git commit -m "japan_locker_case: narration audio" || true; fi
               push_branch || true
+              listen --film "交付/藏在储物柜里的人_三分钟_带声音.mp4" 2>&1 | tee -a "$log_file"
             fi
             # 15 Mbps 母版约 380 MB，进不了 Git；payload 带 tag 时随本次渲染挂到 Release。
             tag="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("tag", ""))' <<< "$payload")"
@@ -230,6 +244,15 @@ jobs:
             echo "Unsupported continuation mode: $mode" >&2
             exit 2
           fi
+
+      # 放大一遍要十几分钟：就算后面的质检没过，也把放大好的片段留给下一次。
+      - name: Keep upscaled footage for the next render
+        if: always() && hashFiles('work/japan_locker_case/upscaled/*.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: work/japan_locker_case/upscaled
+          key: japan-locker-upscaled-${{ github.run_id }}
 
       - name: Upload footage, provenance and QA reports
         if: always()

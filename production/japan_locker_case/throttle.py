@@ -20,15 +20,16 @@ class RequestGate:
         self.clock = clock or time.monotonic
         self.sleep = sleep or time.sleep
         self._next_request = 0.0
-        self._blocked_until = 0.0
+        # 提交和查询分两条道：日额度用完后提交会被限到 5 分钟一次，不能把查询也一起堵住。
+        self._blocked = {"create": 0.0, "poll": 0.0}
         self._lock = threading.Lock()
 
-    def acquire(self, deadline=float("inf")):
+    def acquire(self, deadline=float("inf"), lane="create"):
         """Wait for and reserve one shared POST/GET request slot."""
         while True:
             with self._lock:
                 now = self.clock()
-                ready = max(self._blocked_until, self._next_request)
+                ready = max(self._blocked[lane], self._next_request)
                 if now >= deadline or max(now, ready) >= deadline:
                     raise BudgetExhausted(
                         "Provider cooldown would exceed the generation budget; saved tasks can be resumed"
@@ -42,14 +43,15 @@ class RequestGate:
 
     def acquire_creation(self, deadline):
         """Compatibility alias; creates and polls reserve from the same request timeline."""
-        self.acquire(deadline)
+        self.acquire(deadline, "create")
 
     def wait_unblocked(self, deadline):
         """Compatibility callback for poll_task; reserve one GET on the shared timeline."""
-        self.acquire(deadline)
+        self.acquire(deadline, "poll")
 
-    def defer(self, seconds):
+    def defer(self, seconds, lane=None):
+        """推迟一条道；不指定就两条一起推迟。"""
         with self._lock:
-            self._blocked_until = max(
-                self._blocked_until, self.clock() + max(0.0, float(seconds))
-            )
+            until = self.clock() + max(0.0, float(seconds))
+            for name in ([lane] if lane else list(self._blocked)):
+                self._blocked[name] = max(self._blocked[name], until)

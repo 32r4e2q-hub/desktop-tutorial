@@ -7,7 +7,7 @@
     旁白 + build_sfx.py 音效 → mix_audio.py（逐字对齐、让位、响度）→ 同一条音轨配两个版本
 
 输出：审阅版（<95 MB，进 Git）、15 Mbps 母版（走 Release）、封面、SRT、技术报告。
-字幕样式用仓库共享的 gwangju_style.py，只在本片的 ASS 里把关键词放大到大于正文。
+字幕样式用仓库共享的 gwangju_style.py，位置和配色不变，只在本片的 ASS 里放大字号。
 """
 from __future__ import annotations
 
@@ -31,7 +31,9 @@ import generate  # noqa: E402
 import mix_audio  # noqa: E402
 
 W, H, FPS, SECONDS = 1920, 1080, 24, 180
-KEYWORD_SIZE = 68                    # 正文 56；手册要求关键词放大
+# 手机竖着看横屏片，共享模板的字偏小：位置（MarginV）不动，只在本片放大字号。
+SIZES = {"Caption": 64, "Hook": 104, "Explainer": 42, "Label": 28}
+KEYWORD_SIZE, HOOK_KEYWORD_SIZE = 76, 116
 # 每扇门讲完，画面暗下去一瞬，下一扇门由铁门声打开；S30 收黑。
 END_FADES = {"S04": .3, "S11": .35, "S20": .3, "S28": .35, "S30": .8}
 # 本来就该黑的镜头少提亮一点。
@@ -114,7 +116,13 @@ def write_subtitles(path: Path, cues: list, pres: dict) -> None:
               (pres["end_title"], pres["end_subtitle"], float(pres["title_start"]), float(pres["title_end"])),
               pres["onscreen_label"], pres["hooks"], pres["explainers"])
     ass = path.read_text(encoding="utf-8")
-    ass = ass.replace(r"\fs50}", rf"\fs{KEYWORD_SIZE}}}")
+    for style, size in SIZES.items():
+        ass, n = re.subn(rf"(?m)^(Style: {style},Noto Sans CJK SC,)\d+,", rf"\g<1>{size},", ass)
+        if n != 1:
+            raise RuntimeError(f"字幕样式 {style} 没有改到，共享模板可能变了")
+    ass = ass.replace(",1,2.8,0.8,2,120,120,62,1", ",1,3.4,1.0,2,120,120,62,1")       # 字大了，描边跟着加粗
+    ass = ass.replace(",1,2.2,0.5,2,120,120,200,1", ",1,3.0,0.8,2,120,120,200,1")
+    ass = ass.replace(r"\fs50}", rf"\fs{KEYWORD_SIZE}}}").replace(r"\fs86}", rf"\fs{HOOK_KEYWORD_SIZE}}}")
     # 共享模板把 AI 标注停在 176 秒；本片片尾也留着。
     ass = re.sub(r"(Dialogue: 0,0:00:00\.80,)0:02:56\.00(,Label)", r"\g<1>0:03:00.00\2", ass)
     path.write_text(ass, encoding="utf-8")
@@ -128,7 +136,7 @@ def write_cover_ass(path: Path, title: str, subtitle: str, label: str) -> None:
     path.write_text("\n".join([
         "[Script Info]", "ScriptType: v4.00+", "PlayResX: 1920", "PlayResY: 1080", "WrapStyle: 2",
         "ScaledBorderAndShadow: yes", "YCbCr Matrix: TV.709", "", "[V4+ Styles]", fmt,
-        f"Style: Title,{font},190,&H0000C8FF,&H00FFFFFF,&H00000000,&HAA000000,-1,0,0,0,100,100,6,0,1,8,3,2,60,60,150,1",
+        f"Style: Title,{font},236,&H0000C8FF,&H00FFFFFF,&H00000000,&HAA000000,-1,0,0,0,100,100,6,0,1,10,3,2,60,60,96,1",
         f"Style: Sub,{font},60,&H00FFFFFF,&H00FFFFFF,&H00000000,&HAA000000,-1,0,0,0,100,100,2,0,1,4,1,8,60,60,70,1",
         f"Style: Label,{font},28,&H60FFFFFF,&H00FFFFFF,&H00000000,&HAA000000,0,0,0,0,100,100,0,0,1,1.6,0.5,7,34,34,26,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
@@ -165,53 +173,82 @@ def gamma_for(sid: str, clip: Path) -> tuple[float, float]:
     return round(hi, 3), round(mean, 1)
 
 
-def relight(sid: str, source: Path, dest: Path) -> None:
-    """S29/S30：三盏灯按旁白逐盏亮、逐盏灭，外加缓慢推拉；机位和灯位是固定的，才能这样分区打光。"""
+# 三扇门各自的开场：画面像柜门一样从中间向两侧拉开，和铁门声同步（秒）。
+DOOR_OPEN = {"S05": .42, "S12": .42, "S21": .42}
+# 揭示点的快速推近：(时刻, 幅度)。时刻跟着旁白和 build_sfx.py 里的低音走。
+PUNCH = {"S10": (4.42, .075), "S14": (2.62, .07), "S20": (3.02, .055), "S22": (4.98, .08)}
+LAMP_SHOTS = ("S29", "S30")
+
+
+def ease(u: float) -> float:
+    u = min(1.0, max(0.0, u))
+    return 1 - (1 - u) ** 3
+
+
+def lamp_level(sid: str, t: float, i: int) -> float:
+    if sid == "S29":
+        d = t - build_sfx.LAMPS_ON[i]
+        if d < 0:
+            return .13                       # 点名之前只剩轮廓
+        return 1.0 if d > .22 else (.9 if d < .06 else .35 if d < .12 else .75)
+    d = t - build_sfx.LAMPS_OFF[i]
+    return 1.0 if d < 0 else max(.0, 1 - d / .16)
+
+
+def treat(sid: str, seconds: float, source: Path, dest: Path) -> None:
+    """逐帧处理：门缝转场、快速推近，以及 S29/S30 按旁白逐盏亮灭的三盏灯（机位固定，才能分区打光）。"""
     x = np.linspace(0, 1, W, dtype=np.float32)
     edge = lambda c: np.clip((x - c) / .05 + .5, 0, 1)
     zones = [1 - edge(.345), edge(.345) * (1 - edge(.65)), edge(.65)]
-    total = {"S29": 7, "S30": 6}[sid] * FPS
     writer = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "yuv420p", "-s", f"{W}x{H}",
                                "-r", str(FPS), "-i", "pipe:0", "-c:v", "libx264", "-preset", "veryfast", "-crf", "11",
                                "-pix_fmt", "yuv420p", str(dest)], stdin=subprocess.PIPE)
-
-    def level(t: float, i: int) -> float:
-        if sid == "S29":
-            d = t - build_sfx.LAMPS_ON[i]
-            if d < 0:
-                return .05
-            return 1.0 if d > .22 else (.9 if d < .06 else .35 if d < .12 else .75)
-        d = t - build_sfx.LAMPS_OFF[i]
-        return 1.0 if d < 0 else max(.0, 1 - d / .16)
-
     for n, raw in enumerate(frames_of(source)):
-        t, u = n / FPS, n / total
-        zoom = 1 + .06 * u if sid == "S29" else 1.10 - .10 * u
-        gain = sum(z * level(t, i) for i, z in enumerate(zones))
+        t, u = n / FPS, n / (seconds * FPS)
+        zoom, dx, dy, gain = 1.0, 0.0, 0.0, None
+        if sid in LAMP_SHOTS:
+            zoom = 1 + .06 * u if sid == "S29" else 1.10 - .10 * u
+            gain = sum(z * lamp_level(sid, t, i) for i, z in enumerate(zones))
+        if sid in PUNCH and t >= PUNCH[sid][0]:
+            d = t - PUNCH[sid][0]
+            zoom *= 1 + PUNCH[sid][1] * ease((d + 1 / FPS) / .17) + .012 * d
+            shake = 7 * np.exp(-d / .09)
+            dx, dy = shake * np.sin(2 * np.pi * 11 * d + .6), shake * np.cos(2 * np.pi * 9 * d)
+        if sid in DOOR_OPEN and t < DOOR_OPEN[sid]:
+            half = .5 * ease((t + .5 / FPS) / DOOR_OPEN[sid]) ** 1.4
+            gain = np.clip((half - np.abs(x - .5)) / .006 + .5, 0, 1)
+        if zoom == 1.0 and gain is None:
+            writer.stdin.write(raw.tobytes())
+            continue
         planes = [raw[: W * H].reshape(H, W), raw[W * H: W * H * 5 // 4].reshape(H // 2, W // 2),
                   raw[W * H * 5 // 4:].reshape(H // 2, W // 2)]
         out = []
-        for k, p in enumerate(planes):
-            h, w = p.shape
-            g = gain if k == 0 else gain[::2]
-            black = 16.0 if k == 0 else 128.0
-            lit = (p.astype(np.float32) - black) * g[None, :] + black
-            m = np.float32([[zoom, 0, w * .5 * (1 - zoom)], [0, zoom, h * .46 * (1 - zoom)]])
-            lit = cv2.warpAffine(lit, m, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        for k, plane in enumerate(planes):
+            h, w = plane.shape
+            lit, black, half_res = plane.astype(np.float32), 16.0 if k == 0 else 128.0, 1 if k == 0 else 2
+            door = sid in DOOR_OPEN
+            if gain is not None and not door:                     # 灯跟着画面一起推，先打光再缩放
+                lit = (lit - black) * gain[::half_res][None, :] + black
+            if zoom != 1.0:
+                m = np.float32([[zoom, 0, w * .5 * (1 - zoom) + dx / half_res],
+                                [0, zoom, h * .46 * (1 - zoom) + dy / half_res]])
+                lit = cv2.warpAffine(lit, m, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            if gain is not None and door:
+                lit = (lit - black) * gain[::half_res][None, :] + black
             out.append(np.clip(lit, 0, 255).round().astype(np.uint8).tobytes())
         writer.stdin.write(b"".join(out))
     writer.stdin.close()
     if writer.wait():
-        raise RuntimeError(f"{sid}: 打光失败")
+        raise RuntimeError(f"{sid}: 逐帧处理失败")
 
 
 def segment(shot: dict, clip: Path, work: Path) -> tuple[Path, dict]:
     sid, target = shot["id"], float(shot["duration"])
     frames = round(target * FPS)
-    if sid in ("S29", "S30"):
-        lit = work / f"{sid}.lit.mp4"
-        relight(sid, clip, lit)
-        clip = lit
+    if sid in LAMP_SHOTS or sid in PUNCH or sid in DOOR_OPEN:
+        treated = work / f"{sid}.treated.mp4"
+        treat(sid, target, clip, treated)
+        clip = treated
     gamma, luma = gamma_for(sid, clip)
     vf = (f"eq=gamma={gamma}:contrast=1.03:saturation=1.03,unsharp=5:5:0.45:5:5:0,noise=alls=3:allf=t,"
           "setsar=1,format=yuv420p")
@@ -301,7 +338,7 @@ def main() -> int:
          "-passlogfile", log, master])
     # 画面和声音分开编码再合流：runner 的旧 ffmpeg 一次编两路会吞掉最后两秒声音。
     aac = args.work / "audio.m4a"
-    run(["ffmpeg", "-y", "-v", "error", "-i", mix, "-t", SECONDS, "-c:a", "aac", "-b:a", "256k", "-ar", 48000, "-ac", 2, aac])
+    audio["stats"].update(mix_audio.encode_aac(mix, aac, SECONDS))
     master_out = args.output.with_name(args.output.stem + "_15Mbps母版.mp4")
     for picture, dest in ((review, args.output), (master, master_out)):
         run(["ffmpeg", "-y", "-v", "error", "-i", picture, "-i", aac, "-map", "0:v:0", "-map", "1:a:0", "-c", "copy",

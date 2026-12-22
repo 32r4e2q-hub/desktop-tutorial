@@ -43,11 +43,21 @@ def geometry(path: Path) -> tuple[int, int, int, int]:
     return w, h, cw, ch
 
 
-def upscale(source: Path, dest: Path, need: int, trim: float, threads: int) -> dict:
+def window(w: int, h: int, cw: int, ch: int, reframe) -> tuple[int, int, int, int]:
+    """剪辑时的推近构图 reframe=[倍数, 中心x, 中心y]：先在源片上裁，再放大，不对放大结果二次拉伸。"""
+    zoom, cx, cy = reframe or (1.0, .5, .5)
+    vw, vh = round(cw / zoom / 2) * 2, round(ch / zoom / 2) * 2
+    x = (w - cw) / 2 + min(max(cx * cw - vw / 2, 0), cw - vw)
+    y = (h - ch) / 2 + min(max(cy * ch - vh / 2, 0), ch - vh)
+    return vw, vh, int(x // 2 * 2), int(y // 2 * 2)
+
+
+def upscale(source: Path, dest: Path, need: int, trim: float, threads: int, reframe=None) -> dict:
     stamp = dest.with_suffix(".json")
     w, h, cw, ch = geometry(source)
+    cw, ch, x0, y0 = window(w, h, cw, ch, reframe)
     meta = {"source_sha256": digest(source), "model_sha256": digest(MODEL), "frames": need, "trim_in": trim,
-            "source_size": [w, h], "crop": [cw, ch]}
+            "source_size": [w, h], "crop": [cw, ch, x0, y0]}
     if dest.is_file() and stamp.is_file():
         old = json.loads(stamp.read_text())
         if {k: old.get(k) for k in meta} == meta:
@@ -58,7 +68,7 @@ def upscale(source: Path, dest: Path, need: int, trim: float, threads: int) -> d
     net = ort.InferenceSession(str(MODEL), options, providers=["CPUExecutionProvider"])
     # 轻度时域降噪只为压住压缩噪点，免得被超分放大。
     reader = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{trim:.3f}", "-i", str(source), "-an", "-vf",
-                               f"fps={FPS},crop={cw}:{ch},hqdn3d=1.2:1.2:3:3,format=yuv420p",
+                               f"fps={FPS},crop={cw}:{ch}:{x0}:{y0},hqdn3d=1.2:1.2:3:3,format=yuv420p",
                                "-f", "rawvideo", "pipe:1"], stdout=subprocess.PIPE)
     temporary = dest.with_name(dest.stem + ".part.mp4")
     writer = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "yuv420p",
@@ -93,7 +103,7 @@ def upscale(source: Path, dest: Path, need: int, trim: float, threads: int) -> d
         raise RuntimeError(f"{source.name}: 超分编码失败")
     temporary.replace(dest)
     stamp.write_text(json.dumps({**meta, "held_frames": held}) + "\n")
-    return {"id": source.stem, "source": [w, h], "crop": [cw, ch], "frames": need, "held": held,
+    return {"id": source.stem, "source": [w, h], "crop": meta["crop"], "frames": need, "held": held,
             "seconds": round(time.time() - started)}
 
 
@@ -108,7 +118,8 @@ def main() -> int:
     threads = max(1, (os.cpu_count() or 2) // args.workers)
     with concurrent.futures.ThreadPoolExecutor(args.workers) as pool:
         for row in pool.map(lambda s: upscale(args.sources / f"{s['id']}.mp4", args.out / f"{s['id']}.mp4",
-                                              round(float(s["duration"]) * FPS), float(s.get("trim_in", 0)), threads),
+                                              round(float(s["duration"]) * FPS), float(s.get("trim_in", 0)), threads,
+                                              s.get("reframe")),
                             shots):
             print("UPSCALE", json.dumps(row), flush=True)
     return 0

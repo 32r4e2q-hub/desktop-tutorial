@@ -351,7 +351,8 @@ def retry_create_until_accepted(create_call, gate, interval: float, on_retry):
                 floor = 30.0
             cooldown = max(interval, floor, exc.retry_after or 0)
             on_retry(attempts, "HTTP 429", str(exc), cooldown)
-            gate.defer(cooldown)
+            # “今日额度用完，5 分钟一次”只限提交；其他 429 仍按总量限流处理，查询一起让路。
+            gate.defer(cooldown, "create" if "generation quota" in text else None)
         except agnes.Fatal as exc:
             marker = retryable_create_error(str(exc))
             if marker:
@@ -451,7 +452,7 @@ def publish_delivery(film: Path) -> dict:
 def commit_delivery(message: str) -> None:
     """Commit provenance, sidecars, and the directly downloadable final MP4."""
     paths = [str(RESULTS.relative_to(ROOT)), str((DELIVERY_DIR / DELIVERY_FILM).relative_to(ROOT))]
-    for name in ("qc-report.json", "qc-summary.md", "narration-fit.md", "MANUAL_VISUAL_REVIEW_2026-11-11.md"):
+    for name in ("qc-report.json", "qc-summary.md", "narration-fit.md", "verify-delivery.json", "listen-check.json"):
         report = HERE / "qa" / name
         if report.is_file():
             paths.append(str(report.relative_to(ROOT)))
@@ -648,8 +649,8 @@ def create_contact_sheet(source: Path, shot_id: str, qa_dir: Path) -> dict:
     contact = qa_dir / f"{shot_id}.jpg"
     subprocess.run([
         "ffmpeg", "-y", "-v", "error", "-threads", "2", "-i", str(source),
-        "-vf", "fps=4,scale=320:180:force_original_aspect_ratio=decrease,pad=320:180:(ow-iw)/2:(oh-ih)/2,tile=5x6",
-        "-frames:v", "1", "-q:v", "4", str(contact),
+        "-vf", "fps=3,scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2,tile=4x6",
+        "-frames:v", "1", "-q:v", "5", str(contact),
     ], check=True)
     if not contact.is_file():
         raise RuntimeError(f"{shot_id}: contact sheet was not produced")
@@ -774,8 +775,13 @@ def main() -> int:
         qc = subprocess.run([sys.executable, str(HERE / "qc.py"), "--sources", str(sources),
                              "--film", str(output)], cwd=ROOT)
         fit = subprocess.run([sys.executable, str(HERE / "narration_fit.py")], cwd=ROOT)
-        if qc.returncode or fit.returncode:
-            raise RuntimeError("Technical QC or narration-fit failed; refusing delivery sign-off")
+        # 共用的 verify_master.py（AGENTS.md：退出码非 0 不许交付），审阅版和母版都查。
+        accepted = subprocess.run([sys.executable, str(HERE / "verify_delivery.py"), "--film", str(output),
+                                   str(output.with_name(output.stem + "_15Mbps母版.mp4")),
+                                   "--srt", str(output.with_suffix(".srt")),
+                                   "--json", str(HERE / "qa" / "verify-delivery.json")], cwd=ROOT)
+        if qc.returncode or fit.returncode or accepted.returncode:
+            raise RuntimeError("Technical QC, narration-fit or verify_delivery failed; refusing delivery sign-off")
         delivered = publish_delivery(output)
         doc["phase"] = "first_cut_ready"
         doc["review"] = {"status": "technical_pass_visual_review_pending",
@@ -991,6 +997,30 @@ def main() -> int:
                        create_attempts=attempts)
         return True
 
+    def submit_and_collect(shots: list[dict]) -> list[bool]:
+        """一条线程顺序提交，其余线程边等边回收：限速时先出来的镜头先下载、先出接触表。"""
+        ready = {shot["id"]: threading.Event() for shot in shots}
+        accepted: dict[str, bool] = {}
+
+        def producer() -> None:
+            try:
+                for shot in shots:
+                    accepted[shot["id"]] = prequeue_tasks([shot])
+                    ready[shot["id"]].set()
+                    if not accepted[shot["id"]]:
+                        return
+            finally:
+                for event in ready.values():
+                    event.set()
+
+        def collect(shot: dict) -> bool:
+            ready[shot["id"]].wait()
+            return generate_one(shot) if accepted.get(shot["id"]) else False
+
+        threading.Thread(target=producer, daemon=True).start()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            return list(pool.map(collect, shots))
+
     def reset_shot_for_retry(sid: str, wanted_hash: str, dest: Path, error: str) -> None:
         with LOCK:
             row = dict(doc.setdefault("shots", {}).get(sid, {"id": sid}))
@@ -1068,7 +1098,8 @@ def main() -> int:
                     final, url = agnes.poll_task(
                         base, key, MODEL, str(video_id), str(task_id) if task_id else None,
                         interval=POLL_INTERVAL_SECONDS, timeout=min(1500, remaining), max_failures=12,
-                        before_request=lambda: gate.wait_unblocked(deadline), rate_limit_callback=gate.defer,
+                        before_request=lambda: gate.wait_unblocked(deadline),
+                        rate_limit_callback=lambda seconds: gate.defer(seconds, "poll"),
                     )
                     size = agnes.download(url, dest, retries=3, retry_delay=5)
                     receipt = {"video_url": url, "bytes": size, "sha256": digest(dest),
@@ -1134,20 +1165,12 @@ def main() -> int:
             selected = [shot for shot in project["shots"] if shot["id"] != "S01"]
             only = set()
             prepare_selected(selected)
-            if prequeue_tasks(selected):
-                with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-                    outcomes = list(pool.map(generate_one, selected))
-            else:
-                outcomes = [False]
+            outcomes = submit_and_collect(selected)
         else:
             outcomes = [False]
     else:
         prepare_selected(selected)
-        if prequeue_tasks(selected):
-            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-                outcomes = list(pool.map(generate_one, selected))
-        else:
-            outcomes = [False]
+        outcomes = submit_and_collect(selected)
     if not all(outcomes):
         doc["phase"] = "generation_incomplete"
         checkpoint("generation incomplete")

@@ -17,8 +17,10 @@ import numpy as np
 SR = 48_000
 MAX_SPEED = 1.55
 LEAD, TAIL = 0.16, 0.14          # 本镜里旁白前后至少留的秒数（装得下时）
-MEAN_DB, PEAK_DB = -14.5, -3.8   # 混音目标；AAC 编码后峰值会略微上冲，所以多留一点
+ONSET_LAG = 0.09                 # edge-tts 的词起点比真正出声早这么多（107 处实测，中位 0.098 秒，最小 0.04）
+MEAN_DB, PEAK_DB = -14.7, -3.8   # 混音目标；AAC 编码后峰值会略微上冲，所以多留一点
 BLOCK = 48                       # 1 毫秒
+FX_TOP_DB, FX_GAIN = -21.0, 1.35
 
 
 def decode(path: Path, speed: float = 1.0) -> np.ndarray:
@@ -107,6 +109,23 @@ def limit(x: np.ndarray, ceiling: float) -> np.ndarray:
     return np.clip(x * spread(held, len(x))[:, None], -ceiling, ceiling)
 
 
+def phone_bass(x: np.ndarray, amount: float) -> np.ndarray:
+    """手机喇叭放不出 150Hz 以下：把心跳、铁门、嗡鸣的低频削平，借它的谐波让小喇叭也听得见。"""
+    low = eq(x, [(20, -20), (38, 0), (150, 0), (230, -24), (20000, -80)])
+    env = spread(follow(blocks(np.abs(low), np.max), 2, 60), len(x)) + 1e-5
+    drive = np.tanh(3.2 * low / env) * env
+    return x + amount * eq(drive, [(20, -60), (120, -30), (210, 0), (700, -3), (1400, -18), (20000, -60)])
+
+
+def lift_quiet(x: np.ndarray, top_db: float, ratio: float, most_db: float) -> np.ndarray:
+    """向上压缩：把轻的环境声托起来，响的声音不动；静音处不托底噪。x 为 [n, 2]。"""
+    mono = eq(x.mean(1), [(20, -40), (130, -12), (260, 0), (20000, 0)])
+    level = 20 * np.log10(follow(np.sqrt(blocks(mono ** 2, np.mean)), 12, 260) + 1e-7)
+    gain = np.clip((top_db - level) * (1 - 1 / ratio), 0, most_db)
+    gain *= np.clip((level + 78) / 14, 0, 1)
+    return x * 10 ** (spread(gain, len(x)) / 20)[:, None]
+
+
 def place(target: float, raw: float) -> tuple[float, float, float]:
     """返回 (起点偏移, 加速倍数, 说话秒数)。"""
     speed = max(1.0, raw / (target - .10))
@@ -117,7 +136,7 @@ def place(target: float, raw: float) -> tuple[float, float, float]:
     return min(LEAD, max(.04, spare - TAIL)) if spare < LEAD + TAIL else LEAD, speed, spoken
 
 
-def build(story: dict, audio: Path, sfx: Path, out: Path) -> dict:
+def build(story: dict, audio: Path, sfx: Path, out: Path, stems: Path | None = None) -> dict:
     total = int(story["target_duration"] * SR)
     voice, rows = np.zeros(total), []
     for shot in story["shots"]:
@@ -141,7 +160,7 @@ def build(story: dict, audio: Path, sfx: Path, out: Path) -> dict:
         end = min(total, int((shot["start"] + target) * SR) if shot["voice_role"] != "woman" else total)
         x = x[: end - i]
         voice[i:i + len(x)] += x
-        words = [{"w": w["w"], "t": round(shot["start"] + lead + w["t"] / speed, 3),
+        words = [{"w": w["w"], "t": round(shot["start"] + lead + (w["t"] + ONSET_LAG) / speed, 3),
                   "e": round(shot["start"] + lead + (w["t"] + w["d"]) / speed, 3)} for w in meta["words"]]
         rows.append({"id": sid, "start": shot["start"], "end": shot["start"] + target, "lead": round(lead, 3),
                      "atempo": round(speed, 4), "spoken": round(spoken, 3), "voice_id": meta["voice_id"], "words": words})
@@ -150,9 +169,10 @@ def build(story: dict, audio: Path, sfx: Path, out: Path) -> dict:
                          check=True, stdout=subprocess.PIPE).stdout
     fx = np.frombuffer(raw, np.float32).reshape(-1, 2)[:total].astype(np.float64)
     fx = np.vstack([fx, np.zeros((total - len(fx), 2))])
-    fx = np.stack([eq(fx[:, c], [(20, -12), (45, 0), (20000, 0)]) for c in (0, 1)], 1)
+    fx = np.stack([phone_bass(eq(fx[:, c], [(20, -14), (45, -2), (90, 0), (20000, 0)]), .55) for c in (0, 1)], 1)
+    fx = lift_quiet(fx, FX_TOP_DB, 1.9, 11)
     talk = np.clip(follow(np.sqrt(blocks(voice ** 2, np.mean)), 25, 260) / .10, 0, 1)
-    fx *= (1.35 * (1 - .52 * spread(talk, total)))[:, None]
+    fx *= (FX_GAIN * (1 - .45 * spread(talk, total)))[:, None]
 
     bus = fx + voice[:, None]
     ceiling, gain = 10 ** (PEAK_DB / 20), 1.0
@@ -165,7 +185,10 @@ def build(story: dict, audio: Path, sfx: Path, out: Path) -> dict:
     pcm = (done * 32767).round().astype("<i2").tobytes()
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "pipe:0",
                     "-c:a", "pcm_s16le", str(out)], input=pcm, check=True)
-    quiet = np.repeat(talk < .05, BLOCK)[:total]
+    if stems:                                    # 只给调试用：按成片增益分开存旁白和音效
+        np.savez(stems, voice=(voice * gain).astype(np.float32), fx=(fx.mean(1) * gain).astype(np.float32),
+                 mix=done.mean(1).astype(np.float32))
+    quiet = np.repeat(talk < .30, BLOCK)[:total]
     db = lambda v: round(20 * np.log10(v), 2)
     stats = {"mean_db": db(rms(done)), "peak_db": db(np.abs(done).max()), "bus_gain_db": round(20 * np.log10(gain), 2),
              "voice_speech_db": db(speech_level(voice) * gain),
@@ -174,8 +197,40 @@ def build(story: dict, audio: Path, sfx: Path, out: Path) -> dict:
     return {"rows": rows, "stats": stats}
 
 
+def encode_aac(mix: Path, out: Path, seconds: float, peak_db: float = -3.35) -> dict:
+    """编成 AAC，并保证解码后的峰值不超标。
+
+    ffmpeg 自带的 AAC 编码器会在个别帧上冲出 1～2 dB 的尖刺。TNS/PNS/强度立体声关掉后只剩零星几处；
+    剩下的按解码结果定位，在那 40 毫秒里把原声压低一点再编，直到达标。不动整体响度。
+    """
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mix), "-t", str(seconds), "-ar", str(SR), "-ac", "2",
+                          "-f", "f32le", "pipe:1"], check=True, stdout=subprocess.PIPE).stdout
+    pcm = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)
+    gain, top = np.ones(-(-len(pcm) // BLOCK) + 1), 10 ** (peak_db / 20)
+    for attempt in range(1, 13):
+        data = (np.clip(pcm * spread(gain, len(pcm))[:, None], -1, 1) * 32767).round().astype("<i2").tobytes()
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "pipe:0",
+                        "-c:a", "aac", "-b:a", "256k", "-aac_tns", "0", "-aac_pns", "0", "-aac_is", "0", str(out)],
+                       input=data, check=True)
+        back = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-ar", str(SR), "-ac", "2", "-f", "f32le", "pipe:1"],
+                              check=True, stdout=subprocess.PIPE).stdout
+        level = blocks(np.abs(np.frombuffer(back, np.float32).reshape(-1, 2)).max(1).astype(np.float64), np.max)
+        hot = np.flatnonzero(level > top)
+        peak = 20 * np.log10(level.max())
+        if not len(hot):
+            return {"aac_passes": attempt, "aac_peak_db": round(float(peak), 2)}
+        for i in hot:
+            if i >= len(gain):
+                continue
+            w = np.arange(max(0, i - 20), min(len(gain), i + 21))
+            dip = 1 - (1 - .97 * top / level[i]) * (.5 + .5 * np.cos(np.pi * (w - i) / 21))
+            gain[w] = np.minimum(gain[w], gain[w] * dip)
+    raise RuntimeError(f"AAC 峰值压不下来：{peak:.2f} dB")
+
+
 if __name__ == "__main__":
     import sys
     here = Path(__file__).resolve().parent
     info = build(json.loads((here / "story.json").read_text(encoding="utf-8")), here / "audio", Path(sys.argv[1]), Path(sys.argv[2]))
     print(json.dumps(info["stats"], ensure_ascii=False))
+    print(encode_aac(Path(sys.argv[2]), Path(sys.argv[2]).with_suffix(".m4a"), 180))

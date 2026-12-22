@@ -21,8 +21,8 @@ SR = 48_000
 TOTAL = 180.0
 SEED = 20261222
 # S29 三盏灯亮、S30 三盏灯灭的时刻（秒，相对本镜；顺序：左、中、右）。render.py 按同一组数打光。
-LAMPS_ON = (1.35, 3.0, 4.65)
-LAMPS_OFF = (4.5, 3.7, 2.9)
+LAMPS_ON = (2.2, 3.95, 5.42)      # 跟着旁白「一个…一个…一个…」
+LAMPS_OFF = (4.8, 4.25, 3.7)      # 提问说完才开始灭，片名压在黑场上
 
 
 # ------------------------------------------------------------------ 基础件
@@ -372,7 +372,7 @@ def score(k: Track, s: dict[str, float]) -> None:
     rain(k, a, a + 7, .55); clock(k, a + .45, a + 7, .9); cloth(k, a + 2.9, .7, 1.0)
     a = s["S10"]
     coin_free = a + .3
-    latch(k, coin_free, .8, .2); creak(k, a + .5, 1.5, 1.1, 30, 70); boom(k, a + 3.3, 1.0); heartbeat(k, a + 4.7, .9)
+    ventilation(k, a, a + 6, .55); latch(k, coin_free, .8, .2); creak(k, a + .5, 1.5, 1.1, 30, 70); boom(k, a + 4.4, 1.0); heartbeat(k, a + 5.4, .7)
     a = s["S11"]
     hum(k, a, a + 6, 1.0); clock(k, a + .6, a + 6, .45); latch(k, a + 3.2, .18, .3)
 
