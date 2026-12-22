@@ -1,6 +1,8 @@
 Defaulting to user installation because normal site-packages is not writeable
 Collecting faster-whisper<2,>=1.1
   Downloading faster_whisper-1.2.1-py3-none-any.whl.metadata (16 kB)
+Collecting av<19
+  Downloading av-18.1.1-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (5.0 kB)
 Collecting zhconv
   Downloading zhconv-1.4.3.tar.gz (211 kB)
   Preparing metadata (setup.py): started
@@ -12,7 +14,6 @@ Collecting huggingface-hub>=0.21 (from faster-whisper<2,>=1.1)
 Collecting tokenizers<1,>=0.13 (from faster-whisper<2,>=1.1)
   Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
 Requirement already satisfied: onnxruntime<2,>=1.14 in /home/runner/.local/lib/python3.14/site-packages (from faster-whisper<2,>=1.1) (1.32.0)
-Requirement already satisfied: av>=11 in /home/runner/.local/lib/python3.14/site-packages (from faster-whisper<2,>=1.1) (19.1.0)
 Collecting tqdm (from faster-whisper<2,>=1.1)
   Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
 Requirement already satisfied: numpy in /home/runner/.local/lib/python3.14/site-packages (from ctranslate2<5,>=4.0->faster-whisper<2,>=1.1) (2.5.5)
@@ -43,16 +44,18 @@ Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface-hub>
 Collecting typing-extensions>=4.1.0 (from huggingface-hub>=0.21->faster-whisper<2,>=1.1)
   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
 Downloading faster_whisper-1.2.1-py3-none-any.whl (1.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 211.6 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 131.8 MB/s eta 0:00:00
+Downloading av-18.1.1-cp311-abi3-manylinux_2_28_x86_64.whl (36.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.6/36.6 MB 337.8 MB/s eta 0:00:00
 Downloading ctranslate2-4.9.4-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (28.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 28.8/28.8 MB 204.6 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 28.8/28.8 MB 145.1 MB/s eta 0:00:00
 Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 307.1 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 276.5 MB/s eta 0:00:00
 Downloading huggingface_hub-2.8.0-py3-none-any.whl (874 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 874.9/874.9 kB 196.0 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 874.9/874.9 kB 211.4 MB/s eta 0:00:00
 Downloading click-8.5.1-py3-none-any.whl (126 kB)
 Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 331.7 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 296.0 MB/s eta 0:00:00
 Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
 Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
@@ -66,28 +69,45 @@ Building wheels for collected packages: zhconv
   DEPRECATION: Building 'zhconv' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'zhconv'. Discussion can be found at https://github.com/pypa/pip/issues/6334
   Building wheel for zhconv (setup.py): started
   Building wheel for zhconv (setup.py): finished with status 'done'
-  Created wheel for zhconv: filename=zhconv-1.4.3-py2.py3-none-any.whl size=208957 sha256=58a123592c68cc5c7ab03d83a05830bbb75a4e16321e13621d153c35f8819780
+  Created wheel for zhconv: filename=zhconv-1.4.3-py2.py3-none-any.whl size=208957 sha256=7f966694b42fb8704f6009469c93ec8075f131850147c0473d75c78cd4a2f688
   Stored in directory: /home/runner/.cache/pip/wheels/cf/74/aa/2ea9da419c1f2d00a1797bc956c8fde6d68e340844847fd943
 Successfully built zhconv
-Installing collected packages: zhconv, typing-extensions, truststore, tqdm, idna, hf-xet, h11, fsspec, ctranslate2, click, httpcore2, anyio, httpx2, huggingface-hub, tokenizers, faster-whisper
+Installing collected packages: zhconv, typing-extensions, truststore, tqdm, idna, hf-xet, h11, fsspec, ctranslate2, click, av, httpcore2, anyio, httpx2, huggingface-hub, tokenizers, faster-whisper
+  Attempting uninstall: av
+    Found existing installation: av 19.1.0
+    Uninstalling av-19.1.0:
+      Successfully uninstalled av-19.1.0
 
-Successfully installed anyio-4.16.0 click-8.5.1 ctranslate2-4.9.4 faster-whisper-1.2.1 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface-hub-2.8.0 idna-3.22 tokenizers-0.23.3 tqdm-4.70.2 truststore-0.10.5 typing-extensions-4.16.0 zhconv-1.4.3
+Successfully installed anyio-4.16.0 av-18.1.1 click-8.5.1 ctranslate2-4.9.4 faster-whisper-1.2.1 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.1 httpx2-2.18.1 huggingface-hub-2.8.0 idna-3.22 tokenizers-0.23.3 tqdm-4.70.2 truststore-0.10.5 typing-extensions-4.16.0 zhconv-1.4.3
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Traceback (most recent call last):
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/japan_locker_case/listen_check.py", line 57, in <module>
-    raise SystemExit(main())
-                     ~~~~^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/japan_locker_case/listen_check.py", line 40, in main
-    clean = vc.transcribe({r["id"]: HERE / "audio" / f"{r['id']}.mp3" for r in rows}, args.model, "zh", args.work)
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/verbatim_check.py", line 238, in transcribe
-    segments, info = model.transcribe(str(path), language=language, beam_size=5,
-                     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                      vad_filter=True)
-                                      ^^^^^^^^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/transcribe.py", line 876, in transcribe
-    audio = decode_audio(audio, sampling_rate=sampling_rate)
-  File "/home/runner/.local/lib/python3.14/site-packages/faster_whisper/audio.py", line 46, in decode_audio
-    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
-         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "generated/av/container/core.py", line 482, in av.container.core.open
-TypeError: open() got an unexpected keyword argument 'metadata_errors'
+TRANSCRIBED S01: 25 chars / lang=zh
+TRANSCRIBED S02: 22 chars / lang=zh
+TRANSCRIBED S03: 26 chars / lang=zh
+TRANSCRIBED S04: 24 chars / lang=zh
+TRANSCRIBED S05: 28 chars / lang=zh
+TRANSCRIBED S06: 25 chars / lang=zh
+TRANSCRIBED S07: 23 chars / lang=zh
+TRANSCRIBED S08: 22 chars / lang=zh
+TRANSCRIBED S09: 22 chars / lang=zh
+TRANSCRIBED S10: 22 chars / lang=zh
+TRANSCRIBED S11: 22 chars / lang=zh
+TRANSCRIBED S12: 25 chars / lang=zh
+TRANSCRIBED S13: 23 chars / lang=zh
+TRANSCRIBED S14: 23 chars / lang=zh
+TRANSCRIBED S15: 25 chars / lang=zh
+TRANSCRIBED S16: 24 chars / lang=zh
+TRANSCRIBED S17: 22 chars / lang=zh
+TRANSCRIBED S18: 21 chars / lang=zh
+TRANSCRIBED S19: 23 chars / lang=zh
+TRANSCRIBED S20: 21 chars / lang=zh
+TRANSCRIBED S21: 26 chars / lang=zh
+TRANSCRIBED S22: 26 chars / lang=zh
+TRANSCRIBED S23: 22 chars / lang=zh
+TRANSCRIBED S24: 22 chars / lang=zh
+TRANSCRIBED S25: 24 chars / lang=zh
+TRANSCRIBED S26: 23 chars / lang=zh
+TRANSCRIBED S27: 24 chars / lang=zh
+TRANSCRIBED S28: 26 chars / lang=zh
+TRANSCRIBED S29: 31 chars / lang=zh
+TRANSCRIBED S30: 13 chars / lang=zh
+narration: 最大字错率 0.25，需要人听的：['S08', 'S14', 'S16', 'S19']
