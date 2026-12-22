@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Create restrained, deterministic non-musical Foley beds for the 30-shot cut.
+"""《藏在储物柜里的人》音效轨：全部由代码合成，没有采样素材，也没有音乐。
 
-These sounds are generated from noise bursts, short clicks, impacts and isolated tones; there
-is no music track. Replace individual cues only with properly licensed material and keep the
-shot timing/hash manifest in work/.
+整条 180 秒一次合成（不再逐镜切断），铁门的回响可以跨过剪辑点。
+结构上的听觉记号：每打开一扇门，都是同一记铁门声。
+
+    python3 build_sfx.py --output work/japan_locker_case/edit/sfx
 """
 from __future__ import annotations
 
@@ -16,268 +17,438 @@ import wave
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SAMPLE_RATE = 48_000
-
-# (bed, events): event times are relative to the start of each shot.
-CUES = {
-    "S01": ("silence", [("heartbeat", 0.5)]),
-    "S02": ("silence", [("heartbeat", 0.7), ("heartbeat", 3.6)]),
-    "S03": ("outdoor", [("wind", 1.2)]),
-    "S04": ("room", [("camera_relay", 1.3), ("camera_relay", 4.5), ("camera_relay", 7.6)]),
-    "S05": ("room", [("lab_fan", 0.5), ("clock_stop", 4.7)]),
-    "S06": ("silence", [("paper", 0.4), ("heartbeat", 2.3)]),
-    "S07": ("outdoor", [("wind", 0.8)]),
-    "S08": ("room", [("metal_door", 1.1)]),
-    "S09": ("room", [("clock_tick", 0.9), ("clock_tick", 3.5)]),
-    "S10": ("cold_room", [("lab_fan", 0.5), ("lock_click", 6.6)]),
-    "S11": ("room", [("clock_tick", 0.9), ("clock_tick", 3.3), ("clock_tick", 5.2)]),
-    "S12": ("room", [("phone_buttons", 0.9), ("phone_buttons", 3.7)]),
-    "S13": ("room", [("electronic_beep", 0.7), ("electronic_beep", 1.8), ("electronic_beep", 3.1), ("electronic_beep", 4.6)]),
-    "S14": ("room", [("keypad", 1.0), ("keypad", 2.1), ("keypad", 3.0)]),
-    "S15": ("room", [("electronic_beep", 0.9)]),
-    "S16": ("cold_room", [("tape_set_down", 1.3)]),
-    "S17": ("outdoor", [("footsteps", 0.9), ("car_pass", 3.6)]),
-    "S18": ("silence", [("heartbeat", 3.0)]),
-    "S19": ("room", [("paper", 0.8), ("paper", 2.6), ("paper", 4.2)]),
-    "S20": ("cold_room", [("clock_tick", 1.1), ("clock_tick", 4.0)]),
-    "S21": ("room", [("pen_tap", 1.4)]),
-    "S22": ("room", [("electronic_beep", 1.3)]),
-    "S23": ("outdoor", [("footsteps", 0.8), ("footsteps", 3.5), ("car_pass", 5.1)]),
-    "S24": ("corridor", [("footsteps", 0.6), ("door_latch", 3.1)]),
-    "S25": ("silence", [("metal_door", 1.6), ("heartbeat", 4.6)]),
-    "S26": ("cold_room", [("gavel", 2.2), ("clock_stop", 4.6)]),
-    "S27": ("cold_room", [("gavel", 2.8)]),
-    "S28": ("room", [("paper", 1.0), ("file_slide", 3.6), ("clock_stop", 6.4)]),
-    "S29": ("silence", [("clock_stop", 2.2)]),
-    "S30": ("silence", [("electronic_beep", 1.4), ("electronic_beep", 5.6)]),
-}
+SR = 48_000
+TOTAL = 180.0
+SEED = 20261222
 
 
-def filtered_noise(rng: np.random.Generator, count: int, cutoff: float,
-                   highpass: float | None = None) -> np.ndarray:
-    x = rng.normal(0.0, 1.0, count).astype(np.float32)
-    spectrum = np.fft.rfft(x)
-    frequencies = np.fft.rfftfreq(count, 1.0 / SAMPLE_RATE)
-    low = 1.0 / np.sqrt(1.0 + (frequencies / max(cutoff, 1.0)) ** 4)
-    if highpass is not None:
-        high = 1.0 - 1.0 / np.sqrt(1.0 + (frequencies / max(highpass, 1.0)) ** 4)
-        low *= high
-    shaped = np.fft.irfft(spectrum * low, n=count).astype(np.float32)
-    peak = float(np.max(np.abs(shaped))) if count else 0.0
-    return shaped / max(peak, 1e-6)
+# ------------------------------------------------------------------ 基础件
+def band(rng, n: int, lo: float, hi: float) -> np.ndarray:
+    """带限噪声，RMS 归一。"""
+    spec = np.fft.rfft(rng.standard_normal(n))
+    f = np.fft.rfftfreq(n, 1 / SR)
+    shape = 1 / (1 + (np.maximum(f, 1e-3) / hi) ** 6) * (1 - 1 / (1 + (np.maximum(f, 1e-3) / lo) ** 4))
+    x = np.fft.irfft(spec * shape, n)
+    return x / (np.sqrt(np.mean(x ** 2)) + 1e-9)
 
 
-def add_bed(out: np.ndarray, kind: str, rng: np.random.Generator) -> None:
-    n = len(out)
-    if kind == "silence":
-        return
-    if kind == "outdoor":
-        noise = filtered_noise(rng, n, 520)
-        gain = 0.0042
-    elif kind == "corridor":
-        noise = filtered_noise(rng, n, 320)
-        gain = 0.0040
-    elif kind == "cold_room":
-        noise = filtered_noise(rng, n, 410)
-        gain = 0.0028
-    elif kind == "lab":
-        noise = filtered_noise(rng, n, 700)
-        gain = 0.0025
-    else:
-        noise = filtered_noise(rng, n, 620)
-        gain = 0.0024
-    t = np.arange(n, dtype=np.float32) / SAMPLE_RATE
-    slow = 0.72 + 0.28 * np.sin(2 * np.pi * 0.17 * t + 1.1)
-    out += noise * slow.astype(np.float32) * gain
+def secs(d: float) -> int:
+    return max(2, int(round(d * SR)))
 
 
-def add_noise_burst(out: np.ndarray, start: float, duration: float, gain: float,
-                    rng: np.random.Generator, cutoff: float = 2500,
-                    highpass: float | None = None, shape: str = "bell") -> None:
-    i0 = max(0, int(start * SAMPLE_RATE))
-    i1 = min(len(out), i0 + max(1, int(duration * SAMPLE_RATE)))
-    count = i1 - i0
-    if count <= 1:
-        return
-    noise = filtered_noise(rng, count, cutoff, highpass)
-    u = np.linspace(0.0, 1.0, count, dtype=np.float32)
-    if shape == "decay":
-        env = np.exp(-7.0 * u)
-    elif shape == "flat":
-        env = np.minimum(1.0, np.minimum(u * 14.0, (1.0 - u) * 14.0))
-    else:
-        # Float32 sin(pi) can be a tiny negative value; clamp it before the fractional power.
-        env = np.maximum(0.0, np.sin(np.pi * u)) ** 1.4
-    out[i0:i1] += noise * env * gain
+def decay(n: int, t60: float) -> np.ndarray:
+    return 10 ** (-3 * np.arange(n) / SR / t60)
 
 
-def add_tone(out: np.ndarray, start: float, duration: float, gain: float,
-             f0: float, f1: float | None = None, rng: np.random.Generator | None = None) -> None:
-    i0 = max(0, int(start * SAMPLE_RATE))
-    i1 = min(len(out), i0 + max(1, int(duration * SAMPLE_RATE)))
-    count = i1 - i0
-    if count <= 1:
-        return
-    t = np.arange(count, dtype=np.float32) / SAMPLE_RATE
-    final = f0 if f1 is None else f1
-    phase = 2 * np.pi * (f0 * t + 0.5 * (final - f0) * t * t / max(duration, 0.001))
-    # Clamp tiny negative round-off at sin(pi) before the fractional power.
-    env = np.maximum(0.0, np.sin(np.pi * np.linspace(0.0, 1.0, count, dtype=np.float32))) ** 1.2
-    out[i0:i1] += gain * np.sin(phase) * env
+def modal(rng, freqs, amps, t60s, dur: float) -> np.ndarray:
+    """金属/木头的共振：一组各自衰减的正弦。"""
+    n = secs(dur)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    for f, a, d in zip(freqs, amps, t60s):
+        out += a * np.sin(2 * np.pi * f * (1 + rng.uniform(-.004, .004)) * t + rng.uniform(0, 6.28)) * decay(n, d)
+    out[:24] *= np.linspace(0, 1, 24)
+    return out
 
 
-def add_click(out: np.ndarray, at: float, rng: np.random.Generator,
-              gain: float = 0.035, duration: float = 0.045, f: float = 900.0) -> None:
-    start = max(0.0, at - 0.008)
-    add_noise_burst(out, start, duration, gain, rng, cutoff=5000, highpass=420,
-                    shape="decay")
-    add_tone(out, at, 0.055, gain * 0.27, f, f * 0.78, rng)
+def swell(n: int, attack: float = .35, release: float = .35) -> np.ndarray:
+    e = np.ones(n)
+    a, r = max(1, int(n * attack)), max(1, int(n * release))
+    e[:a] = np.sin(np.linspace(0, np.pi / 2, a)) ** 2
+    e[-r:] *= np.cos(np.linspace(0, np.pi / 2, r)) ** 2
+    return e
 
 
-def add_impact(out: np.ndarray, at: float, rng: np.random.Generator,
-               gain: float = 0.055, metallic: bool = False) -> None:
-    duration = 0.38 if metallic else 0.24
-    start = max(0.0, at)
-    add_noise_burst(out, start, duration, gain * 0.65, rng,
-                    cutoff=1100 if not metallic else 3300,
-                    highpass=None if not metallic else 500,
-                    shape="decay")
-    add_tone(out, start, duration, gain * 0.42, 105 if not metallic else 420,
-             68 if not metallic else 250, rng)
+def wobble(rng, n: int, rate: float, depth: float) -> np.ndarray:
+    k = max(4, int(n / SR * rate) + 3)
+    pts = 1 - depth * rng.random(k)
+    return np.interp(np.linspace(0, k - 1, n), np.arange(k), pts)
 
 
-def add_chirp(out: np.ndarray, at: float, rng: np.random.Generator,
-              gain: float = 0.022, f0: float = 1900.0, f1: float = 2550.0,
-              duration: float = 0.16) -> None:
-    add_tone(out, at, duration, gain, f0, f1, rng)
-    add_tone(out, at + duration + 0.08, duration * 0.8, gain * 0.8,
-             f1, f0 * 1.05, rng)
+def thump(f0: float, f1: float, dur: float, t60: float) -> np.ndarray:
+    n = secs(dur)
+    t = np.arange(n) / SR
+    f = f1 + (f0 - f1) * np.exp(-t * 22)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * decay(n, t60)
+    x[:48] *= np.linspace(0, 1, 48)
+    return np.tanh(2.2 * x) * .8      # 轻微削波给手机喇叭听得见的泛音
 
 
-def apply_event(out: np.ndarray, at: float, event: str,
-                rng: np.random.Generator) -> None:
-    if event == "bird":
-        add_chirp(out, at, rng)
-    elif event == "car_pass":
-        add_noise_burst(out, at, 1.6, 0.012, rng, cutoff=280, shape="bell")
-        add_tone(out, at, 1.6, 0.004, 90, 58, rng)
-    elif event in {"soft_click", "camera_relay", "lock_click", "keypad"}:
-        add_click(out, at, rng, gain=0.024 if event == "soft_click" else 0.03,
-                  f=650 if event != "keypad" else 1050)
-    elif event in {"door_latch", "metal_tap", "metal_door", "stamp", "gavel", "bag_drop", "tape_set_down"}:
-        add_impact(out, at, rng, gain=0.048 if event not in {"stamp", "gavel", "bag_drop"} else 0.062,
-                   metallic=event in {"metal_tap", "metal_door", "door_latch"})
-        if event == "door_latch":
-            add_click(out, at + 0.16, rng, gain=0.022, f=500)
-    elif event in {"footsteps", "fruit_roll"}:
-        for offset in (0.0, 0.54, 1.08):
-            add_impact(out, at + offset, rng, gain=0.028 if event == "footsteps" else 0.018)
-        if event == "fruit_roll":
-            add_noise_burst(out, at + 0.2, 0.75, 0.009, rng, cutoff=420, shape="bell")
-    elif event in {"tape_peel", "zipper"}:
-        add_noise_burst(out, at, 1.25 if event == "tape_peel" else 0.8,
-                        0.018 if event == "tape_peel" else 0.014,
-                        rng, cutoff=6000, highpass=800, shape="bell")
-    elif event in {"kitchen_clink", "evidence_bag", "paper", "file_slide", "cloth_rustle",
-                   "radio_hush", "wind", "murmur", "lab_fan"}:
-        duration = {"kitchen_clink": 0.09, "evidence_bag": 0.5, "paper": 0.42,
-                    "file_slide": 0.7, "cloth_rustle": 0.55, "radio_hush": 0.8,
-                    "wind": 1.2, "murmur": 0.7, "lab_fan": 1.4}[event]
-        gain = {"kitchen_clink": 0.025, "evidence_bag": 0.016, "paper": 0.013,
-                "file_slide": 0.016, "cloth_rustle": 0.012, "radio_hush": 0.006,
-                "wind": 0.009, "murmur": 0.006, "lab_fan": 0.006}[event]
-        cutoff = 4200 if event == "kitchen_clink" else (600 if event in {"wind", "lab_fan"} else 2800)
-        add_noise_burst(out, at, duration, gain, rng, cutoff=cutoff,
-                        highpass=180 if event in {"paper", "cloth_rustle", "evidence_bag"} else None,
-                        shape="bell")
-        if event == "kitchen_clink":
-            add_tone(out, at, 0.11, 0.014, 1200, 760, rng)
-    elif event == "phone_buttons":
-        for offset, freq in ((0.0, 820), (0.38, 990), (0.78, 730)):
-            add_click(out, at + offset, rng, gain=0.035, f=freq)
-    elif event == "phone_connect":
-        add_tone(out, at, 0.28, 0.014, 430, 390, rng)
-    elif event == "phone_bell":
-        add_tone(out, at, 0.52, 0.018, 660, 730, rng)
-        add_tone(out, at + 0.65, 0.52, 0.018, 660, 730, rng)
-    elif event == "distant_siren":
-        add_tone(out, at, 1.7, 0.009, 500, 720, rng)
-        add_tone(out, at + 1.7, 1.5, 0.009, 720, 510, rng)
-    elif event == "electronic_beep":
-        add_tone(out, at, 0.14, 0.012, 850, 920, rng)
-    elif event == "heartbeat":
-        add_impact(out, at, rng, gain=0.078)
-        add_impact(out, at + 0.34, rng, gain=0.05)
-    elif event == "clock_tick":
-        add_click(out, at, rng, gain=0.014, f=1350)
-        add_click(out, at + 0.95, rng, gain=0.011, f=1250)
-    elif event == "pen_tap":
-        add_click(out, at, rng, gain=0.022, f=950)
-    elif event == "clock_stop":
-        add_click(out, at, rng, gain=0.018, f=1100)
-    else:
-        raise ValueError(f"Unknown SFX event: {event}")
+class Track:
+    def __init__(self) -> None:
+        self.dry = np.zeros((secs(TOTAL) + SR * 5, 2))
+        self.wet = np.zeros_like(self.dry)
+        self.rng = np.random.default_rng(SEED)
+
+    def put(self, t: float, x: np.ndarray, gain: float, pan: float = 0.0, room: float = 0.0) -> None:
+        i = max(0, int(t * SR))
+        x = x[: len(self.dry) - i]
+        lr = np.array([np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)]) * np.sqrt(2)
+        st = x[:, None] * lr * gain
+        self.dry[i:i + len(x)] += st
+        if room:
+            self.wet[i:i + len(x)] += st * room
+
+    def bed(self, t0: float, t1: float, lo: float, hi: float, gain: float, depth: float = .35,
+            rate: float = .6, edge: float = .25) -> None:
+        n = secs(t1 - t0)
+        for pan in (-.8, .8):          # 左右各一条不相关的噪声，才有空间感
+            x = band(self.rng, n, lo, hi) * wobble(self.rng, n, rate, depth)
+            e = min(int(edge * SR), n // 2)
+            x[:e] *= np.linspace(0, 1, e)
+            x[-e:] *= np.linspace(1, 0, e)
+            self.put(t0, x, gain * .7, pan)
+
+    def render(self) -> np.ndarray:
+        n = secs(2.4)
+        ir = np.stack([band(self.rng, n, 90, 5200) * decay(n, 2.1) for _ in range(2)], 1)
+        ir[: int(.012 * SR)] = 0
+        ir /= np.sqrt((ir ** 2).sum(0))
+        size = len(self.wet) + n
+        rev = np.fft.irfft(np.fft.rfft(self.wet, size, axis=0) * np.fft.rfft(ir, size, axis=0), size, axis=0)
+        out = (self.dry + rev[: len(self.dry)])[: secs(TOTAL)]
+        tail = SR // 2
+        out[-tail:] *= np.linspace(1, 0, tail)[:, None]
+        return out
 
 
-def digest(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as source:
-        for block in iter(lambda: source.read(1024 * 1024), b""):
-            h.update(block)
-    return h.hexdigest()
+# ------------------------------------------------------------------ 声音
+def drone(k: Track, t0: float, t1: float, g: float = 1.0) -> None:
+    """低频嗡鸣：几个靠得很近的低音互相拍频，不成调。"""
+    n = secs(t1 - t0)
+    t = np.arange(n) / SR
+    for pan, fs in ((-.4, (47.3, 71.2, 143.0)), (.4, (48.1, 72.6, 145.1))):
+        x = sum(a * np.sin(2 * np.pi * f * t + k.rng.uniform(0, 6)) for f, a in zip(fs, (1, .6, .28)))
+        k.put(t0, x * wobble(k.rng, n, .5, .45) * swell(n, .25, .3), .020 * g, pan)
+    k.bed(t0, t1, 110, 420, .0045 * g, .5, .4, .8)
+
+
+def slam(k: Track, t: float, g: float = 1.0) -> None:
+    """铁门声：三扇门共用的记号。"""
+    r = k.rng
+    k.put(t, thump(120, 46, .8, .55), .34 * g, 0, .35)
+    k.put(t, band(r, secs(.25), 120, 1500) * decay(secs(.25), .16), .055 * g, 0, .8)
+    k.put(t, modal(r, (166, 288, 433, 641, 907, 1343, 2110), (.9, .8, .7, .5, .4, .28, .15),
+                   (1.1, .9, .8, .6, .5, .35, .22), 1.3), .055 * g, 0, 1.0)
+    k.put(t + .11, modal(r, (520, 1190, 2380), (.6, .5, .3), (.12, .09, .06), .2), .05 * g, .1, .6)
+
+
+def soft_close(k: Track, t: float, g: float = 1.0, pan: float = 0.0) -> None:
+    r = k.rng
+    k.put(t, thump(95, 55, .35, .22), .16 * g, pan, .3)
+    k.put(t, modal(r, (232, 407, 655, 1120), (.8, .6, .4, .3), (.35, .3, .2, .12), .5), .035 * g, pan, .7)
+    k.put(t + .07, modal(r, (1480, 2950, 4100), (.6, .4, .3), (.05, .04, .03), .1), .05 * g, pan, .3)
+
+
+def creak(k: Track, t: float, dur: float, g: float = 1.0, f0: float = 34, f1: float = 78, pan: float = 0.0) -> None:
+    """生锈铰链：一粘一滑的脉冲串打在几个共振峰上。"""
+    r = k.rng
+    n = secs(dur)
+    pulse = np.zeros(n)
+    at = 0.0
+    while at < dur - .02:
+        u = at / dur
+        rate = (f0 + (f1 - f0) * u) * r.uniform(.78, 1.25)
+        pulse[int(at * SR)] = r.uniform(.4, 1.0)
+        at += 1 / rate
+    body = np.zeros(n)
+    for f, a, d in ((410, .9, .05), (770, 1, .045), (1240, .8, .035), (1980, .5, .025), (3050, .3, .018)):
+        m = secs(.09)
+        ring = np.sin(2 * np.pi * f * np.arange(m) / SR) * decay(m, d)
+        size = n + m
+        body += a * np.fft.irfft(np.fft.rfft(pulse, size) * np.fft.rfft(ring, size), size)[:n]
+    k.put(t, body * wobble(r, n, 7, .85) * swell(n, .2, .3), .034 * g, pan, .6)
+
+
+def coin(k: Track, t: float, g: float = 1.0, pan: float = .1) -> None:
+    r = k.rng
+    k.put(t - .16, band(r, secs(.15), 3200, 9000) * swell(secs(.15), .7, .2), .010 * g, pan, .1)
+    for dt, a in ((0, 1), (.075, .62), (.165, .48), (.225, .3), (.262, .2)):
+        k.put(t + dt, modal(r, (2640, 4130, 5940, 7430, 9660), (.7, 1, .8, .5, .3), (.30, .26, .2, .14, .09), .4),
+              .075 * a * g, pan, .35)
+    k.put(t + .43, modal(r, (285, 540, 960, 1720), (1, .8, .6, .4), (.09, .07, .05, .04), .16), .15 * g, pan, .4)
+    k.put(t + .43, thump(140, 80, .12, .08), .12 * g, pan, .2)
+
+
+def heartbeat(k: Track, t: float, g: float = 1.0) -> None:
+    k.put(t, thump(96, 52, .2, .13), .30 * g)
+    k.put(t + .27, thump(84, 48, .17, .10), .20 * g)
+
+
+def steps(k: Track, t: float, count: int, gap: float = .52, g: float = 1.0, pan0: float = 0., pan1: float = 0.,
+          fade: float = 1.0, room: float = .5) -> None:
+    r = k.rng
+    for i in range(count):
+        u = i / max(1, count - 1)
+        a = g * (1 + (fade - 1) * u) * r.uniform(.85, 1.1)
+        at, pan = t + i * gap * r.uniform(.96, 1.04), pan0 + (pan1 - pan0) * u
+        k.put(at, thump(170, 92, .09, .06), .085 * a, pan, room)
+        k.put(at + .008, band(r, secs(.045), 1300, 5200) * decay(secs(.045), .04), .020 * a, pan, room)
+
+
+def rain(k: Track, t0: float, t1: float, g: float = 1.0) -> None:
+    k.bed(t0, t1, 1100, 8500, .010 * g, .3, 1.2, .4)
+    k.bed(t0, t1, 300, 1100, .0045 * g, .3, .8, .4)
+    r = k.rng
+    for _ in range(int((t1 - t0) * 16)):
+        f = r.uniform(1800, 5200)
+        k.put(r.uniform(t0, t1 - .05), modal(r, (f, f * 1.7), (1, .4), (.03, .02), .05), .010 * g * r.uniform(.3, 1), r.uniform(-.9, .9), .2)
+
+
+def train(k: Track, t: float, dur: float, g: float = 1.0, pan0: float = -.8, pan1: float = .8) -> None:
+    r = k.rng
+    n = secs(dur)
+    e = np.sin(np.linspace(0, np.pi, n)) ** 1.6
+    k.put(t, band(r, n, 45, 420) * e, .042 * g, 0, .35)
+    k.put(t, band(r, n, 700, 3200) * e, .009 * g, 0, .3)
+    at = .25
+    while at < dur - .3:
+        u = at / dur
+        a = np.sin(np.pi * u) ** 1.6
+        for off in (0, .115):
+            k.put(t + at + off, thump(210, 120, .08, .05), .10 * a * g, pan0 + (pan1 - pan0) * u, .4)
+        at += .47
+
+
+def crowd(k: Track, t0: float, t1: float, g: float = 1.0) -> None:
+    r = k.rng
+    n = secs(t1 - t0)
+    for _ in range(12):
+        x = band(r, n, 260, 900) + .5 * band(r, n, 1000, 2300)
+        gate = np.clip(wobble(r, n, r.uniform(5, 8), 1.0) * 1.7 - .75, 0, 1)
+        k.put(t0, x * gate * swell(n, .08, .08), .0036 * g, r.uniform(-1, 1), 1.0)
+    for _ in range(int((t1 - t0) * 3.2)):
+        steps(k, r.uniform(t0, t1 - .2), 1, g=.25 * g, pan0=r.uniform(-1, 1), room=1.0)
+
+
+def hum(k: Track, t0: float, t1: float, g: float = 1.0) -> None:
+    """日光灯：关东 50Hz 市电的 100Hz 嗡声。"""
+    n = secs(t1 - t0)
+    t = np.arange(n) / SR
+    x = sum(a * np.sin(2 * np.pi * f * t) for f, a in ((100, 1), (200, .55), (300, .35), (500, .22), (1100, .08)))
+    k.put(t0, x * swell(n, .08, .08), .0060 * g)
+
+
+def flicker(k: Track, t: float, g: float = 1.0) -> None:
+    for dt, d in ((0, .05), (.09, .03), (.17, .11)):
+        n = secs(d)
+        x = np.sign(np.sin(2 * np.pi * 100 * np.arange(n) / SR)) * .5 + .4 * band(k.rng, n, 2000, 7000)
+        k.put(t + dt, x * swell(n, .1, .3), .020 * g, .1, .4)
+
+
+def drag(k: Track, t: float, dur: float, g: float = 1.0) -> None:
+    r = k.rng
+    n = secs(dur)
+    k.put(t, band(r, n, 140, 1300) * wobble(r, n, 24, .8) * swell(n, .15, .2), .034 * g, -.1, .5)
+    k.put(t, band(r, n, 2000, 4600) * wobble(r, n, 31, .95) * swell(n, .2, .3), .009 * g, -.1, .5)
+    k.put(t + dur - .06, thump(130, 58, .4, .25), .30 * g, 0, .5)
+    k.put(t + dur - .06, band(r, secs(.12), 200, 1700) * decay(secs(.12), .1), .045 * g, 0, .5)
+
+
+def latch(k: Track, t: float, g: float = 1.0, pan: float = 0.) -> None:
+    r = k.rng
+    k.put(t, modal(r, (1760, 3270, 5100, 760), (1, .8, .5, .5), (.10, .08, .05, .07), .16), .13 * g, pan, .45)
+    k.put(t, band(r, secs(.02), 1500, 9000) * decay(secs(.02), .02), .06 * g, pan, .3)
+
+
+def gasp(k: Track, t: float, g: float = 1.0) -> None:
+    n = secs(.55)
+    x = band(k.rng, n, 900, 2600) + .7 * band(k.rng, n, 2800, 6200)
+    k.put(t, x * np.linspace(0, 1, n) ** 1.8 * swell(n, .05, .12), .026 * g, 0, .3)
+
+
+def clock(k: Track, t0: float, t1: float, g: float = 1.0) -> None:
+    for i, at in enumerate(np.arange(t0, t1, 1.0)):
+        fs = (2210, 3420, 5200) if i % 2 == 0 else (1840, 2960, 4700)
+        k.put(at, modal(k.rng, fs, (1, .6, .3), (.035, .03, .02), .06), .045 * g, -.35, .5)
+
+
+def cloth(k: Track, t: float, dur: float = .45, g: float = 1.0) -> None:
+    n = secs(dur)
+    k.put(t, band(k.rng, n, 1600, 6500) * wobble(k.rng, n, 14, .8) * swell(n, .4, .5), .011 * g, 0, .2)
+
+
+def pachinko(k: Track, t0: float, t1: float, g: float = 1.0) -> None:
+    r = k.rng
+    k.bed(t0, t1, 500, 6500, .006 * g, .4, 3, .2)
+    for _ in range(int((t1 - t0) * 75)):
+        f = r.uniform(3400, 8200)
+        k.put(r.uniform(t0, t1 - .05), modal(r, (f, f * 1.43), (1, .5), (.028, .02), .045),
+              .030 * g * r.uniform(.15, 1), r.uniform(-1, 1), .4)
+
+
+def static(k: Track, t0: float, t1: float, g: float = 1.0) -> None:
+    n = secs(t1 - t0)
+    k.put(t0, band(k.rng, n, 1400, 11000) * wobble(k.rng, n, 18, .5) * swell(n, .05, .05), .015 * g, 0, .1)
+
+
+def screen_off(k: Track, t: float, g: float = 1.0, pan: float = 0.) -> None:
+    n = secs(.09)
+    f = np.geomspace(7800, 260, n)
+    k.put(t, np.sin(2 * np.pi * np.cumsum(f) / SR) * decay(n, .09), .030 * g, pan, .3)
+    k.put(t, thump(150, 70, .15, .1), .12 * g, pan, .4)
+
+
+def wind(k: Track, t0: float, t1: float, g: float = 1.0) -> None:
+    k.bed(t0, t1, 160, 820, .012 * g, .75, .7, .6)
+    k.bed(t0, t1, 2200, 6000, .0024 * g, .9, 1.6, .5)
+
+
+def leaves(k: Track, t0: float, t1: float, g: float = 1.0) -> None:
+    r = k.rng
+    for _ in range(int((t1 - t0) * 13)):
+        n = secs(r.uniform(.01, .04))
+        k.put(r.uniform(t0, t1 - .05), band(r, n, 2400, 8000) * decay(n, .03), .012 * g * r.uniform(.2, 1), r.uniform(-.9, .9), .15)
+
+
+def bell(k: Track, t: float, g: float = 1.0, pan: float = .5) -> None:
+    for dt in (0, .13):
+        k.put(t + dt, modal(k.rng, (2350, 2381, 4720, 6930), (1, .8, .4, .2), (1.0, .9, .5, .3), 1.1), .022 * g, pan, .8)
+
+
+def bucket(k: Track, t: float, g: float = 1.0) -> None:
+    k.put(t, modal(k.rng, (516, 1132, 1764, 2890), (1, .7, .5, .3), (.25, .18, .12, .08), .35), .045 * g, .2, .6)
+    k.put(t + .19, modal(k.rng, (498, 1090, 1810), (1, .6, .4), (.2, .15, .1), .3), .028 * g, .2, .6)
+
+
+def pour(k: Track, t: float, dur: float, g: float = 1.0) -> None:
+    r = k.rng
+    n = secs(dur)
+    k.put(t, band(r, n, 600, 3400) * wobble(r, n, 17, .8) * swell(n, .1, .15), .015 * g, -.1, .3)
+    for at in np.arange(0, dur - .06, .045):
+        f = 480 + 620 * at / dur + r.uniform(-90, 90)
+        k.put(t + at, modal(r, (f,), (1,), (.05,), .06), .018 * g * r.uniform(.3, 1), -.1, .3)
+
+
+def lamp(k: Track, t: float, on: bool = True, g: float = 1.0, pan: float = 0.) -> None:
+    r = k.rng
+    k.put(t, thump(118, 50, .45, .32), .30 * g, pan, .7)
+    k.put(t, modal(r, (840, 1650, 3100), (1, .6, .4), (.05, .04, .03), .1), .07 * g, pan, .7)
+    if on:
+        hum(k, t + .05, t + 1.6, 1.2 * g)
+
+
+def boom(k: Track, t: float, g: float = 1.0) -> None:
+    """揭示用的一记低沉下坠。"""
+    k.put(t, thump(74, 31, 1.5, 1.1), .42 * g, 0, .35)
+    k.put(t, band(k.rng, secs(.6), 60, 260) * decay(secs(.6), .5), .05 * g, 0, .5)
+
+
+def keys(k: Track, t: float, g: float = 1.0) -> None:
+    r = k.rng
+    for dt in (0, .06, .1, .19, .25):
+        f = r.uniform(3100, 5200)
+        k.put(t + dt * r.uniform(.8, 1.2), modal(r, (f, f * 1.52, f * 2.1), (1, .7, .4), (.12, .09, .06), .16), .030 * g, -.4, .3)
+
+
+def ventilation(k: Track, t0: float, t1: float, g: float = 1.0) -> None:
+    k.bed(t0, t1, 70, 360, .010 * g, .25, .5, .4)
+
+
+# ------------------------------------------------------------------ 逐镜编排（秒数相对本镜开头）
+def score(k: Track, s: dict[str, float]) -> None:
+    a = s["S01"]
+    drone(k, a, a + 6.4, 1.1); [heartbeat(k, a + x, .95) for x in (.15, 1.35, 2.5, 3.6)]
+    creak(k, a + 2.6, 2.3, .8, 26, 52); soft_close(k, a + 5.45, 1.2)
+    a = s["S02"]
+    hum(k, a, a + 6, .7); coin(k, a + 1.15, 1.15); heartbeat(k, a + 4.55, .6); heartbeat(k, a + 5.45, .6)
+    a = s["S03"]
+    crowd(k, a, a + 6.1, 1.0); steps(k, a + .3, 9, .55, .7, .1, .8, .25); creak(k, a + 2.9, 1.7, .75, 30, 60, -.4)
+    a = s["S04"]
+    drone(k, a, a + 6.2, .9); creak(k, a + .35, 3.4, 1.5, 24, 82); boom(k, a + 3.75, .7); wind(k, a + 2.5, a + 6.2, .7)
+
+    a = s["S05"]
+    slam(k, a + .02, 1.0); rain(k, a + .1, a + 13.2, 1.0); train(k, a + 2.6, 3.9, 1.0)
+    a = s["S06"]
+    coin(k, a + .9, 1.0, .25); steps(k, a + 3.1, 3, .6, .35, -.8, -.5); hum(k, a, a + 6, .5)
+    a = s["S07"]
+    rain(k, a, a + 6, .45); steps(k, a + .4, 3, .4, .5, .4, .5); slam(k, a + 2.75, .75); keys(k, a + 3.55, 1.0); clock(k, a + 4.3, a + 6, .7)
+    a = s["S08"]
+    wind(k, a, a + 6, .5); steps(k, a + 1.3, 6, .72, .9, 0, 0, .8, .3)
+    a = s["S09"]
+    rain(k, a, a + 7, .55); clock(k, a + .45, a + 7, .9); cloth(k, a + 2.9, .7, 1.0)
+    a = s["S10"]
+    coin_free = a + .3
+    latch(k, coin_free, .8, .2); creak(k, a + .5, 1.5, 1.1, 30, 70); boom(k, a + 3.3, 1.0); heartbeat(k, a + 4.7, .9)
+    a = s["S11"]
+    hum(k, a, a + 6, 1.0); clock(k, a + .6, a + 6, .45); latch(k, a + 3.2, .18, .3)
+
+    a = s["S12"]
+    slam(k, a + .02, 1.0); crowd(k, a + .2, a + 6, .45); drag(k, a + 1.2, 1.9, 1.1); hum(k, a, a + 6, .7)
+    a = s["S13"]
+    ventilation(k, a, a + 6.2, 1.0); slam(k, a + 1.35, .7); steps(k, a + 1.9, 7, .56, .75, .2, .7, .12, .9); drone(k, a + 2, a + 6.4, .8)
+    a = s["S14"]
+    ventilation(k, a, a + 6, .7); latch(k, a + .35, 1.1, -.3); latch(k, a + .82, 1.1, .3); creak(k, a + 1.1, .8, .6, 40, 60)
+    gasp(k, a + 2.0, 1.2); boom(k, a + 2.6, 1.1); flicker(k, a + 3.5, 1.0); hum(k, a + 3.7, a + 6, .9)
+    a = s["S15"]
+    wind(k, a, a + 6, .55); train(k, a + 1.9, 3.8, .55, .8, -.6); steps(k, a + .4, 4, 1.05, .45, 0, 0, .9, .1)
+    a = s["S16"]
+    hum(k, a, a + 5, .8); cloth(k, a + .9, .6, 1.4); cloth(k, a + 2.3, .4, 1.0); latch(k, a + 3.55, .25)
+    a = s["S17"]
+    pachinko(k, a, a + 6, 1.0); hum(k, a, a + 6, .5)
+    a = s["S18"]
+    static(k, a, a + 4.6, .8)
+    [screen_off(k, a + x, 1.0, p) for x, p in ((2.4, -.7), (3.0, -.3), (3.55, .1), (4.05, .45), (4.55, .75))]
+    drone(k, a + 3, a + 6.2, .7)
+    a = s["S19"]
+    ventilation(k, a, a + 6, .6); cloth(k, a + 1.1, .9, .8); cloth(k, a + 3.2, .8, .7); clock(k, a + .5, a + 6, .35)
+    a = s["S20"]
+    drone(k, a, a + 5.2, 1.0); creak(k, a + .5, 1.6, .7, 24, 40, -.5); steps(k, a + .3, 7, .6, .8, .1, .5, .15, 1.0); boom(k, a + 3.0, .7)
+
+    a = s["S21"]
+    slam(k, a + .02, 1.0); wind(k, a, a + 6.2, .9); leaves(k, a, a + 6, 1.0); bell(k, a + 3.1, .5, -.6)
+    a = s["S22"]
+    creak(k, a + .1, 1.4, 1.3, 26, 70); bucket(k, a + 2.0, .8); drone(k, a + 2, a + 6.3, .9); bucket(k, a + 4.3, 1.0); heartbeat(k, a + 5.0, .8)
+    a = s["S23"]
+    drone(k, a, a + 6.2, 1.1); boom(k, a + 1.5, .9); wind(k, a, a + 6, .25)
+    a = s["S24"]
+    wind(k, a, a + 5.1, .8); creak(k, a + 2.8, 1.1, .45, 22, 34, .5)
+    a = s["S25"]
+    hum(k, a, a + 6, .35); pour(k, a + 1.1, 2.6, 1.1); wind(k, a, a + 6, .25)
+    a = s["S26"]
+    creak(k, a + .5, 3.0, 1.0, 60, 26); soft_close(k, a + 3.75, 1.5); latch(k, a + 4.15, .7); drone(k, a + 3.2, a + 6.3, .8)
+    a = s["S27"]
+    ventilation(k, a, a + 6, .5); steps(k, a + .3, 5, .56, 1.0, -.9, .1, 1, .6); steps(k, a + 3.7, 4, .56, .8, .2, .9, .3, .6); bell(k, a + 1.9, .7, .6)
+    a = s["S28"]
+    rain(k, a, a + 6.1, .6); cloth(k, a + 1.3, .5, 1.0); cloth(k, a + 3.6, .6, .9)
+
+    a = s["S29"]
+    drone(k, a, a + 7, .7); [lamp(k, a + x, True, .9, p) for x, p in ((1.35, -.55), (3.0, 0.), (4.65, .55))]
+    a = s["S30"]
+    drone(k, a, a + 5.6, .9); [lamp(k, a + x, False, .8, p) for x, p in ((2.9, .55), (3.7, 0.), (4.5, -.55))]
+    soft_close(k, a + 5.2, 1.6)
 
 
 def build(output: Path) -> dict:
     story = json.loads((HERE / "story.json").read_text(encoding="utf-8"))
     output.mkdir(parents=True, exist_ok=True)
-    clips = []
-    for index, shot in enumerate(story["shots"], 1):
-        sid = shot["id"]
-        duration = float(shot["duration"])
-        count = round(duration * SAMPLE_RATE)
-        rng = np.random.default_rng(20261114 + index)
-        mix = np.zeros(count, dtype=np.float32)
-        bed, events = CUES[sid]
-        add_bed(mix, bed, rng)
-        for event, start in events:
-            apply_event(mix, float(start), event, rng)
-        if sid == "S30":
-            fade = min(SAMPLE_RATE, count)
-            mix[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
-        peak = float(np.max(np.abs(mix))) if count else 0.0
-        if peak > 0.22:
-            mix *= 0.22 / peak
-        stereo = np.column_stack((mix, mix)).astype(np.float32)
-        pcm = np.clip(stereo * 32767.0, -32768, 32767).astype("<i2")
-        path = output / f"{sid}.wav"
-        with wave.open(str(path), "wb") as stream:
-            stream.setnchannels(2)
-            stream.setsampwidth(2)
-            stream.setframerate(SAMPLE_RATE)
-            stream.writeframes(pcm.tobytes())
-        clips.append({
-            "id": sid, "file": path.name, "sha256": digest(path),
-            "seconds": duration, "samples": count, "sample_rate": SAMPLE_RATE,
-            "bed": bed, "events": [{"name": name, "start": start} for name, start in events],
-            "script_note": shot["sound_design"], "source": "deterministic procedural SFX; no music",
-        })
+    track = Track()
+    score(track, {shot["id"]: float(shot["start"]) for shot in story["shots"]})
+    mix = track.render()
+    peak = float(np.abs(mix).max())
+    if peak > .7:
+        mix *= .7 / peak
+    path = output / "sfx.wav"
+    with wave.open(str(path), "wb") as stream:
+        stream.setnchannels(2)
+        stream.setsampwidth(2)
+        stream.setframerate(SR)
+        stream.writeframes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
     manifest = {
-        "sample_rate": SAMPLE_RATE, "channels": 2,
-        "policy": "shot-locked ambient Foley and short effects only; no BGM",
-        "generation": "build_sfx.py deterministic seed 20261114+shot index",
-        "clips": clips,
+        "file": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "sample_rate": SR, "seconds": TOTAL, "peak": round(peak, 3),
+        "policy": "procedural ambience and Foley only; no BGM",
+        "generation": f"build_sfx.py deterministic seed {SEED}",
     }
-    manifest_path = output / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {len(clips)} deterministic non-musical SFX clips to {output}")
+    (output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"SFX {path} peak={peak:.3f}")
     return manifest
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args()
-    build(args.output)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--output", type=Path, required=True)
+    build(ap.parse_args().output)
     return 0
 
 

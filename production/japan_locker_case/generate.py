@@ -435,6 +435,8 @@ def publish_delivery(film: Path) -> dict:
         (film.parent / "藏在储物柜里的人_Cover.jpg", "藏在储物柜里的人_Cover.jpg"),
         (film.with_suffix(".srt"), "藏在储物柜里的人_Subtitles.srt"),
         (work / "technical-report.json", "藏在储物柜里的人_Technical_Report.json"),
+        # 15 Mbps 母版太大进不了 Git（.gitignore 已排除），由 workflow 挂到 Release。
+        (film.with_name(film.stem + "_15Mbps母版.mp4"), Path(DELIVERY_FILM).stem + "_15Mbps母版.mp4"),
     ]
     copied = {}
     for source, name in sources:
@@ -607,7 +609,8 @@ def validate(project: dict, require_audio: bool = True) -> None:
     for shot in shots:
         row = records.get(shot["id"], {})
         audio = HERE / "audio" / row.get("file", "missing.mp3")
-        if (row.get("text") != shot.get("narration") or row.get("voice_id") != expected_voice
+        expected = narration_spec.get("role_voice_ids", {}).get(shot.get("voice_role"))
+        if (row.get("text") != shot.get("narration") or not expected or row.get("voice_id") != expected
                 or row.get("narration_id") != shot["narration_id"]
                 or row.get("target_start") != shot["start"]
                 or row.get("target_duration") != shot["duration"]

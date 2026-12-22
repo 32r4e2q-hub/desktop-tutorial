@@ -20,6 +20,7 @@ def duration(path: Path) -> float:
 def main() -> None:
     story=json.loads((HERE/'story.json').read_text(encoding='utf-8'))
     voice=story['narration_spec']['voice_id']
+    roles=story['narration_spec']['role_voice_ids']
     clips=[]; missing=[]
     for shot in story['shots']:
         path=HERE/'audio'/f"{shot['id']}.mp3"
@@ -30,14 +31,15 @@ def main() -> None:
         if speed>1.55+1e-9:
             raise SystemExit(f"{shot['id']}: narration needs {speed:.3f}x, over the 1.55x hard limit")
         clips.append({'id':shot['id'],'file':path.name,'text':shot['narration'],'sha256':digest(path),
-                      'voice_id':voice,'voice_description':story['narration_spec']['description'],
+                      'voice_id':roles[shot['voice_role']],'voice_role':shot['voice_role'],
+                      'voice_description':story['narration_spec']['description'],
                       'narration_id':shot['narration_id'],'target_start':shot['start'],
                       'target_duration':shot['duration'],'alignment':'shot-locked',
                       'source_duration':round(source,3),'atempo':round(speed,4),
                       'tail_silence_seconds':round(max(0.0,target-source/speed),3)})
     if missing:
         raise SystemExit('Missing narration: '+', '.join(missing))
-    manifest={'language':'zh-CN','voice':voice,'generation':'Arena TTS; one independent clip per shot',
+    manifest={'language':'zh-CN','voice':voice,'generation':'edge-tts; one independent clip per shot',
               'alignment':'one-clip-one-shot-one-caption','max_speedup_factor':1.55,
               'slowdown_allowed':False,'clips':clips}
     (HERE/'audio'/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
