@@ -2,10 +2,14 @@ name: 静冈法拍房案 · Agnes 30镜云端生成
 run-name: 静冈法拍房案 · 云端生成30段动画片段
 
 on:
+  push:
+    branches: [arena/shizuoka-auction-desktop-tutorial]
+    paths:
+      - production/shizuoka_case/GEN_REQUEST
   workflow_dispatch:
     inputs:
       payload:
-        description: JSON, e.g. {"only":"1"} or {"canary":true}
+        description: JSON
         type: string
         default: '{}'
 
@@ -18,6 +22,7 @@ concurrency:
 
 jobs:
   gen:
+    if: github.ref == 'refs/heads/arena/shizuoka-auction-desktop-tutorial'
     runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     timeout-minutes: 300
     steps:
@@ -27,14 +32,18 @@ jobs:
           ref: arena/shizuoka-auction-desktop-tutorial
           fetch-depth: 1
 
-      - name: Generate 30 Agnes clips
+      - name: Generate Agnes clips
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           PAYLOAD_INPUT: ${{ inputs.payload }}
         run: |
           set -euo pipefail
           test -n "$AGNES_API_KEY"
-          payload="${PAYLOAD_INPUT:-{}}"
+          payload="${PAYLOAD_INPUT:-}"
+          if [ -z "$payload" ] && [ -f production/shizuoka_case/GEN_REQUEST ]; then
+            payload="$(cat production/shizuoka_case/GEN_REQUEST)"
+          fi
+          if [ -z "$payload" ]; then payload='{}'; fi
           echo "payload=$payload"
           args="$(python3 -c 'import json,sys; p=json.load(sys.stdin); a=[];\
           a.append("canary") if p.get("canary") else None;\
