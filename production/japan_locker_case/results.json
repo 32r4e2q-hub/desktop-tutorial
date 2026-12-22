@@ -716,9 +716,9 @@
     "S19": {
       "id": "S19",
       "request_hash": "14f1a99bb03d4d9fbb969e2ac2590637b4f0e07cbcb0fb77c46c8c6ac5f0ae02",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-22T10:16:11Z",
+      "updated_at": "2026-12-22T10:16:13Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n昏暗的工作室里，修复师的手指轻轻抹平灰色泥塑头像的脸颊，然后慢慢收回手；侧光一点点移过泥塑的脸；泥塑始终是一尊静止的雕塑，眼睛和嘴都不动；身后两名刑警静静看着。运镜：缓慢环绕推近。色调：单侧硬光，半脸在暗处。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -741,7 +741,18 @@
       "bytes": 2129302,
       "sha256": "7b10c91713c37555228a1a67ab0baa01f5f9bedd5e9df38e389e5d6bb6dfc401",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 2129302,
+        "decoded_ok": true,
+        "contact_sheet": "production/japan_locker_case/qa/S19.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S20": {
       "id": "S20",
@@ -1071,7 +1082,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-22T10:16:11Z",
+  "updated_at": "2026-12-22T10:16:13Z",
   "run_id": "51003336913",
   "previous_results": {
     "S01": [
