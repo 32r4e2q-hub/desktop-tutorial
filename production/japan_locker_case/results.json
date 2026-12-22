@@ -404,9 +404,9 @@
     "S11": {
       "id": "S11",
       "request_hash": "294929d7eb3331e8fc6196ca77d5655ca97e43dc5018b334f07e4a621f0cd2f0",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-22T10:15:10Z",
+      "updated_at": "2026-12-22T10:15:12Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C01锚点】四十九岁的东亚女性，非常消瘦，及肩黑发夹着几缕灰白，深米色旧羊毛大衣、灰色毛衣、黑色布包，神情疲惫\n\n越过女人的肩膀，对面的女警停下笔，抬头看着她，眼眶发红，伸手把冒热气的茶杯慢慢往她面前推；女人放在桌上的双手攥紧，又慢慢松开。运镜：越肩缓慢推近女警的脸。色调：冷灰，一盏顶灯。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -429,7 +429,18 @@
       "bytes": 962700,
       "sha256": "d58f7fa03096c3d170dae98383af3c492f5fdec923ec4487ac97ea551e880369",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 962700,
+        "decoded_ok": true,
+        "contact_sheet": "production/japan_locker_case/qa/S11.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S12": {
       "id": "S12",
@@ -991,7 +1002,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-22T10:15:10Z",
+  "updated_at": "2026-12-22T10:15:12Z",
   "run_id": "51003336913",
   "previous_results": {
     "S01": [
