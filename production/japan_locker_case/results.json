@@ -35,9 +35,9 @@
     "S02": {
       "id": "S02",
       "request_hash": "5f00b854ce2f7a7a25ea66eb0a3ade05307f1ce8ba3dc7e573d2bc885c6d58ff",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-22T10:12:57Z",
+      "updated_at": "2026-12-22T10:13:00Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n微距特写：发抖的手指把一枚没有图案的银色硬币慢慢推进投币口，硬币滑进去消失；手指停在原处，轻轻按住金属面板，红色指示灯稳稳亮着，把指尖映红。运镜：微距，极慢推近。色调：冷青对指示灯的红。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -60,7 +60,18 @@
       "bytes": 1848271,
       "sha256": "f5ca4e912e2334191edf2c05ca8255b0643aec051907de10840e7307369203b4",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1848271,
+        "decoded_ok": true,
+        "contact_sheet": "production/japan_locker_case/qa/S02.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S03": {
       "id": "S03",
@@ -815,7 +826,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-22T10:12:57Z",
+  "updated_at": "2026-12-22T10:13:00Z",
   "run_id": "51003336913",
   "previous_results": {
     "S01": [
