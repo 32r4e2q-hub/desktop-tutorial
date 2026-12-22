@@ -171,7 +171,12 @@ jobs:
             push_branch
           elif [ "$mode" = "voice" ]; then
             make_voice
-            listen
+            # 成片已经出了就顺带听成片：混音有没有盖住人声、句子有没有放错镜头。
+            if [ -f "交付/藏在储物柜里的人_三分钟_带声音.mp4" ]; then
+              listen --film "交付/藏在储物柜里的人_三分钟_带声音.mp4"
+            else
+              listen
+            fi
           elif [ "$mode" = "clips" ]; then
             test -n "$AGNES_API_KEY"
             make_voice
