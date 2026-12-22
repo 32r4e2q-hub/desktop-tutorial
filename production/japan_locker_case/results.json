@@ -235,9 +235,20 @@
     "S10": {
       "id": "S10",
       "request_hash": "d8b891a5437a50c861abeba005bfc0d79af0b9a3c23b5bdf0c0936ef9bbe0fe6",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-22T07:48:40Z"
+      "updated_at": "2026-12-22T08:27:08Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n从柜子里往外看：手电光在柜内慢慢移过，停住；年长的警察把帽子按在胸前，慢慢低下头，闭上眼睛；旁边两个人也垂下目光，谁都没有说话、没有走动，暮色蓝光从他们身后涌进来。运镜：固定在柜内。色调：暮蓝，手电眩光。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
+        "seconds": "6",
+        "size": "720P",
+        "mode": "keyframe",
+        "n": 1,
+        "seed": 2018092410,
+        "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/31d42cbe99f6a4d0a9edf544e083abde4322fd73/production/japan_locker_case/reference/P10.jpg"
+      },
+      "error": null
     },
     "S11": {
       "id": "S11",
@@ -432,7 +443,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-22T08:27:07Z",
+  "updated_at": "2026-12-22T08:27:08Z",
   "run_id": "51003336913",
   "previous_results": {
     "S01": [
