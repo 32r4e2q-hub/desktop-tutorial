@@ -16,6 +16,7 @@ import concurrent.futures
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -1021,6 +1022,11 @@ def main() -> int:
                 except (agnes.Fatal, OSError, RuntimeError, subprocess.CalledProcessError) as exc:
                     reset_shot_for_retry(sid, wanted_hash, dest, str(exc))
                     old = {"id": sid, "request_hash": wanted_hash, "status": "retrying_create"}
+            if (old.get("status") == "failed" and old.get("request_hash") != wanted_hash
+                    and not old.get("task_id") and not old.get("video_id")
+                    and re.search(r"Request rejected \(HTTP 4(00|22)\)", str(old.get("error", "")))):
+                # 参数校验没过的请求不会建任务；请求改过以后可以放心重发，不会重复生成。
+                old["status"] = "retrying_create"
             if (old.get("status") in {"submitting", "waiting_create_slot", "create_unknown", "failed", "provider_failed"}
                     or (old.get("task_id") and not old.get("video_id"))
                     or (old.get("video_url") and not old.get("bytes"))):
