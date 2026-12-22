@@ -360,9 +360,9 @@
     "S15": {
       "id": "S15",
       "request_hash": "200e8815525ad0b33171653f9dbe8c245093c2eb9c6ff2e3514120d178ae6d14",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-22T08:52:28Z",
+      "updated_at": "2026-12-22T08:57:18Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n回忆调子的暖光：驼背的老奶奶穿着米色开衫，沿铁路边的小巷慢慢往前走，电车从旁边驶过，风吹动她的衣角；她停下来歇一歇，再继续走，始终只见背影。运镜：跟在身后慢速推进。色调：夕照暖灰。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -373,10 +373,14 @@
         "seed": 2018092415,
         "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/31d42cbe99f6a4d0a9edf544e083abde4322fd73/production/japan_locker_case/reference/P15.jpg"
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 08:57:16. (request id: 202612220852287266593307W0YOICx) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0
+      "applied_cooldown_seconds": 288.0,
+      "video_id": "task_GXEAQUY69KQbd3hcrBf7p1IPIIAZp1WE",
+      "task_id": "task_GXEAQUY69KQbd3hcrBf7p1IPIIAZp1WE",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S16": {
       "id": "S16",
@@ -536,7 +540,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-22T08:52:28Z",
+  "updated_at": "2026-12-22T08:57:18Z",
   "run_id": "51003336913",
   "previous_results": {
     "S01": [
@@ -549,13 +553,5 @@
         "create_attempts": 1
       }
     ]
-  },
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 08:57:16. (request id: 202612220852287266593307W0YOICx) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 288.0,
-    "last_seen": "2026-12-22T08:52:28Z"
   }
 }
