@@ -104,24 +104,28 @@ SCENES: dict[str, dict] = {
         "focus on the left. Across the plain table a middle-aged Japanese policewoman in a dark navy uniform has stopped "
         "writing, pen frozen above a blank sheet of paper, and looks up at her with pity in her eyes. The woman's thin hands are "
         "clenched together on the table. A cup of tea steams untouched. One cold overhead lamp, dark walls."},
-    "P12": {"refs": ["P13", "P03"], "prompt":
-        "The same station locker bank as in the second reference image. The same Japanese locker attendant as in the first "
-        "reference image, a man in his fifties, navy work uniform, navy cap and thin silver glasses, crouches on one knee in "
-        "front of an open lower-row locker and with both hands drags the same old scratched yellow hard-shell suitcase out of "
-        "it. The suitcase is heavy, his shoulders lean back, he frowns. A small flashlight lies on the tiled floor and lights "
-        "the suitcase. Side view, low camera, cold greenish fluorescent light, blurred commuters far behind."},
+    "P12": {"refs": ["P12"], "prompt":
+        "Edit the reference image and keep the same camera, lockers, light, attendant and suitcase. Remove the tall "
+        "person in the long dark hooded coat on the right completely and show the empty polished station floor and "
+        "pillars there instead. Remove the small label on the attendant's jacket, his navy work jacket is plain. The "
+        "Japanese attendant in his fifties, navy cap and thin silver glasses, crouches and drags the heavy old "
+        "scratched yellow suitcase out of the open lower locker with both hands, shoulders leaning back with effort, "
+        "frowning. A few tiny blurred commuters remain only in the far distance."},
     "P19": {"refs": [], "prompt":
         "Dark forensic workshop. On a turntable stands an unfinished grey clay head of an elderly Japanese woman, a facial "
         "reconstruction sculpted from a skull cast: short hair, deep wrinkles, calm closed mouth, eyes open but blank clay. One "
         "hard side light leaves half of the clay face in darkness. The hands of a forensic sculptor smooth the clay cheek with a "
         "thumb. Sculpting tools and a bowl of water on the bench. In the blurred background two detectives in dark suits stand "
         "watching in silence. Medium close-up."},
-    "P20": {"refs": ["P03"], "prompt":
-        "Point of view from inside a floor-level station locker, looking out through its half-open unlocked steel door. In the "
-        "near left foreground the blurred corner of an old scratched yellow suitcase. Beyond the door, the same station hall as in "
-        "the reference image, almost empty, polished floor. One distant figure in a long dark hooded raincoat, back to the camera, "
-        "blurred and impossible to identify, walks away toward the bright white exit and does not look back. The dark locker "
-        "frame surrounds the picture. Strong contrast, eerie calm."},
+    "P20": {"refs": [], "prompt":
+        "The camera is hidden inside a dark floor-level coin locker and looks out into a train station. The black "
+        "inner walls of the locker fill the left, right, top and bottom edges like a picture frame. At the very "
+        "bottom left, extremely close and strongly out of focus, only the rounded top corner of one old "
+        "mustard-yellow suitcase standing inside this same locker. The locker door hangs half open to the right, "
+        "unlocked. Through the opening: a wide empty station hall with a polished floor and pale morning light. One "
+        "single distant person in a long dark hooded raincoat, seen from behind, slightly blurred, impossible to "
+        "identify, walks away toward the bright exit without looking back. Nobody else, no other suitcase, no other "
+        "lockers visible. Strong contrast, eerie calm."},
     "P21": {"refs": [], "prompt":
         "Back yard of an old four-storey Japanese apartment block at dusk in October. Along a low concrete annex stands a row of "
         "six identical narrow rusty steel storage-room doors, all shut. Wet dead leaves on the ground, a child's bicycle, laundry "
@@ -140,10 +144,12 @@ SCENES: dict[str, dict] = {
         "brown leather men's shoes placed neatly side by side, covered with dust. Dust floats in the beam. Everything outside "
         "the circle of light is black. Quiet, sad, minimal."},
     "P24": {"refs": [], "prompt":
-        "Corner of an abandoned windowless concrete storage room. An old dark golf bag and a pair of long narrow boards that look "
-        "like old skis lean against the grimy wall, all covered with a thick layer of grey dust and draped in cobwebs. A slanting "
-        "sheet of cold daylight from a half-open door cuts across them. A folded blanket and an empty kettle lie on the floor. "
-        "Still life, medium shot, brown-grey tones."},
+        "Corner of an abandoned windowless concrete storage room. Only two objects, both leaning against the grimy "
+        "bare wall: one old dark golf bag, and one pair of long narrow boards that look like old skis. Both are "
+        "covered with a thick layer of grey dust and draped in cobwebs. The concrete floor is completely empty and "
+        "dusty, with no blanket, no kettle, no furniture and nothing else. A slanting blade of cold daylight from a "
+        "half-open rusty steel door cuts across them, dust floating in it. Still life, medium shot, brown-grey tones, "
+        "deep shadows."},
     "P25": {"refs": ["C03"], "prompt":
         "Seen through the narrow gap of a rusty steel door. Inside a tiny windowless concrete storage room, the same thin old "
         "Japanese man as in the reference image, brown cardigan, sits on an old blanket on the floor with his back against the "
@@ -172,10 +178,12 @@ SCENES: dict[str, dict] = {
         "folded white towel, in front of the second stands one old scratched yellow suitcase, in front of the third one pair of "
         "worn brown leather shoes. Three separate pools of light, everything else black. Symbolic, still, symmetrical."},
     "P30": {"refs": ["P29"], "prompt":
-        "Edit the reference image: the same dark corridor, the same three doors and the same camera position, but now all three "
-        "doors stand wide open and warm golden light pours out of each of them onto the floor, with dust drifting in the light. "
-        "Nobody is inside, nobody is in the corridor. The folded white towel, the yellow suitcase and the brown shoes are still on "
-        "the floor in front of their doors, now in warm backlight."},
+        "Edit the reference image and keep the same dark corridor, the same camera position, the same three lamps and "
+        "the same three objects on the floor. The only change: every door now stands open and warm golden light pours "
+        "out of it with drifting dust. On the left, the small square steel locker stays small and square on the wall, "
+        "its little door swung open, glowing inside, empty. In the middle, the tall grey door behind the yellow "
+        "suitcase is swung open, glowing inside, empty. On the right, the narrow rusty door behind the brown shoes is "
+        "swung open, glowing inside, empty. Nobody in the picture."},
 }
 
 ALL = {**{k: {"refs": [], "prompt": v, "workspace": True} for k, v in MADE_IN_WORKSPACE.items()}, **SCENES}
