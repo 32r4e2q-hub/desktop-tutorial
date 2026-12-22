@@ -710,9 +710,9 @@
     "S29": {
       "id": "S29",
       "request_hash": "64e42746f69df3af1711d8344c0c92cf5e4738730486ac272bdb21d9657ac71b",
-      "status": "submitting",
+      "status": "rate_limited",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-22T10:02:41Z",
+      "updated_at": "2026-12-22T10:02:52Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n黑暗的长走廊里，三扇不同的铁门并排，全都关着；门前地上分别放着叠好的白毛巾、黄色旧行李箱、旧皮鞋；三盏顶灯静静亮着，灰尘在三束光里缓慢飘落，除了灰尘什么都没有移动。运镜：固定机位，画面不移动。色调：三束顶光，其余全黑。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -723,7 +723,10 @@
         "seed": 2018092429,
         "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/31d42cbe99f6a4d0a9edf544e083abde4322fd73/production/japan_locker_case/reference/P29.jpg"
       },
-      "error": null
+      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 10:07:40. (request id: 202612221002524157639963MkxaAGR) (code=rate_limit_exceeded)",
+      "create_attempts": 1,
+      "capacity_error": "HTTP 429",
+      "applied_cooldown_seconds": 288.0
     },
     "S30": {
       "id": "S30",
@@ -785,7 +788,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-22T10:02:41Z",
+  "updated_at": "2026-12-22T10:02:52Z",
   "run_id": "51003336913",
   "previous_results": {
     "S01": [
@@ -798,5 +801,13 @@
         "create_attempts": 1
       }
     ]
+  },
+  "provider_outage": {
+    "model": "agnes-video-2.5-flash",
+    "reason": "HTTP 429",
+    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 10:07:40. (request id: 202612221002524157639963MkxaAGR) (code=rate_limit_exceeded)",
+    "create_attempts": 1,
+    "retry_interval_seconds": 288.0,
+    "last_seen": "2026-12-22T10:02:52Z"
   }
 }
