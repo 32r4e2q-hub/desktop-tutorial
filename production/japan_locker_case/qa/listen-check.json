@@ -8,6 +8,31 @@
         "id": "S01",
         "start": 0.0,
         "end": 6.0,
+        "script_chars": 15,
+        "heard_chars": 15,
+        "character_error_rate": 0.1333,
+        "match_coverage": 0.8667,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 12,
+            "kind": "replace",
+            "script": "不",
+            "heard": "补"
+          },
+          {
+            "at": 14,
+            "kind": "replace",
+            "script": "干",
+            "heard": "当"
+          }
+        ],
+        "transcript": "三个门、三个故事、三起案件互补相当。"
+      },
+      {
+        "id": "S02",
+        "start": 6.0,
+        "end": 12.0,
         "script_chars": 21,
         "heard_chars": 21,
         "character_error_rate": 0.0476,
@@ -15,44 +40,32 @@
         "verdict": "ok",
         "diff": [
           {
-            "at": 0,
+            "at": 14,
             "kind": "replace",
-            "script": "她",
-            "heard": "他"
+            "script": "柜",
+            "heard": "贵"
           }
         ],
-        "transcript": "他給儲物櫃投了四五年的幣, 只求一件事,櫃門別開。"
-      },
-      {
-        "id": "S02",
-        "start": 6.0,
-        "end": 12.0,
-        "script_chars": 19,
-        "heard_chars": 19,
-        "character_error_rate": 0.0526,
-        "match_coverage": 0.9474,
-        "verdict": "ok",
-        "diff": [
-          {
-            "at": 15,
-            "kind": "replace",
-            "script": "她",
-            "heard": "他"
-          }
-        ],
-        "transcript": "欠费超一千日元,管理员就会来开门。他不敢停。"
+        "transcript": "第一扇门,投币四五年的女人,欠费,贵门就会被打开。"
       },
       {
         "id": "S03",
         "start": 12.0,
         "end": 18.0,
-        "script_chars": 22,
-        "heard_chars": 22,
-        "character_error_rate": 0.0,
-        "match_coverage": 1.0,
+        "script_chars": 21,
+        "heard_chars": 21,
+        "character_error_rate": 0.0476,
+        "match_coverage": 0.9524,
         "verdict": "ok",
-        "diff": [],
-        "transcript": "东京站有个柜子,正相反,没上锁,塞着一只黄色行李箱。"
+        "diff": [
+          {
+            "at": 15,
+            "kind": "replace",
+            "script": "着",
+            "heard": "著"
+          }
+        ],
+        "transcript": "第二扇門,東京站,有個櫃子沒上鎖,塞著黃色行李箱。"
       },
       {
         "id": "S04",
@@ -177,7 +190,7 @@
         "match_coverage": 1.0,
         "verdict": "ok",
         "diff": [],
-        "transcript": "孩子没能活着生下来,我慌了,可我怎么也丢不掉"
+        "transcript": "孩子没能活着生下来,我慌了,可我怎么也丢不掉。"
       },
       {
         "id": "S10",
@@ -216,11 +229,18 @@
         "end": 74.0,
         "script_chars": 21,
         "heard_chars": 21,
-        "character_error_rate": 0.0,
-        "match_coverage": 1.0,
+        "character_error_rate": 0.0476,
+        "match_coverage": 0.9524,
         "verdict": "ok",
-        "diff": [],
-        "transcript": "第二扇门,东京站。管理员拖出箱子,却没按规定检查。"
+        "diff": [
+          {
+            "at": 3,
+            "kind": "replace",
+            "script": "门",
+            "heard": "文"
+          }
+        ],
+        "transcript": "第二扇文,東京站。管理員拖出箱子,卻沒按規定檢查。"
       },
       {
         "id": "S13",
@@ -290,8 +310,8 @@
         "end": 92.0,
         "script_chars": 21,
         "heard_chars": 21,
-        "character_error_rate": 0.0952,
-        "match_coverage": 0.9048,
+        "character_error_rate": 0.0476,
+        "match_coverage": 0.9524,
         "verdict": "ok",
         "diff": [
           {
@@ -299,15 +319,9 @@
             "kind": "replace",
             "script": "她",
             "heard": "他"
-          },
-          {
-            "at": 15,
-            "kind": "replace",
-            "script": "伤",
-            "heard": "商"
           }
         ],
-        "transcript": "他年过七十,只有一米四,没有明显外商,也没有名字。"
+        "transcript": "他年过七十,只有一米四,没有明显外伤,也没有名字。"
       },
       {
         "id": "S16",
@@ -482,24 +496,11 @@
         "end": 149.0,
         "script_chars": 21,
         "heard_chars": 21,
-        "character_error_rate": 0.0952,
-        "match_coverage": 0.9048,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
         "verdict": "ok",
-        "diff": [
-          {
-            "at": 1,
-            "kind": "replace",
-            "script": "他",
-            "heard": "它"
-          },
-          {
-            "at": 12,
-            "kind": "replace",
-            "script": "他",
-            "heard": "它"
-          }
-        ],
-        "transcript": "那它是怎么进去的?警方在查,它是不是就住在里面?"
+        "diff": [],
+        "transcript": "那他是怎么进去的?警方在查,他是不是就住在里面?"
       },
       {
         "id": "S26",
@@ -523,7 +524,7 @@
         "match_coverage": 1.0,
         "verdict": "ok",
         "diff": [],
-        "transcript": "墙外天天有人经过,10年里没有一个人来敲过门吗?"
+        "transcript": "墙外天天有人经过,十年里没有一个人来敲过门吗?"
       },
       {
         "id": "S28",
@@ -543,16 +544,10 @@
         "end": 174.0,
         "script_chars": 26,
         "heard_chars": 26,
-        "character_error_rate": 0.0769,
-        "match_coverage": 0.9231,
+        "character_error_rate": 0.0385,
+        "match_coverage": 0.9615,
         "verdict": "ok",
         "diff": [
-          {
-            "at": 11,
-            "kind": "replace",
-            "script": "及",
-            "heard": "极"
-          },
           {
             "at": 18,
             "kind": "replace",
@@ -560,7 +555,7 @@
             "heard": "任"
           }
         ],
-        "transcript": "三扇门,三个人,一个没来得极长大,一个没人任领,一个没有名字。"
+        "transcript": "三扇门,三个人,一个没来得及长大,一个没人任领,一个没有名字。"
       },
       {
         "id": "S30",
@@ -572,7 +567,7 @@
         "match_coverage": 1.0,
         "verdict": "ok",
         "diff": [],
-        "transcript": "门都开了哪一扇最让你放不下"
+        "transcript": "门都开了,哪一扇,最让你放不下。"
       }
     ],
     "max_cer": 0.25,
@@ -590,6 +585,25 @@
         "id": "S01",
         "start": 0.0,
         "end": 6.0,
+        "script_chars": 15,
+        "heard_chars": 15,
+        "character_error_rate": 0.0667,
+        "match_coverage": 0.9333,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 14,
+            "kind": "replace",
+            "script": "干",
+            "heard": "担"
+          }
+        ],
+        "transcript": "三個門三個故事三起案件互不相擔"
+      },
+      {
+        "id": "S02",
+        "start": 6.0,
+        "end": 12.0,
         "script_chars": 21,
         "heard_chars": 21,
         "character_error_rate": 0.0476,
@@ -597,57 +611,25 @@
         "verdict": "ok",
         "diff": [
           {
-            "at": 0,
+            "at": 14,
             "kind": "replace",
-            "script": "她",
-            "heard": "他"
+            "script": "柜",
+            "heard": "贵"
           }
         ],
-        "transcript": "他給儲物櫃投了四五年的幣只求一件事,櫃門別開"
-      },
-      {
-        "id": "S02",
-        "start": 6.0,
-        "end": 12.0,
-        "script_chars": 19,
-        "heard_chars": 19,
-        "character_error_rate": 0.1053,
-        "match_coverage": 0.8947,
-        "verdict": "ok",
-        "diff": [
-          {
-            "at": 11,
-            "kind": "replace",
-            "script": "会",
-            "heard": "回"
-          },
-          {
-            "at": 15,
-            "kind": "replace",
-            "script": "她",
-            "heard": "他"
-          }
-        ],
-        "transcript": "欠费超一千日元 管理员就回来开门他不敢停"
+        "transcript": "第一扇门 投币四五年的女人欠费 贵门就会被打开"
       },
       {
         "id": "S03",
         "start": 12.0,
         "end": 18.0,
-        "script_chars": 22,
-        "heard_chars": 22,
-        "character_error_rate": 0.0455,
-        "match_coverage": 0.9545,
+        "script_chars": 21,
+        "heard_chars": 21,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
         "verdict": "ok",
-        "diff": [
-          {
-            "at": 14,
-            "kind": "replace",
-            "script": "着",
-            "heard": "这"
-          }
-        ],
-        "transcript": "東京站有個櫃子正相反沒上鎖塞這一隻黃色行李箱"
+        "diff": [],
+        "transcript": "第二扇门 东京站有个柜子没上锁塞着黄色行李箱"
       },
       {
         "id": "S04",
@@ -666,7 +648,7 @@
             "heard": "苏"
           }
         ],
-        "transcript": "第三扇门 十多年没人苏过今年十月 它被推开了"
+        "transcript": "第三扇门 十多年没人苏过今年10月 它被推开了"
       },
       {
         "id": "S05",
@@ -674,8 +656,8 @@
         "end": 31.0,
         "script_chars": 24,
         "heard_chars": 24,
-        "character_error_rate": 0.0833,
-        "match_coverage": 0.9167,
+        "character_error_rate": 0.0417,
+        "match_coverage": 0.9583,
         "verdict": "ok",
         "diff": [
           {
@@ -683,15 +665,9 @@
             "kind": "replace",
             "script": "莺",
             "heard": "鹰"
-          },
-          {
-            "at": 8,
-            "kind": "replace",
-            "script": "她",
-            "heard": "他"
           }
         ],
-        "transcript": "第一扇门 东京鹰谷他49岁居无定所隔几天就来一趟"
+        "transcript": "第一扇门 东京鹰谷她49岁居无定所隔几天就来一趟"
       },
       {
         "id": "S06",
@@ -716,7 +692,7 @@
             "heard": "他"
           }
         ],
-        "transcript": "24小时,200日元他没工作,柜子的钱却没断过"
+        "transcript": "24小时200日元他没工作柜子的钱却没断过"
       },
       {
         "id": "S07",
@@ -821,7 +797,7 @@
         "match_coverage": 1.0,
         "verdict": "ok",
         "diff": [],
-        "transcript": "隔幾天我就去付一次錢,四五年了,一直在付"
+        "transcript": "隔幾天,我就去付一次錢,四五年了,一直在付"
       },
       {
         "id": "S12",
@@ -935,24 +911,18 @@
         "end": 97.0,
         "script_chars": 22,
         "heard_chars": 22,
-        "character_error_rate": 0.2727,
-        "match_coverage": 0.7273,
+        "character_error_rate": 0.1818,
+        "match_coverage": 0.8182,
         "verdict": "needs_human_listen",
         "diff": [
-          {
-            "at": 0,
-            "kind": "replace",
-            "script": "箱里",
-            "heard": "相离"
-          },
           {
             "at": 7,
             "kind": "replace",
             "script": "柏青哥店",
-            "heard": "百清鸽垫"
+            "heard": "百清隔电"
           }
         ],
-        "transcript": "相离有两样线索百清鸽垫的毛巾和八十年代的耳机"
+        "transcript": "箱裡有兩樣線索百清隔電的毛巾和八十年代的耳機"
       },
       {
         "id": "S17",
@@ -1039,7 +1009,7 @@
             "heard": "他"
           }
         ],
-        "transcript": "最想不通的是想藏起他的人為什麼不鎖門"
+        "transcript": "最想不通的是,想藏起他的人,為什麼不鎖門?"
       },
       {
         "id": "S21",
@@ -1076,7 +1046,7 @@
         "match_coverage": 1.0,
         "verdict": "ok",
         "diff": [],
-        "transcript": "10月7号上午,清洁工推开门灯光扫到墙边,停住了"
+        "transcript": "10月7號上午,清潔工推開門燈光掃到牆邊,停住了"
       },
       {
         "id": "S23",
@@ -1136,7 +1106,7 @@
         "match_coverage": 1.0,
         "verdict": "ok",
         "diff": [],
-        "transcript": "墙外天天有人經過十年裡沒有一個人來敲過門嗎?"
+        "transcript": "墙外天天有人經過十年裡沒有一個人來敲過門嗎"
       },
       {
         "id": "S28",
@@ -1144,11 +1114,18 @@
         "end": 167.0,
         "script_chars": 22,
         "heard_chars": 22,
-        "character_error_rate": 0.0,
-        "match_coverage": 1.0,
+        "character_error_rate": 0.0455,
+        "match_coverage": 0.9545,
         "verdict": "ok",
-        "diff": [],
-        "transcript": "没有明显外伤 死因不明他叫什么 到现在也没有公布"
+        "diff": [
+          {
+            "at": 10,
+            "kind": "replace",
+            "script": "他",
+            "heard": "它"
+          }
+        ],
+        "transcript": "沒有明顯外傷、死因不明它叫什麼?到現在也沒有公佈"
       },
       {
         "id": "S29",
