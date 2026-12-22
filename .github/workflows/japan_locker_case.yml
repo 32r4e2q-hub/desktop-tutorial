@@ -139,15 +139,20 @@ jobs:
             push_branch
           }
           # whisper 听写旁白，再和脚本逐字比对。只出报告：听错还是念错，由人看差异判断。
+          # 成败都把输出落盘提交，失败时日志也在分支上，方便回看。
           listen() {
+            local out="production/japan_locker_case/qa/listen-check.log"
             if python3 -m pip install --break-system-packages --no-input --disable-pip-version-check \
-                "faster-whisper>=1.1,<2" zhconv \
-              && HF_HUB_DISABLE_XET=1 python3 -u production/japan_locker_case/listen_check.py "$@"; then
-              git add -f -- production/japan_locker_case/qa/listen-check.json
+                "faster-whisper>=1.1,<2" zhconv >"$out" 2>&1 \
+              && HF_HUB_DISABLE_XET=1 python3 -u production/japan_locker_case/listen_check.py "$@" >>"$out" 2>&1; then
+              git add -f -- production/japan_locker_case/qa/listen-check.json "$out"
               if ! git diff --cached --quiet; then git commit -m "japan_locker_case: narration listening report"; fi
               push_branch
             else
-              echo "::warning::听检没有跑成，报告未更新"
+              echo "::warning::听检没有跑成，日志见 qa/listen-check.log"
+              git add -f -- "$out"
+              if ! git diff --cached --quiet; then git commit -m "japan_locker_case: listen check failure log"; fi
+              push_branch || true
             fi
           }
           if [ "$mode" = "references" ]; then
