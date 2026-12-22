@@ -1085,9 +1085,9 @@
     "S28": {
       "id": "S28",
       "request_hash": "6330a831d264ae1cfb64d526bce7854da3385fd2a10103c217b30edc08a03199",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-22T10:18:00Z",
+      "updated_at": "2026-12-22T10:18:02Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n傍晚小雨，年长刑警一手拿着帽子、一手拿着一小束白菊，独自站在敞开的储藏室门前，低着头；他慢慢弯下腰，把白菊放在门槛边；门里一片漆黑。运镜：从背后缓慢推近。色调：雨蓝，白菊一点亮。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -1110,7 +1110,18 @@
       "bytes": 1162411,
       "sha256": "4979aef3e1b9a67222576e5d2d20490152ec0de0de3c896a6955fb9244d781b8",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1162411,
+        "decoded_ok": true,
+        "contact_sheet": "production/japan_locker_case/qa/S28.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S29": {
       "id": "S29",
@@ -1215,7 +1226,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-22T10:18:00Z",
+  "updated_at": "2026-12-22T10:18:02Z",
   "run_id": "51003336913",
   "previous_results": {
     "S01": [
