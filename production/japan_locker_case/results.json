@@ -4,11 +4,10 @@
   "shots": {
     "S01": {
       "id": "S01",
-      "status": "failed",
-      "request_hash": "d18399860a65711ed8620ab49153245e0c35d5f6d10876887bf8d0ee0000e29c",
-      "error": "Request rejected (HTTP 400): keyframe mode cannot set aspect_ratio; output follows the input image (request id: 20261222073935484177346SFp4Kiax)",
-      "updated_at": "2026-12-22T07:39:35Z",
-      "create_attempts": 1
+      "request_hash": "650144a4b43d4ae481b304c2623e8e296f4acf19a20ea88f31fb9682144c9d8e",
+      "status": "submitting",
+      "error": null,
+      "updated_at": "2026-12-22T07:46:50Z"
     }
   },
   "source_size": "720P",
@@ -63,6 +62,18 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-22T07:46:48Z",
-  "run_id": "51003336913"
+  "updated_at": "2026-12-22T07:46:50Z",
+  "run_id": "51003336913",
+  "previous_results": {
+    "S01": [
+      {
+        "id": "S01",
+        "status": "retrying_create",
+        "request_hash": "d18399860a65711ed8620ab49153245e0c35d5f6d10876887bf8d0ee0000e29c",
+        "error": "Request rejected (HTTP 400): keyframe mode cannot set aspect_ratio; output follows the input image (request id: 20261222073935484177346SFp4Kiax)",
+        "updated_at": "2026-12-22T07:39:35Z",
+        "create_attempts": 1
+      }
+    ]
+  }
 }
