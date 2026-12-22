@@ -435,9 +435,20 @@
     "S18": {
       "id": "S18",
       "request_hash": "a4818a58f1809b6d0d2bdc47e5d8e7e07c2ec7e8112513b895b83298e69499e6",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-22T07:48:40Z"
+      "updated_at": "2026-12-22T09:07:23Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n监控室里，两名刑警背对镜头盯着整面屏幕墙，屏幕从左到右一块接一块变成雪花，再熄灭成黑屏；年长刑警的头慢慢垂下去，双手撑着桌面。运镜：缓慢后拉。色调：冷白屏幕渐黑。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
+        "seconds": "6",
+        "size": "720P",
+        "mode": "keyframe",
+        "n": 1,
+        "seed": 2018092418,
+        "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/31d42cbe99f6a4d0a9edf544e083abde4322fd73/production/japan_locker_case/reference/P18.jpg"
+      },
+      "error": null
     },
     "S19": {
       "id": "S19",
@@ -576,7 +587,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-22T09:07:21Z",
+  "updated_at": "2026-12-22T09:07:23Z",
   "run_id": "51003336913",
   "previous_results": {
     "S01": [
