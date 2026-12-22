@@ -20,6 +20,9 @@ HERE = Path(__file__).resolve().parent
 SR = 48_000
 TOTAL = 180.0
 SEED = 20261222
+# S29 三盏灯亮、S30 三盏灯灭的时刻（秒，相对本镜；顺序：左、中、右）。render.py 按同一组数打光。
+LAMPS_ON = (1.35, 3.0, 4.65)
+LAMPS_OFF = (4.5, 3.7, 2.9)
 
 
 # ------------------------------------------------------------------ 基础件
@@ -413,9 +416,9 @@ def score(k: Track, s: dict[str, float]) -> None:
     rain(k, a, a + 6.1, .6); cloth(k, a + 1.3, .5, 1.0); cloth(k, a + 3.6, .6, .9)
 
     a = s["S29"]
-    drone(k, a, a + 7, .7); [lamp(k, a + x, True, .9, p) for x, p in ((1.35, -.55), (3.0, 0.), (4.65, .55))]
+    drone(k, a, a + 7, .7); [lamp(k, a + x, True, .9, p) for x, p in zip(LAMPS_ON, (-.55, 0., .55))]
     a = s["S30"]
-    drone(k, a, a + 5.6, .9); [lamp(k, a + x, False, .8, p) for x, p in ((2.9, .55), (3.7, 0.), (4.5, -.55))]
+    drone(k, a, a + 5.6, .9); [lamp(k, a + x, False, .8, p) for x, p in zip(LAMPS_OFF, (-.55, 0., .55))]
     soft_close(k, a + 5.2, 1.6)
 
 

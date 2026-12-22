@@ -39,7 +39,7 @@ CAPACITY_RETRY_SECONDS = 120.0
 POLL_INTERVAL_SECONDS = 45.0
 SUPPORTED_MODES = {"text", "keyframe", "reference"}
 ALLOWED_PAYLOAD_FIELDS = {
-    "model", "prompt", "seconds", "size", "aspect_ratio", "mode", "n", "seed", "first_frame",
+    "model", "prompt", "seconds", "size", "mode", "n", "seed", "first_frame",
 }
 FORBIDDEN_PAYLOAD_FIELDS = {
     "width", "height", "fps", "num_frames", "frame_rate", "duration", "resolution",
@@ -393,6 +393,7 @@ def full_payload(project: dict, shot: dict) -> dict:
 
     Important: this endpoint rejects width/height/fps/num_frames/frame_rate/resolution and a
     separate negative_prompt field. Negative constraints therefore remain appended to prompt.
+    2026-12-22 起首帧模式也拒收 aspect_ratio（HTTP 400：output follows the input image），画幅由首帧决定。
     """
     seconds = str(max(4, min(12, int(shot["duration"]))))
     return {
@@ -400,7 +401,6 @@ def full_payload(project: dict, shot: dict) -> dict:
         "prompt": full_prompt(project, shot),
         "seconds": seconds,
         "size": project.get("source_size", SOURCE_SIZE),
-        "aspect_ratio": shot["aspect"],
         "mode": "keyframe",
         "n": 1,
         "seed": payload_seed(project, shot),
@@ -565,7 +565,7 @@ def validate(project: dict, require_audio: bool = True) -> None:
         if not isinstance(payload.get("seconds"), str) or not payload["seconds"].isdigit() \
                 or int(payload["seconds"]) != max(4, min(12, duration)):
             raise ValueError(f"2.5 Flash seconds must be clamp(4..12, duration) for {shot['id']}")
-        if payload.get("size") != SOURCE_SIZE or payload.get("aspect_ratio") != "16:9" \
+        if payload.get("size") != SOURCE_SIZE or shot.get("aspect") != "16:9" \
                 or payload.get("mode") != "keyframe" or payload.get("n") != 1:
             raise ValueError(f"Invalid 2.5 Flash size/aspect/mode/count for {shot['id']}")
         if not str(payload.get("first_frame", "")).startswith("https://raw.githubusercontent.com/"):
