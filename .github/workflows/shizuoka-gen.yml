@@ -1,0 +1,78 @@
+name: 静冈法拍房案 · Agnes 30镜云端生成
+run-name: 静冈法拍房案 · 云端生成30段动画片段
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: JSON, e.g. {"only":"1"} or {"canary":true}
+        type: string
+        default: '{}'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shizuoka-gen
+  cancel-in-progress: false
+
+jobs:
+  gen:
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 300
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: arena/shizuoka-auction-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Generate 30 Agnes clips
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          PAYLOAD_INPUT: ${{ inputs.payload }}
+        run: |
+          set -euo pipefail
+          test -n "$AGNES_API_KEY"
+          payload="${PAYLOAD_INPUT:-{}}"
+          echo "payload=$payload"
+          args="$(python3 -c 'import json,sys; p=json.load(sys.stdin); a=[];\
+          a.append("canary") if p.get("canary") else None;\
+          [a.append(str(x)) for x in p.get("only",[])];\
+          print(" ".join(x for x in a if x))' <<< "$payload")"
+          echo "args=$args"
+          set +e
+          python3 -u production/shizuoka_case/cloud_gen.py $args 2>&1 | tee "$RUNNER_TEMP/shizuoka-gen.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          mkdir -p production/shizuoka_case/qa
+          tail -n 300 "$RUNNER_TEMP/shizuoka-gen.log" > production/shizuoka_case/qa/last-run.log
+          echo "GEN_STATUS=$status" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit generated clips
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -- production/shizuoka_case/clips/ production/shizuoka_case/qa/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "shizuoka_case: cloud Agnes clips (auto)" || true
+            for attempt in 1 2 3; do
+              git pull --rebase origin arena/shizuoka-auction-desktop-tutorial || git rebase --abort || true
+              if git push origin HEAD:arena/shizuoka-auction-desktop-tutorial; then break; fi
+              sleep 5
+            done
+          fi
+          n=$(ls production/shizuoka_case/clips/*.mp4 2>/dev/null | wc -l)
+          echo "CLIPS_TOTAL=$n" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload clips as artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: shizuoka-clips-${{ github.run_number }}
+          path: production/shizuoka_case/clips/*.mp4
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 7
