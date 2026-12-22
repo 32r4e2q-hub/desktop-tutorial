@@ -45,10 +45,10 @@ jobs:
           fi
           if [ -z "$payload" ]; then payload='{}'; fi
           echo "payload=$payload"
-          args="$(python3 -c 'import json,sys; p=json.load(sys.stdin); a=[];\
+          args="$(PAYLOAD="$payload" python3 -c 'import json,os; p=json.loads(os.environ["PAYLOAD"].lstrip("\ufeff")); a=[];\
           a.append("canary") if p.get("canary") else None;\
           [a.append(str(x)) for x in p.get("only",[])];\
-          print(" ".join(x for x in a if x))' <<< "$payload")"
+          print(" ".join(x for x in a if x))')"
           echo "args=$args"
           set +e
           python3 -u production/shizuoka_case/cloud_gen.py $args 2>&1 | tee "$RUNNER_TEMP/shizuoka-gen.log"
