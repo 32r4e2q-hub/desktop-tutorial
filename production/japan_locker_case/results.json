@@ -1223,7 +1223,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1270,9 +1270,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-22T10:18:39Z",
   "run_id": "51003336913",
@@ -1287,5 +1287,35 @@
         "create_attempts": 1
       }
     ]
+  },
+  "delivery": {
+    "film": "work/japan_locker_case/clips/藏在储物柜里的人_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/japan_locker_case/clips/藏在储物柜里的人_Cover.jpg",
+    "delivered": {
+      "藏在储物柜里的人_三分钟_带声音.mp4": {
+        "bytes": 83985013,
+        "sha256": "e8dc1c82e16327cc1f0737e6df6d3d08d7630179c01acd4e2589a10f8757df2f"
+      },
+      "藏在储物柜里的人_Cover.jpg": {
+        "bytes": 189576,
+        "sha256": "3778725b6b39b3f5afc0373beda45bb708ed769de5c503428e3da43a5abd4588"
+      },
+      "藏在储物柜里的人_Subtitles.srt": {
+        "bytes": 5681,
+        "sha256": "7d8284679a15636c0c53cc8555d07c61dcc6487dbb8f305456f20eaa2069d236"
+      },
+      "藏在储物柜里的人_Technical_Report.json": {
+        "bytes": 24275,
+        "sha256": "2932c0ce77aa6a745b38f08cabc4a7fbdc7fd856dc35b66302d95ceef58dd5fe"
+      },
+      "藏在储物柜里的人_三分钟_带声音_15Mbps母版.mp4": {
+        "bytes": 388352206,
+        "sha256": "f9b81db54003a13b0ee4f54147dde06ab934a1d936ac7706bfee6b24a1f1834d"
+      }
+    }
   }
 }
