@@ -44,18 +44,18 @@ Collecting h11>=0.16 (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface-hub>
 Collecting typing-extensions>=4.1.0 (from huggingface-hub>=0.21->faster-whisper<2,>=1.1)
   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
 Downloading faster_whisper-1.2.1-py3-none-any.whl (1.1 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 131.8 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 72.7 MB/s eta 0:00:00
 Downloading av-18.1.1-cp311-abi3-manylinux_2_28_x86_64.whl (36.6 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.6/36.6 MB 337.8 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.6/36.6 MB 222.0 MB/s eta 0:00:00
 Downloading ctranslate2-4.9.4-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (28.8 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 28.8/28.8 MB 145.1 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 28.8/28.8 MB 186.0 MB/s eta 0:00:00
 Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 276.5 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 271.6 MB/s eta 0:00:00
 Downloading huggingface_hub-2.8.0-py3-none-any.whl (874 kB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 874.9/874.9 kB 211.4 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 874.9/874.9 kB 193.8 MB/s eta 0:00:00
 Downloading click-8.5.1-py3-none-any.whl (126 kB)
 Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
-   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 296.0 MB/s eta 0:00:00
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 207.2 MB/s eta 0:00:00
 Downloading httpx2-2.18.1-py3-none-any.whl (99 kB)
 Downloading httpcore2-2.18.1-py3-none-any.whl (87 kB)
 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
@@ -69,7 +69,7 @@ Building wheels for collected packages: zhconv
   DEPRECATION: Building 'zhconv' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'zhconv'. Discussion can be found at https://github.com/pypa/pip/issues/6334
   Building wheel for zhconv (setup.py): started
   Building wheel for zhconv (setup.py): finished with status 'done'
-  Created wheel for zhconv: filename=zhconv-1.4.3-py2.py3-none-any.whl size=208957 sha256=7f966694b42fb8704f6009469c93ec8075f131850147c0473d75c78cd4a2f688
+  Created wheel for zhconv: filename=zhconv-1.4.3-py2.py3-none-any.whl size=208957 sha256=4ab331b16feba8c5ab3677249604f1f47841055a1b287c900afba335dfa14f9c
   Stored in directory: /home/runner/.cache/pip/wheels/cf/74/aa/2ea9da419c1f2d00a1797bc956c8fde6d68e340844847fd943
 Successfully built zhconv
 Installing collected packages: zhconv, typing-extensions, truststore, tqdm, idna, hf-xet, h11, fsspec, ctranslate2, click, av, httpcore2, anyio, httpx2, huggingface-hub, tokenizers, faster-whisper
@@ -110,4 +110,35 @@ TRANSCRIBED S27: 24 chars / lang=zh
 TRANSCRIBED S28: 26 chars / lang=zh
 TRANSCRIBED S29: 31 chars / lang=zh
 TRANSCRIBED S30: 13 chars / lang=zh
+TRANSCRIBED S01: 22 chars / lang=zh
+TRANSCRIBED S02: 20 chars / lang=zh
+TRANSCRIBED S03: 22 chars / lang=zh
+TRANSCRIBED S04: 22 chars / lang=zh
+TRANSCRIBED S05: 24 chars / lang=zh
+TRANSCRIBED S06: 23 chars / lang=zh
+TRANSCRIBED S07: 23 chars / lang=zh
+TRANSCRIBED S08: 22 chars / lang=zh
+TRANSCRIBED S09: 22 chars / lang=zh
+TRANSCRIBED S10: 20 chars / lang=zh
+TRANSCRIBED S11: 20 chars / lang=zh
+TRANSCRIBED S12: 23 chars / lang=zh
+TRANSCRIBED S13: 21 chars / lang=zh
+TRANSCRIBED S14: 20 chars / lang=zh
+TRANSCRIBED S15: 23 chars / lang=zh
+TRANSCRIBED S16: 22 chars / lang=zh
+TRANSCRIBED S17: 20 chars / lang=zh
+TRANSCRIBED S18: 19 chars / lang=zh
+TRANSCRIBED S19: 23 chars / lang=zh
+TRANSCRIBED S20: 18 chars / lang=zh
+TRANSCRIBED S21: 23 chars / lang=zh
+TRANSCRIBED S22: 24 chars / lang=zh
+TRANSCRIBED S23: 20 chars / lang=zh
+TRANSCRIBED S24: 20 chars / lang=zh
+TRANSCRIBED S25: 24 chars / lang=zh
+TRANSCRIBED S26: 21 chars / lang=zh
+TRANSCRIBED S27: 22 chars / lang=zh
+TRANSCRIBED S28: 24 chars / lang=zh
+TRANSCRIBED S29: 28 chars / lang=zh
+TRANSCRIBED S30: 13 chars / lang=zh
 narration: 最大字错率 0.25，需要人听的：['S08', 'S14', 'S16', 'S19']
+film: 最大字错率 0.3，需要人听的：['S06', 'S08', 'S14', 'S16', 'S19', 'S21']
