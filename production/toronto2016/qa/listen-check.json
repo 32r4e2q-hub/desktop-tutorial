@@ -1,0 +1,579 @@
+{
+  "model": "small",
+  "max_cer_allowed": 0.15,
+  "initial_prompt": null,
+  "narration": {
+    "chapters": [
+      {
+        "id": "S01",
+        "start": 0.0,
+        "end": 6.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.05,
+        "match_coverage": 0.95,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "他早有預感 如果有一天自己出事 兇手只有一個"
+      },
+      {
+        "id": "S02",
+        "start": 6.0,
+        "end": 12.0,
+        "script_chars": 24,
+        "heard_chars": 24,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "2016年11月30日深夜,多伦多,两个女儿刚刚睡下"
+      },
+      {
+        "id": "S03",
+        "start": 12.0,
+        "end": 18.0,
+        "script_chars": 21,
+        "heard_chars": 21,
+        "character_error_rate": 0.0476,
+        "match_coverage": 0.9524,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 9,
+            "kind": "replace",
+            "script": "她",
+            "heard": "它"
+          }
+        ],
+        "transcript": "这本该是普通的一晚, 它却再也没有走出这间屋子。"
+      },
+      {
+        "id": "S04",
+        "start": 18.0,
+        "end": 24.0,
+        "script_chars": 25,
+        "heard_chars": 25,
+        "character_error_rate": 0.16,
+        "match_coverage": 0.84,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 13,
+            "kind": "replace",
+            "script": "室",
+            "heard": "势"
+          },
+          {
+            "at": 17,
+            "kind": "replace",
+            "script": "坐",
+            "heard": "做"
+          },
+          {
+            "at": 22,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "他是社区最信赖的家庭医生 诊势里永远做着最需要他的人"
+      },
+      {
+        "id": "S05",
+        "start": 24.0,
+        "end": 31.0,
+        "script_chars": 24,
+        "heard_chars": 24,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "在鄰居眼里,他们是恩爱的一家四口,十二年婚姻,三个孩子。"
+      },
+      {
+        "id": "S06",
+        "start": 31.0,
+        "end": 37.0,
+        "script_chars": 21,
+        "heard_chars": 21,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "丈夫是頂尖的神經外科醫生手術台上救過無數人"
+      },
+      {
+        "id": "S07",
+        "start": 37.0,
+        "end": 43.0,
+        "script_chars": 22,
+        "heard_chars": 22,
+        "character_error_rate": 0.1364,
+        "match_coverage": 0.8636,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 2,
+            "kind": "replace",
+            "script": "救人",
+            "heard": "就仁"
+          },
+          {
+            "at": 16,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "人前就仁,人后失控,没人知道这十二年他是怎么过的。"
+      },
+      {
+        "id": "S08",
+        "start": 43.0,
+        "end": 49.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.05,
+        "match_coverage": 0.95,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 5,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "2005年他第一次報警,換來一紙和平保證書"
+      },
+      {
+        "id": "S09",
+        "start": 49.0,
+        "end": 55.0,
+        "script_chars": 19,
+        "heard_chars": 19,
+        "character_error_rate": 0.1053,
+        "match_coverage": 0.8947,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 16,
+            "kind": "replace",
+            "script": "纸",
+            "heard": "直"
+          }
+        ],
+        "transcript": "他把希望寄託在法庭,換來的卻只是一直禁令。"
+      },
+      {
+        "id": "S10",
+        "start": 55.0,
+        "end": 61.0,
+        "script_chars": 23,
+        "heard_chars": 23,
+        "character_error_rate": 0.0435,
+        "match_coverage": 0.9565,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 13,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "2012年,他們搬到了多倫多他以為新生活要開始了"
+      },
+      {
+        "id": "S11",
+        "start": 61.0,
+        "end": 67.0,
+        "script_chars": 22,
+        "heard_chars": 22,
+        "character_error_rate": 0.0455,
+        "match_coverage": 0.9545,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 15,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "平靜只維持了四年2016年10月他找了離婚律師"
+      },
+      {
+        "id": "S12",
+        "start": 67.0,
+        "end": 73.0,
+        "script_chars": 22,
+        "heard_chars": 22,
+        "character_error_rate": 0.0909,
+        "match_coverage": 0.9091,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 6,
+            "kind": "replace",
+            "script": "他",
+            "heard": "她"
+          },
+          {
+            "at": 10,
+            "kind": "replace",
+            "script": "他",
+            "heard": "她"
+          }
+        ],
+        "transcript": "离婚文件递到她面前时,她一句话没说,只是点了点头。"
+      },
+      {
+        "id": "S13",
+        "start": 73.0,
+        "end": 79.0,
+        "script_chars": 18,
+        "heard_chars": 18,
+        "character_error_rate": 0.0556,
+        "match_coverage": 0.9444,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "他对同事说,等手续办完,就带孩子回父母家。"
+      },
+      {
+        "id": "S14",
+        "start": 79.0,
+        "end": 86.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.15,
+        "match_coverage": 0.85,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 9,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 18,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "他已經計劃好離開,可他沒算到,有人不想讓他走。"
+      },
+      {
+        "id": "S15",
+        "start": 86.0,
+        "end": 92.0,
+        "script_chars": 23,
+        "heard_chars": 23,
+        "character_error_rate": 0.1739,
+        "match_coverage": 0.8261,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 15,
+            "kind": "replace",
+            "script": "被一阵",
+            "heard": "北宜镇"
+          },
+          {
+            "at": 19,
+            "kind": "replace",
+            "script": "击",
+            "heard": "机"
+          }
+        ],
+        "transcript": "11月30日深夜,11岁的大女儿北宜镇撞机声惊醒。"
+      },
+      {
+        "id": "S16",
+        "start": 92.0,
+        "end": 98.0,
+        "script_chars": 19,
+        "heard_chars": 19,
+        "character_error_rate": 0.0526,
+        "match_coverage": 0.9474,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "他听见妈妈尖叫了一声,然后一切安静了下来。"
+      },
+      {
+        "id": "S17",
+        "start": 98.0,
+        "end": 104.0,
+        "script_chars": 21,
+        "heard_chars": 21,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "凌晨三点,妈妈还没回家。她打过去,接电话的是爸爸。"
+      },
+      {
+        "id": "S18",
+        "start": 104.0,
+        "end": 110.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "第二天早上七点,他拿着一份空白文件去了警局。"
+      },
+      {
+        "id": "S19",
+        "start": 110.0,
+        "end": 116.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.1,
+        "match_coverage": 0.9,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 6,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 19,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "他告訴所有人,他離家出走了,自己也聯繫不上他。"
+      },
+      {
+        "id": "S20",
+        "start": 116.0,
+        "end": 122.0,
+        "script_chars": 16,
+        "heard_chars": 16,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "凌晨四点,他站在窗边,一遍遍刷新手机。"
+      },
+      {
+        "id": "S21",
+        "start": 122.0,
+        "end": 129.0,
+        "script_chars": 24,
+        "heard_chars": 24,
+        "character_error_rate": 0.0417,
+        "match_coverage": 0.9583,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "同一時間,他在沿著河谷公路往北開,後座放著一個行李箱。"
+      },
+      {
+        "id": "S22",
+        "start": 129.0,
+        "end": 135.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "他删掉通話記錄,若無其事地送孩子上學。"
+      },
+      {
+        "id": "S23",
+        "start": 135.0,
+        "end": 140.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0588,
+        "match_coverage": 0.9412,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 10,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "第二天下午,一通電話,把他叫到了警察局"
+      },
+      {
+        "id": "S24",
+        "start": 140.0,
+        "end": 146.0,
+        "script_chars": 18,
+        "heard_chars": 18,
+        "character_error_rate": 0.0556,
+        "match_coverage": 0.9444,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 17,
+            "kind": "replace",
+            "script": "她",
+            "heard": "它"
+          }
+        ],
+        "transcript": "35公里外的河谷桥下,箱子里装的是它。"
+      },
+      {
+        "id": "S25",
+        "start": 146.0,
+        "end": 152.0,
+        "script_chars": 23,
+        "heard_chars": 23,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "第二天清晨,他在咖啡店被捕。箱子里是他们婚姻的结局。"
+      },
+      {
+        "id": "S26",
+        "start": 152.0,
+        "end": 158.0,
+        "script_chars": 16,
+        "heard_chars": 16,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "2019年,開庭前,他認罪了二級謀殺。"
+      },
+      {
+        "id": "S27",
+        "start": 158.0,
+        "end": 163.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "法官判處他終身監禁,十四年內不得假釋。"
+      },
+      {
+        "id": "S28",
+        "start": 163.0,
+        "end": 169.0,
+        "script_chars": 14,
+        "heard_chars": 14,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "三个孩子永远失去了他们的母亲"
+      },
+      {
+        "id": "S29",
+        "start": 169.0,
+        "end": 175.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.1176,
+        "match_coverage": 0.8824,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 1,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 8,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "而他再也回不来了,他早就预感到了结局。"
+      },
+      {
+        "id": "S30",
+        "start": 175.0,
+        "end": 180.0,
+        "script_chars": 18,
+        "heard_chars": 18,
+        "character_error_rate": 0.1111,
+        "match_coverage": 0.8889,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 17,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "他若还在今年该五十岁了,你会怎么记住他?"
+      }
+    ],
+    "max_cer": 0.1739,
+    "failing": [
+      "S04",
+      "S15"
+    ]
+  }
+}
