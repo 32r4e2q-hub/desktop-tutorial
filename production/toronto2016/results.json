@@ -108,9 +108,9 @@
     "S04": {
       "id": "S04",
       "request_hash": "a2f7bbdfad52e834e5b4ddc075b4958b18803479d10ecfb2d8971d95c9c3faf1",
-      "status": "queued",
+      "status": "downloaded",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-24T03:58:11Z",
+      "updated_at": "2026-12-24T04:00:40Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C01锚点】四十岁的白人女性家庭医生，及肩波浪浅棕发，浅蓝衬衫，神情克制而警觉\n\n清晨的家庭医生诊所候诊室，浅棕发女医生穿白大褂俯身对轮椅上的白发老人微笑，墙边坐着带孩子的家长，大窗涌进暖色晨光。运镜：从候诊区缓慢横移。色调：干净暖晨光。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -128,7 +128,12 @@
       "video_id": "task_5wEahXXBOu6VlH3cnaWKz9fF41HNAG8Q",
       "task_id": "task_5wEahXXBOu6VlH3cnaWKz9fF41HNAG8Q",
       "requested_seconds": 6.0,
-      "requested_size": "720P"
+      "requested_size": "720P",
+      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_5wEahXXBOu6VlH3cnaWKz9fF41HNAG8Q.mp4",
+      "bytes": 1984264,
+      "sha256": "b96c8d3b0a967453e38111a373fa648a31b249b17345d185cd3255e4f2653c0a",
+      "reported_size": "720P",
+      "reported_seconds": "6"
     },
     "S05": {
       "id": "S05",
@@ -206,9 +211,9 @@
     "S08": {
       "id": "S08",
       "request_hash": "b3e8fbbf06f906e0621bbb452c0c98052149e3a72be770db7cfd389aebcdffc9",
-      "status": "submitting",
+      "status": "waiting_create_slot",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-24T04:00:28Z",
+      "updated_at": "2026-12-24T04:00:29Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n警局柜台特写，一份没有文字的空白文件摊开，钢笔搁在签名线上，背景警徽虚化，霜灰冬光从窗口切入，纸面完全空白。运镜：俯角缓慢推近文件。色调：冷灰顶光。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -219,7 +224,8 @@
         "seed": 2016113008,
         "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b572ef155cb85b81866eb96663a7a94f012d856/production/toronto2016/reference/P08.jpg"
       },
-      "error": null
+      "error": null,
+      "create_attempts": 1
     },
     "S09": {
       "id": "S09",
@@ -428,7 +434,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-24T04:00:28Z",
+  "updated_at": "2026-12-24T04:00:40Z",
   "run_id": "51504487964",
   "previous_results": {}
 }
