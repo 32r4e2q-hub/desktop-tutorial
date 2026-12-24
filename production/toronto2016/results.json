@@ -809,9 +809,9 @@
     "S21": {
       "id": "S21",
       "request_hash": "2d8b87ca2f9c2e084b3ebb4464ef8047c549bb2ac5fc86b74536b67c42999839",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-24T04:33:58Z",
+      "updated_at": "2026-12-24T04:34:00Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C01锚点】四十岁的白人女性家庭医生，及肩波浪浅棕发，浅蓝衬衫，神情克制而警觉\n\n夜间车内的她双手攥着方向盘，脸被仪表盘冷光映着，对向车灯拖成光 streak 划过，挡风玻璃上雨点密布。运镜：副驾侧固定，轻微手持。色调：冷蓝青，琥珀车灯划过。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -834,7 +834,18 @@
       "bytes": 2863294,
       "sha256": "00a74e6fc4312260c6f2cb4f9ac2eaee3c1b53e32c0f9b8f8b64383c54440bde",
       "reported_size": "720P",
-      "reported_seconds": "7"
+      "reported_seconds": "7",
+      "inspection": {
+        "duration_seconds": 7.328,
+        "width": 1290,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 2863294,
+        "decoded_ok": true,
+        "contact_sheet": "production/toronto2016/qa/S21.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S22": {
       "id": "S22",
@@ -966,7 +977,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-24T04:33:58Z",
+  "updated_at": "2026-12-24T04:34:00Z",
   "run_id": "51504487964",
   "previous_results": {},
   "provider_outage": {
