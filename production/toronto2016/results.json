@@ -891,9 +891,9 @@
     "S23": {
       "id": "S23",
       "request_hash": "c0ce97b79d89d59da974bb336fdb3cdb7b174aeebf8bb3664a1317b621da340d",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-24T04:44:01Z",
+      "updated_at": "2026-12-24T04:44:03Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C02锚点】四十多岁的南亚裔神经外科医生，深色短发夹灰，金丝眼镜，深色西装白衬衫，神情难以捉摸\n\n晨光里的主卧地毯，旧行李箱摊开、衣物码放整齐，箱把上挂着一枚空白行李牌，男人的双手正在调整牌子，不见面孔，纸上无字。运镜：低机位缓慢环绕。色调：冷灰晨光透帘。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -916,7 +916,18 @@
       "bytes": 1817970,
       "sha256": "b7a018ea2914148e8b056ce30ee0f358f588e82d676fed86940547ac0f884d97",
       "reported_size": "720P",
-      "reported_seconds": "5"
+      "reported_seconds": "5",
+      "inspection": {
+        "duration_seconds": 5.184,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1817970,
+        "decoded_ok": true,
+        "contact_sheet": "production/toronto2016/qa/S23.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S24": {
       "id": "S24",
@@ -1034,7 +1045,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-24T04:44:01Z",
+  "updated_at": "2026-12-24T04:44:03Z",
   "run_id": "51504487964",
   "previous_results": {},
   "provider_outage": {
