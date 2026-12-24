@@ -7,7 +7,7 @@
     旁白 + build_sfx.py 音效 → mix_audio.py（逐字对齐、让位、响度）→ 同一条音轨配两个版本
 
 输出：审阅版（<95 MB，进 Git）、15 Mbps 母版（走 Release）、封面、SRT、技术报告。
-字幕样式用仓库共享的 humber_style.py，位置和配色不变，只在本片的 ASS 里放大字号。
+字幕样式用仓库共享的 gwangju_style.py，位置和配色不变，只在本片的 ASS 里放大字号。
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT / "production")]
-from humber_style import ass_escape, write_ass  # noqa: E402
+from gwangju_style import ass_escape, write_ass  # noqa: E402
 import build_sfx  # noqa: E402
 import generate  # noqa: E402
 import mix_audio  # noqa: E402
