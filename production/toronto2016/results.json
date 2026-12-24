@@ -510,9 +510,9 @@
     "S14": {
       "id": "S14",
       "request_hash": "8c9ef3fc7776742bd8f09e68c2c8488f235f6c8df38932add164c4ed57346881",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-24T04:08:28Z",
+      "updated_at": "2026-12-24T04:08:29Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C01锚点】四十岁的白人女性家庭医生，及肩波浪浅棕发，浅蓝衬衫，神情克制而警觉\n\n深夜浴室门口，水汽未散，她肩头搭着毛巾转身看向台面上发光的铃响手机，伸手去接时嘴角还带着笑，窗外是深沉的夜。运镜：门框内缓慢推近。色调：暖黄浴室灯对夜蓝。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -533,7 +533,18 @@
       "bytes": 1792864,
       "sha256": "412f780abe9ed6ec9f3c87eafc7d6ba72ebf5db7c33cfaf93e05352e848e8fcb",
       "reported_size": "720P",
-      "reported_seconds": "7"
+      "reported_seconds": "7",
+      "inspection": {
+        "duration_seconds": 7.328,
+        "width": 1290,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1792864,
+        "decoded_ok": true,
+        "contact_sheet": "production/toronto2016/qa/S14.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S15": {
       "id": "S15",
@@ -748,7 +759,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-24T04:08:28Z",
+  "updated_at": "2026-12-24T04:08:29Z",
   "run_id": "51504487964",
   "previous_results": {},
   "provider_outage": {
