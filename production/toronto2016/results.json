@@ -973,9 +973,9 @@
     "S25": {
       "id": "S25",
       "request_hash": "fe54c09b1ac8803108252ed74c8b0a4748c1ce2d7c71fcd94d71a6c73056a205",
-      "status": "queued",
+      "status": "downloaded",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-24T04:52:20Z",
+      "updated_at": "2026-12-24T04:54:05Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C02锚点】四十多岁的南亚裔神经外科医生，深色短发夹灰，金丝眼镜，深色西装白衬衫，神情难以捉摸\n\n天亮前的咖啡店停车场，警车蓝红灯扫过湿沥青，深色外套灰发的男人背对镜头被两名警员左右夹住，呼出白气，冷蓝晨光。运镜：背后中景缓慢推近。色调：冷蓝破晓，红蓝灯扫。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -993,14 +993,19 @@
       "video_id": "task_9k9XwABN8gH7k4xkbs37WN8zNqOaFlRm",
       "task_id": "task_9k9XwABN8gH7k4xkbs37WN8zNqOaFlRm",
       "requested_seconds": 6.0,
-      "requested_size": "720P"
+      "requested_size": "720P",
+      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_9k9XwABN8gH7k4xkbs37WN8zNqOaFlRm.mp4",
+      "bytes": 3105919,
+      "sha256": "99e3cdbaa644b6a56121d1449a393fee75b3b47ff27a4440f9f8b45b9e6518af",
+      "reported_size": "720P",
+      "reported_seconds": "6"
     },
     "S26": {
       "id": "S26",
       "request_hash": "2522f6432356c613a8c3c7f1d89d44c35f50434454b45225e44d85385eda4b05",
-      "status": "rate_limited",
+      "status": "waiting_create_slot",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-24T04:52:44Z",
+      "updated_at": "2026-12-24T04:52:45Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C02锚点】四十多岁的南亚裔神经外科医生，深色短发夹灰，金丝眼镜，深色西装白衬衫，神情难以捉摸\n\n多伦多法庭内，深色西装的男人站在被告席只拍肩线以上背影，法官席在背景虚化，高窗投下冷灰光，旁听席空着。运镜：背后固定，极慢推近。色调：灰青法庭色。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -1011,8 +1016,8 @@
         "seed": 2016113052,
         "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b572ef155cb85b81866eb96663a7a94f012d856/production/toronto2016/reference/P26.jpg"
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 04:57:20. (request id: 20261224045244193342543pJpBMBsz) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
       "applied_cooldown_seconds": 276.0
     },
@@ -1097,7 +1102,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-24T04:52:44Z",
+  "updated_at": "2026-12-24T04:54:05Z",
   "run_id": "51504487964",
   "previous_results": {},
   "provider_outage": {
