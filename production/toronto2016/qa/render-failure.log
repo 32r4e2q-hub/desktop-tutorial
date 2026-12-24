@@ -1,0 +1,85 @@
+KEEP S01
+KEEP S02
+KEEP S03
+KEEP S04
+KEEP S05
+KEEP S06
+KEEP S07
+KEEP S08
+KEEP S09
+KEEP S10
+KEEP S11
+KEEP S12
+KEEP S13
+KEEP S14
+KEEP S15
+KEEP S16
+KEEP S17
+KEEP S18
+KEEP S19
+KEEP S20
+KEEP S21
+KEEP S22
+KEEP S23
+KEEP S24
+KEEP S25
+KEEP S26
+KEEP S27
+KEEP S28
+KEEP S29
+KEEP S30
+Wrote manifest for 30 shot-locked clips; max atempo=1.000x
+RESTORE S01 from Agnes receipt
+RESTORE S02 from Agnes receipt
+RESTORE S03 from Agnes receipt
+RESTORE S04 from Agnes receipt
+RESTORE S05 from Agnes receipt
+RESTORE S06 from Agnes receipt
+RESTORE S07 from Agnes receipt
+RESTORE S08 from Agnes receipt
+RESTORE S09 from Agnes receipt
+RESTORE S10 from Agnes receipt
+RESTORE S11 from Agnes receipt
+RESTORE S12 from Agnes receipt
+RESTORE S13 from Agnes receipt
+RESTORE S14 from Agnes receipt
+RESTORE S15 from Agnes receipt
+RESTORE S16 from Agnes receipt
+RESTORE S17 from Agnes receipt
+RESTORE S18 from Agnes receipt
+RESTORE S19 from Agnes receipt
+RESTORE S20 from Agnes receipt
+RESTORE S21 from Agnes receipt
+RESTORE S22 from Agnes receipt
+RESTORE S23 from Agnes receipt
+RESTORE S24 from Agnes receipt
+RESTORE S25 from Agnes receipt
+RESTORE S26 from Agnes receipt
+RESTORE S27 from Agnes receipt
+RESTORE S28 from Agnes receipt
+RESTORE S29 from Agnes receipt
+RESTORE S30 from Agnes receipt
+Traceback (most recent call last):
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/render.py", line 28, in <module>
+    from humber_style import ass_escape, write_ass  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'humber_style'
+Traceback (most recent call last):
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/generate.py", line 1221, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/generate.py", line 768, in main
+    subprocess.run([
+    ~~~~~~~~~~~~~~^^
+        sys.executable, str(HERE / "render.py"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "--sources", str(sources), "--work", str(ROOT / "work" / "toronto2016" / "edit"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "--output", str(output),
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ], cwd=ROOT, check=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/render.py', '--sources', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/sources', '--work', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/edit', '--output', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/clips/多伦多行李箱案_三分钟_带声音.mp4']' returned non-zero exit status 1.
