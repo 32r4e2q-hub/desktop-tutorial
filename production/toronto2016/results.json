@@ -1178,9 +1178,9 @@
     "S30": {
       "id": "S30",
       "request_hash": "37a46113d261e07b720fb3a6d7b23eaa6ce5afa3dc6a484afa7da7605dcd1aca",
-      "status": "queued",
+      "status": "downloaded",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-24T05:17:28Z",
+      "updated_at": "2026-12-24T05:19:12Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n蓝调时分的多伦多雪景，安静公园山坡上一棵秃树前景，远处一栋公寓塔楼里一扇窗亮着暖光，雪花缓落。运镜：固定远景，极慢推近那扇窗。色调：深蓝冬色一点暖窗。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -1198,7 +1198,12 @@
       "video_id": "task_SJBeKXyS5WE5JdGlpBz6CjmpUtThLquh",
       "task_id": "task_SJBeKXyS5WE5JdGlpBz6CjmpUtThLquh",
       "requested_seconds": 5.0,
-      "requested_size": "720P"
+      "requested_size": "720P",
+      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_SJBeKXyS5WE5JdGlpBz6CjmpUtThLquh.mp4",
+      "bytes": 1823517,
+      "sha256": "7e09a21df6d0e9966aca8b6e735cd46ba1dae52a60b5d87f1bf4be27b4fa696e",
+      "reported_size": "720P",
+      "reported_seconds": "5"
     }
   },
   "source_size": "720P",
@@ -1253,7 +1258,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-24T05:17:28Z",
+  "updated_at": "2026-12-24T05:19:12Z",
   "run_id": "51504487964",
   "previous_results": {}
 }
