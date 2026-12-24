@@ -59,84 +59,168 @@ RESTORE S27 from Agnes receipt
 RESTORE S28 from Agnes receipt
 RESTORE S29 from Agnes receipt
 RESTORE S30 from Agnes receipt
-Traceback (most recent call last):
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py", line 129, in <module>
-    raise SystemExit(main())
-                     ~~~~^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py", line 120, in main
-    for row in pool.map(lambda s: upscale(args.sources / f"{s['id']}.mp4", args.out / f"{s['id']}.mp4",
-               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                          round(float(s["duration"]) * FPS), float(s.get("trim_in", 0)), threads,
-                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                          s.get("reframe")),
-                                          ^^^^^^^^^^^^^^^^^^
-                        shots):
-                        ^^^^^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 639, in result_iterator
-    yield _result_or_cancel(fs.pop())
-          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 311, in _result_or_cancel
-    return fut.result(timeout)
-           ~~~~~~~~~~^^^^^^^^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 450, in result
-    return self.__get_result()
-           ~~~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
-    raise self._exception
-  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
-    result = ctx.run(self.task)
-  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
-    return fn(*args, **kwargs)
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py", line 120, in <lambda>
-    for row in pool.map(lambda s: upscale(args.sources / f"{s['id']}.mp4", args.out / f"{s['id']}.mp4",
-                                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                          round(float(s["duration"]) * FPS), float(s.get("trim_in", 0)), threads,
-                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-                                          s.get("reframe")),
-                                          ^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py", line 59, in upscale
-    meta = {"source_sha256": digest(source), "model_sha256": digest(MODEL), "frames": need, "trim_in": trim,
-                                                             ~~~~~~^^^^^^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py", line 32, in digest
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-                          ~~~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.14/pathlib/__init__.py", line 778, in read_bytes
-    with self.open(mode='rb', buffering=0) as f:
-         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/models/fsrcnn_x2.onnx'
-Traceback (most recent call last):
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/render.py", line 381, in <module>
-    raise SystemExit(main())
-                     ~~~~^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/render.py", line 302, in main
-    run([sys.executable, HERE / "upscale.py", "--sources", args.sources, "--out", upscaled])
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/render.py", line 46, in run
-    return subprocess.run([str(x) for x in args], check=True, **kw)
-           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/subprocess.py", line 578, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py', '--sources', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/sources', '--out', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/upscaled']' returned non-zero exit status 1.
-Traceback (most recent call last):
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/generate.py", line 1221, in <module>
-    raise SystemExit(main())
-                     ~~~~^^
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/generate.py", line 768, in main
-    subprocess.run([
-    ~~~~~~~~~~~~~~^^
-        sys.executable, str(HERE / "render.py"),
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        "--sources", str(sources), "--work", str(ROOT / "work" / "toronto2016" / "edit"),
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-        "--output", str(output),
-        ^^^^^^^^^^^^^^^^^^^^^^^^
-    ], cwd=ROOT, check=True)
-    ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/subprocess.py", line 578, in run
-    raise CalledProcessError(retcode, process.args,
-                             output=stdout, stderr=stderr)
-subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/render.py', '--sources', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/sources', '--work', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/edit', '--output', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/clips/多伦多行李箱案_三分钟_带声音.mp4']' returned non-zero exit status 1.
+[0;93m2026-12-24 05:58:24.205304801 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+UPSCALE {"id": "S01", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 90}
+UPSCALE {"id": "S02", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 91}
+UPSCALE {"id": "S03", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 93}
+UPSCALE {"id": "S04", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 92}
+UPSCALE {"id": "S05", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 168, "held": 0, "seconds": 110}
+UPSCALE {"id": "S06", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 95}
+UPSCALE {"id": "S07", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 90}
+UPSCALE {"id": "S08", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 89}
+UPSCALE {"id": "S09", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 90}
+UPSCALE {"id": "S10", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 92}
+UPSCALE {"id": "S11", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 90}
+UPSCALE {"id": "S12", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 90}
+UPSCALE {"id": "S13", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 88}
+UPSCALE {"id": "S14", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 168, "held": 0, "seconds": 106}
+UPSCALE {"id": "S15", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 91}
+UPSCALE {"id": "S16", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 91}
+UPSCALE {"id": "S17", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 89}
+UPSCALE {"id": "S18", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 89}
+UPSCALE {"id": "S19", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 91}
+UPSCALE {"id": "S20", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 92}
+UPSCALE {"id": "S21", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 168, "held": 0, "seconds": 107}
+UPSCALE {"id": "S22", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 90}
+UPSCALE {"id": "S23", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 120, "held": 0, "seconds": 74}
+UPSCALE {"id": "S24", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 90}
+UPSCALE {"id": "S25", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 93}
+UPSCALE {"id": "S26", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 144, "held": 0, "seconds": 89}
+UPSCALE {"id": "S27", "source": [1290, 720], "crop": [1280, 720, 4, 0], "frames": 120, "held": 0, "seconds": 74}
+UPSCALE {"id": "S28", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 97}
+UPSCALE {"id": "S29", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 144, "held": 0, "seconds": 90}
+UPSCALE {"id": "S30", "source": [1280, 720], "crop": [1280, 720, 0, 0], "frames": 120, "held": 0, "seconds": 59}
+SFX /home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/edit/sfx/sfx.wav peak=0.522
+MIX {"mean_db": -14.74, "peak_db": -3.8, "bus_gain_db": 5.35, "voice_speech_db": -10.51, "sfx_under_voice_db": -24.28, "sfx_in_pauses_db": -21.21, "talk_ratio": 0.845, "max_atempo": 1.0127}
+SEG S01 gamma=1.12 luma=29.8
+SEG S02 gamma=1.0 luma=44.5
+SEG S03 gamma=1.232 luma=27.9
+SEG S04 gamma=1.0 luma=118.0
+SEG S05 gamma=1.0 luma=65.7
+SEG S06 gamma=1.0 luma=92.3
+SEG S07 gamma=1.0 luma=42.8
+SEG S08 gamma=1.0 luma=99.5
+SEG S09 gamma=1.0 luma=86.3
+SEG S10 gamma=1.0 luma=41.1
+SEG S11 gamma=1.0 luma=86.3
+SEG S12 gamma=1.0 luma=45.3
+SEG S13 gamma=1.0 luma=74.8
+SEG S14 gamma=1.0 luma=76.3
+SEG S15 gamma=1.08 luma=34.9
+SEG S16 gamma=1.0 luma=55.0
+SEG S17 gamma=1.0 luma=40.8
+SEG S18 gamma=1.0 luma=83.1
+SEG S19 gamma=1.0 luma=54.6
+SEG S20 gamma=1.23 luma=28.3
+SEG S21 gamma=1.122 luma=34.9
+SEG S22 gamma=1.268 luma=28.9
+SEG S23 gamma=1.0 luma=59.0
+SEG S24 gamma=1.263 luma=27.7
+SEG S25 gamma=1.0 luma=65.7
+SEG S26 gamma=1.0 luma=56.4
+SEG S27 gamma=1.0 luma=74.0
+SEG S28 gamma=1.0 luma=75.0
+SEG S29 gamma=1.0 luma=29.3
+SEG S30 gamma=1.0 luma=54.1
+Fontconfig warning: line 5: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-hinting-slight.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-scale-bitmap-fonts.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-sub-pixel-rgb.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-yes-antialias.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/11-lcdfilter-default.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/20-unhint-small-vera.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/30-metric-aliases.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/40-nonlatin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/45-generic.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/45-latin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/48-spacing.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/49-sansserif.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/50-user.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/51-local.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/60-generic.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/60-latin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/65-nonlatin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/70-no-bitmaps-except-emoji.conf", line 4: unknown element "description"
+Fontconfig warning: line 5: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-hinting-slight.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-scale-bitmap-fonts.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-sub-pixel-rgb.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-yes-antialias.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/11-lcdfilter-default.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/20-unhint-small-vera.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/30-metric-aliases.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/40-nonlatin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/45-generic.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/45-latin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/48-spacing.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/49-sansserif.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/50-user.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/51-local.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/60-generic.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/60-latin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/65-nonlatin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/70-no-bitmaps-except-emoji.conf", line 4: unknown element "description"
+Fontconfig warning: line 5: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-hinting-slight.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-scale-bitmap-fonts.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-sub-pixel-rgb.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-yes-antialias.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/11-lcdfilter-default.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/20-unhint-small-vera.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/30-metric-aliases.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/40-nonlatin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/45-generic.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/45-latin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/48-spacing.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/49-sansserif.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/50-user.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/51-local.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/60-generic.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/60-latin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/65-nonlatin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/70-no-bitmaps-except-emoji.conf", line 4: unknown element "description"
+DELIVERY {"review": {"mb": 84.2, "mbps": 3.92, "audio_seconds": 180.0, "mean_db": -14.8, "peak_db": -3.4}, "master": {"mb": 370.5, "mbps": 17.27, "audio_seconds": 180.0, "mean_db": -14.8, "peak_db": -3.4}}
+Fontconfig warning: line 5: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-hinting-slight.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-scale-bitmap-fonts.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-sub-pixel-rgb.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/10-yes-antialias.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/11-lcdfilter-default.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/20-unhint-small-vera.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/30-metric-aliases.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/40-nonlatin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/45-generic.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/45-latin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/48-spacing.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/49-sansserif.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/50-user.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/51-local.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/60-generic.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/60-latin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/65-nonlatin.conf", line 4: unknown element "description"
+Fontconfig warning: "/etc/fonts/conf.d/70-no-bitmaps-except-emoji.conf", line 4: unknown element "description"
+FIRST_CUT_READY /home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/clips/多伦多行李箱案_三分钟_带声音.mp4
+TECHNICAL QC PASS; human visual review remains required
+All 30 narration clips fit their shot windows.
+多伦多行李箱案_三分钟_带声音.mp4: verify_master 退出码 0；82 条短语字幕，最多比声音早 0.07s；问题 0 个
+多伦多行李箱案_三分钟_带声音_15Mbps母版.mp4: verify_master 退出码 0；82 条短语字幕，最多比声音早 0.07s；问题 0 个
+交付验收：PASS
+FIRST_CUT_READY 多伦多行李箱案_三分钟_带声音.mp4
+::warning::听检没有跑成，日志见 qa/listen-check.log
+[arena/cdc15412-desktop-tutorial ffe4a2f] toronto2016: listen check failure log
+ 1 file changed, 35 insertions(+), 14 deletions(-)
+To https://github.com/32r4e2q-hub/desktop-tutorial
+   bd930b9..ffe4a2f  HEAD -> arena/cdc15412-desktop-tutorial
+https://github.com/32r4e2q-hub/desktop-tutorial/releases/tag/toronto-suitcase-ep-final
+no matches found for `/tmp/tmp.aA5qaPK88P/*`
+title:	多伦多行李箱案 · 三分钟成片
+tag:	toronto-suitcase-ep-final
+draft:	false
+prerelease:	false
+immutable:	false
+author:	github-actions[bot]
+created:	2026-12-24T06:39:37Z
+published:	2026-12-24T06:39:40Z
+url:	https://github.com/32r4e2q-hub/desktop-tutorial/releases/tag/toronto-suitcase-ep-final
+--
+1920×1080 / 24fps / 180 秒，15 Mbps 母版、封面、字幕。AI动画情景重现，非真实影像。
