@@ -172,8 +172,8 @@ jobs:
           elif [ "$mode" = "voice" ]; then
             make_voice
             # 成片已经出了就顺带听成片：混音有没有盖住人声、句子有没有放错镜头。
-            if [ -f "交付/多伦多行李箱案_三分钟_带声音.mp4" ]; then
-              listen --film "交付/多伦多行李箱案_三分钟_带声音.mp4"
+            if [ -f "交付/她早有预感_三分钟_带声音.mp4" ]; then
+              listen --film "交付/她早有预感_三分钟_带声音.mp4"
             else
               listen
             fi
@@ -209,7 +209,7 @@ jobs:
               git add -f -- production/toronto2016/audio/ 2>/dev/null || true
               if ! git diff --cached --quiet; then git commit -m "toronto2016: narration audio" || true; fi
               push_branch || true
-              listen --film "交付/多伦多行李箱案_三分钟_带声音.mp4" 2>&1 | tee -a "$log_file"
+              listen --film "交付/她早有预感_三分钟_带声音.mp4" 2>&1 | tee -a "$log_file"
             fi
             # 15 Mbps 母版约 380 MB，进不了 Git；payload 带 tag 时随本次渲染挂到 Release。
             tag="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("tag", ""))' <<< "$payload")"
@@ -217,9 +217,9 @@ jobs:
               export GH_TOKEN="$GITHUB_TOKEN"
               # 先复制成 ASCII 名：gh 的 "#别名" 遇中文源文件名会退化成 _._.mp4
               stage="$(mktemp -d)"
-              cp "交付/多伦多行李箱案_三分钟_带声音_15Mbps母版.mp4" "$stage/toronto-suitcases-180s-1080p-15mbps.mp4"
-              cp "交付/多伦多行李箱案_Cover.jpg" "$stage/toronto-suitcases-cover.jpg"
-              cp "交付/多伦多行李箱案_Subtitles.srt" "$stage/toronto-suitcases-subtitles.srt"
+              cp "交付/她早有预感_三分钟_带声音_15Mbps母版.mp4" "$stage/toronto-suitcases-180s-1080p-15mbps.mp4"
+              cp "交付/她早有预感_Cover.jpg" "$stage/toronto-suitcases-cover.jpg"
+              cp "交付/她早有预感_Subtitles.srt" "$stage/toronto-suitcases-subtitles.srt"
               if ! gh release view "$tag" >/dev/null 2>&1; then
                 gh release create "$tag" --target arena/cdc15412-desktop-tutorial \
                   --title "多伦多行李箱案 · 三分钟成片" \
@@ -273,9 +273,9 @@ jobs:
           path: |
             work/toronto2016/clips/
             work/toronto2016/sources/
-            交付/多伦多行李箱案_*.mp4
-            交付/多伦多行李箱案_*.srt
-            交付/多伦多行李箱案_*.jpg
+            交付/她早有预感_*.mp4
+            交付/她早有预感_*.srt
+            交付/她早有预感_*.jpg
             production/toronto2016/results.json
             production/toronto2016/qa/
           if-no-files-found: warn
