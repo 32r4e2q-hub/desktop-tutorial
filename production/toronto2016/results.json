@@ -645,9 +645,9 @@
     "S17": {
       "id": "S17",
       "request_hash": "2f03f9f0f653968551274f6a59d4fc2e2d4532d387e8d85b5d626abb6d33e7e7",
-      "status": "submitting",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-24T11:47:48Z",
+      "updated_at": "2026-12-24T11:47:51Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C03锚点】十一岁女孩，深棕长发，浅蓝睡衣，眼神受惊而早熟\n\n深夜没开灯的客厅，十一岁的大女儿穿浅蓝睡衣握着手机贴在耳边，眉头微蹙听着那头，小夜灯暖光勾出她的侧脸，窗外夜色深沉。运镜：侧面中景缓慢推近。色调：暖琥珀对夜窗。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -658,7 +658,12 @@
         "seed": 2016113053,
         "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4d801afc9ef815bf5217df1c2b7388d1c2f6730f/production/toronto2016/reference/P17.jpg"
       },
-      "error": null
+      "error": null,
+      "create_attempts": 1,
+      "video_id": "task_RdE00VXokiaw5sGJJUeEOk2lKZ2eLW31",
+      "task_id": "task_RdE00VXokiaw5sGJJUeEOk2lKZ2eLW31",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S18": {
       "id": "S18",
@@ -1212,7 +1217,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-24T11:47:50Z",
+  "updated_at": "2026-12-24T11:47:51Z",
   "run_id": "51578223909",
   "previous_results": {
     "S17": [
