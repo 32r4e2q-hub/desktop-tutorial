@@ -60,10 +60,67 @@ RESTORE S28 from Agnes receipt
 RESTORE S29 from Agnes receipt
 RESTORE S30 from Agnes receipt
 Traceback (most recent call last):
-  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/render.py", line 28, in <module>
-    from humber_style import ass_escape, write_ass  # noqa: E402
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ModuleNotFoundError: No module named 'humber_style'
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py", line 129, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py", line 120, in main
+    for row in pool.map(lambda s: upscale(args.sources / f"{s['id']}.mp4", args.out / f"{s['id']}.mp4",
+               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          round(float(s["duration"]) * FPS), float(s.get("trim_in", 0)), threads,
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          s.get("reframe")),
+                                          ^^^^^^^^^^^^^^^^^^
+                        shots):
+                        ^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/usr/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py", line 120, in <lambda>
+    for row in pool.map(lambda s: upscale(args.sources / f"{s['id']}.mp4", args.out / f"{s['id']}.mp4",
+                                  ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          round(float(s["duration"]) * FPS), float(s.get("trim_in", 0)), threads,
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                          s.get("reframe")),
+                                          ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py", line 59, in upscale
+    meta = {"source_sha256": digest(source), "model_sha256": digest(MODEL), "frames": need, "trim_in": trim,
+                                                             ~~~~~~^^^^^^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py", line 32, in digest
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+                          ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 778, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/models/fsrcnn_x2.onnx'
+Traceback (most recent call last):
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/render.py", line 381, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/render.py", line 302, in main
+    run([sys.executable, HERE / "upscale.py", "--sources", args.sources, "--out", upscaled])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/render.py", line 46, in run
+    return subprocess.run([str(x) for x in args], check=True, **kw)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/upscale.py', '--sources', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/sources', '--out', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/toronto2016/upscaled']' returned non-zero exit status 1.
 Traceback (most recent call last):
   File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/toronto2016/generate.py", line 1221, in <module>
     raise SystemExit(main())
