@@ -1218,7 +1218,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1265,11 +1265,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-24T05:19:15Z",
   "run_id": "51504487964",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/toronto2016/clips/多伦多行李箱案_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/toronto2016/clips/她早有预感_Cover.jpg",
+    "delivered": {
+      "她早有预感_三分钟_带声音.mp4": {
+        "bytes": 88266637,
+        "sha256": "66ab362a001b18b93e023296817f386ea8638600898cb1a8dd100fc566dcdbb0"
+      },
+      "她早有预感_Subtitles.srt": {
+        "bytes": 4632,
+        "sha256": "da27def4588c37ca82c6630b048c99325d2f02eac2c16d992d31f3a75ce30851"
+      },
+      "她早有预感_Technical_Report.json": {
+        "bytes": 24242,
+        "sha256": "999b687485146b31dccde7598ccf3a810ac2170f3cd88ae069e2a563a165c61b"
+      },
+      "她早有预感_三分钟_带声音_15Mbps母版.mp4": {
+        "bytes": 388494901,
+        "sha256": "fcddf6bd7ed51dad5042fe24a7f28d82cd6d1a7389e547e0292b468026110c83"
+      }
+    }
+  }
 }
