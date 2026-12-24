@@ -14,7 +14,7 @@
       "peak_db": -3.4
     },
     "master": {
-      "mb": 370.6,
+      "mb": 370.5,
       "mbps": 17.27,
       "audio_seconds": 180.0,
       "mean_db": -14.8,
@@ -24,16 +24,16 @@
   "mix": {
     "mean_db": -14.74,
     "peak_db": -3.8,
-    "bus_gain_db": 5.35,
-    "voice_speech_db": -10.51,
-    "sfx_under_voice_db": -24.28,
-    "sfx_in_pauses_db": -21.21,
-    "talk_ratio": 0.845,
-    "max_atempo": 1.0127,
-    "aac_passes": 2,
+    "bus_gain_db": 5.21,
+    "voice_speech_db": -10.64,
+    "sfx_under_voice_db": -24.42,
+    "sfx_in_pauses_db": -21.13,
+    "talk_ratio": 0.85,
+    "max_atempo": 1.0427,
+    "aac_passes": 3,
     "aac_peak_db": -3.36
   },
-  "subtitle_cues": 82,
+  "subtitle_cues": 83,
   "upscaler": "FSRCNN x2 (models/fsrcnn_x2.onnx)",
   "cover": "多伦多行李箱案_Cover.jpg",
   "cover_sha256": "61e6f71498342cc00ad7460bcf9969945c41b8779c4a9799a274de84c3e96668",
@@ -523,9 +523,9 @@
     {
       "id": "S17",
       "target_seconds": 6,
-      "source_sha256": "287bbb9d8b0aad3430eb3cd138b20abf8625cef39427eb576112539ecf1fef9d",
+      "source_sha256": "b83443c7873a498322c0f413f2ce52053847e50dfb4d590f1bbe072e2a87a796",
       "upscale": {
-        "source_sha256": "287bbb9d8b0aad3430eb3cd138b20abf8625cef39427eb576112539ecf1fef9d",
+        "source_sha256": "b83443c7873a498322c0f413f2ce52053847e50dfb4d590f1bbe072e2a87a796",
         "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
         "frames": 144,
         "trim_in": 0.0,
@@ -542,11 +542,11 @@
         "held_frames": 0
       },
       "gamma": 1.0,
-      "mean_luma_before": 40.8,
+      "mean_luma_before": 58.9,
       "narration": {
-        "lead": 0.075,
-        "atempo": 1.0,
-        "spoken": 5.785,
+        "lead": 0.04,
+        "atempo": 1.0358,
+        "spoken": 5.9,
         "voice_id": "edge-yunjian"
       }
     },
@@ -606,7 +606,7 @@
       "narration": {
         "lead": 0.16,
         "atempo": 1.0,
-        "spoken": 4.707,
+        "spoken": 5.088,
         "voice_id": "edge-yunjian"
       }
     },
@@ -636,16 +636,16 @@
       "narration": {
         "lead": 0.16,
         "atempo": 1.0,
-        "spoken": 4.395,
+        "spoken": 4.694,
         "voice_id": "edge-yunjian"
       }
     },
     {
       "id": "S21",
       "target_seconds": 7,
-      "source_sha256": "00a74e6fc4312260c6f2cb4f9ac2eaee3c1b53e32c0f9b8f8b64383c54440bde",
+      "source_sha256": "0aa9d7dad7048510147470639becc11cdf4996bc7f9c798956c7ab4d93068f95",
       "upscale": {
-        "source_sha256": "00a74e6fc4312260c6f2cb4f9ac2eaee3c1b53e32c0f9b8f8b64383c54440bde",
+        "source_sha256": "0aa9d7dad7048510147470639becc11cdf4996bc7f9c798956c7ab4d93068f95",
         "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
         "frames": 168,
         "trim_in": 0.0,
@@ -661,12 +661,12 @@
         ],
         "held_frames": 0
       },
-      "gamma": 1.122,
-      "mean_luma_before": 34.9,
+      "gamma": 1.174,
+      "mean_luma_before": 33.3,
       "narration": {
         "lead": 0.16,
         "atempo": 1.0,
-        "spoken": 5.658,
+        "spoken": 5.808,
         "voice_id": "edge-yunjian"
       }
     },
@@ -696,7 +696,7 @@
       "narration": {
         "lead": 0.16,
         "atempo": 1.0,
-        "spoken": 4.109,
+        "spoken": 4.422,
         "voice_id": "edge-yunjian"
       }
     },
@@ -726,7 +726,7 @@
       "narration": {
         "lead": 0.16,
         "atempo": 1.0,
-        "spoken": 3.974,
+        "spoken": 3.389,
         "voice_id": "edge-yunjian"
       }
     },
@@ -785,7 +785,7 @@
       "mean_luma_before": 65.7,
       "narration": {
         "lead": 0.04,
-        "atempo": 1.0127,
+        "atempo": 1.0427,
         "spoken": 5.9,
         "voice_id": "edge-yunjian"
       }
@@ -816,7 +816,7 @@
       "narration": {
         "lead": 0.16,
         "atempo": 1.0,
-        "spoken": 4.463,
+        "spoken": 4.681,
         "voice_id": "edge-yunjian"
       }
     },

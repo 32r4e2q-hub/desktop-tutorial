@@ -1216,7 +1216,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1263,9 +1263,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-24T11:55:27Z",
   "run_id": "51578223909",
@@ -1366,20 +1366,20 @@
     "cover": "work/toronto2016/clips/她早有预感_Cover.jpg",
     "delivered": {
       "她早有预感_三分钟_带声音.mp4": {
-        "bytes": 88280260,
-        "sha256": "54985cb73b22604726bedd6bcf57aab35e98da9965bcd2771515d7cdffff766f"
+        "bytes": 88267423,
+        "sha256": "b2f8936c2ce0a8a9a4e7afa68470f095cdcfe4cfac05ec34908309583c1e769e"
       },
       "她早有预感_Subtitles.srt": {
-        "bytes": 4632,
-        "sha256": "da27def4588c37ca82c6630b048c99325d2f02eac2c16d992d31f3a75ce30851"
+        "bytes": 4682,
+        "sha256": "166796393abed768099cafbfe7ca85e0773e3fa72013622474a38d81313f93df"
       },
       "她早有预感_Technical_Report.json": {
-        "bytes": 24242,
-        "sha256": "e8cd510efdd902a90f0daefed2bc2d6df005c09c462202f33945a8eb2027e48e"
+        "bytes": 24241,
+        "sha256": "8426a41d7822a83b8097d067067dad5a224587d1f6bdd04db22ee07577611d5c"
       },
       "她早有预感_三分钟_带声音_15Mbps母版.mp4": {
-        "bytes": 388551975,
-        "sha256": "a6373c09ddf8963b4afe84e7170a809d28caeb4f1c1feed91726e31778f327ec"
+        "bytes": 388501361,
+        "sha256": "869db7fab60cb048f6a40913ac40340e38398b7b761ed53ae3aae31e636d80ec"
       }
     }
   }

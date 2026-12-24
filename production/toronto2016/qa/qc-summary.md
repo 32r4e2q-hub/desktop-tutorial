@@ -14,7 +14,7 @@
   "audio_codec": "aac",
   "audio_sample_rate": 48000,
   "audio_seconds": 180.0,
-  "subtitle_cues": 82,
+  "subtitle_cues": 83,
   "shots_without_speech": []
 }
 
