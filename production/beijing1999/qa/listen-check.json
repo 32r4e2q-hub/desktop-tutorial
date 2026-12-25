@@ -1,0 +1,1115 @@
+{
+  "model": "small",
+  "max_cer_allowed": 0.15,
+  "initial_prompt": null,
+  "narration": {
+    "chapters": [
+      {
+        "id": "S01",
+        "start": 0.0,
+        "end": 6.0,
+        "script_chars": 22,
+        "heard_chars": 22,
+        "character_error_rate": 0.0455,
+        "match_coverage": 0.9545,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 21,
+            "kind": "replace",
+            "script": "她",
+            "heard": "塔"
+          }
+        ],
+        "transcript": "寫字樓下千人進出,沒人知道,頭頂藏著一具風乾的塔"
+      },
+      {
+        "id": "S02",
+        "start": 6.0,
+        "end": 12.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "1999年10月7日,北京西站国庆刚过。"
+      },
+      {
+        "id": "S03",
+        "start": 12.0,
+        "end": 18.0,
+        "script_chars": 23,
+        "heard_chars": 23,
+        "character_error_rate": 0.087,
+        "match_coverage": 0.913,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 20,
+            "kind": "replace",
+            "script": "份",
+            "heard": "粉"
+          }
+        ],
+        "transcript": "19 岁的他把车停进地下车库要去对面公司拿粉文件"
+      },
+      {
+        "id": "S04",
+        "start": 18.0,
+        "end": 24.0,
+        "script_chars": 11,
+        "heard_chars": 11,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "从车位到公司只有60米"
+      },
+      {
+        "id": "S05",
+        "start": 24.0,
+        "end": 31.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.05,
+        "match_coverage": 0.95,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 12,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "停车场的保安,最后看见的是他走过车场的背影。"
+      },
+      {
+        "id": "S06",
+        "start": 31.0,
+        "end": 37.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "第二天上午,母親來叫女兒起床,床是涼的"
+      },
+      {
+        "id": "S07",
+        "start": 37.0,
+        "end": 43.0,
+        "script_chars": 15,
+        "heard_chars": 15,
+        "character_error_rate": 0.1333,
+        "match_coverage": 0.8667,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 3,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 9,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "公司说他没来,车库说他的车没动过。"
+      },
+      {
+        "id": "S08",
+        "start": 43.0,
+        "end": 49.0,
+        "script_chars": 19,
+        "heard_chars": 19,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "1999年,没有监控,没有定位,人就这么没了。"
+      },
+      {
+        "id": "S09",
+        "start": 49.0,
+        "end": 55.0,
+        "script_chars": 16,
+        "heard_chars": 16,
+        "character_error_rate": 0.125,
+        "match_coverage": 0.875,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "寻",
+            "heard": "循"
+          },
+          {
+            "at": 3,
+            "kind": "replace",
+            "script": "事",
+            "heard": "示"
+          }
+        ],
+        "transcript": "循人啟示貼滿街頭,一年過去,音訊全無。"
+      },
+      {
+        "id": "S10",
+        "start": 55.0,
+        "end": 61.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "60米的路,警方查了7年,没有一条像样的线索"
+      },
+      {
+        "id": "S11",
+        "start": 61.0,
+        "end": 67.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.1765,
+        "match_coverage": 0.8235,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 5,
+            "kind": "replace",
+            "script": "写",
+            "heard": "血"
+          },
+          {
+            "at": 13,
+            "kind": "replace",
+            "script": "茬",
+            "heard": "茶"
+          },
+          {
+            "at": 16,
+            "kind": "replace",
+            "script": "茬",
+            "heard": "茶"
+          }
+        ],
+        "transcript": "工地建成了血字樓,人潮換了一茶又一茶。"
+      },
+      {
+        "id": "S12",
+        "start": 67.0,
+        "end": 73.0,
+        "script_chars": 14,
+        "heard_chars": 14,
+        "character_error_rate": 0.2143,
+        "match_coverage": 0.7857,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 11,
+            "kind": "replace",
+            "script": "副碗筷",
+            "heard": "幅网块"
+          }
+        ],
+        "transcript": "母亲的桌上始终多摆着一幅网块。"
+      },
+      {
+        "id": "S13",
+        "start": 73.0,
+        "end": 79.0,
+        "script_chars": 18,
+        "heard_chars": 17,
+        "character_error_rate": 0.2222,
+        "match_coverage": 0.7778,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "案",
+            "heard": "按"
+          },
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "积案",
+            "heard": "将"
+          },
+          {
+            "at": 10,
+            "kind": "replace",
+            "script": "核",
+            "heard": "合"
+          }
+        ],
+        "transcript": "按卷进了将库,每年复合一次,年年没结果。"
+      },
+      {
+        "id": "S14",
+        "start": 79.0,
+        "end": 86.0,
+        "script_chars": 24,
+        "heard_chars": 24,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "2006年7月,管理員奉命去打掃,那間封了7年的倉庫。"
+      },
+      {
+        "id": "S15",
+        "start": 86.0,
+        "end": 92.0,
+        "script_chars": 14,
+        "heard_chars": 14,
+        "character_error_rate": 0.1429,
+        "match_coverage": 0.8571,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 1,
+            "kind": "replace",
+            "script": "电",
+            "heard": "殿"
+          },
+          {
+            "at": 10,
+            "kind": "replace",
+            "script": "一",
+            "heard": "移"
+          }
+        ],
+        "transcript": "手殿扫过墙角,一团黑影,移动不动。"
+      },
+      {
+        "id": "S16",
+        "start": 92.0,
+        "end": 98.0,
+        "script_chars": 22,
+        "heard_chars": 22,
+        "character_error_rate": 0.0909,
+        "match_coverage": 0.9091,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 3,
+            "kind": "replace",
+            "script": "袋里",
+            "heard": "代理"
+          }
+        ],
+        "transcript": "《牛皮紙代理》有一張1999年10月6日的《北京晚報》"
+      },
+      {
+        "id": "S17",
+        "start": 98.0,
+        "end": 104.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "DNA比對確認,她就是七年前失踪的那個女孩。"
+      },
+      {
+        "id": "S18",
+        "start": 104.0,
+        "end": 110.0,
+        "script_chars": 16,
+        "heard_chars": 16,
+        "character_error_rate": 0.3125,
+        "match_coverage": 0.6875,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "尸",
+            "heard": "施"
+          },
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "钝器击",
+            "heard": "顿气激"
+          },
+          {
+            "at": 14,
+            "kind": "replace",
+            "script": "侵",
+            "heard": "亲"
+          }
+        ],
+        "transcript": "施检结论,顿气激打头部,生前曾遭亲害。"
+      },
+      {
+        "id": "S19",
+        "start": 110.0,
+        "end": 116.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "排查指向當年封在地下二層施工的工人"
+      },
+      {
+        "id": "S20",
+        "start": 116.0,
+        "end": 122.0,
+        "script_chars": 21,
+        "heard_chars": 21,
+        "character_error_rate": 0.0952,
+        "match_coverage": 0.9048,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 12,
+            "kind": "replace",
+            "script": "录像",
+            "heard": "路向"
+          }
+        ],
+        "transcript": "老人记得那晚,三个工人看完路向带,慌张地出了门。"
+      },
+      {
+        "id": "S21",
+        "start": 122.0,
+        "end": 129.0,
+        "script_chars": 21,
+        "heard_chars": 21,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "警察一上門,其中一個脫口而出,那件事跟我沒關係。"
+      },
+      {
+        "id": "S22",
+        "start": 129.0,
+        "end": 135.0,
+        "script_chars": 18,
+        "heard_chars": 18,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "没问什么事,他先招了,另外两个也陆续认了。"
+      },
+      {
+        "id": "S23",
+        "start": 135.0,
+        "end": 140.0,
+        "script_chars": 19,
+        "heard_chars": 19,
+        "character_error_rate": 0.0526,
+        "match_coverage": 0.9474,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 10,
+            "kind": "replace",
+            "script": "奸",
+            "heard": "监"
+          }
+        ],
+        "transcript": "2007年,檢察院以強監罪故意殺人罪公訴"
+      },
+      {
+        "id": "S24",
+        "start": 140.0,
+        "end": 146.0,
+        "script_chars": 18,
+        "heard_chars": 18,
+        "character_error_rate": 0.1111,
+        "match_coverage": 0.8889,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 14,
+            "kind": "replace",
+            "script": "审理",
+            "heard": "神礼"
+          }
+        ],
+        "transcript": "開庭前,其中一名嫌疑人因病死亡,神禮終止"
+      },
+      {
+        "id": "S25",
+        "start": 146.0,
+        "end": 152.0,
+        "script_chars": 15,
+        "heard_chars": 15,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "2008年一审,当庭,两人齐齐翻供"
+      },
+      {
+        "id": "S26",
+        "start": 152.0,
+        "end": 158.0,
+        "script_chars": 19,
+        "heard_chars": 18,
+        "character_error_rate": 0.2105,
+        "match_coverage": 0.7895,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 1,
+            "kind": "replace",
+            "script": "份",
+            "heard": "分"
+          },
+          {
+            "at": 16,
+            "kind": "replace",
+            "script": "dna",
+            "heard": "店内"
+          }
+        ],
+        "transcript": "三分口供互相矛盾,现场没有指纹,没有店内。"
+      },
+      {
+        "id": "S27",
+        "start": 158.0,
+        "end": 163.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "2008年,法院判决,證據不足,兩人無罪"
+      },
+      {
+        "id": "S28",
+        "start": 163.0,
+        "end": 169.0,
+        "script_chars": 19,
+        "heard_chars": 19,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "2009年,二審維持原判,檢方抗訴也被駁回。"
+      },
+      {
+        "id": "S29",
+        "start": 169.0,
+        "end": 175.0,
+        "script_chars": 16,
+        "heard_chars": 16,
+        "character_error_rate": 0.125,
+        "match_coverage": 0.875,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "认",
+            "heard": "任"
+          },
+          {
+            "at": 14,
+            "kind": "replace",
+            "script": "悬",
+            "heard": "宣"
+          }
+        ],
+        "transcript": "任罪的人走出法庭,案子彻底成了宣案。"
+      },
+      {
+        "id": "S30",
+        "start": 175.0,
+        "end": 180.0,
+        "script_chars": 12,
+        "heard_chars": 12,
+        "character_error_rate": 0.0833,
+        "match_coverage": 0.9167,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "那六十米,他走了七年,真相呢?"
+      }
+    ],
+    "max_cer": 0.3125,
+    "failing": [
+      "S11",
+      "S12",
+      "S13",
+      "S18",
+      "S26"
+    ]
+  },
+  "film_file": "她就在所有人头顶_三分钟_带声音.mp4",
+  "film": {
+    "chapters": [
+      {
+        "id": "S01",
+        "start": 0.0,
+        "end": 6.0,
+        "script_chars": 22,
+        "heard_chars": 22,
+        "character_error_rate": 0.0455,
+        "match_coverage": 0.9545,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 21,
+            "kind": "replace",
+            "script": "她",
+            "heard": "塔"
+          }
+        ],
+        "transcript": "寫字樓下千人進出 沒人知道 頭頂藏著一具風乾的塔"
+      },
+      {
+        "id": "S02",
+        "start": 6.0,
+        "end": 12.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "1999年10月7日 北京西站 國慶剛過"
+      },
+      {
+        "id": "S03",
+        "start": 12.0,
+        "end": 18.0,
+        "script_chars": 23,
+        "heard_chars": 23,
+        "character_error_rate": 0.087,
+        "match_coverage": 0.913,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 20,
+            "kind": "replace",
+            "script": "份",
+            "heard": "粉"
+          }
+        ],
+        "transcript": "19岁的他把车停进地下车库要去对面公司拿粉文件"
+      },
+      {
+        "id": "S04",
+        "start": 18.0,
+        "end": 24.0,
+        "script_chars": 11,
+        "heard_chars": 11,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "从车位到公司只有60米"
+      },
+      {
+        "id": "S05",
+        "start": 24.0,
+        "end": 31.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.05,
+        "match_coverage": 0.95,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 12,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "停车场的保安最后看见的是他走过车场的背影"
+      },
+      {
+        "id": "S06",
+        "start": 31.0,
+        "end": 37.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0588,
+        "match_coverage": 0.9412,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 16,
+            "kind": "replace",
+            "script": "的",
+            "heard": "淡"
+          }
+        ],
+        "transcript": "第二天上午母親來叫女兒起床床是涼淡"
+      },
+      {
+        "id": "S07",
+        "start": 37.0,
+        "end": 43.0,
+        "script_chars": 15,
+        "heard_chars": 15,
+        "character_error_rate": 0.1333,
+        "match_coverage": 0.8667,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 3,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 9,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "公司说他没来车库说他的车没动过"
+      },
+      {
+        "id": "S08",
+        "start": 43.0,
+        "end": 49.0,
+        "script_chars": 19,
+        "heard_chars": 19,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "1999年,沒有監控、沒有定位,人就這麼沒了"
+      },
+      {
+        "id": "S09",
+        "start": 49.0,
+        "end": 55.0,
+        "script_chars": 16,
+        "heard_chars": 16,
+        "character_error_rate": 0.125,
+        "match_coverage": 0.875,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "寻",
+            "heard": "巡"
+          },
+          {
+            "at": 3,
+            "kind": "replace",
+            "script": "事",
+            "heard": "示"
+          }
+        ],
+        "transcript": "巡人啟示貼滿街頭,一年過去,音訊全無"
+      },
+      {
+        "id": "S10",
+        "start": 55.0,
+        "end": 61.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "60米的路 警方查了7年沒有一條像樣的線索"
+      },
+      {
+        "id": "S11",
+        "start": 61.0,
+        "end": 67.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.1765,
+        "match_coverage": 0.8235,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 5,
+            "kind": "replace",
+            "script": "写",
+            "heard": "血"
+          },
+          {
+            "at": 13,
+            "kind": "replace",
+            "script": "茬",
+            "heard": "茶"
+          },
+          {
+            "at": 16,
+            "kind": "replace",
+            "script": "茬",
+            "heard": "茶"
+          }
+        ],
+        "transcript": "工地建成了血字樓,人潮換了一茶又一茶"
+      },
+      {
+        "id": "S12",
+        "start": 67.0,
+        "end": 73.0,
+        "script_chars": 14,
+        "heard_chars": 14,
+        "character_error_rate": 0.2143,
+        "match_coverage": 0.7857,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 11,
+            "kind": "replace",
+            "script": "副碗筷",
+            "heard": "幅网块"
+          }
+        ],
+        "transcript": "母亲的桌上始终多摆着一幅网块"
+      },
+      {
+        "id": "S13",
+        "start": 73.0,
+        "end": 79.0,
+        "script_chars": 18,
+        "heard_chars": 17,
+        "character_error_rate": 0.2222,
+        "match_coverage": 0.7778,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "案",
+            "heard": "暗"
+          },
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "积案",
+            "heard": "将"
+          },
+          {
+            "at": 10,
+            "kind": "replace",
+            "script": "核",
+            "heard": "合"
+          }
+        ],
+        "transcript": "暗卷进了将库每年复合一次年年没结果"
+      },
+      {
+        "id": "S14",
+        "start": 79.0,
+        "end": 86.0,
+        "script_chars": 24,
+        "heard_chars": 24,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "2006年7月,管理員奉命去打掃那間封了7年的倉庫"
+      },
+      {
+        "id": "S15",
+        "start": 86.0,
+        "end": 92.0,
+        "script_chars": 14,
+        "heard_chars": 14,
+        "character_error_rate": 0.0714,
+        "match_coverage": 0.9286,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 10,
+            "kind": "replace",
+            "script": "一",
+            "heard": "移"
+          }
+        ],
+        "transcript": "手電掃過牆角一團黑影移動不動"
+      },
+      {
+        "id": "S16",
+        "start": 92.0,
+        "end": 98.0,
+        "script_chars": 22,
+        "heard_chars": 22,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "牛皮紙袋裡有一張1999年10月6日的《北京晚報》"
+      },
+      {
+        "id": "S17",
+        "start": 98.0,
+        "end": 104.0,
+        "script_chars": 20,
+        "heard_chars": 20,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "DNA比對確認她就是七年前失踪的那個女孩"
+      },
+      {
+        "id": "S18",
+        "start": 104.0,
+        "end": 110.0,
+        "script_chars": 16,
+        "heard_chars": 16,
+        "character_error_rate": 0.25,
+        "match_coverage": 0.75,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "尸",
+            "heard": "施"
+          },
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "钝器击",
+            "heard": "顿气既"
+          }
+        ],
+        "transcript": "施检結論,頓氣既打頭部,生前曾遭侵害"
+      },
+      {
+        "id": "S19",
+        "start": 110.0,
+        "end": 116.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "排查指向當年封在地下二層施工的工人"
+      },
+      {
+        "id": "S20",
+        "start": 116.0,
+        "end": 122.0,
+        "script_chars": 21,
+        "heard_chars": 21,
+        "character_error_rate": 0.0952,
+        "match_coverage": 0.9048,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 12,
+            "kind": "replace",
+            "script": "录像",
+            "heard": "路向"
+          }
+        ],
+        "transcript": "老人记得那晚三个工人看完路向带 慌张地出了门"
+      },
+      {
+        "id": "S21",
+        "start": 122.0,
+        "end": 129.0,
+        "script_chars": 21,
+        "heard_chars": 21,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "警察一上門,其中一個脫口而出。那件事跟我沒關係。"
+      },
+      {
+        "id": "S22",
+        "start": 129.0,
+        "end": 135.0,
+        "script_chars": 18,
+        "heard_chars": 18,
+        "character_error_rate": 0.0556,
+        "match_coverage": 0.9444,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 16,
+            "kind": "replace",
+            "script": "认",
+            "heard": "任"
+          }
+        ],
+        "transcript": "沒問什麼事,他先招了另外兩個也陸續任了"
+      },
+      {
+        "id": "S23",
+        "start": 135.0,
+        "end": 140.0,
+        "script_chars": 19,
+        "heard_chars": 19,
+        "character_error_rate": 0.0526,
+        "match_coverage": 0.9474,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 10,
+            "kind": "replace",
+            "script": "奸",
+            "heard": "监"
+          }
+        ],
+        "transcript": "2007年 檢察院以強監罪故意殺人罪公訴"
+      },
+      {
+        "id": "S24",
+        "start": 140.0,
+        "end": 146.0,
+        "script_chars": 18,
+        "heard_chars": 18,
+        "character_error_rate": 0.1111,
+        "match_coverage": 0.8889,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 14,
+            "kind": "replace",
+            "script": "审理",
+            "heard": "神礼"
+          }
+        ],
+        "transcript": "開庭前其中一名嫌疑人因病死亡神禮終止"
+      },
+      {
+        "id": "S25",
+        "start": 146.0,
+        "end": 152.0,
+        "script_chars": 15,
+        "heard_chars": 15,
+        "character_error_rate": 0.0667,
+        "match_coverage": 0.9333,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 14,
+            "kind": "replace",
+            "script": "供",
+            "heard": "共"
+          }
+        ],
+        "transcript": "2008年一审 當庭 兩人齊齊翻共"
+      },
+      {
+        "id": "S26",
+        "start": 152.0,
+        "end": 158.0,
+        "script_chars": 19,
+        "heard_chars": 18,
+        "character_error_rate": 0.1579,
+        "match_coverage": 0.8421,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 16,
+            "kind": "replace",
+            "script": "dna",
+            "heard": "电类"
+          }
+        ],
+        "transcript": "三份口供互相矛盾現場沒有指紋沒有電類"
+      },
+      {
+        "id": "S27",
+        "start": 158.0,
+        "end": 163.0,
+        "script_chars": 17,
+        "heard_chars": 17,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "2008年 法院判决 证据不足两人无罪"
+      },
+      {
+        "id": "S28",
+        "start": 163.0,
+        "end": 169.0,
+        "script_chars": 19,
+        "heard_chars": 19,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "2009年,二審維持原判檢方抗訴也被駁回"
+      },
+      {
+        "id": "S29",
+        "start": 169.0,
+        "end": 175.0,
+        "script_chars": 16,
+        "heard_chars": 16,
+        "character_error_rate": 0.0,
+        "match_coverage": 1.0,
+        "verdict": "ok",
+        "diff": [],
+        "transcript": "認罪的人走出法庭案子徹底成了懸案"
+      },
+      {
+        "id": "S30",
+        "start": 175.0,
+        "end": 180.0,
+        "script_chars": 12,
+        "heard_chars": 12,
+        "character_error_rate": 0.0833,
+        "match_coverage": 0.9167,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "她",
+            "heard": "它"
+          }
+        ],
+        "transcript": "那60米 它走了七年真相呢?"
+      }
+    ],
+    "max_cer": 0.25,
+    "failing": [
+      "S11",
+      "S12",
+      "S13",
+      "S18",
+      "S26"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+Defaulting to user installation because normal site-packages is not writeable
+Collecting faster-whisper<2,>=1.1
+  Downloading faster_whisper-1.2.1-py3-none-any.whl.metadata (16 kB)
+Collecting av<19
+  Downloading av-18.1.1-cp311-abi3-manylinux_2_28_x86_64.whl.metadata (5.0 kB)
+Collecting zhconv
+  Downloading zhconv-1.4.3.tar.gz (211 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting ctranslate2<5,>=4.0 (from faster-whisper<2,>=1.1)
+  Downloading ctranslate2-4.9.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+Collecting huggingface-hub>=0.21 (from faster-whisper<2,>=1.1)
+  Downloading huggingface_hub-2.8.0-py3-none-any.whl.metadata (16 kB)
+Collecting tokenizers<1,>=0.13 (from faster-whisper<2,>=1.1)
+  Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (9.8 kB)
+Requirement already satisfied: onnxruntime<2,>=1.14 in /home/runner/.local/lib/python3.14/site-packages (from faster-whisper<2,>=1.1) (1.32.0)
+Collecting tqdm (from faster-whisper<2,>=1.1)
+  Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+Requirement already satisfied: numpy in /home/runner/.local/lib/python3.14/site-packages (from ctranslate2<5,>=4.0->faster-whisper<2,>=1.1) (2.5.5)
+Requirement already satisfied: pyyaml<7,>=5.3 in /usr/lib/python3/dist-packages (from ctranslate2<5,>=4.0->faster-whisper<2,>=1.1) (6.0.3)
+Requirement already satisfied: flatbuffers in /home/runner/.local/lib/python3.14/site-packages (from onnxruntime<2,>=1.14->faster-whisper<2,>=1.1) (26.12.11)
+Requirement already satisfied: packaging in /usr/lib/python3/dist-packages (from onnxruntime<2,>=1.14->faster-whisper<2,>=1.1) (26.0)
+Requirement already satisfied: protobuf>=4.25.8 in /home/runner/.local/lib/python3.14/site-packages (from onnxruntime<2,>=1.14->faster-whisper<2,>=1.1) (7.37.1)
+Collecting click<9.0.0,>=8.4.2 (from huggingface-hub>=0.21->faster-whisper<2,>=1.1)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: filelock>=3.10.0 in /usr/local/lib/python3.14/dist-packages (from huggingface-hub>=0.21->faster-whisper<2,>=1.1) (4.6.0)
+Collecting fsspec>=2023.5.0 (from huggingface-hub>=0.21->faster-whisper<2,>=1.1)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface-hub>=0.21->faster-whisper<2,>=1.1)
+  Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface-hub>=0.21->faster-whisper<2,>=1.1)
+  Downloading httpx2-2.18.2-py3-none-any.whl.metadata (11 kB)
+Requirement already satisfied: typing-extensions>=4.1.0 in /usr/lib/python3/dist-packages (from huggingface-hub>=0.21->faster-whisper<2,>=1.1) (4.15.0)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface-hub>=0.21->faster-whisper<2,>=1.1)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.18.2 (from httpx2<3,>=2.0.0->huggingface-hub>=0.21->faster-whisper<2,>=1.1)
+  Downloading httpcore2-2.18.2-py3-none-any.whl.metadata (31 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface-hub>=0.21->faster-whisper<2,>=1.1)
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub>=0.21->faster-whisper<2,>=1.1)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.18.2->httpx2<3,>=2.0.0->huggingface-hub>=0.21->faster-whisper<2,>=1.1)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface-hub>=0.21->faster-whisper<2,>=1.1)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Downloading faster_whisper-1.2.1-py3-none-any.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 51.0 MB/s eta 0:00:00
+Downloading av-18.1.1-cp311-abi3-manylinux_2_28_x86_64.whl (36.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.6/36.6 MB 142.5 MB/s eta 0:00:00
+Downloading ctranslate2-4.9.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (30.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 30.7/30.7 MB 156.6 MB/s eta 0:00:00
+Downloading tokenizers-0.23.3-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 244.7 MB/s eta 0:00:00
+Downloading huggingface_hub-2.8.0-py3-none-any.whl (874 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 874.9/874.9 kB 198.5 MB/s eta 0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 182.1 MB/s eta 0:00:00
+Downloading httpx2-2.18.2-py3-none-any.whl (100 kB)
+Downloading httpcore2-2.18.2-py3-none-any.whl (87 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Building wheels for collected packages: zhconv
+  DEPRECATION: Building 'zhconv' using the legacy setup.py bdist_wheel mechanism, which will be removed in a future version. pip 25.3 will enforce this behaviour change. A possible replacement is to use the standardized build interface by setting the `--use-pep517` option, (possibly combined with `--no-build-isolation`), or adding a `pyproject.toml` file to the source tree of 'zhconv'. Discussion can be found at https://github.com/pypa/pip/issues/6334
+  Building wheel for zhconv (setup.py): started
+  Building wheel for zhconv (setup.py): finished with status 'done'
+  Created wheel for zhconv: filename=zhconv-1.4.3-py2.py3-none-any.whl size=208957 sha256=9e4456b1c59e0d1cc61e5778a454cea022a93b8ecf99457f51823f9d0d3ed5da
+  Stored in directory: /home/runner/.cache/pip/wheels/cf/74/aa/2ea9da419c1f2d00a1797bc956c8fde6d68e340844847fd943
+Successfully built zhconv
+Installing collected packages: zhconv, typing-extensions, truststore, tqdm, idna, hf-xet, h11, fsspec, ctranslate2, click, av, httpcore2, anyio, httpx2, huggingface-hub, tokenizers, faster-whisper
+  Attempting uninstall: av
+    Found existing installation: av 19.1.0
+    Uninstalling av-19.1.0:
+      Successfully uninstalled av-19.1.0
+
+Successfully installed anyio-4.16.0 av-18.1.1 click-8.5.1 ctranslate2-4.9.5 faster-whisper-1.2.1 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore2-2.18.2 httpx2-2.18.2 huggingface-hub-2.8.0 idna-3.22 tokenizers-0.23.3 tqdm-4.70.2 truststore-0.10.5 typing-extensions-4.16.0 zhconv-1.4.3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[0;93m2026-12-25 05:32:11.809711418 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+TRANSCRIBED S01: 24 chars / lang=zh
+TRANSCRIBED S02: 20 chars / lang=zh
+TRANSCRIBED S03: 24 chars / lang=zh
+TRANSCRIBED S04: 11 chars / lang=zh
+TRANSCRIBED S05: 22 chars / lang=zh
+TRANSCRIBED S06: 19 chars / lang=zh
+TRANSCRIBED S07: 17 chars / lang=zh
+TRANSCRIBED S08: 23 chars / lang=zh
+TRANSCRIBED S09: 19 chars / lang=zh
+TRANSCRIBED S10: 22 chars / lang=zh
+TRANSCRIBED S11: 19 chars / lang=zh
+TRANSCRIBED S12: 15 chars / lang=zh
+TRANSCRIBED S13: 20 chars / lang=zh
+TRANSCRIBED S14: 27 chars / lang=zh
+TRANSCRIBED S15: 17 chars / lang=zh
+TRANSCRIBED S16: 27 chars / lang=zh
+TRANSCRIBED S17: 22 chars / lang=zh
+TRANSCRIBED S18: 19 chars / lang=zh
+TRANSCRIBED S19: 17 chars / lang=zh
+TRANSCRIBED S20: 24 chars / lang=zh
+TRANSCRIBED S21: 24 chars / lang=zh
+TRANSCRIBED S22: 21 chars / lang=zh
+TRANSCRIBED S23: 20 chars / lang=zh
+TRANSCRIBED S24: 20 chars / lang=zh
+TRANSCRIBED S25: 17 chars / lang=zh
+TRANSCRIBED S26: 21 chars / lang=zh
+TRANSCRIBED S27: 20 chars / lang=zh
+TRANSCRIBED S28: 22 chars / lang=zh
+TRANSCRIBED S29: 18 chars / lang=zh
+TRANSCRIBED S30: 15 chars / lang=zh
+TRANSCRIBED S01: 24 chars / lang=zh
+TRANSCRIBED S02: 20 chars / lang=zh
+TRANSCRIBED S03: 23 chars / lang=zh
+TRANSCRIBED S04: 11 chars / lang=zh
+TRANSCRIBED S05: 20 chars / lang=zh
+TRANSCRIBED S06: 17 chars / lang=zh
+TRANSCRIBED S07: 15 chars / lang=zh
+TRANSCRIBED S08: 22 chars / lang=zh
+TRANSCRIBED S09: 18 chars / lang=zh
+TRANSCRIBED S10: 21 chars / lang=zh
+TRANSCRIBED S11: 18 chars / lang=zh
+TRANSCRIBED S12: 14 chars / lang=zh
+TRANSCRIBED S13: 17 chars / lang=zh
+TRANSCRIBED S14: 25 chars / lang=zh
+TRANSCRIBED S15: 14 chars / lang=zh
+TRANSCRIBED S16: 25 chars / lang=zh
+TRANSCRIBED S17: 20 chars / lang=zh
+TRANSCRIBED S18: 18 chars / lang=zh
+TRANSCRIBED S19: 17 chars / lang=zh
+TRANSCRIBED S20: 22 chars / lang=zh
+TRANSCRIBED S21: 24 chars / lang=zh
+TRANSCRIBED S22: 19 chars / lang=zh
+TRANSCRIBED S23: 20 chars / lang=zh
+TRANSCRIBED S24: 18 chars / lang=zh
+TRANSCRIBED S25: 17 chars / lang=zh
+TRANSCRIBED S26: 18 chars / lang=zh
+TRANSCRIBED S27: 19 chars / lang=zh
+TRANSCRIBED S28: 20 chars / lang=zh
+TRANSCRIBED S29: 16 chars / lang=zh
+TRANSCRIBED S30: 14 chars / lang=zh
+narration: 最大字错率 0.3125，需要人听的：['S11', 'S12', 'S13', 'S18', 'S26']
+film: 最大字错率 0.25，需要人听的：['S11', 'S12', 'S13', 'S18', 'S26']
