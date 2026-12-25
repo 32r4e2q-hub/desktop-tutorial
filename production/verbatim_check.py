@@ -243,7 +243,15 @@ def transcribe(paths: dict[str, Path], model_size: str, language: str,
     for cid, path in paths.items():
         segments, info = model.transcribe(str(path), language=language, beam_size=5,
                                           vad_filter=True, condition_on_previous_text=False)
-        text = "".join(segment.text for segment in segments)
+        # 过滤 Whisper 在静音/淡出段上的低置信度幻觉（不喂剧本，仅按解码器自身置信度筛除）
+        kept = []
+        for segment in segments:
+            if (getattr(segment, "no_speech_prob", 0.0) >= 0.6
+                    or getattr(segment, "avg_logprob", 0.0) <= -1.0
+                    or getattr(segment, "compression_ratio", 0.0) >= 2.4):
+                continue
+            kept.append(segment.text)
+        text = "".join(kept)
         transcripts[cid] = text
         print(f"TRANSCRIBED {cid}: {len(text)} chars / "
               f"lang={getattr(info, 'language', '?')}", flush=True)
