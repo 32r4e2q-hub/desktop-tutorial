@@ -83,9 +83,9 @@
     "S03": {
       "id": "S03",
       "request_hash": "d2eaf8a087a6007a843f94a9d2d5c8773858545e64a30119ea6c0edb3d19eab9",
-      "status": "queued",
+      "status": "downloaded",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-25T02:32:27Z",
+      "updated_at": "2026-12-25T02:35:45Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C01锚点】十九岁的中国女孩，齐肩短发，米色风衣挎一只小包，神情明亮而警觉\n\n地下车库立柱之间，齐肩短发的女孩从米色轿车里跨出，挎好小包回身锁车，顶灯在水泥地上投下一圈冷白光。运镜：立柱后侧固定中景。色调：冷白顶灯对深绿车位。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -103,7 +103,12 @@
       "video_id": "task_utJ2w6Xij9XzpodSoiofKV9ruX9F71Kx",
       "task_id": "task_utJ2w6Xij9XzpodSoiofKV9ruX9F71Kx",
       "requested_seconds": 6.0,
-      "requested_size": "720P"
+      "requested_size": "720P",
+      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_utJ2w6Xij9XzpodSoiofKV9ruX9F71Kx.mp4",
+      "bytes": 1536490,
+      "sha256": "a34e1e4ef8d6a53b633557853337d21d62ecd2469fa14df3fdd359c6f66a3cc4",
+      "reported_size": "720P",
+      "reported_seconds": "6"
     },
     "S04": {
       "id": "S04",
@@ -204,9 +209,9 @@
     "S08": {
       "id": "S08",
       "request_hash": "1980909decfb5f13d2a6377119b6091a90c3c70b70d3e61679cac9dc61945012",
-      "status": "submitting",
+      "status": "waiting_create_slot",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-25T02:35:32Z",
+      "updated_at": "2026-12-25T02:35:33Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C02锚点】五十多岁的中国妇女，齐耳短发，深色外套，眼神焦虑而倔强\n\n【C04锚点】四十岁的中国刑警，深色夹克，疲惫而专注\n\n派出所柜台，民警翻着一本空白登记簿，钢笔搁在纸页旁，柜台外母亲的双手绞在一起，顶灯惨白。运镜：柜台侧面固定缓慢推近。色调：惨白顶光。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -217,7 +222,8 @@
         "seed": 1999100708,
         "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/211abdfde6d232d1c9e2ae334f8f69f1d85b5ae4/production/beijing1999/reference/P08.jpg"
       },
-      "error": null
+      "error": null,
+      "create_attempts": 1
     },
     "S09": {
       "id": "S09",
@@ -426,7 +432,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-25T02:35:32Z",
+  "updated_at": "2026-12-25T02:35:45Z",
   "run_id": "51709582876",
   "previous_results": {}
 }
