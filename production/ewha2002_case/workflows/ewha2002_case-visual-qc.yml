@@ -55,7 +55,7 @@ jobs:
             echo "artifact=$art"
             if [ -n "$art" ]; then
               gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n "$art" -D "$RUNNER_TEMP/ewha-art"
-              cp -r "$RUNNER_TEMP/ewha-art/$art"/. .
+              cp -r "$RUNNER_TEMP/ewha-art"/. .
             fi
           fi
           ls work/ewha2002_case/clips/S01.mp4 交付/荒唐的妄想_Subtitles.srt
