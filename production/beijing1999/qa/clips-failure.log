@@ -1,0 +1,110 @@
+OK S01 edge-xiaoxiao 5.84s :: 写字楼下千人进出，没人知道，头顶藏着一具风干的她。
+OK S02 edge-yunjian 4.49s :: 1999年10月7日，北京西站，国庆刚过。
+OK S03 edge-yunjian 5.12s :: 19岁的她把车停进地下车库，要去对面公司拿份文件。
+OK S04 edge-yunjian 2.73s :: 从车位到公司，只有六十米。
+OK S05 edge-yunjian 4.53s :: 停车场的保安，最后看见的是她走过车场的背影。
+OK S06 edge-yunjian 4.19s :: 第二天上午，母亲来叫女儿起床，床是凉的。
+OK S07 edge-yunjian 3.16s :: 公司说她没来，车库说她的车没动过。
+OK S08 edge-yunjian 4.97s :: 1999年，没有监控，没有定位，人就这么没了。
+OK S09 edge-yunjian 4.62s :: 寻人启事贴满街头，一年过去，音讯全无。
+OK S10 edge-yunjian 4.79s :: 六十米的路，警方查了七年，没有一条像样的线索。
+OK S11 edge-yunjian 3.81s :: 工地建成了写字楼，人潮换了一茬又一茬。
+OK S12 edge-yunjian 3.24s :: 母亲的桌上，始终多摆着一副碗筷。
+OK S13 edge-yunjian 4.42s :: 案卷进了积案库，每年复核一次，年年没结果。
+OK S14 edge-xiaoxiao 6.71s :: 2006年7月，管理员奉命去打扫，那间封了七年的仓库。
+OK S15 edge-yunjian 3.76s :: 手电扫过墙角，一团黑影，一动不动。
+OK S16 edge-yunjian 4.93s :: 牛皮纸袋里，有一张1999年10月6日的《北京晚报》。
+OK S17 edge-yunjian 4.09s :: DNA比对确认——她就是七年前失踪的那个女孩。
+OK S18 edge-yunjian 5.37s :: 尸检结论：钝器击打头部。生前，曾遭侵害。
+OK S19 edge-yunjian 3.77s :: 排查指向当年封在地下二层施工的工人。
+OK S20 edge-yunjian 4.98s :: 老人记得那晚，三个工人看完录像带，慌张地出了门。
+OK S21 edge-yunjian 5.08s :: 警察一上门，其中一个脱口而出：那件事跟我没关系。
+OK S22 edge-yunjian 5.31s :: 没问什么事，他先招了。另外两个，也陆续认了。
+OK S23 edge-yunjian 4.75s :: 2007年，检察院以强奸罪、故意杀人罪公诉。
+OK S24 edge-yunjian 4.81s :: 开庭前，其中一名嫌疑人因病死亡，审理终止。
+OK S25 edge-yunjian 3.95s :: 2008年一审，当庭——两人齐齐翻供。
+OK S26 edge-yunjian 4.47s :: 三份口供互相矛盾，现场没有指纹，没有DNA。
+OK S27 edge-yunjian 4.90s :: 2008年，法院判决：证据不足，两人无罪。
+OK S28 edge-yunjian 5.73s :: 2009年，二审维持原判。检方抗诉，也被驳回。
+OK S29 edge-yunjian 3.70s :: 认罪的人走出法庭，案子彻底成了悬案。
+OK S30 edge-yunjian 3.85s :: 那六十米，她走了七年。真相呢？
+Traceback (most recent call last):
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/beijing1999/build_audio_manifest.py", line 47, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/beijing1999/build_audio_manifest.py", line 34, in main
+    'voice_id':roles[shot['voice_role']],'voice_role':shot['voice_role'],
+               ~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'woman'
+[arena/cdc15412-desktop-tutorial 47cfe0c] beijing1999: narration audio
+ 60 files changed, 1940 insertions(+)
+ create mode 100644 production/beijing1999/audio/S01.mp3
+ create mode 100644 production/beijing1999/audio/S01.words.json
+ create mode 100644 production/beijing1999/audio/S02.mp3
+ create mode 100644 production/beijing1999/audio/S02.words.json
+ create mode 100644 production/beijing1999/audio/S03.mp3
+ create mode 100644 production/beijing1999/audio/S03.words.json
+ create mode 100644 production/beijing1999/audio/S04.mp3
+ create mode 100644 production/beijing1999/audio/S04.words.json
+ create mode 100644 production/beijing1999/audio/S05.mp3
+ create mode 100644 production/beijing1999/audio/S05.words.json
+ create mode 100644 production/beijing1999/audio/S06.mp3
+ create mode 100644 production/beijing1999/audio/S06.words.json
+ create mode 100644 production/beijing1999/audio/S07.mp3
+ create mode 100644 production/beijing1999/audio/S07.words.json
+ create mode 100644 production/beijing1999/audio/S08.mp3
+ create mode 100644 production/beijing1999/audio/S08.words.json
+ create mode 100644 production/beijing1999/audio/S09.mp3
+ create mode 100644 production/beijing1999/audio/S09.words.json
+ create mode 100644 production/beijing1999/audio/S10.mp3
+ create mode 100644 production/beijing1999/audio/S10.words.json
+ create mode 100644 production/beijing1999/audio/S11.mp3
+ create mode 100644 production/beijing1999/audio/S11.words.json
+ create mode 100644 production/beijing1999/audio/S12.mp3
+ create mode 100644 production/beijing1999/audio/S12.words.json
+ create mode 100644 production/beijing1999/audio/S13.mp3
+ create mode 100644 production/beijing1999/audio/S13.words.json
+ create mode 100644 production/beijing1999/audio/S14.mp3
+ create mode 100644 production/beijing1999/audio/S14.words.json
+ create mode 100644 production/beijing1999/audio/S15.mp3
+ create mode 100644 production/beijing1999/audio/S15.words.json
+ create mode 100644 production/beijing1999/audio/S16.mp3
+ create mode 100644 production/beijing1999/audio/S16.words.json
+ create mode 100644 production/beijing1999/audio/S17.mp3
+ create mode 100644 production/beijing1999/audio/S17.words.json
+ create mode 100644 production/beijing1999/audio/S18.mp3
+ create mode 100644 production/beijing1999/audio/S18.words.json
+ create mode 100644 production/beijing1999/audio/S19.mp3
+ create mode 100644 production/beijing1999/audio/S19.words.json
+ create mode 100644 production/beijing1999/audio/S20.mp3
+ create mode 100644 production/beijing1999/audio/S20.words.json
+ create mode 100644 production/beijing1999/audio/S21.mp3
+ create mode 100644 production/beijing1999/audio/S21.words.json
+ create mode 100644 production/beijing1999/audio/S22.mp3
+ create mode 100644 production/beijing1999/audio/S22.words.json
+ create mode 100644 production/beijing1999/audio/S23.mp3
+ create mode 100644 production/beijing1999/audio/S23.words.json
+ create mode 100644 production/beijing1999/audio/S24.mp3
+ create mode 100644 production/beijing1999/audio/S24.words.json
+ create mode 100644 production/beijing1999/audio/S25.mp3
+ create mode 100644 production/beijing1999/audio/S25.words.json
+ create mode 100644 production/beijing1999/audio/S26.mp3
+ create mode 100644 production/beijing1999/audio/S26.words.json
+ create mode 100644 production/beijing1999/audio/S27.mp3
+ create mode 100644 production/beijing1999/audio/S27.words.json
+ create mode 100644 production/beijing1999/audio/S28.mp3
+ create mode 100644 production/beijing1999/audio/S28.words.json
+ create mode 100644 production/beijing1999/audio/S29.mp3
+ create mode 100644 production/beijing1999/audio/S29.words.json
+ create mode 100644 production/beijing1999/audio/S30.mp3
+ create mode 100644 production/beijing1999/audio/S30.words.json
+To https://github.com/32r4e2q-hub/desktop-tutorial
+   f27f756..47cfe0c  HEAD -> arena/cdc15412-desktop-tutorial
+WROTE 30 shots / 180.0s / 7 chapters / narration chars=627
+Story: 30 shots / 180 sec / average 6.00 sec
+References: 34 expected; 34 approved
+
+HARD ERRORS:
+- story.json / screenplay.md / 抖音脚本.md 与 build_story.py 的输出不一致：请运行 `python3 <本项目>/build_story.py` 后提交，不要手改这三个生成物（2026-11-19 事故：手改被 CI 重跑覆盖，镜头静默复用旧资产）
+
+PREFLIGHT: BLOCKED
