@@ -58,7 +58,8 @@ jobs:
               cp -r "$RUNNER_TEMP/ewha-art"/. .
             fi
           fi
-          ls work/ewha2002_case/sources/S01.mp4 交付/荒唐的妄想_Subtitles.srt
+          cp 交付/荒唐的妄想_Subtitles.srt 交付/荒唐的妄想_三分钟_带声音.srt
+          ls work/ewha2002_case/sources/S01.mp4 交付/荒唐的妄想_三分钟_带声音.srt
 
       - name: Run the source and final-film QC
         run: python3 production/ewha2002_case/qc.py
