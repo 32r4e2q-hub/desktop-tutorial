@@ -180,10 +180,10 @@ jobs:
             fi
           elif [ "$mode" = "clips" ]; then
             test -n "$AGNES_API_KEY"
-            make_voice
             log_file="$RUNNER_TEMP/beijing1999-clips.log"
             set +e
-            python3 production/beijing1999/build_story.py 2>&1 | tee "$log_file"; status=${PIPESTATUS[0]}
+            make_voice 2>&1 | tee "$log_file"; status=${PIPESTATUS[0]}
+            if [ "$status" -eq 0 ]; then python3 production/beijing1999/build_story.py 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
             if [ "$status" -eq 0 ]; then python3 production/beijing1999/preflight.py 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
             if [ "$status" -eq 0 ]; then python3 production/beijing1999/generate.py --validate --clips-only 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
             if [ "$status" -eq 0 ]; then python3 -u production/beijing1999/generate.py --clips-only --payload "$payload" --publish 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
