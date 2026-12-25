@@ -1,0 +1,276 @@
+{
+  "film": "荒唐的妄想_三分钟_带声音.mp4",
+  "film_sha256": "d8616ffbd883eb669ed8116a9ebf08aad08f68dd5021b3b1369408dd4fa9ddce",
+  "film_bytes": 52588212,
+  "project": "production/ewha2002_case",
+  "method": "faster-whisper small，无 initial_prompt；转写对象为最终成片按章节切出的音频",
+  "max_cer_allowed": 0.15,
+  "film_pass": {
+    "chapters": [
+      {
+        "id": "N01",
+        "start": 0.0,
+        "end": 30.0,
+        "script_chars": 97,
+        "heard_chars": 97,
+        "character_error_rate": 0.0928,
+        "match_coverage": 0.9072,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 26,
+            "kind": "replace",
+            "script": "首尔",
+            "heard": "手耳"
+          },
+          {
+            "at": 31,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 47,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 51,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 76,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "凌晨五点,他推开家门,再也没能回来。2002年3月六日清晨,手耳下着雨,他二十二岁,读法学院。父亲半睡半醒,劝他晚点去,他折回拿了伞,又出了门。那是父亲最后一次听见女儿的声音。他说过,只有游泳才能让他从法考的压力里传口气。"
+      },
+      {
+        "id": "N02",
+        "start": 30.0,
+        "end": 60.0,
+        "script_chars": 103,
+        "heard_chars": 103,
+        "character_error_rate": 0.0971,
+        "match_coverage": 0.9029,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 11,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 29,
+            "kind": "replace",
+            "script": "备考",
+            "heard": "背靠"
+          },
+          {
+            "at": 39,
+            "kind": "replace",
+            "script": "送奶工",
+            "heard": "宋乃公"
+          },
+          {
+            "at": 86,
+            "kind": "replace",
+            "script": "京畿道黔",
+            "heard": "经济到前"
+          }
+        ],
+        "transcript": "可那天早上,游泳馆的人说,他根本没来过。父亲报了警,警方起初只当是背靠压力下的离家出走。宋乃公提供一个细节,清晨的楼前停过一辆陌生面包车。父亲一遍遍翻看模糊监控,看见一个身影被推上车。十天后,经济到前丹山,一只米袋在落叶下被发现。"
+      },
+      {
+        "id": "N03",
+        "start": 60.0,
+        "end": 90.0,
+        "script_chars": 101,
+        "heard_chars": 103,
+        "character_error_rate": 0.099,
+        "match_coverage": 0.9208,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 14,
+            "kind": "replace",
+            "script": "富",
+            "heard": "复"
+          },
+          {
+            "at": 28,
+            "kind": "replace",
+            "script": "化",
+            "heard": "画"
+          },
+          {
+            "at": 31,
+            "kind": "replace",
+            "script": "基",
+            "heard": "鸡"
+          },
+          {
+            "at": 37,
+            "kind": "replace",
+            "script": "锡",
+            "heard": "西"
+          },
+          {
+            "at": 55,
+            "kind": "replace",
+            "script": "气",
+            "heard": "弃"
+          },
+          {
+            "at": 60,
+            "kind": "replace",
+            "script": "同伙弹",
+            "heard": "铜火但"
+          }
+        ],
+        "transcript": "父亲突然想起,几个月前有个自称复翁的人来谈投资。那人留了名片,画名金鸡俊,真名金万西,欠租的失业者。案发前一个月,他买过一把弃枪,交给了铜火。但痕对上了,两人在案发当天,都出现在那段路上。可案发后两天,他们就分别逃去了越南和中国。谢谢"
+      },
+      {
+        "id": "N04",
+        "start": 90.0,
+        "end": 120.0,
+        "script_chars": 111,
+        "heard_chars": 111,
+        "character_error_rate": 0.027,
+        "match_coverage": 0.973,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 37,
+            "kind": "replace",
+            "script": "在",
+            "heard": "再"
+          },
+          {
+            "at": 39,
+            "kind": "replace",
+            "script": "他",
+            "heard": "她"
+          },
+          {
+            "at": 50,
+            "kind": "replace",
+            "script": "雇",
+            "heard": "顾"
+          }
+        ],
+        "transcript": "线索往回追,追到一九九九年一通电话,你女婿出轨了。女婿解释,电话里是准备法考的表妹,再问她法律题。岳母不信,她先后顾了二十五个人,日夜跟踪这对表兄妹。可女孩每天,只有家、图书馆、游泳馆三点一线,什么也查不到。查不到,她反倒认定,图书馆地下藏着一条秘密通道。"
+      },
+      {
+        "id": "N05",
+        "start": 120.0,
+        "end": 150.0,
+        "script_chars": 116,
+        "heard_chars": 116,
+        "character_error_rate": 0.1034,
+        "match_coverage": 0.8966,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 15,
+            "kind": "replace",
+            "script": "近",
+            "heard": "禁"
+          },
+          {
+            "at": 22,
+            "kind": "replace",
+            "script": "她她",
+            "heard": "他他"
+          },
+          {
+            "at": 35,
+            "kind": "replace",
+            "script": "雇",
+            "heard": "顾"
+          },
+          {
+            "at": 40,
+            "kind": "replace",
+            "script": "贷",
+            "heard": "待"
+          },
+          {
+            "at": 57,
+            "kind": "replace",
+            "script": "只身",
+            "heard": "支撑"
+          },
+          {
+            "at": 63,
+            "kind": "replace",
+            "script": "沿街",
+            "heard": "严揭"
+          }
+        ],
+        "transcript": "父亲忍无可忍,向法院申请了禁止接禁令,却没能拦住他。他又以一亿七千五百万韩元,顾侄子和放待人除掉这个女孩。父亲把公司交给儿子,支撑飞往越南,严揭发传单,找乔鲍。线索转到中国,他带着线索求助中国警方等在边境城市。2003年4月,两名凶手在中国落网,被压解回韩国。"
+      },
+      {
+        "id": "N06",
+        "start": 150.0,
+        "end": 180.0,
+        "script_chars": 115,
+        "heard_chars": 228,
+        "character_error_rate": 1.0174,
+        "match_coverage": 0.9652,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 31,
+            "kind": "replace",
+            "script": "终",
+            "heard": "中"
+          },
+          {
+            "at": 40,
+            "kind": "replace",
+            "script": "均",
+            "heard": "军"
+          },
+          {
+            "at": 73,
+            "kind": "replace",
+            "script": "历",
+            "heard": "例"
+          },
+          {
+            "at": 81,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 115,
+            "kind": "insert",
+            "script": "",
+            "heard": "本院大法院大法院的主谋司征判为主谋与他全职与其看监视的主谋主任不愧是与云彼此之间的主谋与我们与其同互welts国庭执行的主谋线所剧情主谋与终会的主谋对中国的政策及行政造成不足将与据者达到全面的基础达到美国的主谋法院主谋与其同互"
+          }
+        ],
+        "transcript": "审讯里,他们终于说出那句话,是姑姑让我们除掉她。2004年6月,大法院中审,主谋与两名凶手军判无期。可几年后,媒体拍到本该服刑的主谋住在高级病房里。十二种病的假病例被揭穿,舆论沸腾,他才被重新收监。女孩没能成为律师,母亲2016年离世,一段妄想,究竟毁掉了谁。本院大法院大法院的主谋司征判为主谋与他全职。与其看监视的主谋主任,不愧是与云彼此之间的主谋与我们与其同互 Welts.国庭执行的主谋线所剧情,主谋与終会的主谋,对中国的政策及行政造成不足,将与据者达到全面的基础。达到美国的主谋法院主谋与其同互,"
+      }
+    ],
+    "max_cer": 1.0174,
+    "failing": [
+      "N06"
+    ]
+  },
+  "narration_control": null,
+  "note": "CER = 编辑距离 / 剧本字数。ASR 本身也会错，所以 'needs_human_listen' 的意思是\"这一段的差异需要人耳裁决\"，不等于\"配音一定错了\"；对照组（干净配音）字错率明显低于成片时，差异多半来自音乐干扰 ASR。"
+}
