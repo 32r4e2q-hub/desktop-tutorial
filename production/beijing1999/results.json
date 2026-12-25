@@ -243,9 +243,9 @@
     "S07": {
       "id": "S07",
       "request_hash": "0c69ebfd4bcfaa6d9f2e617080b484e8bba776c30fa1b827fc760b47e83b1f37",
-      "status": "downloaded",
+      "status": "completed",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-25T02:39:48Z",
+      "updated_at": "2026-12-25T02:39:50Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C02锚点】五十多岁的中国妇女，齐耳短发，深色外套，眼神焦虑而倔强\n\n早晨的写字楼大堂，母亲攥着包带与前台接待说话，对方摇了摇头，大堂时钟的秒针走过，背景人流穿过旋转门。运镜：正面中景缓慢推近。色调：冷灰大堂光。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -268,7 +268,18 @@
       "bytes": 1118983,
       "sha256": "7c47d1d0b881cc07b095828c1b68dec4d67d6d8243f343c98c1506f709c345d4",
       "reported_size": "720P",
-      "reported_seconds": "6"
+      "reported_seconds": "6",
+      "inspection": {
+        "duration_seconds": 6.592,
+        "width": 1280,
+        "height": 720,
+        "fps": "24/1",
+        "bytes": 1118983,
+        "decoded_ok": true,
+        "contact_sheet": "production/beijing1999/qa/S07.jpg",
+        "visual_review": "pending"
+      },
+      "visual_review": "pending"
     },
     "S08": {
       "id": "S08",
@@ -562,7 +573,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-25T02:39:48Z",
+  "updated_at": "2026-12-25T02:39:50Z",
   "run_id": "51709582876",
   "previous_results": {},
   "provider_outage": {
