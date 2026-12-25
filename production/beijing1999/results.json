@@ -1133,9 +1133,9 @@
     "S29": {
       "id": "S29",
       "request_hash": "d8d827a40265e40d71ad1bd0a3edaef243aab099267b24dfe3ba56b9c06465c5",
-      "status": "waiting_create_slot",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-25T03:59:48Z",
+      "updated_at": "2026-12-25T04:09:36Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C03锚点】三十多岁的工地工人，深蓝工装沾着灰，短发黝黑，神情闪躲\n\n法院门外阳光刺眼，两个男人的背影走下台阶融入人潮，逆光把人潮剪成一片晃动的轮廓。运镜：门内向外拍剪影缓慢推近。色调：刺眼逆光暖白。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -1147,9 +1147,13 @@
         "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/211abdfde6d232d1c9e2ae334f8f69f1d85b5ae4/production/beijing1999/reference/P29.jpg"
       },
       "error": null,
-      "create_attempts": 2,
+      "create_attempts": 3,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0
+      "applied_cooldown_seconds": 300.0,
+      "video_id": "task_jfVIhlOjQ1SVcumn6auBqiBP3dUcQtOC",
+      "task_id": "task_jfVIhlOjQ1SVcumn6auBqiBP3dUcQtOC",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S30": {
       "id": "S30",
@@ -1211,15 +1215,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-25T04:02:18Z",
+  "updated_at": "2026-12-25T04:09:36Z",
   "run_id": "51709582876",
-  "previous_results": {},
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 04:04:34. (request id: 20261225035946906179850JMmZwEO8) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 288.0,
-    "last_seen": "2026-12-25T03:59:47Z"
-  }
+  "previous_results": {}
 }
