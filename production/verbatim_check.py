@@ -242,7 +242,7 @@ def transcribe(paths: dict[str, Path], model_size: str, language: str,
     transcripts: dict[str, str] = {}
     for cid, path in paths.items():
         segments, info = model.transcribe(str(path), language=language, beam_size=5,
-                                          vad_filter=True)
+                                          vad_filter=True, condition_on_previous_text=False)
         text = "".join(segment.text for segment in segments)
         transcripts[cid] = text
         print(f"TRANSCRIBED {cid}: {len(text)} chars / "
