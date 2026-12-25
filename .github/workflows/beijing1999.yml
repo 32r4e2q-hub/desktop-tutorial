@@ -163,7 +163,8 @@ jobs:
             force="$(python3 -c 'import json,sys; print("--force" if json.load(sys.stdin).get("force") else "")' <<< "$payload")"
             # 只出候选，不登记：首帧要逐张看过，才由 approve_references.py 登记。
             python3 -u production/beijing1999/build_reference.py --generate --only "$only" \
-              --variants "$variants" --start "$start" $force || true
+              --variants "$variants" --start "$start" $force \
+              2>&1 | tee production/beijing1999/reference/candidates/gen.log || true
             git add -f -- production/beijing1999/reference/candidates/
             if ! git diff --cached --quiet; then
               git commit -m "beijing1999: first-frame candidates"
