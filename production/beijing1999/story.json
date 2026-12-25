@@ -1,0 +1,1124 @@
+{
+  "title": "北京西站干尸案",
+  "film_name": "北京西站干尸案_三分钟_带声音.mp4",
+  "target_duration": 180,
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "model": "agnes-video-2.5-flash",
+  "source_size": "720P",
+  "branch": "arena/cdc15412-desktop-tutorial",
+  "style_prefix": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。",
+  "negative_prompt": "【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
+  "style_rumor_prefix": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。",
+  "characters": {
+    "WOMAN": "【C01锚点】十九岁的中国女孩，齐肩短发，米色风衣挎一只小包，神情明亮而警觉",
+    "MOTHER": "【C02锚点】五十多岁的中国妇女，齐耳短发，深色外套，眼神焦虑而倔强",
+    "WORKER": "【C03锚点】三十多岁的工地工人，深蓝工装沾着灰，短发黝黑，神情闪躲",
+    "POLICE": "【C04锚点】四十岁的中国刑警，深色夹克，疲惫而专注"
+  },
+  "character_seeds": {
+    "WOMAN": 1999100751,
+    "MOTHER": 1999100752,
+    "WORKER": 1999100753,
+    "POLICE": 1999100754
+  },
+  "character_reference_ids": {
+    "WOMAN": "C01",
+    "MOTHER": "C02",
+    "WORKER": "C03",
+    "POLICE": "C04"
+  },
+  "narration_spec": {
+    "voice_id": "pending_voice_selection",
+    "role_voice_ids": {},
+    "description": "悬疑纪录片向低沉普通话男声，克制压抑",
+    "language": "zh-CN",
+    "target_characters_per_second": 4.2,
+    "alignment": "一镜一句，一镜一条TTS；只在确有必要时加速，不慢放"
+  },
+  "chapters": [
+    {
+      "id": "N01",
+      "title": "冷开场：头顶的秘密",
+      "start": 0,
+      "duration": 24,
+      "text": "写字楼下千人进出，没人知道，头顶藏着一具风干的她。1999年10月7日，北京西站，国庆刚过。19岁的她把车停进地下车库，要去对面公司拿份文件。从车位到公司，只有六十米。"
+    },
+    {
+      "id": "N02",
+      "title": "60米：最后的背影",
+      "start": 24,
+      "duration": 31,
+      "text": "停车场的保安，最后看见的是她走过车场的背影。第二天上午，母亲来叫女儿起床，床是凉的。公司说她没来，车库说她的车没动过。1999年，没有监控，没有定位，人就这么没了。寻人启事贴满街头，一年过去，音讯全无。"
+    },
+    {
+      "id": "N03",
+      "title": "七年：无人认领的等待",
+      "start": 55,
+      "duration": 31,
+      "text": "六十米的路，警方查了七年，没有一条像样的线索。工地建成了写字楼，人潮换了一茬又一茬。母亲的桌上，始终多摆着一副碗筷。案卷进了积案库，每年复核一次，年年没结果。2006年7月，管理员奉命去打扫，那间封了七年的仓库。"
+    },
+    {
+      "id": "N04",
+      "title": "2006：手电筒下的她",
+      "start": 86,
+      "duration": 24,
+      "text": "手电扫过墙角，一团黑影，一动不动。牛皮纸袋里，有一张1999年10月6日的《北京晚报》。DNA比对确认——她就是七年前失踪的那个女孩。尸检结论：钝器击打头部。生前，曾遭侵害。"
+    },
+    {
+      "id": "N05",
+      "title": "三个人：录像带与供词",
+      "start": 110,
+      "duration": 36,
+      "text": "排查指向当年封在地下二层施工的工人。老人记得那晚，三个工人看完录像带，慌张地出了门。警察一上门，其中一个脱口而出：那件事跟我没关系。没问什么事，他先招了。另外两个，也陆续认了。2007年，检察院以强奸罪、故意杀人罪公诉。开庭前，其中一名嫌疑人因病死亡，审理终止。"
+    },
+    {
+      "id": "N06",
+      "title": "无罪：疑罪从无",
+      "start": 146,
+      "duration": 29,
+      "text": "2008年一审，当庭——两人齐齐翻供。三份口供互相矛盾，现场没有指纹，没有DNA。2008年，法院判决：证据不足，两人无罪。2009年，二审维持原判。检方抗诉，也被驳回。认罪的人走出法庭，案子彻底成了悬案。"
+    },
+    {
+      "id": "N07",
+      "title": "尾声",
+      "start": 175,
+      "duration": 5,
+      "text": "那六十米，她走了七年。真相呢？"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "kind": "agnes",
+      "start": 0.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N01",
+      "narration": "写字楼下千人进出，没人知道，头顶藏着一具风干的她。",
+      "voice_role": "woman",
+      "prompt": "密封仓库深处，一道手电光柱切开黑暗扫向墙角，墙角一团黑影静止不动，尘埃在光柱里悬浮，四壁是粗糙的水泥与管道。运镜：手电视角缓慢推近墙角。色调：手电冷白对深黑。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "密封仓库深处，一道手电光柱切开黑暗扫向墙角，墙角一团黑影静止不动，尘埃在光柱里悬浮，四壁是粗糙的水泥与管道",
+      "characters": [],
+      "seed": 1999100701,
+      "camera": "手电视角缓慢推近墙角",
+      "sound_design": "铁门吱呀，呼吸声，远处滴水",
+      "color_grade": "手电冷白对深黑",
+      "reference_ids": "P01"
+    },
+    {
+      "id": "S02",
+      "kind": "agnes",
+      "start": 6.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N01",
+      "narration": "1999年10月7日，北京西站，国庆刚过。",
+      "voice_role": "narrator",
+      "prompt": "夜色里的火车站广场，地下车库入口的灯箱泛着白光，一辆出租车驶过溅起微光，人流稀疏，秋夜清冷。运镜：固定远景缓慢推近车库入口。色调：夜蓝一点灯箱白。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "夜色里的火车站广场，地下车库入口的灯箱泛着白光，一辆出租车驶过溅起微光，人流稀疏，秋夜清冷",
+      "characters": [],
+      "seed": 1999100702,
+      "camera": "固定远景缓慢推近车库入口",
+      "sound_design": "车流远响，广播残响",
+      "color_grade": "夜蓝一点灯箱白",
+      "reference_ids": "P02"
+    },
+    {
+      "id": "S03",
+      "kind": "agnes",
+      "start": 12.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N01",
+      "narration": "19岁的她把车停进地下车库，要去对面公司拿份文件。",
+      "voice_role": "narrator",
+      "prompt": "地下车库立柱之间，齐肩短发的女孩从米色轿车里跨出，挎好小包回身锁车，顶灯在水泥地上投下一圈冷白光。运镜：立柱后侧固定中景。色调：冷白顶灯对深绿车位。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "地下车库立柱之间，齐肩短发的女孩从米色轿车里跨出，挎好小包回身锁车，顶灯在水泥地上投下一圈冷白光",
+      "characters": [
+        "WOMAN"
+      ],
+      "seed": 1999100703,
+      "camera": "立柱后侧固定中景",
+      "sound_design": "车门轻响，锁车提示音两声",
+      "color_grade": "冷白顶灯对深绿车位",
+      "reference_ids": "P03"
+    },
+    {
+      "id": "S04",
+      "kind": "agnes",
+      "start": 18.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N01",
+      "narration": "从车位到公司，只有六十米。",
+      "voice_role": "narrator",
+      "prompt": "夜色人行道上，米色风衣的背影走向亮着灯的写字楼，路灯把影子拉长，玻璃门里的灯光在前方铺开。运镜：正后方缓慢跟拍。色调：路灯橙对写字楼冷光。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "夜色人行道上，米色风衣的背影走向亮着灯的写字楼，路灯把影子拉长，玻璃门里的灯光在前方铺开",
+      "characters": [
+        "WOMAN"
+      ],
+      "seed": 1999100704,
+      "camera": "正后方缓慢跟拍",
+      "sound_design": "高跟脚步声，夜风",
+      "color_grade": "路灯橙对写字楼冷光",
+      "reference_ids": "P04"
+    },
+    {
+      "id": "S05",
+      "kind": "agnes",
+      "start": 24.0,
+      "duration": 7,
+      "seconds": 7,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N02",
+      "narration": "停车场的保安，最后看见的是她走过车场的背影。",
+      "voice_role": "narrator",
+      "prompt": "值班室窗口内侧视角，穿制服的保安侧影望向窗外，窗外夜色里一个挎包背影正走过车场，玻璃反着室内的台灯光。运镜：窗内过肩固定。色调：室内暖黄对窗外夜蓝。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "值班室窗口内侧视角，穿制服的保安侧影望向窗外，窗外夜色里一个挎包背影正走过车场，玻璃反着室内的台灯光",
+      "characters": [],
+      "seed": 1999100705,
+      "camera": "窗内过肩固定",
+      "sound_design": "台灯嗡鸣，对讲机沙沙",
+      "color_grade": "室内暖黄对窗外夜蓝",
+      "reference_ids": "P05"
+    },
+    {
+      "id": "S06",
+      "kind": "agnes",
+      "start": 31.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N02",
+      "narration": "第二天上午，母亲来叫女儿起床，床是凉的。",
+      "voice_role": "narrator",
+      "prompt": "清晨卧室，深色外套的母亲俯身摸了摸床单，被子叠得整齐，窗外灰白晨光落在空枕头上，她的手停在半空。运镜：床侧缓慢推近那只手。色调：灰白晨光一点暖。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "清晨卧室，深色外套的母亲俯身摸了摸床单，被子叠得整齐，窗外灰白晨光落在空枕头上，她的手停在半空",
+      "characters": [
+        "MOTHER"
+      ],
+      "seed": 1999100706,
+      "camera": "床侧缓慢推近那只手",
+      "sound_design": "布料摩擦，清晨鸟鸣",
+      "color_grade": "灰白晨光一点暖",
+      "reference_ids": "P06"
+    },
+    {
+      "id": "S07",
+      "kind": "agnes",
+      "start": 37.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N02",
+      "narration": "公司说她没来，车库说她的车没动过。",
+      "voice_role": "narrator",
+      "prompt": "早晨的写字楼大堂，母亲攥着包带与前台接待说话，对方摇了摇头，大堂时钟的秒针走过，背景人流穿过旋转门。运镜：正面中景缓慢推近。色调：冷灰大堂光。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "早晨的写字楼大堂，母亲攥着包带与前台接待说话，对方摇了摇头，大堂时钟的秒针走过，背景人流穿过旋转门",
+      "characters": [
+        "MOTHER"
+      ],
+      "seed": 1999100707,
+      "camera": "正面中景缓慢推近",
+      "sound_design": "大堂人声回响，时钟秒针",
+      "color_grade": "冷灰大堂光",
+      "reference_ids": "P07"
+    },
+    {
+      "id": "S08",
+      "kind": "agnes",
+      "start": 43.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N02",
+      "narration": "1999年，没有监控，没有定位，人就这么没了。",
+      "voice_role": "narrator",
+      "prompt": "派出所柜台，民警翻着一本空白登记簿，钢笔搁在纸页旁，柜台外母亲的双手绞在一起，顶灯惨白。运镜：柜台侧面固定缓慢推近。色调：惨白顶光。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "派出所柜台，民警翻着一本空白登记簿，钢笔搁在纸页旁，柜台外母亲的双手绞在一起，顶灯惨白",
+      "characters": [
+        "MOTHER",
+        "POLICE"
+      ],
+      "seed": 1999100708,
+      "camera": "柜台侧面固定缓慢推近",
+      "sound_design": "纸页翻动，远处电话铃",
+      "color_grade": "惨白顶光",
+      "reference_ids": "P08"
+    },
+    {
+      "id": "S09",
+      "kind": "agnes",
+      "start": 49.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N02",
+      "narration": "寻人启事贴满街头，一年过去，音讯全无。",
+      "voice_role": "narrator",
+      "prompt": "街头公告栏特写，一张只印着女孩照片、没有文字的寻人启事纸角翻卷，别针锈迹斑斑，背景行人匆匆虚化掠过。运镜：正面特写缓慢拉远。色调：褪色纸灰一点暖。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "街头公告栏特写，一张只印着女孩照片、没有文字的寻人启事纸角翻卷，别针锈迹斑斑，背景行人匆匆虚化掠过",
+      "characters": [],
+      "seed": 1999100709,
+      "camera": "正面特写缓慢拉远",
+      "sound_design": "风声，纸角扑动，车流",
+      "color_grade": "褪色纸灰一点暖",
+      "reference_ids": "P09"
+    },
+    {
+      "id": "S10",
+      "kind": "agnes",
+      "start": 55.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N03",
+      "narration": "六十米的路，警方查了七年，没有一条像样的线索。",
+      "voice_role": "narrator",
+      "prompt": "警局档案室冷光下，民警的手从积案架上抽出一册牛皮纸档案，档案盒上没有文字，指腹掸去一层薄灰。运镜：架间侧拍缓慢推近。色调：冷青档案室光。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "警局档案室冷光下，民警的手从积案架上抽出一册牛皮纸档案，档案盒上没有文字，指腹掸去一层薄灰",
+      "characters": [
+        "POLICE"
+      ],
+      "seed": 1999100710,
+      "camera": "架间侧拍缓慢推近",
+      "sound_design": "纸盒摩擦，日光灯嗡鸣",
+      "color_grade": "冷青档案室光",
+      "reference_ids": "P10"
+    },
+    {
+      "id": "S11",
+      "kind": "agnes",
+      "start": 61.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N03",
+      "narration": "工地建成了写字楼，人潮换了一茬又一茬。",
+      "voice_role": "narrator",
+      "prompt": "玻璃幕墙写字楼大堂外，人群穿过旋转门进进出出，秋阳光斑在地面移动，每个人的脚步都很快。运镜：门口固定中景。色调：清冷秋光。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "玻璃幕墙写字楼大堂外，人群穿过旋转门进进出出，秋阳光斑在地面移动，每个人的脚步都很快",
+      "characters": [],
+      "seed": 1999100711,
+      "camera": "门口固定中景",
+      "sound_design": "脚步杂沓，门轴轻响",
+      "color_grade": "清冷秋光",
+      "reference_ids": "P11"
+    },
+    {
+      "id": "S12",
+      "kind": "agnes",
+      "start": 67.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N03",
+      "narration": "母亲的桌上，始终多摆着一副碗筷。",
+      "voice_role": "narrator",
+      "prompt": "家里餐桌俯拍，一双筷子整齐摆在空碗上，母亲的手把碗又摆正了一点，桌面擦得发亮，热气从旁边的菜盘升起。运镜：正俯拍极慢下降。色调：暖家常光。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "家里餐桌俯拍，一双筷子整齐摆在空碗上，母亲的手把碗又摆正了一点，桌面擦得发亮，热气从旁边的菜盘升起",
+      "characters": [
+        "MOTHER"
+      ],
+      "seed": 1999100712,
+      "camera": "正俯拍极慢下降",
+      "sound_design": "瓷器轻碰，抽油烟机远响",
+      "color_grade": "暖家常光",
+      "reference_ids": "P12"
+    },
+    {
+      "id": "S13",
+      "kind": "agnes",
+      "start": 73.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N03",
+      "narration": "案卷进了积案库，每年复核一次，年年没结果。",
+      "voice_role": "narrator",
+      "prompt": "档案室深处，一排排牛皮纸档案盒，民警把一册放回架上又轻轻推正，顶灯在过道尽头投下一格冷光。运镜：过道纵深缓慢前移。色调：冷青纵深光。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "档案室深处，一排排牛皮纸档案盒，民警把一册放回架上又轻轻推正，顶灯在过道尽头投下一格冷光",
+      "characters": [
+        "POLICE"
+      ],
+      "seed": 1999100713,
+      "camera": "过道纵深缓慢前移",
+      "sound_design": "纸盒归架一声，全静",
+      "color_grade": "冷青纵深光",
+      "reference_ids": "P13"
+    },
+    {
+      "id": "S14",
+      "kind": "agnes",
+      "start": 79.0,
+      "duration": 7,
+      "seconds": 7,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N03",
+      "narration": "2006年7月，管理员奉命去打扫，那间封了七年的仓库。",
+      "voice_role": "woman",
+      "prompt": "深色仓库门口，一个男人的背影握着手电推开封了七年的铁门，门轴锈死发出长响，手电光柱切进扑面的黑暗。运镜：门后侧拍缓慢跟进。色调：黑暗中一道冷白。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "深色仓库门口，一个男人的背影握着手电推开封了七年的铁门，门轴锈死发出长响，手电光柱切进扑面的黑暗",
+      "characters": [],
+      "seed": 1999100714,
+      "camera": "门后侧拍缓慢跟进",
+      "sound_design": "铁门长响，脚步回声",
+      "color_grade": "黑暗中一道冷白",
+      "reference_ids": "P14"
+    },
+    {
+      "id": "S15",
+      "kind": "agnes",
+      "start": 86.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N04",
+      "narration": "手电扫过墙角，一团黑影，一动不动。",
+      "voice_role": "narrator",
+      "prompt": "仓库深处手电光柱定在墙角，墙角一团黑影静止，管道与水泥墙围出死角，光柱边缘的尘埃缓缓浮沉，画面克制不前推。运镜：手电视角定格两秒后极慢推近。色调：冷白光柱对深黑。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "仓库深处手电光柱定在墙角，墙角一团黑影静止，管道与水泥墙围出死角，光柱边缘的尘埃缓缓浮沉，画面克制不前推",
+      "characters": [],
+      "seed": 1999100715,
+      "camera": "手电视角定格两秒后极慢推近",
+      "sound_design": "呼吸声骤重，一滴水落地",
+      "color_grade": "冷白光柱对深黑",
+      "reference_ids": "P15"
+    },
+    {
+      "id": "S16",
+      "kind": "agnes",
+      "start": 92.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N04",
+      "narration": "牛皮纸袋里，有一张1999年10月6日的《北京晚报》。",
+      "voice_role": "narrator",
+      "prompt": "地面证物特写，敞开的牛皮纸袋旁散落几件化妆品，一份泛黄报纸的一角压在袋口，勘察灯冷光斜切下来。运镜：俯角特写缓慢横移。色调：勘察灯冷白。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "地面证物特写，敞开的牛皮纸袋旁散落几件化妆品，一份泛黄报纸的一角压在袋口，勘察灯冷光斜切下来",
+      "characters": [],
+      "seed": 1999100716,
+      "camera": "俯角特写缓慢横移",
+      "sound_design": "快门轻响，纸页不动",
+      "color_grade": "勘察灯冷白",
+      "reference_ids": "P16"
+    },
+    {
+      "id": "S17",
+      "kind": "agnes",
+      "start": 98.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N04",
+      "narration": "DNA比对确认——她就是七年前失踪的那个女孩。",
+      "voice_role": "narrator",
+      "prompt": "鉴定中心冷光台面，一只密封证物袋放在灯下，对面女人的双手捂住了脸、虚化在焦外，台面反着白光。运镜：越证物袋推向那双手。色调：冷白鉴定光。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "鉴定中心冷光台面，一只密封证物袋放在灯下，对面女人的双手捂住了脸、虚化在焦外，台面反着白光",
+      "characters": [
+        "MOTHER"
+      ],
+      "seed": 1999100717,
+      "camera": "越证物袋推向那双手",
+      "sound_design": "仪器低鸣，一声压抑的抽泣",
+      "color_grade": "冷白鉴定光",
+      "reference_ids": "P17"
+    },
+    {
+      "id": "S18",
+      "kind": "agnes",
+      "start": 104.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N04",
+      "narration": "尸检结论：钝器击打头部。生前，曾遭侵害。",
+      "voice_role": "narrator",
+      "prompt": "鉴定中心观片灯前，一份没有文字的空白鉴定书摊开，钢笔搁在签名线旁，医生的剪影在灯箱前停驻。运镜：灯箱侧面固定极慢推近。色调：灯箱冷光对室内暗。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "鉴定中心观片灯前，一份没有文字的空白鉴定书摊开，钢笔搁在签名线旁，医生的剪影在灯箱前停驻",
+      "characters": [],
+      "seed": 1999100718,
+      "camera": "灯箱侧面固定极慢推近",
+      "sound_design": "笔帽轻响，空调低鸣",
+      "color_grade": "灯箱冷光对室内暗",
+      "reference_ids": "P18"
+    },
+    {
+      "id": "S19",
+      "kind": "agnes",
+      "start": 110.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "排查指向当年封在地下二层施工的工人。",
+      "voice_role": "narrator",
+      "prompt": "1999年的地下施工现场，脚手架与水泥袋之间，三名深蓝工装的工人蹲成一排吃饭，顶灯昏黄，墙上管线裸露。运镜：材料堆后侧缓慢横移。色调：昏黄工地灯。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "1999年的地下施工现场，脚手架与水泥袋之间，三名深蓝工装的工人蹲成一排吃饭，顶灯昏黄，墙上管线裸露",
+      "characters": [
+        "WORKER"
+      ],
+      "seed": 1999100719,
+      "camera": "材料堆后侧缓慢横移",
+      "sound_design": "碗筷声，远处敲击",
+      "color_grade": "昏黄工地灯",
+      "reference_ids": "P19"
+    },
+    {
+      "id": "S20",
+      "kind": "agnes",
+      "start": 116.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "老人记得那晚，三个工人看完录像带，慌张地出了门。",
+      "voice_role": "narrator",
+      "prompt": "简易门卫室夜里，民警侧耳听看门老人比划，台灯昏黄，老人的手在空中比了一个出去的方向，窗外漆黑。运镜：桌面对面中景缓慢推近。色调：昏黄台灯对黑窗。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "简易门卫室夜里，民警侧耳听看门老人比划，台灯昏黄，老人的手在空中比了一个出去的方向，窗外漆黑",
+      "characters": [
+        "POLICE"
+      ],
+      "seed": 1999100720,
+      "camera": "桌面对面中景缓慢推近",
+      "sound_design": "台灯电流声，窗外风",
+      "color_grade": "昏黄台灯对黑窗",
+      "reference_ids": "P20"
+    },
+    {
+      "id": "S21",
+      "kind": "agnes",
+      "start": 122.0,
+      "duration": 7,
+      "seconds": 7,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "警察一上门，其中一个脱口而出：那件事跟我没关系。",
+      "voice_role": "narrator",
+      "prompt": "审讯室冷光下，深蓝工装的工人双手撑在桌沿站起，对面民警坐着不动，桌面上一只搪瓷杯冒着热气。运镜：民警肩后固定轻微推近。色调：顶灯冷白。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "审讯室冷光下，深蓝工装的工人双手撑在桌沿站起，对面民警坐着不动，桌面上一只搪瓷杯冒着热气",
+      "characters": [
+        "WORKER",
+        "POLICE"
+      ],
+      "seed": 1999100721,
+      "camera": "民警肩后固定轻微推近",
+      "sound_design": "椅腿蹭地，搪瓷杯轻响",
+      "color_grade": "顶灯冷白",
+      "reference_ids": "P21"
+    },
+    {
+      "id": "S22",
+      "kind": "agnes",
+      "start": 129.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "没问什么事，他先招了。另外两个，也陆续认了。",
+      "voice_role": "narrator",
+      "prompt": "审讯室另一角，民警低头记录，对面工装男人低着头，笔尖在纸面移动，两个人都不说话。运镜：侧面中景缓慢横移。色调：冷青审讯光。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "审讯室另一角，民警低头记录，对面工装男人低着头，笔尖在纸面移动，两个人都不说话",
+      "characters": [
+        "POLICE",
+        "WORKER"
+      ],
+      "seed": 1999100722,
+      "camera": "侧面中景缓慢横移",
+      "sound_design": "笔尖沙沙，日光灯嗡鸣",
+      "color_grade": "冷青审讯光",
+      "reference_ids": "P22"
+    },
+    {
+      "id": "S23",
+      "kind": "agnes",
+      "start": 135.0,
+      "duration": 5,
+      "seconds": 5,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "2007年，检察院以强奸罪、故意杀人罪公诉。",
+      "voice_role": "narrator",
+      "prompt": "检察院大门晨光里，一级级台阶向上，一只深色公文包被提上台阶，国徽在门楣逆光中只余轮廓。运镜：台阶下仰角固定。色调：冷晨光逆剪影。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "检察院大门晨光里，一级级台阶向上，一只深色公文包被提上台阶，国徽在门楣逆光中只余轮廓",
+      "characters": [],
+      "seed": 1999100723,
+      "camera": "台阶下仰角固定",
+      "sound_design": "脚步上行，清晨鸟鸣",
+      "color_grade": "冷晨光逆剪影",
+      "reference_ids": "P23"
+    },
+    {
+      "id": "S24",
+      "kind": "agnes",
+      "start": 140.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "开庭前，其中一名嫌疑人因病死亡，审理终止。",
+      "voice_role": "narrator",
+      "prompt": "看守所高窗走廊，一张空担架床被推向尽头，铁门在远处关上，光栅把地面切成一格一格。运镜：走廊纵深固定缓慢推近。色调：高窗光栅冷灰。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "看守所高窗走廊，一张空担架床被推向尽头，铁门在远处关上，光栅把地面切成一格一格",
+      "characters": [],
+      "seed": 1999100724,
+      "camera": "走廊纵深固定缓慢推近",
+      "sound_design": "轮轴远响，铁门落锁",
+      "color_grade": "高窗光栅冷灰",
+      "reference_ids": "P24"
+    },
+    {
+      "id": "S25",
+      "kind": "agnes",
+      "start": 146.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N06",
+      "narration": "2008年一审，当庭——两人齐齐翻供。",
+      "voice_role": "narrator",
+      "prompt": "法庭被告席，两名深色衣服的男人并排站立的背影，法官席在背景虚化，高窗冷灰光落在他们肩线上。运镜：背后固定极慢推近。色调：灰青法庭色。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "法庭被告席，两名深色衣服的男人并排站立的背影，法官席在背景虚化，高窗冷灰光落在他们肩线上",
+      "characters": [
+        "WORKER"
+      ],
+      "seed": 1999100725,
+      "camera": "背后固定极慢推近",
+      "sound_design": "低语，椅背轻响",
+      "color_grade": "灰青法庭色",
+      "reference_ids": "P25"
+    },
+    {
+      "id": "S26",
+      "kind": "agnes",
+      "start": 152.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N06",
+      "narration": "三份口供互相矛盾，现场没有指纹，没有DNA。",
+      "voice_role": "narrator",
+      "prompt": "法官席桌面特写，三摞笔录并排堆叠高低不齐，法槌搁在旁，一只戴眼镜的手按在最上一摞的边缘。运镜：桌面俯角缓慢横移。色调：冷灰桌面。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "法官席桌面特写，三摞笔录并排堆叠高低不齐，法槌搁在旁，一只戴眼镜的手按在最上一摞的边缘",
+      "characters": [],
+      "seed": 1999100726,
+      "camera": "桌面俯角缓慢横移",
+      "sound_design": "纸页翻动一声",
+      "color_grade": "冷灰桌面",
+      "reference_ids": "P26"
+    },
+    {
+      "id": "S27",
+      "kind": "agnes",
+      "start": 158.0,
+      "duration": 5,
+      "seconds": 5,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N06",
+      "narration": "2008年，法院判决：证据不足，两人无罪。",
+      "voice_role": "narrator",
+      "prompt": "审判长手边的法槌落下特写，纸页被震得微微掀起，逆光里落下的是剪影，旁听席虚化。运镜：法槌特写定格。色调：逆光冷灰。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "审判长手边的法槌落下特写，纸页被震得微微掀起，逆光里落下的是剪影，旁听席虚化",
+      "characters": [],
+      "seed": 1999100727,
+      "camera": "法槌特写定格",
+      "sound_design": "法槌一响，全静",
+      "color_grade": "逆光冷灰",
+      "reference_ids": "P27"
+    },
+    {
+      "id": "S28",
+      "kind": "agnes",
+      "start": 163.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N06",
+      "narration": "2009年，二审维持原判。检方抗诉，也被驳回。",
+      "voice_role": "narrator",
+      "prompt": "高院大门外台阶，警车驶下坡道远去，晨光把台阶影子拉长，大门紧闭，旗杆在风里轻晃。运镜：台阶上固定远景。色调：冷晨青灰。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "高院大门外台阶，警车驶下坡道远去，晨光把台阶影子拉长，大门紧闭，旗杆在风里轻晃",
+      "characters": [],
+      "seed": 1999100728,
+      "camera": "台阶上固定远景",
+      "sound_design": "引擎远去，风声",
+      "color_grade": "冷晨青灰",
+      "reference_ids": "P28"
+    },
+    {
+      "id": "S29",
+      "kind": "agnes",
+      "start": 169.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N06",
+      "narration": "认罪的人走出法庭，案子彻底成了悬案。",
+      "voice_role": "narrator",
+      "prompt": "法院门外阳光刺眼，两个男人的背影走下台阶融入人潮，逆光把人潮剪成一片晃动的轮廓。运镜：门内向外拍剪影缓慢推近。色调：刺眼逆光暖白。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "法院门外阳光刺眼，两个男人的背影走下台阶融入人潮，逆光把人潮剪成一片晃动的轮廓",
+      "characters": [
+        "WORKER"
+      ],
+      "seed": 1999100729,
+      "camera": "门内向外拍剪影缓慢推近",
+      "sound_design": "人潮嘈杂渐起",
+      "color_grade": "刺眼逆光暖白",
+      "reference_ids": "P29"
+    },
+    {
+      "id": "S30",
+      "kind": "agnes",
+      "start": 175.0,
+      "duration": 5,
+      "seconds": 5,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N07",
+      "narration": "那六十米，她走了七年。真相呢？",
+      "voice_role": "narrator",
+      "prompt": "入夜的写字楼下，空旷人行道上米色风衣的背影独自走远，路灯把影子一格一格投在地面，尽头没有灯。运镜：正后方固定远景。色调：路灯橙对深黑夜。真实连续运动贯穿全镜，不要任何文字。",
+      "purpose": "入夜的写字楼下，空旷人行道上米色风衣的背影独自走远，路灯把影子一格一格投在地面，尽头没有灯",
+      "characters": [
+        "WOMAN"
+      ],
+      "seed": 1999100730,
+      "camera": "正后方固定远景",
+      "sound_design": "夜风，脚步渐远",
+      "color_grade": "路灯橙对深黑夜",
+      "reference_ids": "P30"
+    }
+  ],
+  "reference_images": [],
+  "reference_revision": "",
+  "reference_designs": {
+    "characters": [
+      "C01",
+      "C02",
+      "C03",
+      "C04"
+    ],
+    "scenes": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30"
+    ],
+    "props": [],
+    "note": "P01–P30 是 S01–S30 的首帧，逐张人工复核后由 approve_references.py 登记；未登记前 preflight.py 会拦下，不会发出任何 Agnes 视频请求。"
+  },
+  "presentation": {
+    "onscreen_label": "AI动画情景重现 · 非真实影像",
+    "highlight_phrases": [
+      "风干的她",
+      "六十米",
+      "背影",
+      "床是凉的",
+      "没有监控",
+      "寻人启事",
+      "六年",
+      "封了七年",
+      "北京晚报",
+      "DNA",
+      "生人熟地",
+      "录像带",
+      "跟我没关系",
+      "陆续认了",
+      "提起公诉",
+      "翻供",
+      "没有指纹",
+      "证据不足",
+      "无罪",
+      "疑罪从无",
+      "悬案",
+      "真相呢"
+    ],
+    "hooks": [
+      {
+        "id": "H1",
+        "start": 0.0,
+        "end": 2.0,
+        "text": "头顶藏着她",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H2",
+        "start": 34.0,
+        "end": 36.0,
+        "text": "床是凉的",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H3",
+        "start": 55.0,
+        "end": 57.0,
+        "text": "六十米，七年",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H4",
+        "start": 82.0,
+        "end": 84.0,
+        "text": "封了七年",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H5",
+        "start": 113.0,
+        "end": 115.0,
+        "text": "三个工人",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H6",
+        "start": 132.0,
+        "end": 134.0,
+        "text": "他先招了",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H7",
+        "start": 146.0,
+        "end": 148.0,
+        "text": "当庭翻供",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H8",
+        "start": 161.0,
+        "end": 163.0,
+        "text": "疑罪从无",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H9",
+        "start": 177.0,
+        "end": 179.0,
+        "text": "你怎么看这判决",
+        "style": "big_white_black_outline"
+      }
+    ],
+    "explainers": [
+      {
+        "start": 0.2,
+        "end": 5.9,
+        "text": "发现于密封地下二层：新浪、网易、知乎（多源）",
+        "color": "gold"
+      },
+      {
+        "start": 6.2,
+        "end": 11.9,
+        "text": "案发日期1999-10-07晚22时许（判决口径，多源）",
+        "color": "gold"
+      },
+      {
+        "start": 12.2,
+        "end": 17.9,
+        "text": "停车后步行回公司（西站对面联发大厦）：多源",
+        "color": "gold"
+      },
+      {
+        "start": 18.2,
+        "end": 23.9,
+        "text": "车位到公司约60米：北恒大厦物业、媒体（多源）",
+        "color": "gold"
+      },
+      {
+        "start": 24.2,
+        "end": 30.9,
+        "text": "保安最后看见其背影：媒体转述（北恒大厦员工回忆）",
+        "color": "gold"
+      },
+      {
+        "start": 31.2,
+        "end": 36.9,
+        "text": "次日家属发现未归、公司称没来：多源",
+        "color": "gold"
+      },
+      {
+        "start": 37.2,
+        "end": 42.9,
+        "text": "家属先到公司打听再到派出所：多源",
+        "color": "gold"
+      },
+      {
+        "start": 43.2,
+        "end": 48.9,
+        "text": "1999年监控未普及，仅寻回车辆：新浪、网易",
+        "color": "gold"
+      },
+      {
+        "start": 49.2,
+        "end": 54.9,
+        "text": "寻人无果、案件挂起：多源（叙事铺垫）",
+        "color": "gold"
+      },
+      {
+        "start": 55.2,
+        "end": 60.9,
+        "text": "六年多无实质线索，2006年才突破：多源",
+        "color": "gold"
+      },
+      {
+        "start": 61.2,
+        "end": 66.9,
+        "text": "大厦落成启用、人员更替：知乎、百度（案情转述）",
+        "color": "gold"
+      },
+      {
+        "start": 67.2,
+        "end": 72.9,
+        "text": "家属多年等待（细节为叙事铺垫，不指向具体事实）",
+        "color": "gold"
+      },
+      {
+        "start": 73.2,
+        "end": 78.9,
+        "text": "积案定期复核机制：网易、知乎（案情转述）",
+        "color": "gold"
+      },
+      {
+        "start": 79.2,
+        "end": 85.9,
+        "text": "2006年7月仓库管理员打扫发现：新浪、网易、知乎（多源）",
+        "color": "gold"
+      },
+      {
+        "start": 86.2,
+        "end": 91.9,
+        "text": "密封干燥环境形成风干遗体：媒体与法医转述（多源）",
+        "color": "gold"
+      },
+      {
+        "start": 92.2,
+        "end": 97.9,
+        "text": "牛皮袋内有化妆品与1999-10-06《北京晚报》（多源关键物证）",
+        "color": "gold"
+      },
+      {
+        "start": 98.2,
+        "end": 103.9,
+        "text": "物品辨认＋DNA确认身份：新浪、网易、知乎（多源）",
+        "color": "gold"
+      },
+      {
+        "start": 104.2,
+        "end": 109.9,
+        "text": "钝器多次击打头面部致颅脑损伤；曾受侵害（多源，细节不展开）",
+        "color": "gold"
+      },
+      {
+        "start": 110.2,
+        "end": 115.9,
+        "text": "1999年10月地下二层封闭、仅施工人员可进：判决与物业（多源）",
+        "color": "gold"
+      },
+      {
+        "start": 116.2,
+        "end": 121.9,
+        "text": "值班人员称三人看完录像带后神色慌张外出：腾讯、新浪",
+        "color": "gold"
+      },
+      {
+        "start": 122.2,
+        "end": 128.9,
+        "text": "杨某先脱口「与我无关」再交代（讯问细节，多源转述）",
+        "color": "gold"
+      },
+      {
+        "start": 129.2,
+        "end": 134.9,
+        "text": "三人初步供认挟持、侵害、铁管击打、抛尸风机室：判决口径",
+        "color": "gold"
+      },
+      {
+        "start": 135.2,
+        "end": 139.9,
+        "text": "2007年北京市检察院提起公诉（强奸罪、故意杀人罪）",
+        "color": "gold"
+      },
+      {
+        "start": 140.2,
+        "end": 145.9,
+        "text": "王姓嫌疑人2007年病亡，法院终止审理：判决口径（多源）",
+        "color": "gold"
+      },
+      {
+        "start": 146.2,
+        "end": 151.9,
+        "text": "2008年一审，两名被告人当庭翻供：判决口径（多源）",
+        "color": "gold"
+      },
+      {
+        "start": 152.2,
+        "end": 157.9,
+        "text": "口供矛盾、无指纹DNA、内裤无精斑、「用刀」与尸检不符：判决说理",
+        "color": "gold"
+      },
+      {
+        "start": 158.2,
+        "end": 162.9,
+        "text": "2008年一中院以证据不足判杨某、赵某无罪：判决口径",
+        "color": "gold"
+      },
+      {
+        "start": 163.2,
+        "end": 168.9,
+        "text": "2009年北京高院二审维持、驳回抗诉：判决口径（多源）",
+        "color": "gold"
+      },
+      {
+        "start": 169.2,
+        "end": 174.9,
+        "text": "两被告获释、案件未破：多源；不作司法评论",
+        "color": "gold"
+      },
+      {
+        "start": 175.2,
+        "end": 179.9,
+        "text": "1999→2026，案件已27年未侦破（频道口径与时间推算）",
+        "color": "gold"
+      }
+    ],
+    "end_title": "她就在所有人头顶",
+    "end_subtitle": "北京 · 1999 · 2006年现尸 · 至今未破",
+    "title_start": 178.0,
+    "title_end": 179.9,
+    "cover_text": "她就在所有人头顶",
+    "cover_concept": "封面取成片第1秒的画面（手电与墙角黑影）加后期标题。",
+    "publish_title": "60米的路，她走了七年",
+    "hashtags": [
+      "#真实案件",
+      "#悬疑",
+      "#北京",
+      "#社会新闻",
+      "#她就在所有人头顶",
+      "#迷案解码人"
+    ],
+    "caption_policy": {
+      "regular": "白字黑边，底部居中安全区（MarginV=62），按逐字时间戳与旁白同步；关键词金色并放大",
+      "hook": "白字黑边，大号字幕，居中偏下（MarginV=275），每条停留2秒，不挡主体",
+      "explainer": "金色小字，画面中间偏下（MarginV=200），只补充可核实事实",
+      "end_title": "只在最后一镜由后期添加标题文字，AI源片禁止自绘文字"
+    }
+  },
+  "sfx_only": true,
+  "fact_check": {
+    "status": "全案已联网核对，A级多源事实见 FACT_CHECK.md；无罪判决为法庭事实",
+    "as_of": "2026-12-22",
+    "legal_note": "2008年一审、2009年二审均以证据不足判决无罪并维持。片中人物一律用角色称谓，不出现真实姓名；不渲染性侵与血腥细节；判决只陈述不评论，不作「真凶」指向。",
+    "sources": [
+      {
+        "publisher": "新浪新闻",
+        "date": "2022-03-30",
+        "url": "https://k.sina.cn/article_6926187981_19cd53dcd00100ylii.html",
+        "supports": "案发、发现、物证、供述与无罪结果（多点转述）"
+      },
+      {
+        "publisher": "新浪新闻",
+        "date": "2023-09-21",
+        "url": "https://k.sina.com.cn/article_1823348853_6cae187502001bd2x.html",
+        "supports": "判决口径：供述矛盾、无精斑、指认不符、2008/2009审级"
+      },
+      {
+        "publisher": "网易新闻",
+        "date": "2022-02-25",
+        "url": "https://m.163.com/dy/article/H12PB1CJ055260YU.html",
+        "supports": "失踪、2006年发现、DNA确认、三人供述与翻供"
+      },
+      {
+        "publisher": "知乎·大案纪实",
+        "date": "2020-09-14",
+        "url": "https://zhuanlan.zhihu.com/p/242863882",
+        "supports": "详细案情：车库、60米、封闭地下二层、审讯与判决说理"
+      },
+      {
+        "publisher": "百度百科TA说",
+        "date": "2022-08-06",
+        "url": "https://wapbaike.baidu.com/tashuo/browse/content?id=5bb6134f989232d8d14f1da9",
+        "supports": "物业锁闭出入口疑点、讯问与勘验矛盾"
+      },
+      {
+        "publisher": "Reddit·UnresolvedMysteries",
+        "date": "2023-02-20",
+        "url": "https://www.reddit.com/r/UnresolvedMysteries/comments/xyxpk4/",
+        "supports": "英文综述：1999失踪、2006发现、2008无罪、2009维持"
+      }
+    ],
+    "editorial_cautions": [
+      "女声两句（S01钩子、S14发现）为强调语气，非当事人原话。",
+      "不出现真实姓名（受害者与三名嫌疑人一律角色称谓）；面部为虚构演员式形象。",
+      "遗体只以「黑影／风干的她」暗示，不呈现任何遗体、伤口与血腥细节。",
+      "性侵事实仅一句带过，不展开、不复现场景。",
+      "无罪判决按判决口径陈述证据不足，不作司法评论，不指向「真凶」。",
+      "值班老人、碗筷等待等细节属叙事铺垫，均以金色注释标注来源边界。"
+    ]
+  },
+  "production_rules": [
+    "全片1920x1080、16:9、24fps、180秒，30段连续运动视频；每镜以审过的首帧开拍。",
+    "所有Agnes提示词由generate.py自动组合：STYLE在最前，角色锚点逐字插入，NEGATIVE在末尾；文字全部后期烧录。",
+    "全片无BGM；环境声与音效只垫在旁白下面。"
+  ]
+}

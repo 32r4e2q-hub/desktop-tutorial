@@ -34,7 +34,7 @@ MODEL = "agnes-image-2.5-flash"
 TARGET = (1920, 1080)
 
 LOOK = (
-    "Cinematic still from a modern Japanese crime drama, photorealistic live-action film frame, 35mm film look, "
+    "Cinematic still from a modern Chinese crime drama, photorealistic live-action film frame, 35mm film look, "
     "low-key lighting, desaturated teal-grey palette, shallow depth of field, fine film grain, natural skin texture, "
     "16:9 widescreen. One single continuous scene seen by one camera: no collage, no split screen, no border. "
     "The lower quarter of the frame stays dark and uncluttered. "
@@ -45,151 +45,123 @@ NO_TEXT = (
 )
 
 # 内置生图工具做的首帧（已在仓库里），这里只留画面说明，不会被 --generate 重画。
-MADE_IN_WORKSPACE = {
-    "C01": "人物设定：四十九岁消瘦女性，及肩黑发夹灰白，深米色旧羊毛大衣，灰毛衣，黑布包",
-    "C02": "人物设定：五十多岁管理员，藏青工作服与工作帽，细边银框眼镜",
-    "P01": "从漆黑的柜子里往外看，门缝里一只眼睛、两只手",
-    "P02": "微距：手把空白硬币推进投币口，红灯",
-    "P03": "车站通道，下层储物柜没锁，露出黄色行李箱一角，雨衣人影走远",
-    "P06": "女人投币，侧头看身后",
-    "P08": "女人背影站在小警署门口，一盏红灯",
-    "P13": "地下储藏室，黄色行李箱，管理员关门离开",
-    "P14": "从箱子里往上看，两名管理员惊住",
-    "P15": "驼背老奶奶的背影，铁路边小巷，暖光",
-    "P16": "白手套、浅绿毛巾、黑色有线耳机",
-    "P17": "柏青哥店，刑警给老人看空白卡片",
-    "P18": "监控墙前两名刑警的背影",
-}
+MADE_IN_WORKSPACE: dict[str, str] = {}
 
 # prompt 用英文：实测构图和「不出文字」都更稳。refs 是随请求附上的参考图编号。
 SCENES: dict[str, dict] = {
+    "C01": {"refs": [], "prompt":
+        "Character reference portrait of a nineteen-year-old Chinese girl: shoulder-length straight black hair, "
+        "cream-colored trench coat, small shoulder bag, bright alert eyes. Upper body, three-quarter view, "
+        "plain dark grey backdrop, one soft side light."},
+    "C02": {"refs": [], "prompt":
+        "Character reference portrait of a Chinese woman in her early fifties: bobbed greying black hair, dark padded "
+        "jacket, anxious but stubborn eyes. Upper body, three-quarter view, plain dark grey backdrop, one soft side light."},
     "C03": {"refs": [], "prompt":
-        "Character reference portrait of a very thin Japanese man in his mid seventies: short white hair, deep wrinkles, "
-        "gentle tired eyes, light grey stubble, worn brown knitted cardigan over a faded grey shirt. Upper body, "
-        "three-quarter view, plain dark grey backdrop, one soft side light."},
-    "P04": {"refs": [], "prompt":
-        "Point of view from deep inside a small pitch-dark abandoned concrete storage room. A rusty steel door at the far end "
-        "has just been pulled open a hand's width, and one hard blade of white daylight cuts across the dusty floor toward "
-        "the camera. In the bright gap stands the backlit silhouette of a cleaning worker in a cap holding a mop bucket, "
-        "frozen on the threshold. Thick dust swirls in the beam, cobwebs glow at the door frame. At the right edge, half "
-        "swallowed by darkness, the vague outline of an old golf bag leaning on the wall. More than two thirds of the frame "
-        "is black. Extreme high contrast."},
-    "P05": {"refs": ["C01"], "prompt":
-        "Rainy night in an old Tokyo backstreet beside a railway. The same thin woman as in the reference image, dark beige "
-        "wool coat, black cloth bag, seen from behind and small in the frame, walks alone toward a row of dark steel coin "
-        "lockers standing in a narrow passage beside a shabby building. One bare fluorescent tube above the lockers gives "
-        "cold light. High above, an elevated commuter train passes with a streak of lit windows. Wet asphalt reflects soft "
-        "blurred pink and red glow from out-of-focus lamps. Steam, puddles, a parked bicycle, overhead wires, deep perspective."},
-    "P07": {"refs": ["C01"], "prompt":
-        "Split-depth composition inside a cramped old Japanese apartment. Sharp left foreground: on a low wooden table lies one "
-        "small worn locker key on a plain blank round plastic tag, lit by a weak amber lamp. Out of focus in the right background, "
-        "at the end of the narrow entrance hall, the same thin woman as in the reference image, dark beige wool coat, stands "
-        "outside in the cold blue corridor clutching her black cloth bag, looking back into the room in shock, while the arm of "
-        "a person inside is pushing the front door shut on her. Tense domestic drama."},
-    "P09": {"refs": ["C01"], "prompt":
-        "Warm faded memory. A small cheap Tokyo hotel room at night. The same thin woman as in the reference image, a few years "
-        "younger, wearing a loose grey sweater, sits on the carpet leaning against the side of the bed, seen in dark side "
-        "profile, head lowered in silent grief, both arms holding a neatly folded flat white bath towel against her chest. "
-        "The towel is folded flat like laundry. One small amber bedside lamp behind her, rain running down the window with a soft "
-        "blurred pink glow outside. Everything is still. Deep shadows."},
-    "P10": {"refs": ["P01"], "prompt":
-        "Point of view from deep inside the same dark steel locker as in the reference image, looking out, but now the door has "
-        "been swung fully open. Framed by the black square of the locker opening, two Japanese uniformed police officers in dark "
-        "navy uniforms and one plain-clothes detective stand in blue dusk light and look in. One officer holds a flashlight whose "
-        "beam flares toward the lens and lights the scratched metal floor. The older officer in the middle has just taken off his "
-        "cap, holds it to his chest and lowers his head, grief on his face. Solemn, silent."},
-    "P11": {"refs": ["C01"], "prompt":
-        "Small bare police interview room. Over-the-shoulder shot from behind the same thin woman as in the reference image: "
-        "shoulder-length black hair with grey streaks, dark beige wool coat, her back and one hunched shoulder dark and out of "
-        "focus on the left. Across the plain table a middle-aged Japanese policewoman in a dark navy uniform has stopped "
-        "writing, pen frozen above a blank sheet of paper, and looks up at her with pity in her eyes. The woman's thin hands are "
-        "clenched together on the table. A cup of tea steams untouched. One cold overhead lamp, dark walls."},
-    "P12": {"refs": ["P12"], "prompt":
-        "Edit the reference image and keep the same camera, lockers, light, attendant and suitcase. Remove the tall "
-        "person in the long dark hooded coat on the right completely and show the empty polished station floor and "
-        "pillars there instead. Remove the small label on the attendant's jacket, his navy work jacket is plain. The "
-        "Japanese attendant in his fifties, navy cap and thin silver glasses, crouches and drags the heavy old "
-        "scratched yellow suitcase out of the open lower locker with both hands, shoulders leaning back with effort, "
-        "frowning. A few tiny blurred commuters remain only in the far distance."},
-    "P19": {"refs": [], "prompt":
-        "Dark forensic workshop. On a turntable stands an unfinished grey clay head of an elderly Japanese woman, a facial "
-        "reconstruction sculpted from a skull cast: short hair, deep wrinkles, calm closed mouth, eyes open but blank clay. One "
-        "hard side light leaves half of the clay face in darkness. The hands of a forensic sculptor smooth the clay cheek with a "
-        "thumb. Sculpting tools and a bowl of water on the bench. In the blurred background two detectives in dark suits stand "
-        "watching in silence. Medium close-up."},
-    "P20": {"refs": [], "prompt":
-        "The camera is hidden inside a dark floor-level coin locker and looks out into a train station. The black "
-        "inner walls of the locker fill the left, right, top and bottom edges like a picture frame. At the very "
-        "bottom left, extremely close and strongly out of focus, only the rounded top corner of one old "
-        "mustard-yellow suitcase standing inside this same locker. The locker door hangs half open to the right, "
-        "unlocked. Through the opening: a wide empty station hall with a polished floor and pale morning light. One "
-        "single distant person in a long dark hooded raincoat, seen from behind, slightly blurred, impossible to "
-        "identify, walks away toward the bright exit without looking back. Nobody else, no other suitcase, no other "
-        "lockers visible. Strong contrast, eerie calm."},
-    "P21": {"refs": [], "prompt":
-        "Back yard of an old four-storey Japanese apartment block at dusk in October. Along a low concrete annex stands a row of "
-        "six identical narrow rusty steel storage-room doors, all shut. Wet dead leaves on the ground, a child's bicycle, laundry "
-        "on the balconies above, one window glowing warm yellow. The last door on the right is in deep shadow. Wide shot, low "
-        "camera, overcast blue dusk, lonely everyday place."},
-    "P22": {"refs": ["P04"], "prompt":
-        "Inside the same dark concrete storage room as in the reference image, now a tight medium close-up. A Japanese cleaning "
-        "worker of about fifty-five in a grey-blue work uniform, cap and white cotton gloves stands in the doorway with white "
-        "daylight behind him, a flashlight raised in one hand, a bucket in the other. The beam points past the camera to "
-        "something off screen. His face is lit by the bounce of the light: eyes widening, mouth slightly open, he has just "
-        "stopped breathing. Dust floats in the beam. Everything else is black."},
+        "Character reference portrait of a Chinese construction worker in his mid thirties: sun-darkened skin, short "
+        "black hair, dusty dark-blue work jacket, shifty avoiding eyes. Upper body, three-quarter view, plain dark grey "
+        "backdrop, one soft side light."},
+    "C04": {"refs": [], "prompt":
+        "Character reference portrait of a Chinese detective around forty: short black hair, dark casual jacket, tired "
+        "focused eyes. Upper body, three-quarter view, plain dark grey backdrop, one soft side light."},
+    "P01": {"refs": [], "prompt":
+        "Deep inside a sealed concrete basement storeroom, a hand-held flashlight beam cuts the dark and lands on a "
+        "motionless dark shape in the corner behind pipes; dust floats in the beam; rough cement walls and overhead "
+        "pipes; more than two thirds of the frame black."},
+    "P02": {"refs": [], "prompt":
+        "Night outside a large Chinese railway station square around 1999, the lit entrance ramp of an underground "
+        "garage glowing white, a taxi passing with motion blur, sparse travellers with bags, cold autumn night, "
+        "overhead wires, deep perspective."},
+    "P03": {"refs": ["C01"], "prompt":
+        "Inside a concrete underground parking garage, the same nineteen-year-old Chinese girl as in the reference image "
+        "steps out of a beige sedan and locks it, small shoulder bag in hand, cold white ceiling light pooling on the "
+        "cement floor, rows of pillars."},
+    "P04": {"refs": ["C01"], "prompt":
+        "Night sidewalk, the same girl as in the reference image seen from behind in her cream trench coat walking "
+        "toward an office building with lit glass doors, street lamps stretching her shadow long on the pavement."},
+    "P05": {"refs": [], "prompt":
+        "Inside a parking attendant's booth at night, seen over the shoulder of a uniformed guard in silhouette looking "
+        "out the window; through the glass a small figure with a shoulder bag crosses the parking court; desk lamp warm "
+        "glow on the glass."},
+    "P06": {"refs": ["C02"], "prompt":
+        "A plain bedroom in grey morning light, the same Chinese mother as in the reference image in a dark jacket "
+        "touches the neat empty bedsheet, her hand frozen mid-air above it, untouched pillow, quiet grief."},
+    "P07": {"refs": ["C02"], "prompt":
+        "In the morning lobby of an office building, the same mother as in the reference image grips her bag strap while "
+        "the receptionist behind the desk shakes her head, wall clock, people passing through the revolving door blurred."},
+    "P08": {"refs": ["C02", "C04"], "prompt":
+        "At a police station counter under harsh fluorescent light, the same detective as in the reference image flips "
+        "open a blank registration ledger, pen resting beside it; on the other side the mother's hands are twisted "
+        "together; cold white light."},
+    "P09": {"refs": [], "prompt":
+        "Close-up of a street bulletin board, one weather-curled poster showing only a girl's photograph with completely "
+        "blank paper around it, rusted pins, pedestrians blurring past in the background."},
+    "P10": {"refs": ["C04"], "prompt":
+        "In a cold police archive room, the same detective as in the reference image pulls a kraft cardboard file box "
+        "from a shelf of identical boxes, fingers brushing off thin dust, fluorescent hum, narrow aisle."},
+    "P11": {"refs": [], "prompt":
+        "Daytime outside a glass-curtain-wall office building, crowds passing through revolving doors, autumn sunlight "
+        "patches moving on the ground, everyone walking fast, anonymity."},
+    "P12": {"refs": ["C02"], "prompt":
+        "Overhead shot of a family dining table, a clean empty bowl with a pair of chopsticks laid neatly on top, the "
+        "same mother's hands straightening the bowl again, steam rising from a dish nearby, warm home light."},
+    "P13": {"refs": ["C04"], "prompt":
+        "Deep in an archive aisle, the same detective as in the reference image slides a kraft file box back onto the "
+        "shelf and squares it flush, endless rows of identical boxes, one cold light at the far end."},
+    "P14": {"refs": [], "prompt":
+        "At the rusted steel door of a sealed warehouse, a man's back in work clothes holds a flashlight as he pulls the "
+        "long-stiff door open a hand's width, a blade of light cutting into the pitch dark, dust swirling in the beam."},
+    "P15": {"refs": [], "prompt":
+        "Handheld flashlight point of view inside the sealed basement: the beam settles on a motionless dark shape in the "
+        "corner behind pipes, dust suspended, more than two thirds of the frame black, extreme high contrast."},
+    "P16": {"refs": [], "prompt":
+        "Cold forensic lamp on the concrete floor: an open kraft paper bag with a few cosmetics spilled beside it and "
+        "the corner of a yellowed newspaper poking out of the bag; completely blank print; high angle close-up."},
+    "P17": {"refs": ["C02"], "prompt":
+        "On a bright identification table, a sealed evidence bag under the light; in the blurred background the same "
+        "mother as in the reference image covers her face with both hands; cold white light, shallow focus."},
+    "P18": {"refs": [], "prompt":
+        "Beside a forensic light box, a completely blank report form lies open with a pen resting on the signature line, "
+        "a doctor's silhouette pausing at the glowing panel, cold light against dark room."},
+    "P19": {"refs": ["C03"], "prompt":
+        "Inside an unfinished underground construction floor around 1999, three workers in dusty dark-blue jackets "
+        "squat in a row eating from bowls, one of them the same worker as in the reference image, bare pipes overhead, "
+        "one yellow work lamp, scaffolding and cement bags."},
+    "P20": {"refs": ["C04"], "prompt":
+        "In a small night guard room, the same detective as in the reference image listens as an elderly gatekeeper in "
+        "a cap gestures outward with his hand, yellow desk lamp, black window."},
+    "P21": {"refs": ["C03", "C04"], "prompt":
+        "In a bare interrogation room under cold light, the same worker as in the reference image stands leaning both "
+        "hands on the table, across from the same detective who stays seated and unmoved, an enamel cup steaming."},
+    "P22": {"refs": ["C04", "C03"], "prompt":
+        "Another corner of the interrogation room: the same detective writes in a notebook, pen scratching, across the "
+        "table the same worker sits head bowed, two silhouettes, cold fluorescent light."},
     "P23": {"refs": [], "prompt":
-        "Inside a dark windowless concrete storage room, nobody there. One round flashlight beam falls on a grimy grey wall thick "
-        "with dust. In the light, the dust leaves a faint paler clean patch in the soft vague shape of a seated person's head "
-        "and shoulders, as if someone had leaned there for many years. At the foot of the wall stand one pair of old worn "
-        "brown leather men's shoes placed neatly side by side, covered with dust. Dust floats in the beam. Everything outside "
-        "the circle of light is black. Quiet, sad, minimal."},
+        "Morning at the stone steps of a procuratorate building, a dark leather briefcase carried up the steps, the "
+        "national emblem only a backlit outline above the door, cold dawn light."},
     "P24": {"refs": [], "prompt":
-        "Corner of an abandoned windowless concrete storage room. Only two objects, both leaning against the grimy "
-        "bare wall: one old dark golf bag, and one pair of long narrow boards that look like old skis. Both are "
-        "covered with a thick layer of grey dust and draped in cobwebs. The concrete floor is completely empty and "
-        "dusty, with no blanket, no kettle, no furniture and nothing else. A slanting blade of cold daylight from a "
-        "half-open rusty steel door cuts across them, dust floating in it. Still life, medium shot, brown-grey tones, "
-        "deep shadows."},
+        "A long detention-centre corridor with high barred windows, an empty stretcher bed wheeled toward the far end, "
+        "an iron door closing, floor striped with cold light and shadow."},
     "P25": {"refs": ["C03"], "prompt":
-        "Seen through the narrow gap of a rusty steel door. Inside a tiny windowless concrete storage room, the same thin old "
-        "Japanese man as in the reference image, brown cardigan, sits on an old blanket on the floor with his back against the "
-        "wall, pouring hot water from a small kettle into a cup, steam rising. One small amber battery lantern beside him is the "
-        "only warm light. A golf bag and folded boards stand in the dark corner behind. He is calm, lonely, dignified. The dark "
-        "door edges frame the picture on both sides."},
-    "P26": {"refs": ["C03"], "prompt":
-        "Close shot from inside a dark concrete storage room. The same thin old Japanese man as in the reference image, brown "
-        "cardigan, stands just inside a rusty steel door and slowly pulls it shut with one wrinkled hand. A narrow strip of warm "
-        "evening light from outside falls across half of his face and one eye as he takes a last look out. The rest of the "
-        "frame is black. Quiet, resigned, extremely high contrast."},
+        "In a courtroom, two men in dark clothes stand side by side at the defendants' dock seen from behind, one of "
+        "them the same worker as in the reference image, judge's bench blurred beyond, cold grey light from high "
+        "windows on their shoulders."},
+    "P26": {"refs": [], "prompt":
+        "Close-up of the judge's bench: three uneven stacks of interview transcripts side by side, a gavel resting "
+        "beside them, a hand with glasses resting on the top stack, cold grey desk light."},
     "P27": {"refs": [], "prompt":
-        "Camera flat on the concrete floor inside a pitch-black storage room, facing a closed rusty steel door. The only light is "
-        "a thin bright horizontal line under the door that spills a little onto the dusty floor. In that line of light the dark "
-        "shadows of two passing feet of someone walking by outside. Dust floats near the floor. Almost the whole frame is black. "
-        "Minimal, tense."},
+        "Close-up of a gavel striking its block, papers lifting slightly from the impact, backlit silhouette only, "
+        "blurred gallery behind, cold grey courtroom light."},
     "P28": {"refs": [], "prompt":
-        "Light rain at dusk in the back yard of an old Japanese apartment block. A Japanese detective of about sixty in a long grey "
-        "raincoat, seen from behind, stands alone in front of one open rusty storage-room door, his hat held in one hand, head "
-        "bowed. In his other hand a small bunch of white chrysanthemums. The room beyond the doorway is completely black. Wet "
-        "ground reflects blue light, one warm window far above. Medium wide shot, mourning, silence."},
-    "P29": {"refs": [], "prompt":
-        "A long pitch-dark concrete corridor seen slightly from the side. On the wall, well apart from each other, three different "
-        "closed metal doors, each under its own small overhead lamp: first a small square steel coin-locker door, second a taller "
-        "grey station-locker door, third a narrow rusty storage-room door. On the floor in front of the first lies one neatly "
-        "folded white towel, in front of the second stands one old scratched yellow suitcase, in front of the third one pair of "
-        "worn brown leather shoes. Three separate pools of light, everything else black. Symbolic, still, symmetrical."},
-    "P30": {"refs": ["P29"], "prompt":
-        "Edit the reference image and keep the same dark corridor, the same camera position, the same three lamps and "
-        "the same three objects on the floor. The only change: every door now stands open and warm golden light pours "
-        "out of it with drifting dust. On the left, the small square steel locker stays small and square on the wall, "
-        "its little door swung open, glowing inside, empty. In the middle, the tall grey door behind the yellow "
-        "suitcase is swung open, glowing inside, empty. On the right, the narrow rusty door behind the brown shoes is "
-        "swung open, glowing inside, empty. Nobody in the picture."},
+        "Outside a high court gate in cold morning light, a police car driving down the ramp away from the camera, "
+        "long shadows across the stone steps, closed gates, flag pole swaying."},
+    "P29": {"refs": ["C03"], "prompt":
+        "From inside the courthouse doorway looking out into glaring sun: the backs of two men descending the steps "
+        "merge into a backlit crowd of silhouettes, one of them the same worker as in the reference image, lens flare."},
+    "P30": {"refs": ["C01"], "prompt":
+        "Late night on the empty sidewalk below an office tower, the same girl as in the reference image seen far away "
+        "from behind in her cream trench coat walking alone, street lamps dropping pools of orange light one after one, "
+        "darkness at the end of the road."},
 }
-
-ALL = {**{k: {"refs": [], "prompt": v, "workspace": True} for k, v in MADE_IN_WORKSPACE.items()}, **SCENES}
-# 后面的图会拿前面的图当参考，按这个先后分批跑。
-FIRST_WAVE = ["C03", "P04", "P29"]
-
 
 def build_prompt(asset_id: str) -> str:
     return LOOK + SCENES[asset_id]["prompt"] + NO_TEXT
