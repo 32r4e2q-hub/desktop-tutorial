@@ -48,7 +48,7 @@ jobs:
         run: |
           set -euo pipefail
           run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/467576258/runs?branch=arena/ewha2002-desktop-tutorial&status=success&per_page=20" \
-            --jq '.workflow_runs[] | select(.name | contains("生成与出片")) | .id' | head -1)
+            --jq '.workflow_runs[0].id // empty')
           echo "render run_id=$run_id"
           if [ -n "$run_id" ]; then
             art=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[0].name // empty')
