@@ -1,0 +1,283 @@
+name: 北京西站干尸案 · 生成与出片
+run-name: 北京西站干尸案 · 30镜视频制作
+
+on:
+  push:
+    branches: [arena/cdc15412-desktop-tutorial]
+    paths:
+      - production/beijing1999/GEN_REQUEST
+      - production/beijing1999/CANCEL_REQUEST
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: JSON payload, e.g. {"mode":"clips","workers":2}
+        type: string
+        default: '{"mode":"clips","workers":2}'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: beijing1999-agnes-arena-cdc15412-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    if: github.ref == 'refs/heads/arena/cdc15412-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 300
+    steps:
+      - name: Checkout the production branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/cdc15412-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install media tools and subtitle font
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin" "$HOME/.local/share/fonts"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/media-tools/bin:$PATH"
+          GH_TOKEN="${{ github.token }}" gh api -H 'Accept: application/vnd.github.raw' \
+            'repos/notofonts/noto-cjk/contents/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf?ref=f8d157532fbfaeda587e826d4cd5b21a49186f7c' \
+            > "$HOME/.local/share/fonts/NotoSansCJKsc-Regular.otf"
+          if command -v fc-cache >/dev/null; then fc-cache -f "$HOME/.local/share/fonts"; fi
+          # npm 的 @ffprobe-installer 二进制偶发不可用；兜底用系统 apt 安装
+          if ! ffprobe -version >/dev/null 2>&1; then
+            echo "npm ffprobe unavailable; installing via apt"
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          export PATH="$RUNNER_TEMP/media-tools/bin:$PATH"
+          ffmpeg -hide_banner -filters 2>&1 | grep -q subtitles
+          ffprobe -version | head -1
+          python3 -m pip install --break-system-packages --no-input --disable-pip-version-check numpy pillow av edge-tts opencv-python-headless onnxruntime
+
+      - name: Restore approved reference PNGs into the working tree only
+        run: |
+          set -euo pipefail
+          if [ ! -f production/beijing1999/reference/approvals.json ]; then
+            echo "reference/approvals.json 不存在：跳过还原。"
+            exit 0
+          fi
+          if [ ! -f production/beijing1999/reference/revision.txt ]; then
+            echo "reference/revision.txt 尚不存在：参考图快照未建立，跳过还原。"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          here = Path('production/beijing1999')
+          approvals = json.loads((here / 'reference/approvals.json').read_text())
+          default_revision = (here / 'reference/revision.txt').read_text().strip()
+          fetched = set()
+          for aid, row in approvals['assets'].items():
+              if row.get('status') != 'approved':
+                  raise SystemExit(f'{aid}: reference is not approved')
+              revision = str(row.get('revision') or default_revision)
+              if revision not in fetched:
+                  subprocess.run(['git', 'fetch', '--depth=1', 'origin', revision], check=True)
+                  fetched.add(revision)
+              rel = row['file']
+              dest = here / rel
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              data = subprocess.check_output(['git', 'show', f'{revision}:production/beijing1999/{rel}'])
+              if hashlib.sha256(data).hexdigest() != row['sha256']:
+                  raise SystemExit(f'{aid}: pinned reference checksum mismatch')
+              dest.write_bytes(data)
+              print(f'restored {aid} from {revision[:12]} ({len(data)} bytes)')
+          PY
+
+      - name: Reuse upscaled footage from earlier renders
+        uses: actions/cache/restore@v4
+        with:
+          path: work/beijing1999/upscaled
+          key: beijing-suspectcase-upscaled-${{ github.run_id }}
+          restore-keys: beijing-suspectcase-upscaled-
+
+      - name: Validate and run the requested mode
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          PAYLOAD_INPUT: ${{ inputs.payload }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          payload="${PAYLOAD_INPUT:-}"
+          if [ -z "$payload" ] && [ -f production/beijing1999/GEN_REQUEST ]; then
+            payload="$(cat production/beijing1999/GEN_REQUEST)"
+          fi
+          if [ -z "$payload" ]; then payload='{"mode":"clips","workers":2}'; fi
+          mode="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("mode", "clips"))' <<< "$payload")"
+          if [ "$mode" != "status" ] && [ "$mode" != "retrieve" ] && [ -f production/beijing1999/CANCEL_REQUEST ]; then
+            echo 'Cancellation requested; no Agnes creation requests will be made.'
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          push_branch() {
+            for attempt in 1 2 3; do
+              if git push origin HEAD:refs/heads/arena/cdc15412-desktop-tutorial; then return 0; fi
+              echo "push attempt ${attempt} rejected; rebasing"
+              git fetch origin arena/cdc15412-desktop-tutorial || true
+              git pull --rebase origin arena/cdc15412-desktop-tutorial || git rebase --abort || true
+            done
+            return 1
+          }
+          # 配音单独先出：字幕、音效、混音都靠它的逐字时间戳。没改过的镜头沿用旧音频。
+          make_voice() {
+            python3 production/beijing1999/beijing_voice.py
+            python3 production/beijing1999/build_audio_manifest.py
+            git add -f -- production/beijing1999/audio/
+            if ! git diff --cached --quiet; then git commit -m "beijing1999: narration audio"; fi
+            push_branch
+          }
+          # whisper 听写旁白，再和脚本逐字比对。只出报告：听错还是念错，由人看差异判断。
+          # 成败都把输出落盘提交，失败时日志也在分支上，方便回看。
+          listen() {
+            local out="production/beijing1999/qa/listen-check.log"
+            if python3 -m pip install --break-system-packages --no-input --disable-pip-version-check \
+                "faster-whisper>=1.1,<2" "av<19" zhconv >"$out" 2>&1 \
+              && HF_HUB_DISABLE_XET=1 python3 -u production/beijing1999/listen_check.py "$@" >>"$out" 2>&1; then
+              git add -f -- production/beijing1999/qa/listen-check.json "$out"
+              if ! git diff --cached --quiet; then git commit -m "beijing1999: narration listening report"; fi
+              push_branch
+            else
+              echo "::warning::听检没有跑成，日志见 qa/listen-check.log"
+              git add -f -- "$out"
+              if ! git diff --cached --quiet; then git commit -m "beijing1999: listen check failure log"; fi
+              push_branch || true
+            fi
+          }
+          if [ "$mode" = "references" ]; then
+            test -n "$AGNES_API_KEY"
+            only="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("only", ""))' <<< "$payload")"
+            variants="$(python3 -c 'import json,sys; print(int(json.load(sys.stdin).get("variants", 2)))' <<< "$payload")"
+            start="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("start", "a"))' <<< "$payload")"
+            force="$(python3 -c 'import json,sys; print("--force" if json.load(sys.stdin).get("force") else "")' <<< "$payload")"
+            # 只出候选，不登记：首帧要逐张看过，才由 approve_references.py 登记。
+            python3 -u production/beijing1999/build_reference.py --generate --only "$only" \
+              --variants "$variants" --start "$start" $force || true
+            git add -f -- production/beijing1999/reference/candidates/
+            if ! git diff --cached --quiet; then
+              git commit -m "beijing1999: first-frame candidates"
+            fi
+            push_branch
+          elif [ "$mode" = "voice" ]; then
+            make_voice
+            # 成片已经出了就顺带听成片：混音有没有盖住人声、句子有没有放错镜头。
+            if [ -f "交付/她就在所有人头顶_三分钟_带声音.mp4" ]; then
+              listen --film "交付/她就在所有人头顶_三分钟_带声音.mp4"
+            else
+              listen
+            fi
+          elif [ "$mode" = "clips" ]; then
+            test -n "$AGNES_API_KEY"
+            make_voice
+            log_file="$RUNNER_TEMP/beijing1999-clips.log"
+            set +e
+            python3 production/beijing1999/build_story.py 2>&1 | tee "$log_file"; status=${PIPESTATUS[0]}
+            if [ "$status" -eq 0 ]; then python3 production/beijing1999/preflight.py 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
+            if [ "$status" -eq 0 ]; then python3 production/beijing1999/generate.py --validate --clips-only 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
+            if [ "$status" -eq 0 ]; then python3 -u production/beijing1999/generate.py --clips-only --payload "$payload" --publish 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
+            if [ "$status" -ne 0 ]; then
+              mkdir -p production/beijing1999/qa
+              tail -n 400 "$log_file" > production/beijing1999/qa/clips-failure.log
+              git add -f -- production/beijing1999/qa/clips-failure.log
+              if ! git diff --cached --quiet -- production/beijing1999/qa/clips-failure.log; then
+                git -c user.name=github-actions -c user.email=actions@github.com \
+                  commit -m "beijing1999: clips failure diagnostics" -- production/beijing1999/qa/clips-failure.log || true
+                push_branch || true
+              fi
+              exit "$status"
+            fi
+            exit 0
+          elif [ "$mode" = "render" ]; then
+            log_file="$RUNNER_TEMP/beijing1999-render.log"
+            set +e
+            # 配音没变就沿用；改过文字或声线的镜头在这里补录。
+            python3 production/beijing1999/beijing_voice.py 2>&1 | tee "$log_file"; status=${PIPESTATUS[0]}
+            if [ "$status" -eq 0 ]; then python3 production/beijing1999/build_audio_manifest.py 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
+            if [ "$status" -eq 0 ]; then python3 production/beijing1999/generate.py --render-only --publish 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
+            if [ "$status" -eq 0 ]; then
+              git add -f -- production/beijing1999/audio/ 2>/dev/null || true
+              if ! git diff --cached --quiet; then git commit -m "beijing1999: narration audio" || true; fi
+              push_branch || true
+              listen --film "交付/她就在所有人头顶_三分钟_带声音.mp4" 2>&1 | tee -a "$log_file"
+            fi
+            # 15 Mbps 母版约 380 MB，进不了 Git；payload 带 tag 时随本次渲染挂到 Release。
+            tag="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("tag", ""))' <<< "$payload")"
+            if [ "$status" -eq 0 ] && [ -n "$tag" ]; then
+              export GH_TOKEN="$GITHUB_TOKEN"
+              # 先复制成 ASCII 名：gh 的 "#别名" 遇中文源文件名会退化成 _._.mp4
+              stage="$(mktemp -d)"
+              cp "交付/她就在所有人头顶_三分钟_带声音_15Mbps母版.mp4" "$stage/beijing-suspectcase-180s-1080p-15mbps.mp4"
+              cp "交付/她就在所有人头顶_Cover.jpg" "$stage/beijing-suspectcase-cover.jpg"
+              cp "交付/她就在所有人头顶_Subtitles.srt" "$stage/beijing-suspectcase-subtitles.srt"
+              if ! gh release view "$tag" >/dev/null 2>&1; then
+                gh release create "$tag" --target arena/cdc15412-desktop-tutorial \
+                  --title "北京西站干尸案 · 三分钟成片" \
+                  --notes "1920×1080 / 24fps / 180 秒，15 Mbps 母版、封面、字幕。AI动画情景重现，非真实影像。" 2>&1 | tee -a "$log_file"
+              fi
+              gh release upload "$tag" --clobber "$stage"/* 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}
+              gh release view "$tag" 2>&1 | tee -a "$log_file"
+            fi
+            if [ "$status" -ne 0 ]; then
+              mkdir -p production/beijing1999/qa
+              cp "$log_file" production/beijing1999/qa/render-failure.log
+              git add -f -- production/beijing1999/qa/render-failure.log
+              if ! git diff --cached --quiet; then
+                git -c user.name=github-actions -c user.email=actions@github.com \
+                  commit -m "beijing1999: retain render failure diagnostics" -- production/beijing1999/qa/render-failure.log || true
+                push_branch || true
+              fi
+              tail -n 120 "$log_file" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+              exit "$status"
+            fi
+            exit 0
+          elif [ "$mode" = "qc" ]; then
+            python3 production/beijing1999/build_story.py
+            python3 production/beijing1999/make_contact_sheet.py || true
+            git add -f -- production/beijing1999/qa/sheets/ 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git -c user.name=github-actions -c user.email=actions@github.com \
+                commit -m "beijing1999: QC contact sheets" || true
+              push_branch || true
+            fi
+          else
+            echo "Unsupported continuation mode: $mode" >&2
+            exit 2
+          fi
+
+      # 放大一遍要十几分钟：就算后面的质检没过，也把放大好的片段留给下一次。
+      - name: Keep upscaled footage for the next render
+        if: always() && hashFiles('work/beijing1999/upscaled/*.json') != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: work/beijing1999/upscaled
+          key: beijing-suspectcase-upscaled-${{ github.run_id }}
+
+      - name: Upload footage, provenance and QA reports
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: beijing1999-${{ github.run_number }}
+          path: |
+            work/beijing1999/clips/
+            work/beijing1999/sources/
+            交付/她就在所有人头顶_*.mp4
+            交付/她就在所有人头顶_*.srt
+            交付/她就在所有人头顶_*.jpg
+            production/beijing1999/results.json
+            production/beijing1999/qa/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 7
