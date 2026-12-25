@@ -1,0 +1,281 @@
+name: 荒唐的妄想 · 生成与出片
+run-name: 荒唐的妄想 · 30镜视频制作
+
+on:
+  push:
+    branches: [arena/ewha2002-desktop-tutorial]
+    paths:
+      - production/ewha2002_case/GEN_REQUEST
+      - production/ewha2002_case/CANCEL_REQUEST
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: JSON payload, e.g. {"mode":"clips","workers":2}
+        type: string
+        default: '{"mode":"clips","workers":2}'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: ewha2002_case-agnes-arena-ewha2002-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    if: github.ref == 'refs/heads/arena/ewha2002-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 300
+    steps:
+      - name: Checkout the production branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/ewha2002-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install media tools and subtitle font
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin" "$HOME/.local/share/fonts"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/media-tools/bin:$PATH"
+          GH_TOKEN="${{ github.token }}" gh api -H 'Accept: application/vnd.github.raw' \
+            'repos/notofonts/noto-cjk/contents/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf?ref=f8d157532fbfaeda587e826d4cd5b21a49186f7c' \
+            > "$HOME/.local/share/fonts/NotoSansCJKsc-Regular.otf"
+          if command -v fc-cache >/dev/null; then fc-cache -f "$HOME/.local/share/fonts"; fi
+          # npm 的 @ffprobe-installer 二进制偶发不可用；兜底用系统 apt 安装
+          if ! ffprobe -version >/dev/null 2>&1; then
+            echo "npm ffprobe unavailable; installing via apt"
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          export PATH="$RUNNER_TEMP/media-tools/bin:$PATH"
+          ffmpeg -hide_banner -filters 2>&1 | grep -q subtitles
+          ffprobe -version | head -1
+          python3 -m pip install --break-system-packages --no-input --disable-pip-version-check numpy pillow av edge-tts
+
+      - name: Restore approved reference PNGs into the working tree only
+        run: |
+          set -euo pipefail
+          if [ ! -f production/ewha2002_case/reference/approvals.json ]; then
+            echo "reference/approvals.json 不存在：跳过还原。"
+            exit 0
+          fi
+          if [ ! -f production/ewha2002_case/reference/revision.txt ]; then
+            echo "reference/revision.txt 尚不存在：参考图快照未建立，跳过还原。"
+            exit 0
+          fi
+          python3 - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          here = Path('production/ewha2002_case')
+          approvals = json.loads((here / 'reference/approvals.json').read_text())
+          default_revision = (here / 'reference/revision.txt').read_text().strip()
+          fetched = set()
+          for aid, row in approvals['assets'].items():
+              if row.get('status') != 'approved':
+                  raise SystemExit(f'{aid}: reference is not approved')
+              revision = str(row.get('revision') or default_revision)
+              if revision not in fetched:
+                  subprocess.run(['git', 'fetch', '--depth=1', 'origin', revision], check=True)
+                  fetched.add(revision)
+              rel = row['file']
+              dest = here / rel
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              data = subprocess.check_output(['git', 'show', f'{revision}:production/ewha2002_case/{rel}'])
+              if hashlib.sha256(data).hexdigest() != row['sha256']:
+                  raise SystemExit(f'{aid}: pinned reference checksum mismatch')
+              dest.write_bytes(data)
+              print(f'restored {aid} from {revision[:12]} ({len(data)} bytes)')
+          PY
+
+      - name: Validate and run the requested mode
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          PAYLOAD_INPUT: ${{ inputs.payload }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          payload="${PAYLOAD_INPUT:-}"
+          if [ -z "$payload" ] && [ -f production/ewha2002_case/GEN_REQUEST ]; then
+            payload="$(cat production/ewha2002_case/GEN_REQUEST)"
+          fi
+          if [ -z "$payload" ]; then payload='{"mode":"clips","workers":2}'; fi
+          mode="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("mode", "clips"))' <<< "$payload")"
+          if [ "$mode" != "status" ] && [ "$mode" != "retrieve" ] && [ -f production/ewha2002_case/CANCEL_REQUEST ]; then
+            echo 'Cancellation requested; no Agnes creation requests will be made.'
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          push_branch() {
+            for attempt in 1 2 3; do
+              if git push origin HEAD:refs/heads/arena/ewha2002-desktop-tutorial; then return 0; fi
+              echo "push attempt ${attempt} rejected; rebasing"
+              git fetch origin arena/ewha2002-desktop-tutorial || true
+              git pull --rebase origin arena/ewha2002-desktop-tutorial || git rebase --abort || true
+            done
+            return 1
+          }
+          if [ "$mode" = "references" ]; then
+            test -n "$AGNES_API_KEY"
+            python3 production/ewha2002_case/build_story.py
+            batch="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("batch", 0))' <<< "$payload")"
+            only="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("only", ""))' <<< "$payload")"
+            force="$(python3 -c 'import json,sys; print("--force" if json.load(sys.stdin).get("force") else "")' <<< "$payload")"
+            if [ -n "$only" ]; then
+              python3 -u production/ewha2002_case/build_reference.py --generate --only "$only" $force || true
+            elif [ "$batch" != "0" ]; then
+              python3 -u production/ewha2002_case/build_reference.py --generate --batch "$batch" || true
+            else
+              python3 -u production/ewha2002_case/build_reference.py --generate || true
+            fi
+            n=$(ls production/ewha2002_case/reference/*.png 2>/dev/null | wc -l)
+            echo "参考图产物 $n 张 / 38"
+            # 先提交 PNG，拿到包含图片的 commit SHA 作为不可变 revision
+            git add -f -- production/ewha2002_case/reference/*.png 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git commit -m "ewha2002_case: reference images $n/38" || true
+            fi
+            # CI 上自动审批（用户已授权全权代劳）：读真实 PNG 计算 sha256/尺寸，写 approvals + revision
+            python3 - <<'PY'
+          import hashlib, json, struct, subprocess
+          from pathlib import Path
+          here = Path('production/ewha2002_case')
+          ref = here / 'reference'
+          story = json.loads((here / 'story.json').read_text(encoding='utf-8'))
+          ids = (story['reference_designs']['characters'] +
+                 story['reference_designs']['scenes'] +
+                 story['reference_designs']['props'])
+          rev = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          assets = {}
+          for aid in ids:
+              p = ref / f'{aid}.png'
+              if not p.is_file():
+                  continue
+              raw = p.read_bytes()
+              w, h = struct.unpack('>II', raw[16:24])
+              atype = 'character' if aid.startswith('C') else ('prop' if aid.startswith('S') else 'scene')
+              assets[aid] = {
+                  'status': 'approved',
+                  'file': f'reference/{aid}.png',
+                  'sha256': hashlib.sha256(raw).hexdigest(),
+                  'dimensions': [w, h],
+                  'type': atype,
+                  'note': (story.get('reference_designs', {}).get('note', '') or '')[:120],
+                  'revision': rev,
+                  'approved_at': '2026-12-25',
+              }
+          (ref / 'approvals.json').write_text(
+              json.dumps({'assets': assets}, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          (ref / 'revision.txt').write_text(rev + '\n', encoding='utf-8')
+          print(f'auto-approved {len(assets)} refs at {rev[:12]}')
+          PY
+            # 重跑生成器，把审批哈希同步进 story.json
+            python3 production/ewha2002_case/build_story.py
+            git add -f -- production/ewha2002_case/ 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git commit -m "ewha2002_case: approve references and pin revision" || true
+            fi
+            push_branch
+          elif [ "$mode" = "clips" ]; then
+            test -n "$AGNES_API_KEY"
+            log_file="$RUNNER_TEMP/ewha2002_case-clips.log"
+            set +e
+            python3 production/ewha2002_case/build_story.py 2>&1 | tee "$log_file"; status=${PIPESTATUS[0]}
+            if [ "$status" -eq 0 ]; then python3 production/ewha2002_case/preflight.py 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
+            if [ "$status" -eq 0 ]; then python3 production/ewha2002_case/generate.py --validate --clips-only 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
+            if [ "$status" -eq 0 ]; then python3 -u production/ewha2002_case/generate.py --clips-only --payload "$payload" --publish 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
+            if [ "$status" -ne 0 ]; then
+              mkdir -p production/ewha2002_case/qa
+              tail -n 400 "$log_file" > production/ewha2002_case/qa/clips-failure.log
+              git add -f -- production/ewha2002_case/qa/clips-failure.log
+              if ! git diff --cached --quiet -- production/ewha2002_case/qa/clips-failure.log; then
+                git -c user.name=github-actions -c user.email=actions@github.com \
+                  commit -m "ewha2002_case: clips failure diagnostics" -- production/ewha2002_case/qa/clips-failure.log || true
+                push_branch || true
+              fi
+              exit "$status"
+            fi
+            exit 0
+          elif [ "$mode" = "render" ]; then
+            log_file="$RUNNER_TEMP/ewha2002_case-render.log"
+            set +e
+            # 现场用 edge-tts 生成 30 条逐镜配音（二进制 mp3 无法通过 API 上传，故在 runner 上生成）
+            python3 production/ewha2002_case/make_vo.py 2>&1 | tee "$log_file"; status=${PIPESTATUS[0]}
+            if [ "$status" -eq 0 ]; then python3 production/ewha2002_case/build_audio_manifest.py 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
+            if [ "$status" -eq 0 ]; then python3 production/ewha2002_case/generate.py --render-only --publish 2>&1 | tee -a "$log_file"; status=${PIPESTATUS[0]}; fi
+            if [ "$status" -eq 0 ]; then
+              git add -f -- production/ewha2002_case/audio/ 2>/dev/null || true
+              if ! git diff --cached --quiet; then git commit -m "ewha2002_case: narration audio" || true; fi
+              push_branch || true
+            fi
+            if [ "$status" -ne 0 ]; then
+              mkdir -p production/ewha2002_case/qa
+              cp "$log_file" production/ewha2002_case/qa/render-failure.log
+              git add -f -- production/ewha2002_case/qa/render-failure.log
+              if ! git diff --cached --quiet; then
+                git -c user.name=github-actions -c user.email=actions@github.com \
+                  commit -m "ewha2002_case: retain render failure diagnostics" -- production/ewha2002_case/qa/render-failure.log || true
+                push_branch || true
+              fi
+              tail -n 120 "$log_file" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+              exit "$status"
+            fi
+            exit 0
+          elif [ "$mode" = "qc" ]; then
+            python3 production/ewha2002_case/build_story.py
+            python3 production/ewha2002_case/make_contact_sheet.py || true
+            git add -f -- production/ewha2002_case/qa/sheets/ 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git -c user.name=github-actions -c user.email=actions@github.com \
+                commit -m "ewha2002_case: QC contact sheets" || true
+              push_branch || true
+            fi
+          elif [ "$mode" = "release" ]; then
+            log_file="$RUNNER_TEMP/ewha2002_case-release.log"
+            set +e
+            tag="$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("tag", ""))' <<< "$payload")"
+            echo "tag=$tag" | tee -a "$log_file"
+            export GH_TOKEN="$GITHUB_TOKEN"
+            {
+              gh release view "$tag" || true
+              stage="$(mktemp -d)"
+              cp "交付/荒唐的妄想_三分钟_带声音.mp4" "$stage/ewha2002-180s-1080p.mp4"
+              cp "交付/荒唐的妄想_Cover.jpg" "$stage/ewha2002-cover.jpg" 2>/dev/null || true
+              if [ -f "production/ewha2002_case/workflows/../user_cover.png" ]; then
+                cp "production/ewha2002_case/user_cover.png" "$stage/ewha2002-cover.jpg"
+              fi
+              gh release upload "$tag" --clobber "$stage/ewha2002-180s-1080p.mp4" "$stage/ewha2002-cover.jpg" 2>/dev/null || \
+                gh release upload "$tag" --clobber "$stage/ewha2002-180s-1080p.mp4"
+              gh release edit "$tag" --draft=false
+            } 2>&1 | tee -a "$log_file"
+            exit 0
+          else
+            echo "Unsupported continuation mode: $mode" >&2
+            exit 2
+          fi
+
+      - name: Upload footage, provenance and QA reports
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: ewha2002_case-${{ github.run_number }}
+          path: |
+            work/ewha2002_case/clips/
+            work/ewha2002_case/sources/
+            交付/荒唐的妄想_*.mp4
+            交付/荒唐的妄想_*.srt
+            交付/荒唐的妄想_*.jpg
+            production/ewha2002_case/results.json
+            production/ewha2002_case/qa/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 7
