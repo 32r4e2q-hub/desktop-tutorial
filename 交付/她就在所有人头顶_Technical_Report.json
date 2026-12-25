@@ -1,0 +1,944 @@
+{
+  "film": "北京西站干尸案_三分钟_带声音.mp4",
+  "duration_seconds": 180,
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "frames": 4320,
+  "measured": {
+    "review": {
+      "mb": 82.5,
+      "mbps": 3.85,
+      "audio_seconds": 180.0,
+      "mean_db": -14.8,
+      "peak_db": -3.4
+    },
+    "master": {
+      "mb": 370.3,
+      "mbps": 17.26,
+      "audio_seconds": 180.0,
+      "mean_db": -14.8,
+      "peak_db": -3.4
+    }
+  },
+  "mix": {
+    "mean_db": -14.74,
+    "peak_db": -3.8,
+    "bus_gain_db": 5.5,
+    "voice_speech_db": -10.37,
+    "sfx_under_voice_db": -24.41,
+    "sfx_in_pauses_db": -19.75,
+    "talk_ratio": 0.795,
+    "max_atempo": 1.0328,
+    "aac_passes": 2,
+    "aac_peak_db": -3.37
+  },
+  "subtitle_cues": 84,
+  "upscaler": "FSRCNN x2 (models/fsrcnn_x2.onnx)",
+  "cover": "北京西站干尸案_Cover.jpg",
+  "cover_sha256": "e70f6f9827baf7e22fbf48512d25aa1584cd3a94ee73793ecf573b671e0e23ea",
+  "cover_source": "成片第 2 秒画面 + 后期标题",
+  "audio": "旁白 + 代码合成音效，无音乐",
+  "shots": [
+    {
+      "id": "S01",
+      "target_seconds": 6,
+      "source_sha256": "7d8a497d50c9f9ef74fd5014e07d4614a6934894f887824cdbf70ce007dc0d7a",
+      "upscale": {
+        "source_sha256": "7d8a497d50c9f9ef74fd5014e07d4614a6934894f887824cdbf70ce007dc0d7a",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.12,
+      "mean_luma_before": 21.4,
+      "narration": {
+        "lead": 0.04,
+        "atempo": 1.0174,
+        "spoken": 5.9,
+        "voice_id": "edge-xiaoxiao"
+      }
+    },
+    {
+      "id": "S02",
+      "target_seconds": 6,
+      "source_sha256": "95fab0a7532d9da0f2009f52af5c216c0d6daa07308c2f5add7e91d171cac942",
+      "upscale": {
+        "source_sha256": "95fab0a7532d9da0f2009f52af5c216c0d6daa07308c2f5add7e91d171cac942",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 53.7,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.653,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S03",
+      "target_seconds": 6,
+      "source_sha256": "a34e1e4ef8d6a53b633557853337d21d62ecd2469fa14df3fdd359c6f66a3cc4",
+      "upscale": {
+        "source_sha256": "a34e1e4ef8d6a53b633557853337d21d62ecd2469fa14df3fdd359c6f66a3cc4",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.011,
+      "mean_luma_before": 39.4,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 5.278,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S04",
+      "target_seconds": 6,
+      "source_sha256": "3d91d36fc8de8e7af67fa96e6e18cd01915f53f6ba274a22228fd3fc890ee2d4",
+      "upscale": {
+        "source_sha256": "3d91d36fc8de8e7af67fa96e6e18cd01915f53f6ba274a22228fd3fc890ee2d4",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.192,
+      "mean_luma_before": 30.3,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 2.887,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S05",
+      "target_seconds": 7,
+      "source_sha256": "24751ef2475a4408cb8b4b5cc5a7e416d70d8e38f970b234ef37ce4bcd06ed77",
+      "upscale": {
+        "source_sha256": "24751ef2475a4408cb8b4b5cc5a7e416d70d8e38f970b234ef37ce4bcd06ed77",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 168,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.188,
+      "mean_luma_before": 31.1,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.694,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S06",
+      "target_seconds": 6,
+      "source_sha256": "3122ceee8f32c2ad34fe038e0d3209fdfe25922babd2345d35d589e90402001e",
+      "upscale": {
+        "source_sha256": "3122ceee8f32c2ad34fe038e0d3209fdfe25922babd2345d35d589e90402001e",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 41.5,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.354,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S07",
+      "target_seconds": 6,
+      "source_sha256": "7c47d1d0b881cc07b095828c1b68dec4d67d6d8243f343c98c1506f709c345d4",
+      "upscale": {
+        "source_sha256": "7c47d1d0b881cc07b095828c1b68dec4d67d6d8243f343c98c1506f709c345d4",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 47.8,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 3.321,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S08",
+      "target_seconds": 6,
+      "source_sha256": "d3e0ed0e381e5c537b5d4c78b8fc236d077e1765b72f5f083cdcadba92279756",
+      "upscale": {
+        "source_sha256": "d3e0ed0e381e5c537b5d4c78b8fc236d077e1765b72f5f083cdcadba92279756",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 40.1,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 5.128,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S09",
+      "target_seconds": 6,
+      "source_sha256": "ac92ea59a6ad2fed272b5057516b2f40e09bbafcd16c3b30fc1ba6eaea4c05ff",
+      "upscale": {
+        "source_sha256": "ac92ea59a6ad2fed272b5057516b2f40e09bbafcd16c3b30fc1ba6eaea4c05ff",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 66.4,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.775,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S10",
+      "target_seconds": 6,
+      "source_sha256": "04233a12055c97a8a5266f298e759c1e65c75a2654872e7eb388a6596b4fbfa7",
+      "upscale": {
+        "source_sha256": "04233a12055c97a8a5266f298e759c1e65c75a2654872e7eb388a6596b4fbfa7",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.007,
+      "mean_luma_before": 39.6,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.952,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S11",
+      "target_seconds": 6,
+      "source_sha256": "17c2265408552922349b1d2eaf6f5c0c77aa9f6988681436e03b3bd3c20ace66",
+      "upscale": {
+        "source_sha256": "17c2265408552922349b1d2eaf6f5c0c77aa9f6988681436e03b3bd3c20ace66",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 58.6,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 3.974,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S12",
+      "target_seconds": 6,
+      "source_sha256": "289f6f023a184620e48898a61dcb91f010eb1ac66ad9df292ba9414953061353",
+      "upscale": {
+        "source_sha256": "289f6f023a184620e48898a61dcb91f010eb1ac66ad9df292ba9414953061353",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.192,
+      "mean_luma_before": 30.3,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 3.403,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S13",
+      "target_seconds": 6,
+      "source_sha256": "79c7c81ffed7c12648a08ec9cc721f499c2668997489aa277caccfe664b04378",
+      "upscale": {
+        "source_sha256": "79c7c81ffed7c12648a08ec9cc721f499c2668997489aa277caccfe664b04378",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.048,
+      "mean_luma_before": 37.2,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.585,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S14",
+      "target_seconds": 7,
+      "source_sha256": "a46d8c9014a3166a7acff82d3166288db942cf75c3c73739a7c9268b91f96a25",
+      "upscale": {
+        "source_sha256": "a46d8c9014a3166a7acff82d3166288db942cf75c3c73739a7c9268b91f96a25",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 168,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.116,
+      "mean_luma_before": 33.5,
+      "narration": {
+        "lead": 0.04,
+        "atempo": 1.0,
+        "spoken": 6.872,
+        "voice_id": "edge-xiaoxiao"
+      }
+    },
+    {
+      "id": "S15",
+      "target_seconds": 6,
+      "source_sha256": "0d877d524a9a35a97dcaf3a38bb3a383395c00fe98423366429246dc630c7aae",
+      "upscale": {
+        "source_sha256": "0d877d524a9a35a97dcaf3a38bb3a383395c00fe98423366429246dc630c7aae",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.32,
+      "mean_luma_before": 8.8,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 3.919,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S16",
+      "target_seconds": 6,
+      "source_sha256": "51fdf5e3bf6c7bb90774dd8b1dc215ebcb8d981656df822ddb27cd4daa790538",
+      "upscale": {
+        "source_sha256": "51fdf5e3bf6c7bb90774dd8b1dc215ebcb8d981656df822ddb27cd4daa790538",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 49.3,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 5.088,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S17",
+      "target_seconds": 6,
+      "source_sha256": "e5a1c7aed40b8a1d7d2ba206aa542305da9aa79a0c4f2de5a08f2ee5d07e9425",
+      "upscale": {
+        "source_sha256": "e5a1c7aed40b8a1d7d2ba206aa542305da9aa79a0c4f2de5a08f2ee5d07e9425",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 40.9,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.245,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S18",
+      "target_seconds": 6,
+      "source_sha256": "9ebc419f6e222fe2ee7b9e3ac31d11a2c04685b0d1a4164ed0bd4f18c9ca63b0",
+      "upscale": {
+        "source_sha256": "9ebc419f6e222fe2ee7b9e3ac31d11a2c04685b0d1a4164ed0bd4f18c9ca63b0",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 66.2,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 5.527,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S19",
+      "target_seconds": 6,
+      "source_sha256": "009a23c0fe23f94be68f218c1b94981f7209134099f94eca3f59cdaa26fcb94b",
+      "upscale": {
+        "source_sha256": "009a23c0fe23f94be68f218c1b94981f7209134099f94eca3f59cdaa26fcb94b",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.306,
+      "mean_luma_before": 25.5,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 3.933,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S20",
+      "target_seconds": 6,
+      "source_sha256": "2b8264b705d18a3c6d5b20f2adb8c0ab452c85d9d8eb269c7d4c218ac7ce4d99",
+      "upscale": {
+        "source_sha256": "2b8264b705d18a3c6d5b20f2adb8c0ab452c85d9d8eb269c7d4c218ac7ce4d99",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.109,
+      "mean_luma_before": 33.7,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 5.142,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S21",
+      "target_seconds": 7,
+      "source_sha256": "491cb063e2b47d20d4d622f6bb0e2d823c5b752a24ce0036d97b6bd80a73cba4",
+      "upscale": {
+        "source_sha256": "491cb063e2b47d20d4d622f6bb0e2d823c5b752a24ce0036d97b6bd80a73cba4",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 168,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.094,
+      "mean_luma_before": 34.3,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 5.237,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S22",
+      "target_seconds": 6,
+      "source_sha256": "24fee87337b53b62f080bd493cc07e392e5450303f7624363bf90c07be798e66",
+      "upscale": {
+        "source_sha256": "24fee87337b53b62f080bd493cc07e392e5450303f7624363bf90c07be798e66",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.065,
+      "mean_luma_before": 36.1,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 5.473,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S23",
+      "target_seconds": 5,
+      "source_sha256": "a8735a794054c76cc3da61910a722d99d3d0a4c1a10e2695fcd3fca093120c6a",
+      "upscale": {
+        "source_sha256": "a8735a794054c76cc3da61910a722d99d3d0a4c1a10e2695fcd3fca093120c6a",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 120,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 41.8,
+      "narration": {
+        "lead": 0.04,
+        "atempo": 1.0023,
+        "spoken": 4.9,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S24",
+      "target_seconds": 6,
+      "source_sha256": "183e2195a3fa4213952acc28c495c3bf5c8822b62f8821d3bbccb6cb83c04fe4",
+      "upscale": {
+        "source_sha256": "183e2195a3fa4213952acc28c495c3bf5c8822b62f8821d3bbccb6cb83c04fe4",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.079,
+      "mean_luma_before": 35.4,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.965,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S25",
+      "target_seconds": 6,
+      "source_sha256": "a458addfe7b4a0cebe4a4b511fa19c125a7fd9b9f9eaff3275b22dd22d0ca0c9",
+      "upscale": {
+        "source_sha256": "a458addfe7b4a0cebe4a4b511fa19c125a7fd9b9f9eaff3275b22dd22d0ca0c9",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.16,
+      "mean_luma_before": 32.7,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.109,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S26",
+      "target_seconds": 6,
+      "source_sha256": "81968aec4e44c1789f96294bd1ab113146c64f6f6a45c0b153bba5c15c52c94f",
+      "upscale": {
+        "source_sha256": "81968aec4e44c1789f96294bd1ab113146c64f6f6a45c0b153bba5c15c52c94f",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.207,
+      "mean_luma_before": 31.6,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.626,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S27",
+      "target_seconds": 5,
+      "source_sha256": "95cb81fbc5212f7c142908dcb46b68fcd97184cba7e133f877f1f09b515c6f0b",
+      "upscale": {
+        "source_sha256": "95cb81fbc5212f7c142908dcb46b68fcd97184cba7e133f877f1f09b515c6f0b",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 120,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.25,
+      "mean_luma_before": 30.2,
+      "narration": {
+        "lead": 0.04,
+        "atempo": 1.0328,
+        "spoken": 4.9,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S28",
+      "target_seconds": 6,
+      "source_sha256": "98b0c8621430029c1b682b3b9f0702d2a1a8b164778c5464be4c9f123d3e5491",
+      "upscale": {
+        "source_sha256": "98b0c8621430029c1b682b3b9f0702d2a1a8b164778c5464be4c9f123d3e5491",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 61.4,
+      "narration": {
+        "lead": 0.04,
+        "atempo": 1.0,
+        "spoken": 5.894,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S29",
+      "target_seconds": 6,
+      "source_sha256": "a0493b458305b5bde927dd9648a6ac2d7b7846b827cf5f78ad4d3a219a1bbf96",
+      "upscale": {
+        "source_sha256": "a0493b458305b5bde927dd9648a6ac2d7b7846b827cf5f78ad4d3a219a1bbf96",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 144,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 23.0,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 3.865,
+        "voice_id": "edge-yunjian"
+      }
+    },
+    {
+      "id": "S30",
+      "target_seconds": 5,
+      "source_sha256": "6085cc831e6238ad171ae7bb9333cae803a567df5a145f7bc8371d0fd63fa67b",
+      "upscale": {
+        "source_sha256": "6085cc831e6238ad171ae7bb9333cae803a567df5a145f7bc8371d0fd63fa67b",
+        "model_sha256": "2df53944d5da0f6fbb552e3ef493769bd5483444fee09c29b6c65fc048574d60",
+        "frames": 120,
+        "trim_in": 0.0,
+        "source_size": [
+          1280,
+          720
+        ],
+        "crop": [
+          1280,
+          720,
+          0,
+          0
+        ],
+        "held_frames": 0
+      },
+      "gamma": 1.0,
+      "mean_luma_before": 19.5,
+      "narration": {
+        "lead": 0.16,
+        "atempo": 1.0,
+        "spoken": 4.005,
+        "voice_id": "edge-yunjian"
+      }
+    }
+  ]
+}

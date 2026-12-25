@@ -1214,7 +1214,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1261,11 +1261,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-25T04:21:25Z",
   "run_id": "51709582876",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/beijing1999/clips/北京西站干尸案_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/beijing1999/clips/她就在所有人头顶_Cover.jpg",
+    "delivered": {
+      "她就在所有人头顶_三分钟_带声音.mp4": {
+        "bytes": 86547557,
+        "sha256": "3901399797dc383e41c0bdda847a1b6c0899d58bdcc1e48592fa6d7de42edc95"
+      },
+      "她就在所有人头顶_Subtitles.srt": {
+        "bytes": 4486,
+        "sha256": "97a85e34c8e80de29c2a479aa1423969805b02e0651d7a3444d8c2a6afa631fe"
+      },
+      "她就在所有人头顶_Technical_Report.json": {
+        "bytes": 24258,
+        "sha256": "48bc5d097d33a5a22435c7ad60a3bef531f0bdc76cbaf63e47f837172c6d3370"
+      },
+      "她就在所有人头顶_三分钟_带声音_15Mbps母版.mp4": {
+        "bytes": 388266252,
+        "sha256": "4dd388e05de7c25f976c9a755704f46f73e441fe59a27186c4df5bdff12c90e8"
+      }
+    }
+  }
 }
