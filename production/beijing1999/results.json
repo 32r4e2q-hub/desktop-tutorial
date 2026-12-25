@@ -928,9 +928,9 @@
     "S24": {
       "id": "S24",
       "request_hash": "626bbd6cd4cc53a29ab2541e758d905454bfb2ab3e5a5ae259d6c8d44aa95792",
-      "status": "queued",
+      "status": "downloaded",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-25T03:24:28Z",
+      "updated_at": "2026-12-25T03:27:43Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n看守所高窗走廊，一张空担架床被推向尽头，铁门在远处关上，光栅把地面切成一格一格。运镜：走廊纵深固定缓慢推近。色调：高窗光栅冷灰。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -948,14 +948,19 @@
       "video_id": "task_ILC07oiaEqaLTMZSoV7LHiyvHo6ELb7U",
       "task_id": "task_ILC07oiaEqaLTMZSoV7LHiyvHo6ELb7U",
       "requested_seconds": 6.0,
-      "requested_size": "720P"
+      "requested_size": "720P",
+      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_ILC07oiaEqaLTMZSoV7LHiyvHo6ELb7U.mp4",
+      "bytes": 1371534,
+      "sha256": "183e2195a3fa4213952acc28c495c3bf5c8822b62f8821d3bbccb6cb83c04fe4",
+      "reported_size": "720P",
+      "reported_seconds": "6"
     },
     "S25": {
       "id": "S25",
       "request_hash": "0957f214f36de91829ad3173b696518db7d73caa1580d71e2f681c6171a6b669",
-      "status": "rate_limited",
+      "status": "waiting_create_slot",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-25T03:24:52Z",
+      "updated_at": "2026-12-25T03:24:53Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C03锚点】三十多岁的工地工人，深蓝工装沾着灰，短发黝黑，神情闪躲\n\n法庭被告席，两名深色衣服的男人并排站立的背影，法官席在背景虚化，高窗冷灰光落在他们肩线上。运镜：背后固定极慢推近。色调：灰青法庭色。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
@@ -966,8 +971,8 @@
         "seed": 1999100753,
         "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/211abdfde6d232d1c9e2ae334f8f69f1d85b5ae4/production/beijing1999/reference/P25.jpg"
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 03:29:27. (request id: 20261225032451950441392OmGtCM2l) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
       "applied_cooldown_seconds": 276.0
     },
@@ -1059,7 +1064,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-25T03:24:52Z",
+  "updated_at": "2026-12-25T03:27:43Z",
   "run_id": "51709582876",
   "previous_results": {},
   "provider_outage": {
