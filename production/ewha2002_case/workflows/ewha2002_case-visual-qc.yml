@@ -42,6 +42,24 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r production/requirements.txt
 
+      - name: Restore source clips and subtitle sidecar from the latest successful render artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/467576258/runs?branch=arena/ewha2002-desktop-tutorial&status=success&per_page=20" \
+            --jq '.workflow_runs[] | select(.name | contains("生成与出片")) | .id' | head -1)
+          echo "render run_id=$run_id"
+          if [ -n "$run_id" ]; then
+            art=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[0].name // empty')
+            echo "artifact=$art"
+            if [ -n "$art" ]; then
+              gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n "$art" -D "$RUNNER_TEMP/ewha-art"
+              cp -r "$RUNNER_TEMP/ewha-art/$art"/. .
+            fi
+          fi
+          ls work/ewha2002_case/clips/S01.mp4 交付/荒唐的妄想_Subtitles.srt
+
       - name: Run the source and final-film QC
         run: python3 production/ewha2002_case/qc.py
 
