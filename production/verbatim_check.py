@@ -171,11 +171,17 @@ def load_chapters(project: Path, timing: Path | None) -> list[dict]:
     """章节文本来自 story.json，时间轴来自出片时的实测报告——两者都不是猜的。"""
     story = json.loads((project / "story.json").read_text(encoding="utf-8"))
     texts = {row["id"]: row["text"] for row in story["chapters"]}
+    shot_texts = {row["id"]: row["narration"] for row in story.get("shots", [])}
 
     manifest = project / "audio" / "manifest.json"
     if manifest.is_file():
         for row in json.loads(manifest.read_text(encoding="utf-8"))["clips"]:
-            if texts.get(row["id"]) != row["text"]:
+            expected = texts.get(row["id"])
+            if expected is None:
+                expected = shot_texts.get(row["id"])
+            if expected is None:
+                raise VerdictError(f"{row['id']}: 配音清单中的条目在 story.json 里不存在")
+            if expected != row["text"]:
                 raise VerdictError(f"{row['id']}: 剧本与配音清单的文字不一致，先修再听检")
 
     timing_path = timing
