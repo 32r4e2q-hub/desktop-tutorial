@@ -593,9 +593,20 @@
     "S17": {
       "id": "S17",
       "request_hash": "41139e241971265c522869283355f02e506c5b26820d41ffca347ca3f30abccc",
-      "status": "retrying_create",
+      "status": "submitting",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-25T02:30:34Z"
+      "updated_at": "2026-12-25T02:44:16Z",
+      "request_payload": {
+        "model": "agnes-video-2.5-flash",
+        "prompt": "【STYLE】以给定首帧为准向后演绎：电影级写实犯罪剧画面，35mm胶片颗粒、浅景深、低调光、冷青灰色调；全程只有这一个场景、一个连续镜头，保持首帧里的人物、服装、道具、布光与构图不变，不切换场景、不拼贴、不分屏；动作真实、缓慢、克制，人体比例正常，手指数量正确；镜头平稳，禁止甩镜；人物均为虚构演员式形象，画面为AI情景演绎、非真实影像；底部四分之一保持低干扰，画面里不出现任何文字。\n\n【C02锚点】五十多岁的中国妇女，齐耳短发，深色外套，眼神焦虑而倔强\n\n鉴定中心冷光台面，一只密封证物袋放在灯下，对面女人的双手捂住了脸、虚化在焦外，台面反着白光。运镜：越证物袋推向那双手。色调：冷白鉴定光。真实连续运动贯穿全镜，不要任何文字。\n\n【NEGATIVE】卡通，动漫，夸张表情，过曝，文字，字幕，水印，招牌，数字，标志，血腥，伤口，暴力过程，裸露，畸形手指，多余肢体，面部崩坏，人物突然消失或增加，物体凭空变形，画面闪烁，风格突变，镜头切换，拼版，分屏，黑边，竖屏，静止不动的图片。",
+        "seconds": "6",
+        "size": "720P",
+        "mode": "keyframe",
+        "n": 1,
+        "seed": 1999100752,
+        "first_frame": "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/211abdfde6d232d1c9e2ae334f8f69f1d85b5ae4/production/beijing1999/reference/P17.jpg"
+      },
+      "error": null
     },
     "S18": {
       "id": "S18",
@@ -741,7 +752,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-25T02:44:15Z",
+  "updated_at": "2026-12-25T02:44:16Z",
   "run_id": "51709582876",
   "previous_results": {}
 }
