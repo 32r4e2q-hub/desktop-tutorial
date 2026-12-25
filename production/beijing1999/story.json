@@ -30,9 +30,12 @@
     "POLICE": "C04"
   },
   "narration_spec": {
-    "voice_id": "pending_voice_selection",
-    "role_voice_ids": {},
-    "description": "悬疑纪录片向低沉普通话男声，克制压抑",
+    "voice_id": "edge-yunjian",
+    "role_voice_ids": {
+      "narrator": "edge-yunjian",
+      "woman": "edge-xiaoxiao"
+    },
+    "description": "云健：悬疑纪录片向低沉普通话男声，克制压抑；两句强调用晓晓女声",
     "language": "zh-CN",
     "target_characters_per_second": 4.2,
     "alignment": "一镜一句，一镜一条TTS；只在确有必要时加速，不慢放"
