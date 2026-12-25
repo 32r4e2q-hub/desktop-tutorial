@@ -163,6 +163,9 @@ SCENES: dict[str, dict] = {
         "darkness at the end of the road."},
 }
 
+FIRST_WAVE = ["C01", "C03", "P15"]
+
+
 def build_prompt(asset_id: str) -> str:
     return LOOK + SCENES[asset_id]["prompt"] + NO_TEXT
 
