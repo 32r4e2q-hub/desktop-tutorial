@@ -74,7 +74,11 @@ jobs:
             echo "No changes to publish"
           else
             git commit -m "Add the verbatim listening check for $PROJECT"
-            git push origin "HEAD:$BRANCH"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:$BRANCH"; then break; fi
+              git fetch origin "$BRANCH" || true
+              git pull --rebase origin "$BRANCH" || git rebase --abort || true
+            done
             echo "PUBLISHED_COMMIT $(git rev-parse HEAD)"
           fi
 
