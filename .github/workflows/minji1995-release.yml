@@ -1,0 +1,21 @@
+name: minji1995 release asset
+on:
+  push:
+    branches: [arena/ewha2002-desktop-tutorial]
+    paths:
+      - production/minji1995/RELEASE_REQUEST
+permissions:
+  contents: write
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download MP4 via GitHub API and publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/delivery/ep50_minji1995.mp4?ref=$GITHUB_SHA" > ep50_minji1995.mp4
+          ls -lh ep50_minji1995.mp4
+          gh release delete ep50-minji1995-mp4 --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release create ep50-minji1995-mp4 ep50_minji1995.mp4 --repo "$GITHUB_REPOSITORY" --title "第50期 闵记旅馆灭门案｜三分钟成片 MP4" --notes "180秒 1080P 横版成片，手机可直接下载" --target "$GITHUB_SHA"
