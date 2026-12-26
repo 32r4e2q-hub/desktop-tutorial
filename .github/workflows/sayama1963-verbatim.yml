@@ -1,0 +1,90 @@
+name: 狭山事件 · 逐字听检
+run-name: 听检 · sayama1963 · ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/ewha2002-desktop-tutorial
+    paths:
+      - production/sayama1963/VERBATIM_REQUEST
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sayama1963-verbatim-arena-ewha2002-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  listen:
+    if: github.ref == 'refs/heads/arena/ewha2002-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    env:
+      HF_ENDPOINT: ${{ vars.HF_ENDPOINT || 'https://huggingface.co' }}
+      HF_HUB_DISABLE_XET: ${{ vars.HF_HUB_DISABLE_XET || '1' }}
+      WHISPER_CACHE_DIR: ${{ vars.WHISPER_CACHE_DIR }}
+    steps:
+      - name: Check out the branch this was run from
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Bootstrap engine scripts from the proven reference project
+        run: python3 production/sayama1963/bootstrap.py
+
+      - name: Install ffmpeg and Python dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install -r production/requirements.txt
+          python -m pip install "faster-whisper>=1.1,<2" || \
+          python -m pip install --break-system-packages "faster-whisper>=1.1,<2"
+
+      - name: Transcribe the delivered film and compare it to the script
+        id: check
+        continue-on-error: true
+        env:
+          PROJECT: sayama1963
+          FILM: 交付/狭山事件_他到死都没等来无罪判决_三分钟_带声音.mp4
+          MODEL: small
+          MAX_CER: "0.15"
+        run: |
+          python3 -u production/verbatim_check.py \
+            --film "$FILM" \
+            --project "production/$PROJECT" \
+            --work "work/$PROJECT/verbatim" \
+            --narration "production/$PROJECT/audio" \
+            --model "$MODEL" \
+            --max-cer "$MAX_CER"
+
+      - name: Publish the report back to the branch
+        env:
+          PROJECT: sayama1963
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          mkdir -p "production/$PROJECT/delivery"
+          cp "work/$PROJECT/verbatim/verbatim-check.json" "production/$PROJECT/delivery/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "production/$PROJECT/delivery/verbatim-check.json"
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+          else
+            git commit -m "Add the verbatim listening check for $PROJECT"
+            git push origin "HEAD:$BRANCH"
+            echo "PUBLISHED_COMMIT $(git rev-parse HEAD)"
+          fi
+
+      - name: Upload the transcript slices and the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sayama1963-verbatim-${{ github.run_number }}
+          path: |
+            work/sayama1963/verbatim/
+            production/sayama1963/delivery/verbatim-check.json
+          if-no-files-found: warn
+          retention-days: 14
