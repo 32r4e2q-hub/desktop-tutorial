@@ -1,0 +1,69 @@
+{
+  "film": "交付/狭山事件_他到死都没等来无罪判决_三分钟_带声音.mp4",
+  "container_seconds": 180.0,
+  "video": {
+    "codec": "h264",
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": "24/1",
+    "frames": 4320,
+    "seconds": 180.0
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "seconds": 180.0
+  },
+  "subtitle_cues": 30,
+  "cues_without_speech": [],
+  "max_lead_seconds": 0.1,
+  "failures": [],
+  "status": "PASS"
+}
+
+PASS：时长/帧数/音轨长度/字幕窗口/字幕与语音同步全部通过
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '交付/狭山事件_他到死都没等来无罪判决_三分钟_带声音.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf58.24.100
+  Duration: 00:03:00.02, start: 0.000000, bitrate: 2412 kb/s
+    Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p, 1920x1080 [SAR 1:1 DAR 16:9], 2233 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 173 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+  Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf58.24.100
+    Stream #0:0(und): Video: wrapped_avframe, yuv420p, 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 24 fps, 24 tbn, 24 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc58.42.100 wrapped_avframe
+    Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      encoder         : Lavc58.42.100 pcm_s16le
+frame=  210 fps=0.0 q=-0.0 size=N/A time=00:00:08.91 bitrate=N/A speed=17.7x    frame=  428 fps=426 q=-0.0 size=N/A time=00:00:17.98 bitrate=N/A speed=17.9x    frame=  669 fps=444 q=-0.0 size=N/A time=00:00:28.03 bitrate=N/A speed=18.6x    frame=  905 fps=451 q=-0.0 size=N/A time=00:00:37.86 bitrate=N/A speed=18.9x    frame= 1139 fps=454 q=-0.0 size=N/A time=00:00:47.61 bitrate=N/A speed=  19x    frame= 1384 fps=460 q=-0.0 size=N/A time=00:00:57.81 bitrate=N/A speed=19.2x    frame= 1630 fps=465 q=-0.0 size=N/A time=00:01:08.07 bitrate=N/A speed=19.4x    frame= 1812 fps=452 q=-0.0 size=N/A time=00:01:15.64 bitrate=N/A speed=18.9x    frame= 1997 fps=443 q=-0.0 size=N/A time=00:01:23.37 bitrate=N/A speed=18.5x    frame= 2197 fps=438 q=-0.0 size=N/A time=00:01:31.69 bitrate=N/A speed=18.3x    frame= 2402 fps=436 q=-0.0 size=N/A time=00:01:40.24 bitrate=N/A speed=18.2x    frame= 2619 fps=435 q=-0.0 size=N/A time=00:01:49.29 bitrate=N/A speed=18.2x    frame= 2823 fps=433 q=-0.0 size=N/A time=00:01:57.78 bitrate=N/A speed=18.1x    frame= 3041 fps=433 q=-0.0 size=N/A time=00:02:06.86 bitrate=N/A speed=18.1x    frame= 3253 fps=433 q=-0.0 size=N/A time=00:02:15.70 bitrate=N/A speed=18.1x    frame= 3452 fps=431 q=-0.0 size=N/A time=00:02:24.00 bitrate=N/A speed=  18x    frame= 3648 fps=428 q=-0.0 size=N/A time=00:02:32.14 bitrate=N/A speed=17.8x    frame= 3831 fps=424 q=-0.0 size=N/A time=00:02:39.78 bitrate=N/A speed=17.7x    frame= 4109 fps=431 q=-0.0 size=N/A time=00:02:51.37 bitrate=N/A speed=  18x    frame= 4320 fps=435 q=-0.0 Lsize=N/A time=00:03:00.01 bitrate=N/A speed=18.1x    
+video:2261kB audio:33752kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+[Parsed_volumedetect_0 @ 0x71ff3c0] n_samples: 17281024
+[Parsed_volumedetect_0 @ 0x71ff3c0] mean_volume: -27.7 dB
+[Parsed_volumedetect_0 @ 0x71ff3c0] max_volume: -6.1 dB
+[Parsed_volumedetect_0 @ 0x71ff3c0] histogram_6db: 30
+[Parsed_volumedetect_0 @ 0x71ff3c0] histogram_7db: 158
+[Parsed_volumedetect_0 @ 0x71ff3c0] histogram_8db: 1230
+[Parsed_volumedetect_0 @ 0x71ff3c0] histogram_9db: 4140
+[Parsed_volumedetect_0 @ 0x71ff3c0] histogram_10db: 7754
+[Parsed_volumedetect_0 @ 0x71ff3c0] histogram_11db: 13886
