@@ -1,6 +1,9 @@
 name: sayama1963 release asset
 on:
-  workflow_dispatch:
+  push:
+    branches: [arena/ewha2002-desktop-tutorial]
+    paths:
+      - production/sayama1963/RELEASE_REQUEST
 permissions:
   contents: write
 jobs:
