@@ -1,0 +1,250 @@
+{
+  "film": "狭山事件_他到死都没等来无罪判决_三分钟_带声音.mp4",
+  "film_sha256": "b5c80625d0c67be7c9be8f6f95932d75c3f80b369b475f98b7f92e2faeb21270",
+  "film_bytes": 54284441,
+  "project": "production/sayama1963",
+  "method": "faster-whisper small，无 initial_prompt；转写对象为最终成片按章节切出的音频",
+  "max_cer_allowed": 0.15,
+  "film_pass": {
+    "chapters": [
+      {
+        "id": "N01",
+        "start": 0.0,
+        "end": 30.0,
+        "script_chars": 86,
+        "heard_chars": 86,
+        "character_error_rate": 0.0465,
+        "match_coverage": 0.9535,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 27,
+            "kind": "replace",
+            "script": "埼",
+            "heard": "齐"
+          },
+          {
+            "at": 30,
+            "kind": "replace",
+            "script": "狭",
+            "heard": "侠"
+          },
+          {
+            "at": 40,
+            "kind": "replace",
+            "script": "枝",
+            "heard": "知"
+          },
+          {
+            "at": 61,
+            "kind": "replace",
+            "script": "信",
+            "heard": "县"
+          }
+        ],
+        "transcript": "全网说他无罪了,可他到死没等到判决。1963年5月1日,日本齐玉县侠山市,16岁的中田善知,生日当天放学后失踪。当晚,家门口塞进一封勒索县,要二十万日元。约定夜里交钱,来人发现警察,转身逃进黑暗。"
+      },
+      {
+        "id": "N02",
+        "start": 30.0,
+        "end": 60.0,
+        "script_chars": 85,
+        "heard_chars": 85,
+        "character_error_rate": 0.0824,
+        "match_coverage": 0.9176,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 5,
+            "kind": "replace",
+            "script": "手",
+            "heard": "守"
+          },
+          {
+            "at": 13,
+            "kind": "replace",
+            "script": "埂",
+            "heard": "耿"
+          },
+          {
+            "at": 24,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          },
+          {
+            "at": 35,
+            "kind": "replace",
+            "script": "检",
+            "heard": "捡"
+          },
+          {
+            "at": 37,
+            "kind": "replace",
+            "script": "b型",
+            "heard": "必行"
+          },
+          {
+            "at": 40,
+            "kind": "replace",
+            "script": "型",
+            "heard": "刑"
+          }
+        ],
+        "transcript": "警察埋伏失守,兩天後,遺體在田耿被發現。茶田與麥田之間,他雙手被反綁,死因是窒息。撿出必行血刑,那個年代還沒有基因鑑定。警犬一路追到養豬場,線索卻斷了。接下來幾天,兩名關聯者先後自殺,案子更亂了。"
+      },
+      {
+        "id": "N03",
+        "start": 60.0,
+        "end": 90.0,
+        "script_chars": 95,
+        "heard_chars": 94,
+        "character_error_rate": 0.1263,
+        "match_coverage": 0.8737,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 0,
+            "kind": "replace",
+            "script": "养猪场",
+            "heard": "杨珠厂"
+          },
+          {
+            "at": 9,
+            "kind": "replace",
+            "script": "差",
+            "heard": "插"
+          },
+          {
+            "at": 27,
+            "kind": "delete",
+            "script": "百",
+            "heard": ""
+          },
+          {
+            "at": 29,
+            "kind": "replace",
+            "script": "十",
+            "heard": "零"
+          },
+          {
+            "at": 34,
+            "kind": "replace",
+            "script": "查",
+            "heard": "插"
+          },
+          {
+            "at": 36,
+            "kind": "replace",
+            "script": "迹",
+            "heard": "记"
+          }
+        ],
+        "transcript": "楊珠廠僱員多出身被插別部落,警方鎖定這裏。附近兩個部落,約120名青年被插筆記。5月23日,24歲的石川易雄鷹盜竊被捕。走出警局前,他因命案被再次逮捕,這叫別鑒逮捕。近一個月的留職訊問後,6月下旬,他認罪了。"
+      },
+      {
+        "id": "N04",
+        "start": 90.0,
+        "end": 120.0,
+        "script_chars": 90,
+        "heard_chars": 90,
+        "character_error_rate": 0.0778,
+        "match_coverage": 0.9222,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 7,
+            "kind": "replace",
+            "script": "浦",
+            "heard": "朴"
+          },
+          {
+            "at": 9,
+            "kind": "replace",
+            "script": "地裁",
+            "heard": "帝才"
+          },
+          {
+            "at": 31,
+            "kind": "replace",
+            "script": "被",
+            "heard": "背"
+          },
+          {
+            "at": 33,
+            "kind": "replace",
+            "script": "辩",
+            "heard": "便"
+          },
+          {
+            "at": 75,
+            "kind": "replace",
+            "script": "钢笔",
+            "heard": "刚比"
+          }
+        ],
+        "transcript": "1964年3月,朴和帝才一审判他死刑,宣判后,他立刻翻供,说认罪是被逼背诱。便方第一处疑点,勒索信满是汉字,他小学没毕业。第二处,信上有工作手套痕,和自白对不上。第三处,万年刚比前两次搜查没有,第三次却找到。"
+      },
+      {
+        "id": "N05",
+        "start": 120.0,
+        "end": 150.0,
+        "script_chars": 93,
+        "heard_chars": 93,
+        "character_error_rate": 0.0108,
+        "match_coverage": 0.9892,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "检",
+            "heard": "捡"
+          }
+        ],
+        "transcript": "那支筆沒撿出他的指紋、手錶,竟是姊姊的。法院仍認定自白與客觀證據,判他有罪。1974年二審改判無期,1977年終審確定。因為部落出身,這案子成了日本人權運動的焦點。1994年,服刑三十一年七個月後,他假釋出獄。"
+      },
+      {
+        "id": "N06",
+        "start": 150.0,
+        "end": 180.0,
+        "script_chars": 88,
+        "heard_chars": 88,
+        "character_error_rate": 0.0795,
+        "match_coverage": 0.9205,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 4,
+            "kind": "replace",
+            "script": "它",
+            "heard": "他"
+          },
+          {
+            "at": 9,
+            "kind": "replace",
+            "script": "型吉卜",
+            "heard": "形极不"
+          },
+          {
+            "at": 47,
+            "kind": "replace",
+            "script": "病逝",
+            "heard": "并试"
+          },
+          {
+            "at": 68,
+            "kind": "replace",
+            "script": "待",
+            "heard": "戴"
+          }
+        ],
+        "transcript": "网上还传他是龙猫原形,极不力已经公开否认。三次再审请求都没有等来重审开始。2025年3月,86岁的他并试仍背着罪名。4月,妻子提出第四次再审至今仍戴审查。判决定了罪,却没定住疑问,真凶到底是谁?"
+      }
+    ],
+    "max_cer": 0.1263,
+    "failing": []
+  },
+  "narration_control": null,
+  "note": "CER = 编辑距离 / 剧本字数。ASR 本身也会错，所以 'needs_human_listen' 的意思是\"这一段的差异需要人耳裁决\"，不等于\"配音一定错了\"；对照组（干净配音）字错率明显低于成片时，差异多半来自音乐干扰 ASR。"
+}
