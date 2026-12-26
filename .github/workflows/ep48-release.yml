@@ -1,0 +1,21 @@
+name: ep48 release asset
+on:
+  push:
+    branches: [arena/ewha2002-desktop-tutorial]
+    paths:
+      - delivery/ep48_release_request
+permissions:
+  contents: write
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download MP4 via GitHub API and publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/delivery/ep48_absurd_delusion.mp4?ref=$GITHUB_SHA" > ep48_absurd_delusion.mp4
+          ls -lh ep48_absurd_delusion.mp4
+          gh release delete ep48-absurd-delusion-mp4 --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release create ep48-absurd-delusion-mp4 ep48_absurd_delusion.mp4 --repo "$GITHUB_REPOSITORY" --title "第48期 荒唐的妄想｜三分钟成片 MP4" --notes "180秒 1080P 横版成片，手机可直接下载" --target "$GITHUB_SHA"
