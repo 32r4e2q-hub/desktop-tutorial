@@ -1335,7 +1335,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1382,11 +1382,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-26T06:21:51Z",
   "run_id": "51896328849",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/sayama1963/clips/狭山事件_他到死都没等来无罪判决_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/sayama1963/clips/狭山事件_他到死都没等来无罪判决_Cover.jpg",
+    "delivered": {
+      "狭山事件_他到死都没等来无罪判决_三分钟_带声音.mp4": {
+        "bytes": 54284441,
+        "sha256": "b5c80625d0c67be7c9be8f6f95932d75c3f80b369b475f98b7f92e2faeb21270"
+      },
+      "狭山事件_他到死都没等来无罪判决_Cover.jpg": {
+        "bytes": 207406,
+        "sha256": "77b02b2914c9e8b76747ab01c574c86589bfa32eda599c95fc3ccb802c2d5236"
+      },
+      "狭山事件_他到死都没等来无罪判决_Subtitles.srt": {
+        "bytes": 4455,
+        "sha256": "1ef28c6606ad47b34dd1f83a1d14c16f3a2818720f14c19e53e63a69384c1dcc"
+      },
+      "狭山事件_他到死都没等来无罪判决_Technical_Report.json": {
+        "bytes": 11144,
+        "sha256": "562b34fae22c69ea7ae5b663cac584778a212ea213bfa26c6db65df59df91cad"
+      }
+    }
+  }
 }
