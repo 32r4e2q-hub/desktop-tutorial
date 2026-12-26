@@ -1,0 +1,18 @@
+name: sayama1963 release asset
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download MP4 via GitHub API and publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/delivery/ep49_sayama1963.mp4?ref=$GITHUB_SHA" > ep49_sayama1963.mp4
+          ls -lh ep49_sayama1963.mp4
+          gh release delete ep49-sayama1963-mp4 --yes || true
+          gh release create ep49-sayama1963-mp4 ep49_sayama1963.mp4 --title "第49期 狭山事件｜三分钟成片 MP4" --notes "180秒 1080P 横版成片，手机可直接下载" --target "$GITHUB_SHA"
