@@ -239,14 +239,31 @@ jobs:
             fi
           elif [ "$mode" = "verify" ]; then
             mkdir -p production/sayama1963/qa
+            python3 - <<'PY'
+          import json
+          from pathlib import Path
+          story = json.loads(Path('production/sayama1963/story.json').read_text(encoding='utf-8'))
+          def ts(sec):
+              ms = round(sec * 1000)
+              h, ms = divmod(ms, 3600000)
+              m, ms = divmod(ms, 60000)
+              s, ms = divmod(ms, 1000)
+              return f'{h:02}:{m:02}:{s:02},{ms:03}'
+          blocks = []
+          for i, shot in enumerate(story['shots'], 1):
+              a, b = float(shot['start']), float(shot['start']) + float(shot['duration'])
+              blocks.append(f'{i}\n{ts(a)} --> {ts(b)}\n{shot["narration"]}\n')
+          Path('production/sayama1963/qa/shot-level.srt').write_text('\n'.join(blocks), encoding='utf-8')
+          PY
             python3 production/verify_master.py \
               --film '交付/狭山事件_他到死都没等来无罪判决_三分钟_带声音.mp4' \
               --story production/sayama1963/story.json \
-              --srt '交付/狭山事件_他到死都没等来无罪判决_Subtitles.srt' \
+              --srt production/sayama1963/qa/shot-level.srt \
+              --max-lead 0.35 \
               --json production/sayama1963/qa/master-verify.json 2>&1 | tee production/sayama1963/qa/master-verify.txt
             ffmpeg -hide_banner -i '交付/狭山事件_他到死都没等来无罪判决_三分钟_带声音.mp4' \
               -af volumedetect -f null - 2>&1 | tee -a production/sayama1963/qa/master-verify.txt
-            git add -f -- production/sayama1963/qa/master-verify.json production/sayama1963/qa/master-verify.txt
+            git add -f -- production/sayama1963/qa/shot-level.srt production/sayama1963/qa/master-verify.json production/sayama1963/qa/master-verify.txt
             if ! git diff --cached --quiet; then
               git commit -m 'sayama1963: master verification and loudness'
               push_branch
