@@ -237,6 +237,20 @@ jobs:
                 commit -m "sayama1963: QC contact sheets" || true
               push_branch || true
             fi
+          elif [ "$mode" = "verify" ]; then
+            mkdir -p production/sayama1963/qa
+            python3 production/verify_master.py \
+              --film '交付/狭山事件_他到死都没等来无罪判决_三分钟_带声音.mp4' \
+              --story production/sayama1963/story.json \
+              --srt '交付/狭山事件_他到死都没等来无罪判决_Subtitles.srt' \
+              --json production/sayama1963/qa/master-verify.json 2>&1 | tee production/sayama1963/qa/master-verify.txt
+            ffmpeg -hide_banner -i '交付/狭山事件_他到死都没等来无罪判决_三分钟_带声音.mp4' \
+              -af volumedetect -f null - 2>&1 | tee -a production/sayama1963/qa/master-verify.txt
+            git add -f -- production/sayama1963/qa/master-verify.json production/sayama1963/qa/master-verify.txt
+            if ! git diff --cached --quiet; then
+              git commit -m 'sayama1963: master verification and loudness'
+              push_branch
+            fi
           elif [ "$mode" = "cover" ]; then
             python3 production/mystery-cover-template/generate_cover.py \
               --episode 49 --line1 '全网说他无罪了' --line2 '他到死没等到判决' \
