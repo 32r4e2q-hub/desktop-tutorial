@@ -43,8 +43,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sayama1963.yml/runs?branch=arena/ewha2002-desktop-tutorial&status=success&per_page=20" \
-            --jq '.workflow_runs[0].id // empty')
+          # 锁定含源片的渲染 run；后续 verify/cover 运行的 artifact 不含 sources
+          run_id=51908756123
           echo "render run_id=$run_id"
           if [ -n "$run_id" ]; then
             art=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[0].name // empty')
