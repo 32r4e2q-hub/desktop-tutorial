@@ -1,0 +1,87 @@
+name: 狭山事件 · 成片技术QC
+run-name: 成片技术QC · sayama1963 · ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - arena/ewha2002-desktop-tutorial
+    paths:
+      - production/sayama1963/VISUAL_QC_REQUEST
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sayama1963-visual-qc-arena-ewha2002-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/arena/ewha2002-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 90
+    steps:
+      - name: Check out this production branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/ewha2002-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Bootstrap engine scripts from the proven reference project
+        run: python3 production/sayama1963/bootstrap.py
+
+      - name: Install ffmpeg, Python and dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          python -m pip install --upgrade pip
+          python -m pip install -r production/requirements.txt
+
+      - name: Restore source clips and subtitle sidecar from the latest successful render artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/sayama1963.yml/runs?branch=arena/ewha2002-desktop-tutorial&status=success&per_page=20" \
+            --jq '.workflow_runs[0].id // empty')
+          echo "render run_id=$run_id"
+          if [ -n "$run_id" ]; then
+            art=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[0].name // empty')
+            echo "artifact=$art"
+            if [ -n "$art" ]; then
+              gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n "$art" -D "$RUNNER_TEMP/sayama-art"
+              cp -r "$RUNNER_TEMP/sayama-art"/. .
+            fi
+          fi
+          cp 交付/狭山事件_他到死都没等来无罪判决_Subtitles.srt 交付/狭山事件_他到死都没等来无罪判决_三分钟_带声音.srt
+          ls work/sayama1963/sources/S01.mp4 交付/狭山事件_他到死都没等来无罪判决_三分钟_带声音.srt
+
+      - name: Run the source and final-film QC
+        run: python3 production/sayama1963/qc.py
+
+      - name: Commit the QC report back to the branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/sayama1963/qa/qc-report.json production/sayama1963/qa/qc-summary.md
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+          else
+            git commit -m "sayama1963: visual QC report"
+            for attempt in 1 2 3; do
+              if git push origin "HEAD:arena/ewha2002-desktop-tutorial"; then break; fi
+              git fetch origin arena/ewha2002-desktop-tutorial || true
+              git pull --rebase origin arena/ewha2002-desktop-tutorial || git rebase --abort || true
+            done
+          fi
+
+      - name: Upload the QC report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sayama1963-visual-qc-${{ github.run_number }}
+          path: production/sayama1963/qa/
+          if-no-files-found: warn
+          retention-days: 14
