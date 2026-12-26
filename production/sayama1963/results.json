@@ -799,9 +799,9 @@
     "S29": {
       "id": "S29",
       "request_hash": "dc89577ec7c5ce7338b44aecf5bc85339273e3d3ff33f383e41013bc5a10ba78",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-26T05:56:15Z",
+      "updated_at": "2026-12-26T06:01:05Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九六三年日本昭和埼玉县狭山市：农家木造玄关与纸拉门、放学土路与稻田、茶田与麦田之间的田埂、乡村警察局与留置室、养猪场木栅、地裁法庭与木制长椅、监狱走廊与旧档案桌、阴翳的杂木林；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给生日记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，昭和三十年代的发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、风摇稻穗、灯光闪烁、帘布摆动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（木屐、旧信封、煤油灯、晾衣、稻草绳、搪瓷杯、空白无字站牌），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n室内桌前：一位老年女性的逆光背影俯身把一叠新文件放到旧卷宗上，纸页边角被指尖抚平，面孔不可辨；镜头过肩浅景深缓推 真实连续运动贯穿全镜，镜头运镜：过肩浅景深缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，性相关内容，施暴动作，暴力过程，武器，刀具，枪支，畸形手指，多余肢体，人物面部崩坏，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感，新闻台标，龙猫或任何动画角色形象。",
@@ -815,10 +815,14 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/e9848028ea02c711b6a85c41bb3f6d42f7c3315f/production/sayama1963/reference/P29.png"
         ]
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 06:01:03. (request id: 20261226055615209233669XZEYaAYe) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0
+      "applied_cooldown_seconds": 288.0,
+      "video_id": "task_6mf4J4zVIwAb1OS6ut9QmE4AuFJ6YISl",
+      "task_id": "task_6mf4J4zVIwAb1OS6ut9QmE4AuFJ6YISl",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S30": {
       "id": "S30",
@@ -880,15 +884,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-26T05:56:15Z",
+  "updated_at": "2026-12-26T06:01:05Z",
   "run_id": "51896328849",
-  "previous_results": {},
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 06:01:03. (request id: 20261226055615209233669XZEYaAYe) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 288.0,
-    "last_seen": "2026-12-26T05:56:15Z"
-  }
+  "previous_results": {}
 }
