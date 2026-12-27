@@ -1331,7 +1331,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1378,11 +1378,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-27T01:48:00Z",
   "run_id": "52027555887",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/minji1995/clips/闵记旅馆灭门案_他潜逃二十二年成了作家_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/minji1995/clips/闵记旅馆灭门案_他潜逃二十二年成了作家_Cover.jpg",
+    "delivered": {
+      "闵记旅馆灭门案_他潜逃二十二年成了作家_三分钟_带声音.mp4": {
+        "bytes": 59457055,
+        "sha256": "ef76a4e42f046833f3be3ac09aac780252d11d3f6394a1030f02d023c2975f3e"
+      },
+      "闵记旅馆灭门案_他潜逃二十二年成了作家_Cover.jpg": {
+        "bytes": 225782,
+        "sha256": "c7b6e934a237491271a26563bc34d49d9db7d73686ee510f9bf73e665ec4a7a6"
+      },
+      "闵记旅馆灭门案_他潜逃二十二年成了作家_Subtitles.srt": {
+        "bytes": 3915,
+        "sha256": "80e371bb9d94eaa47df3579af5201d815be4e0a19ba3a04a2c732f4612efc9ed"
+      },
+      "闵记旅馆灭门案_他潜逃二十二年成了作家_Technical_Report.json": {
+        "bytes": 11165,
+        "sha256": "e0e1ebc79c346e74be33bc666b758018867993c470a909f2c8263d64f945f8ac"
+      }
+    }
+  }
 }
