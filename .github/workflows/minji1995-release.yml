@@ -15,7 +15,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/delivery/ep50_minji1995.mp4?ref=$GITHUB_SHA" > ep50_minji1995.mp4
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/%E4%BA%A4%E4%BB%98%2F%E9%97%B5%E8%AE%B0%E6%97%85%E9%A6%86%E7%81%AD%E9%97%A8%E6%A1%88_%E4%BB%96%E6%BD%9C%E9%80%83%E4%BA%8C%E5%8D%81%E4%BA%8C%E5%B9%B4%E6%88%90%E4%BA%86%E4%BD%9C%E5%AE%B6_%E4%B8%89%E5%88%86%E9%92%9F_%E5%B8%A6%E5%A3%B0%E9%9F%B3.mp4?ref=$GITHUB_SHA" > ep50_minji1995.mp4
           ls -lh ep50_minji1995.mp4
           gh release delete ep50-minji1995-mp4 --repo "$GITHUB_REPOSITORY" --yes || true
           gh release create ep50-minji1995-mp4 ep50_minji1995.mp4 --repo "$GITHUB_REPOSITORY" --title "第50期 闵记旅馆灭门案｜三分钟成片 MP4" --notes "180秒 1080P 横版成片，手机可直接下载" --target "$GITHUB_SHA"
