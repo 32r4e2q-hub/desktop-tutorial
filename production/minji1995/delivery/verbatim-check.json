@@ -1,0 +1,246 @@
+{
+  "film": "闵记旅馆灭门案_他潜逃二十二年成了作家_三分钟_带声音.mp4",
+  "film_sha256": "ef76a4e42f046833f3be3ac09aac780252d11d3f6394a1030f02d023c2975f3e",
+  "film_bytes": 59457055,
+  "project": "production/minji1995",
+  "method": "faster-whisper small，无 initial_prompt；转写对象为最终成片按章节切出的音频",
+  "max_cer_allowed": 0.15,
+  "film_pass": {
+    "chapters": [
+      {
+        "id": "N01",
+        "start": 0.0,
+        "end": 30.0,
+        "script_chars": 85,
+        "heard_chars": 88,
+        "character_error_rate": 0.1294,
+        "match_coverage": 0.9059,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 1,
+            "kind": "replace",
+            "script": "播剧里",
+            "heard": "波距离"
+          },
+          {
+            "at": 17,
+            "kind": "replace",
+            "script": "协",
+            "heard": "携"
+          },
+          {
+            "at": 30,
+            "kind": "replace",
+            "script": "织里",
+            "heard": "之李"
+          },
+          {
+            "at": 37,
+            "kind": "replace",
+            "script": "闵记",
+            "heard": "敏寂"
+          },
+          {
+            "at": 85,
+            "kind": "insert",
+            "script": "",
+            "heard": "第二个"
+          }
+        ],
+        "transcript": "热波距离的作家凶手现实里真加入过作携1995年11月浙江湖州之李镇一夜之间敏寂旅馆里四个人再没醒来老板夫妇12岁的孙子还有一位山东客商凶手翻遍房间只抢到一百多块和一枚戒指第二个"
+      },
+      {
+        "id": "N02",
+        "start": 30.0,
+        "end": 60.0,
+        "script_chars": 79,
+        "heard_chars": 79,
+        "character_error_rate": 0.0253,
+        "match_coverage": 0.9747,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 20,
+            "kind": "replace",
+            "script": "南陵",
+            "heard": "男龄"
+          }
+        ],
+        "transcript": "第二天上午,孩子没去上学,人们才敲门。两名安徽男龄的同乡,案发前住进了旅馆。动手之前,他们先上街备好了工具。当年没有监控,也没有实名入住登记。案子悬了整整二十二年,小镇天黑就关门。"
+      },
+      {
+        "id": "N03",
+        "start": 60.0,
+        "end": 90.0,
+        "script_chars": 77,
+        "heard_chars": 80,
+        "character_error_rate": 0.0779,
+        "match_coverage": 0.961,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 25,
+            "kind": "replace",
+            "script": "称",
+            "heard": "撑"
+          },
+          {
+            "at": 64,
+            "kind": "replace",
+            "script": "银案",
+            "heard": "衣暗"
+          },
+          {
+            "at": 77,
+            "kind": "insert",
+            "script": "",
+            "heard": "可当时"
+          }
+        ],
+        "transcript": "其中一人回了老家,埋頭寫小說和散文。他出書,獲獎,公開資料撐寫了兩百多萬字。2013年,他加入中國作家協會。另一人去了上海,以公司法人身份活動。白衣暗告破後,兩人徹底斷了往來。可當時,"
+      },
+      {
+        "id": "N04",
+        "start": 90.0,
+        "end": 120.0,
+        "script_chars": 85,
+        "heard_chars": 84,
+        "character_error_rate": 0.1647,
+        "match_coverage": 0.8353,
+        "verdict": "needs_human_listen",
+        "diff": [
+          {
+            "at": 35,
+            "kind": "replace",
+            "script": "基因",
+            "heard": "金"
+          },
+          {
+            "at": 38,
+            "kind": "replace",
+            "script": "没",
+            "heard": "梅"
+          },
+          {
+            "at": 41,
+            "kind": "replace",
+            "script": "比",
+            "heard": "笔"
+          },
+          {
+            "at": 45,
+            "kind": "replace",
+            "script": "做",
+            "heard": "作"
+          },
+          {
+            "at": 48,
+            "kind": "replace",
+            "script": "比对芜",
+            "heard": "笔队吴"
+          },
+          {
+            "at": 52,
+            "kind": "replace",
+            "script": "比",
+            "heard": "笔"
+          }
+        ],
+        "transcript": "可當年現場留下的煙蒂一直被乾燥保存。2017年,專案組重新檢驗26枚煙蒂。金庫梅直接筆中,就加作家系筆隊。吳湖筆中流世家系,8月8日血氧筆中。8月11日凌晨,兩人分別在上海和南寧落網。"
+      },
+      {
+        "id": "N05",
+        "start": 120.0,
+        "end": 150.0,
+        "script_chars": 78,
+        "heard_chars": 78,
+        "character_error_rate": 0.1154,
+        "match_coverage": 0.8846,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 7,
+            "kind": "replace",
+            "script": "按时效",
+            "heard": "暗示校"
+          },
+          {
+            "at": 15,
+            "kind": "replace",
+            "script": "诉",
+            "heard": "溯"
+          },
+          {
+            "at": 19,
+            "kind": "replace",
+            "script": "已立",
+            "heard": "以例"
+          },
+          {
+            "at": 29,
+            "kind": "replace",
+            "script": "诉",
+            "heard": "溯"
+          },
+          {
+            "at": 42,
+            "kind": "replace",
+            "script": "长",
+            "heard": "掌"
+          },
+          {
+            "at": 56,
+            "kind": "replace",
+            "script": "作",
+            "heard": "做"
+          }
+        ],
+        "transcript": "案子過了二十年, 暗示校本該不再追溯。但當年以例案, 最高檢核准了追溯。2018年6月, 湖州中院三掌同庭開庭。法庭上, 辯護人遞上了做協證和獲獎證書。2019年10月, 兩人被執行死刑。"
+      },
+      {
+        "id": "N06",
+        "start": 150.0,
+        "end": 180.0,
+        "script_chars": 79,
+        "heard_chars": 79,
+        "character_error_rate": 0.0633,
+        "match_coverage": 0.9367,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 5,
+            "kind": "replace",
+            "script": "悬",
+            "heard": "玄"
+          },
+          {
+            "at": 11,
+            "kind": "replace",
+            "script": "型",
+            "heard": "刑"
+          },
+          {
+            "at": 16,
+            "kind": "replace",
+            "script": "剧里",
+            "heard": "距离"
+          },
+          {
+            "at": 65,
+            "kind": "replace",
+            "script": "纸",
+            "heard": "旨"
+          }
+        ],
+        "transcript": "今年热播的《玄案》,第二案原刑就是这里。距离的赌债、灭口和翻供是戏剧改编。现实里,刑警把物证守了二十二年。剧本可以改写,可那二十二年改不了。四条人命,一旨判决。文学成就该不该影响量刑。"
+      }
+    ],
+    "max_cer": 0.1647,
+    "failing": [
+      "N04"
+    ]
+  },
+  "narration_control": null,
+  "note": "CER = 编辑距离 / 剧本字数。ASR 本身也会错，所以 'needs_human_listen' 的意思是\"这一段的差异需要人耳裁决\"，不等于\"配音一定错了\"；对照组（干净配音）字错率明显低于成片时，差异多半来自音乐干扰 ASR。"
+}
