@@ -1,0 +1,219 @@
+{
+  "project_id": "episode42-chikugo-recycling-shop-replacement",
+  "mode": "read-only recovery; no video creation requests are sent",
+  "source_runs": [
+    "50314526860",
+    "50321353014",
+    "50427786834",
+    "50493697059",
+    "50503094468"
+  ],
+  "receipt_files_found": [
+    "/home/runner/work/_temp/chikugo-receipts/initial/production/episode42/chikugo-replacement/results-v1.json",
+    "/home/runner/work/_temp/chikugo-receipts/continuation/production/episode42/chikugo-replacement/results-continuation-v1.json",
+    "/home/runner/work/_temp/chikugo-receipts/corrected-generation/production/episode42/chikugo-replacement/results-continuation-v2.json",
+    "/home/runner/work/_temp/chikugo-receipts/final-two-shot-attempt/production/episode42/chikugo-replacement/results-missing-v1.json",
+    "/home/runner/work/_temp/chikugo-receipts/final-five-shot-attempt/production/episode42/chikugo-replacement/results-missing-v1.json"
+  ],
+  "generation_runs": [
+    {
+      "request_id": "episode42-chikugo-replacement-v1-180s-one-shot",
+      "run_id": "50314526860",
+      "status": null,
+      "missing_shots": null,
+      "render_exit_code": null,
+      "first_cut_file": null
+    },
+    {
+      "request_id": "episode42-chikugo-remaining-s07-s30-v2",
+      "run_id": "50321353014",
+      "status": "all_24_create_attempts_finished",
+      "missing_shots": null,
+      "render_exit_code": null,
+      "first_cut_file": null
+    },
+    {
+      "request_id": "episode42-chikugo-first-cut-missing-s06-s30-v3",
+      "run_id": "50427786834",
+      "status": "missing_shots_no_first_cut",
+      "missing_shots": [
+        "S22",
+        "S24",
+        "S26",
+        "S28",
+        "S30"
+      ],
+      "render_exit_code": null,
+      "first_cut_file": null
+    },
+    {
+      "request_id": "episode42-chikugo-fill-last-two-missing-v2",
+      "run_id": "50503094468",
+      "status": "missing_shots_no_first_cut",
+      "missing_shots": [
+        "S24",
+        "S28"
+      ],
+      "render_exit_code": null,
+      "first_cut_file": null
+    },
+    {
+      "request_id": "episode42-chikugo-fill-five-missing-v1",
+      "run_id": "50493697059",
+      "status": "missing_shots_no_first_cut",
+      "missing_shots": [
+        "S24",
+        "S28",
+        "S30"
+      ],
+      "render_exit_code": null,
+      "first_cut_file": null
+    }
+  ],
+  "started_at": "2026-12-19T15:18:06+00:00",
+  "shots": {
+    "S01": {
+      "status": "recovered_from_artifact",
+      "bytes": 1691479
+    },
+    "S02": {
+      "status": "recovered_from_artifact",
+      "bytes": 2478471
+    },
+    "S03": {
+      "status": "recovered_from_artifact",
+      "bytes": 1862618
+    },
+    "S04": {
+      "status": "recovered_from_artifact",
+      "bytes": 1147821
+    },
+    "S05": {
+      "status": "recovered_from_artifact",
+      "bytes": 934159
+    },
+    "S06": {
+      "status": "recovered_from_artifact",
+      "bytes": 1115097
+    },
+    "S07": {
+      "status": "recovered_from_artifact",
+      "bytes": 710081
+    },
+    "S08": {
+      "status": "recovered_from_artifact",
+      "bytes": 1170786
+    },
+    "S09": {
+      "status": "recovered_from_artifact",
+      "bytes": 604531
+    },
+    "S10": {
+      "status": "recovered_from_artifact",
+      "bytes": 1988869
+    },
+    "S11": {
+      "status": "recovered_from_artifact",
+      "bytes": 1029325
+    },
+    "S12": {
+      "status": "recovered_from_artifact",
+      "bytes": 1994320
+    },
+    "S13": {
+      "status": "recovered_from_artifact",
+      "bytes": 1488687
+    },
+    "S14": {
+      "status": "recovered_from_artifact",
+      "bytes": 1601267
+    },
+    "S15": {
+      "status": "recovered_from_artifact",
+      "bytes": 785192
+    },
+    "S16": {
+      "status": "recovered_from_artifact",
+      "bytes": 2234725
+    },
+    "S17": {
+      "status": "recovered_from_artifact",
+      "bytes": 1125688
+    },
+    "S18": {
+      "status": "recovered_from_artifact",
+      "bytes": 1266499
+    },
+    "S19": {
+      "status": "recovered_from_artifact",
+      "bytes": 1233994
+    },
+    "S20": {
+      "status": "recovered_from_artifact",
+      "bytes": 1382773
+    },
+    "S21": {
+      "status": "recovered_from_artifact",
+      "bytes": 1192443
+    },
+    "S22": {
+      "status": "recovered_from_artifact",
+      "bytes": 932682
+    },
+    "S23": {
+      "status": "recovered_from_artifact",
+      "bytes": 1518306
+    },
+    "S25": {
+      "status": "recovered_from_artifact",
+      "bytes": 1359524
+    },
+    "S26": {
+      "status": "recovered_from_artifact",
+      "bytes": 1299057
+    },
+    "S27": {
+      "status": "recovered_from_artifact",
+      "bytes": 673960
+    },
+    "S29": {
+      "status": "recovered_from_artifact",
+      "bytes": 2533600
+    },
+    "S30": {
+      "status": "recovered_from_artifact",
+      "bytes": 1317100
+    },
+    "S24": {
+      "status": "create_rejected",
+      "note": "No recorded task ID; no creation or retry attempted."
+    },
+    "S28": {
+      "status": "create_rejected",
+      "note": "No recorded task ID; no creation or retry attempted."
+    }
+  },
+  "recovered_clip_count": 28,
+  "missing_shots": [
+    "S24",
+    "S28"
+  ],
+  "finished_at": "2026-12-19T15:18:06+00:00",
+  "status": "PROVISIONAL_FIRST_CUT_READY_WITH_PLACEHOLDERS",
+  "note": "The review-only 180-second first cut is available in the linked GitHub Actions artifact. It has two disclosed placeholders; replace them and complete human review before publication.",
+  "provisional_first_cut": {
+    "run_id": "50504184756",
+    "run_url": "https://github.com/32r4e2q-hub/desktop-tutorial/actions/runs/50504184756",
+    "workflow_conclusion": "success",
+    "artifact_name": "episode42-chikugo-provisional-first-cut-1",
+    "artifact_size_bytes": 210677775,
+    "duration_seconds": 180,
+    "technical_qc": "passed",
+    "temporary_visual_substitutions": {
+      "S24": "Same-case provisional reuse of S23 empty-court judgment-folder visual.",
+      "S28": "FFmpeg editorial diagram labelled 示意图·非案件证据; not generated footage or case evidence."
+    },
+    "human_review": "pending",
+    "publication_authorized": false
+  }
+}

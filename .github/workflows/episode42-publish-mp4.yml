@@ -1,0 +1,70 @@
+name: 第42期吴易甜案 · 直接 MP4 下载
+run-name: 发布第42期吴易甜案旁白版 MP4 下载
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/PUBLISH_MP4_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish-mp4:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout release metadata
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Read approved source artifact
+        id: source
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          request = json.loads(Path('production/episode42/PUBLISH_MP4_REQUEST').read_text(encoding='utf-8'))
+          run_id = str(request.get('run_id', ''))
+          artifact = str(request.get('artifact_name', ''))
+          if run_id != '49117846381' or artifact != 'episode42-narrated-film-4':
+              raise SystemExit('Unexpected source run or artifact; refusing to publish')
+          if request.get('technical_qc') != 'passed' or request.get('publish_direct_mp4') is not True:
+              raise SystemExit('Source QC or direct-MP4 publication approval is missing')
+          print(f'run_id={run_id}')
+          print(f'artifact_name={artifact}')
+          PY
+
+      - name: Download the QC-passed MP4 from Actions artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.source.outputs.artifact_name }}
+          run-id: ${{ steps.source.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-publish-source
+
+      - name: Publish direct MP4 release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          source="$(find "$RUNNER_TEMP/episode42-publish-source" -type f -name '*.mp4' -print -quit)"
+          test -n "$source"
+          test -s "$source"
+          mkdir -p "$RUNNER_TEMP/episode42-release"
+          cp "$source" "$RUNNER_TEMP/episode42-release/episode42-wu-yitian-narrated.mp4"
+          tag="episode42-wu-yitian-voiceover-v1"
+          notes='三分钟普通话旁白版。已通过技术 QC；人工视觉审查仍待完成。画面为说明性 AI 重现，不是现场记录或真实证据。'
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "$RUNNER_TEMP/episode42-release/episode42-wu-yitian-narrated.mp4" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" "$RUNNER_TEMP/episode42-release/episode42-wu-yitian-narrated.mp4" \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title '第42期吴易甜案｜普通话旁白版' --notes "$notes"
+          fi

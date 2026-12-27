@@ -1,0 +1,94 @@
+name: 第42期吴易甜案 · 发布 V3 MP4 直链
+run-name: 第42期吴易甜案 · 发布 V3 MP4 附件
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/redesign-v3/PUBLISH_DIRECT_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-v3-direct-mp4-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout the authorized one-time publish request
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Verify source run is the successful V3 render on this branch
+        id: request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          request=production/episode42/redesign-v3/PUBLISH_DIRECT_REQUEST
+          python3 - "$request" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          from pathlib import Path
+          data = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          assert data.get('user_authorized_publication_without_human_review') is True
+          assert data.get('source_run_id') == '50294455646'
+          assert data.get('artifact_name') == 'episode42-redesign-v3-final-3'
+          assert data.get('expected_bytes') == 78359567
+          assert data.get('expected_sha256') == '5c3263dba0ddfeb8417be387f4d4747cb1765ab0286c5ba26ad67e74d99af1f3'
+          print(f"source_run_id={data['source_run_id']}")
+          print(f"artifact_name={data['artifact_name']}")
+          PY
+          metadata=$(gh run view "$(sed -n 's/^source_run_id=//p' "$GITHUB_OUTPUT" | tail -1)" --repo "$GITHUB_REPOSITORY" --json conclusion,headBranch,workflowName)
+          test "$(jq -r .conclusion <<<"$metadata")" = success
+          test "$(jq -r .headBranch <<<"$metadata")" = arena/315d3a6a-desktop-tutorial
+          test "$(jq -r .workflowName <<<"$metadata")" = '第42期吴易甜案 · V3成片渲染与技术质检'
+
+      - name: Download the successful V3 render artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.request.outputs.artifact_name }}
+          run-id: ${{ steps.request.outputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-v3-artifact
+
+      - name: Verify and stage the exact final MP4
+        id: mp4
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t candidates < <(find "$RUNNER_TEMP/episode42-v3-artifact" -type f -name '第42期吴易甜案_V3_180秒旁白版.mp4')
+          if [ "${#candidates[@]}" -ne 1 ]; then
+            echo "Expected exactly one final V3 MP4; found ${#candidates[@]}" >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/v3-direct"
+          cp "${candidates[0]}" "$RUNNER_TEMP/v3-direct/episode42-wu-yitian-v3-180s.mp4"
+          test "$(stat -c %s "$RUNNER_TEMP/v3-direct/episode42-wu-yitian-v3-180s.mp4")" -eq 78359567
+          echo '5c3263dba0ddfeb8417be387f4d4747cb1765ab0286c5ba26ad67e74d99af1f3  '"$RUNNER_TEMP/v3-direct/episode42-wu-yitian-v3-180s.mp4" | sha256sum --check
+          echo "path=$RUNNER_TEMP/v3-direct/episode42-wu-yitian-v3-180s.mp4" >> "$GITHUB_OUTPUT"
+
+      - name: Create a distinct V3 prerelease without replacing V2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag='episode42-wu-yitian-redesign-v3-direct-download'
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Refusing to replace an existing release for $tag" >&2
+            exit 1
+          fi
+          gh release create "$tag" \
+            "${{ steps.mp4.outputs.path }}#episode42-wu-yitian-v3-180s.mp4" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title '第42期吴易甜案｜V3 180秒旁白版（预发布）' \
+            --prerelease \
+            --notes 'V3 final MP4. Automated technical QC passed: 180 seconds, 1920x1080, 24 fps, 30 voice-11 narration clips, and 30 subtitle cues. The user explicitly authorized publication without the previously required continuous human playback/listening, visual, and legal-language review; this is not a creative or legal approval. AI reenactment scenes are labelled in-video. This is a separate V3 prerelease and does not replace the V2 release.'

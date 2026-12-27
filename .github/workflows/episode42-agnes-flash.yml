@@ -1,0 +1,132 @@
+name: 第42期吴易甜案 · Agnes Video 2.5 Flash 画面生成
+run-name: 第42期吴易甜案 · 36镜单次生成
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/GEN_REQUEST
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: Explicitly approve running the already-approved Episode 42 batch on this branch
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-agnes-flash-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial' && (github.event_name != 'workflow_dispatch' || inputs.execute)
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 360
+    steps:
+      - name: Checkout the approved production branch
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Install ffmpeg tools
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/media-tools/bin/ffmpeg" -version | head -1
+          "$RUNNER_TEMP/media-tools/bin/ffprobe" -version | head -1
+
+      - name: Check request marker, secret availability and approved plan
+        id: request
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -f production/episode42/CANCEL_REQUEST ]; then
+            echo 'CANCEL_REQUEST exists; stopping before any Agnes API call.'
+            exit 1
+          fi
+          if [ ! -f production/episode42/GEN_REQUEST ]; then
+            echo 'GEN_REQUEST is missing; no Agnes API call will be made.'
+            exit 1
+          fi
+          test -n "$AGNES_API_KEY"
+          python3 production/episode42/generate.py --validate-only
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          marker = json.loads(Path('production/episode42/GEN_REQUEST').read_text())
+          run_id = str(marker.get('resume_run_id') or '')
+          artifact = str(marker.get('resume_artifact_name') or '')
+          if bool(run_id) != bool(artifact):
+              raise SystemExit('resume artifact name and run id must both be set')
+          if run_id and not run_id.isdigit():
+              raise SystemExit('resume_run_id must be numeric')
+          print(f'resume_run_id={run_id}')
+          print(f'resume_artifact_name={artifact}')
+          PY
+
+      - name: Download prior run clips for exact reuse
+        if: steps.request.outputs.resume_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.request.outputs.resume_artifact_name }}
+          run-id: ${{ steps.request.outputs.resume_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-prior-artifact
+
+      - name: Restore only the previously generated MP4 clips
+        if: steps.request.outputs.resume_run_id != ''
+        env:
+          PRIOR_ARTIFACT_DIR: ${{ runner.temp }}/episode42-prior-artifact
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, re, shutil
+          from pathlib import Path
+          source = Path(os.environ['PRIOR_ARTIFACT_DIR'])
+          destination = Path('work/episode-42-wu-yitian/clips')
+          destination.mkdir(parents=True, exist_ok=True)
+          copied = 0
+          for src in source.rglob('*.mp4'):
+              if re.fullmatch(r'S\d{2}\.mp4', src.name):
+                  shutil.copy2(src, destination / src.name)
+                  copied += 1
+          print(f'Restored {copied} clips from prior artifact.')
+          if copied < 16:
+              raise SystemExit(f'Expected at least 16 prior clips; restored {copied}. No new tasks will be submitted.')
+          PY
+
+      - name: Generate approved clips and assemble silent visual cut
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_BASE_URL: ${{ vars.AGNES_BASE_URL }}
+          GITHUB_ACTIONS: "true"
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: python3 -u production/episode42/generate.py --execute
+
+      - name: Upload generated clips, silent 3-minute visual cut, and receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-agnes-flash-${{ github.run_number }}
+          path: |
+            work/episode-42-wu-yitian/
+            production/episode42/results.json
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 7

@@ -1,0 +1,172 @@
+name: 第42期吴易甜案 · V3成片渲染与技术质检
+run-name: 第42期吴易甜案 · V3完整180秒旁白版
+
+on:
+  push:
+    branches:
+      - arena/315d3a6a-desktop-tutorial
+    paths:
+      - production/episode42/redesign-v3/RENDER_REQUEST
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: episode42-redesign-v3-render-arena-315d3a6a-desktop-tutorial
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/arena/315d3a6a-desktop-tutorial'
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 180
+    steps:
+      - name: Checkout approved V3 script, audio, and source receipts
+        uses: actions/checkout@v4
+        with:
+          ref: arena/315d3a6a-desktop-tutorial
+          fetch-depth: 1
+
+      - name: Read fixed source pointers and verify all 30 V3 narration clips
+        id: request
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          root = Path('production/episode42/redesign-v3')
+          request = json.loads((root / 'RENDER_REQUEST').read_text(encoding='utf-8'))
+          assert request.get('authorized_render') is True
+          assert request.get('voice_id') == 'voice-11'
+          assert request.get('duration_seconds') == 180
+          assert request.get('no_generation_calls_during_render') is True
+          assert request.get('no_release_replacement') is True
+          assert request.get('video_run_id') == '50060306769'
+          assert request.get('video_artifact_name') == 'episode42-redesign-v3-agnes-1'
+          assert request.get('s30_run_id') == '50290322095'
+          assert request.get('s30_artifact_name') == 'episode42-v3-s30-status-3'
+          assert request.get('v2_release_tag') == 'episode42-wu-yitian-redesign-v2-technical-qc'
+          assert request.get('no_generation_calls_during_render') is True
+          audio = root / 'audio'
+          missing = [f'S{i:02d}.mp3' for i in range(1,31) if not (audio / f'S{i:02d}.mp3').is_file()]
+          if missing:
+              raise SystemExit('Missing V3 narration files: ' + ', '.join(missing))
+          manifest = json.loads((audio / 'voice-v3.json').read_text(encoding='utf-8'))
+          assert manifest.get('voice_id') == 'voice-11'
+          assert manifest.get('clip_count') == 30
+          for row in manifest.get('clips', []):
+              path = Path('production/episode42/redesign-v3') / row['file']
+              import hashlib
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              if digest != row.get('sha256'):
+                  raise SystemExit(f"Audio hash mismatch for {row['shot']}")
+          print(f"video_run_id={request['video_run_id']}")
+          print(f"video_artifact_name={request['video_artifact_name']}")
+          print(f"s30_run_id={request['s30_run_id']}")
+          print(f"s30_artifact_name={request['s30_artifact_name']}")
+          print(f"v2_release_tag={request['v2_release_tag']}")
+          PY
+
+      - name: Install ffmpeg tools
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/media-tools" --no-save --ignore-scripts --no-audit --no-fund \
+            @ffmpeg-installer/linux-x64@4.1.0 @ffprobe-installer/linux-x64@5.2.0
+          mkdir -p "$RUNNER_TEMP/media-tools/bin"
+          chmod +x "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" \
+            "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffmpeg-installer/linux-x64/ffmpeg" "$RUNNER_TEMP/media-tools/bin/ffmpeg"
+          ln -sf "$RUNNER_TEMP/media-tools/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$RUNNER_TEMP/media-tools/bin/ffprobe"
+          echo "$RUNNER_TEMP/media-tools/bin" >> "$GITHUB_PATH"
+
+      - name: Download the 22 completed V3 clips
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.request.outputs.video_artifact_name }}
+          run-id: ${{ steps.request.outputs.video_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-v3-clips
+
+      - name: Download the existing S30 task result only
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.request.outputs.s30_artifact_name }}
+          run-id: ${{ steps.request.outputs.s30_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/episode42-v3-s30
+
+      - name: Download the V2 prerelease source for seven approved reuse shots
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/episode42-v2-source"
+          gh release download "${{ steps.request.outputs.v2_release_tag }}" \
+            --repo 32r4e2q-hub/desktop-tutorial \
+            --pattern 'episode42-wu-yitian-redesign-v2_180s_.mp4' \
+            --dir "$RUNNER_TEMP/episode42-v2-source"
+
+      - name: Render V3 full film and verify duration, streams, captions, and sync
+        run: |
+          set -euo pipefail
+          python3 -m py_compile \
+            production/episode42/redesign-v2/render_narrated_v2.py \
+            production/episode42/redesign-v3/render_v3.py
+          set +e
+          python3 production/episode42/redesign-v3/render_v3.py \
+            --v3-artifact "$RUNNER_TEMP/episode42-v3-clips" \
+            --s30-artifact "$RUNNER_TEMP/episode42-v3-s30" \
+            --v2-video "$RUNNER_TEMP/episode42-v2-source/episode42-wu-yitian-redesign-v2_180s_.mp4" \
+            --audio-dir production/episode42/redesign-v3/audio \
+            --subtitle production/episode42/redesign-v3/voiceover-v3.srt \
+            --output "$RUNNER_TEMP/episode42-v3-final/第42期吴易甜案_V3_180秒旁白版.mp4" \
+            2>&1 | tee "$RUNNER_TEMP/episode42-v3-render.log"
+          render_status=${PIPESTATUS[0]}
+          set -e
+          if [ "$render_status" -ne 0 ]; then
+            echo "::error::V3 render failed with exit code $render_status; diagnostics will be preserved."
+            exit "$render_status"
+          fi
+
+      - name: Preserve V3 render diagnostics if technical QC fails
+        if: failure()
+        env:
+          BRANCH: arena/315d3a6a-desktop-tutorial
+        run: |
+          set -euo pipefail
+          mkdir -p production/episode42/redesign-v3/qa
+          if [ -f "$RUNNER_TEMP/episode42-v3-render.log" ]; then
+            cp "$RUNNER_TEMP/episode42-v3-render.log" production/episode42/redesign-v3/qa/final-render-failure.log
+            git add production/episode42/redesign-v3/qa/final-render-failure.log
+            if ! git diff --cached --quiet -- production/episode42/redesign-v3/qa/final-render-failure.log; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "episode42 V3: retain final render diagnostics"
+              git push origin "HEAD:refs/heads/$BRANCH"
+            fi
+          fi
+
+      - name: Save technical report to current branch
+        if: success()
+        env:
+          BRANCH: arena/315d3a6a-desktop-tutorial
+        run: |
+          set -euo pipefail
+          mkdir -p production/episode42/redesign-v3/qa
+          cp "$RUNNER_TEMP/episode42-v3-final/第42期吴易甜案_V3_180秒旁白版.technical-report.json" \
+            production/episode42/redesign-v3/qa/final-technical-report.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/episode42/redesign-v3/qa/final-technical-report.json
+          git commit -m "episode42 V3: record final render technical QC"
+          git push origin "HEAD:refs/heads/$BRANCH"
+
+      - name: Upload final V3 film, subtitles, reports, and sync assets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode42-redesign-v3-final-${{ github.run_number }}
+          path: ${{ runner.temp }}/episode42-v3-final/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30

@@ -1,0 +1,817 @@
+{
+  "project_id": "episode-42-wu-yitian-redesign-v2",
+  "approval_status": "approved",
+  "prompt_approval_date": "2026-12-14",
+  "assets_status": "approved",
+  "assets_commit": "4b2ff590599ee17a384598c1b1a4c254cd9ce717",
+  "model": "agnes-video-2.5-flash",
+  "size": "720P",
+  "aspect_ratio": "16:9",
+  "shot_count": 30,
+  "shot_seconds": 6,
+  "planned_video_seconds": 180,
+  "automatic_create_retries": false,
+  "voice_id": "voice-09",
+  "voiceover_status": "new script pending approval and fresh synthesis",
+  "api_mode_note": "Reference-image mode; each shot uses 1–5 approved, immutable raw-GitHub PNG URLs.",
+  "shots": [
+    {
+      "id": "S01",
+      "start": "00:00",
+      "end": "00:06",
+      "seconds": "6",
+      "narration": "二零一八年，高庭判下死刑；可这不是吴易甜案的最后一页。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42001,
+      "reference_asset_ids": [
+        "C03",
+        "C04",
+        "C06",
+        "C07",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C03-anonymous-defendant-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C04-fictional-trial-judge-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C03角色锚点】成年男性被告示意，深色西装，只用背影、远景或侧后方，不出现可识别正脸，不作罪犯化妆或戏剧化表演。\n\n【C04角色锚点】虚构成年一审法官，东南亚外观，中性深色法袍，不出现徽章、国徽或真实肖像。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n泛化的马来西亚法庭宽景：法官席、被告席、两侧律师桌与多排旁听者都在画面内；法官站在远处，所有人物克制静止后轻微转身，摄像机从最后一排缓慢推向全场；无槌击、无可读文件。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "21fd1441b256bd618e52875f51dd598e9df5cb38b6faf7875323d2ffc7d6c1b2",
+      "request_sha256": "be42e390d711c6179686a031385af94ed1619cde71157415358e2e9fc5eff419"
+    },
+    {
+      "id": "S02",
+      "start": "00:06",
+      "end": "00:12",
+      "seconds": "6",
+      "narration": "二零一三年十月，雪兰莪一名十五岁女孩遇害，案件进入漫长司法程序。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42002,
+      "reference_asset_ids": [
+        "C01"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C01-wu-yitian-fictional-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C01角色锚点】15岁马来西亚华裔女孩，日常便服，中长黑发；只用背影、肩线、手部或远景，不出现清晰正脸；纯属虚构示意，不对应真实照片，只呈现平静生活与创作兴趣。\n\n柔和日光下，一名十五岁女孩背影走进普通社区活动空间，停在桌边看向布料与手工材料；镜头从走廊后方平稳跟入，不出现具体案址、校服或任何危险情境。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "29ef144d9d5fb9a84e70e0b28d5eb3787e18255913a461276cb6b23cbdfa2c98",
+      "request_sha256": "abac856e7448d60bcd97ed1cfbaee016f588923e70b3bb2d64b335b82066365e"
+    },
+    {
+      "id": "S03",
+      "start": "00:12",
+      "end": "00:18",
+      "seconds": "6",
+      "narration": "她叫吴易甜。新闻常用一个标签，却不能概括她真实而完整的人生。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42003,
+      "reference_asset_ids": [
+        "C01"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C01-wu-yitian-fictional-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C01角色锚点】15岁马来西亚华裔女孩，日常便服，中长黑发；只用背影、肩线、手部或远景，不出现清晰正脸；纯属虚构示意，不对应真实照片，只呈现平静生活与创作兴趣。\n\n女孩的手在布料边缘整理一小块色彩明亮的装饰布，旁边是未完成的普通手工作品；镜头微距横移到她的肩后，不出现姓名、照片、脸或真实遗物。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "c0031f66e726d4740d90ce77761b0f3307cc268b6572c92fadace29f46145876",
+      "request_sha256": "51d40cf5da3897d97cd72659f4244395ca42d658041038d6418a423c4d47da5d"
+    },
+    {
+      "id": "S04",
+      "start": "00:18",
+      "end": "00:24",
+      "seconds": "6",
+      "narration": "公开报道提到她喜欢角色扮演；但兴趣之外，她首先是个十五岁的孩子。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42004,
+      "reference_asset_ids": [
+        "C01",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C01-wu-yitian-fictional-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C01角色锚点】15岁马来西亚华裔女孩，日常便服，中长黑发；只用背影、肩线、手部或远景，不出现清晰正脸；纯属虚构示意，不对应真实照片，只呈现平静生活与创作兴趣。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n中远景中，女孩在社区式创作空间观察衣架上的无标识彩色服装，几名成年活动协助者在远处整理材料；只呈现兴趣语境，不宣称具体活动或同伴关系，不展示角色扮演服饰上的图案文字。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "bbeeeac30ee4ac149211a298526a51de8f58ca832931e8ff83750466ae5794d3",
+      "request_sha256": "21d4d62ada87272f057e610535593ae4551e565793681e96b1b0b78c5a94b7de"
+    },
+    {
+      "id": "S05",
+      "start": "00:24",
+      "end": "00:30",
+      "seconds": "6",
+      "narration": "我们只用虚构背影呈现她，不生成脸，也不冒充她的真实样貌。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42005,
+      "reference_asset_ids": [
+        "C01"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C01-wu-yitian-fictional-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C01角色锚点】15岁马来西亚华裔女孩，日常便服，中长黑发；只用背影、肩线、手部或远景，不出现清晰正脸；纯属虚构示意，不对应真实照片，只呈现平静生活与创作兴趣。\n\n女孩隔着窗边柔光坐下，手里翻看空白草图本；镜头从她身后缓慢绕到肩线便停住，脸始终在景深外，画面带明显插画式柔化质感。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "19ebe8766e760186da1f0e7a60e73ee0ec33dcdccea37e3db8dc0d2e175e8328",
+      "request_sha256": "dad64f030d35263c638d08dce4971f3362817fcc44fc41edafb76eedfa932409"
+    },
+    {
+      "id": "S06",
+      "start": "00:30",
+      "end": "00:36",
+      "seconds": "6",
+      "narration": "接下来，我们只沿着公开报道能核实的司法时间线，逐步梳理结果。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42006,
+      "reference_asset_ids": [
+        "C01",
+        "C08",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C01-wu-yitian-fictional-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C01角色锚点】15岁马来西亚华裔女孩，日常便服，中长黑发；只用背影、肩线、手部或远景，不出现清晰正脸；纯属虚构示意，不对应真实照片，只呈现平静生活与创作兴趣。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n女孩的背影从前景轻轻离开，焦点转到走廊尽头一群成年法院工作人员与来访者通过；以一次自然拉焦连接个人叙事与司法程序，不出现真实场所标识。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "0e66cd338b3c433b02b56c9881178048f5f1f30febf2f8b679a7807a487793bf",
+      "request_sha256": "31cdfe88b97c0f61b474d64fa3d92a6ff5e16d47ee539b1e3fcd86aef610306c"
+    },
+    {
+      "id": "S07",
+      "start": "00:36",
+      "end": "00:42",
+      "seconds": "6",
+      "narration": "二零一八年四月，莎阿南高等法院审理此案，并作出一审裁决。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42007,
+      "reference_asset_ids": [
+        "C04",
+        "C06",
+        "C07",
+        "C08",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C04-fictional-trial-judge-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C04角色锚点】虚构成年一审法官，东南亚外观，中性深色法袍，不出现徽章、国徽或真实肖像。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n通用高等法院庭审开始前，书记员从侧门进入，法官在远处就座，控辩律师和旁听者陆续落座；镜头沿律师桌平滑横移，无真实庭审记录感。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "4a0bebc86932a96182c0a782d3a4860521d3a614e32c342d8842d5027c1751ae",
+      "request_sha256": "a73b400bb2e21938888fd0b9b37aa0d7b6df50dc13678afaa57342990e7508a6"
+    },
+    {
+      "id": "S08",
+      "start": "00:42",
+      "end": "00:48",
+      "seconds": "6",
+      "narration": "高庭认定被告谋杀罪成立，并在一审判决中判处死刑，这仍非终局。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42008,
+      "reference_asset_ids": [
+        "C03",
+        "C04",
+        "C06",
+        "C07"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C03-anonymous-defendant-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C04-fictional-trial-judge-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C03角色锚点】成年男性被告示意，深色西装，只用背影、远景或侧后方，不出现可识别正脸，不作罪犯化妆或戏剧化表演。\n\n【C04角色锚点】虚构成年一审法官，东南亚外观，中性深色法袍，不出现徽章、国徽或真实肖像。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n法官席与被告席在同一远景中；法官低头阅读无字文件，被告以背影坐着，两侧律师在桌前静听；人物动作克制，不演绎宣判词或真实反应。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "a74b75077ebfea040f17bb320eea8c121123e7a7984d28a88257f46c6c960f15",
+      "request_sha256": "e66d8f96251aa0f7c6546b20b3cbc321130f2f1e4ad45ecd1848cb290fc039c3"
+    },
+    {
+      "id": "S09",
+      "start": "00:48",
+      "end": "00:54",
+      "seconds": "6",
+      "narration": "一审之后，案件仍可依法上诉，相关司法程序并没有就此终结。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42009,
+      "reference_asset_ids": [
+        "C06",
+        "C07",
+        "C08",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n法庭散场后的走廊，律师、书记员、几位旁听者分批离开；镜头稳定跟随两名律师走向不同方向，象征程序继续，不表现欢呼、冲突或身份可读标牌。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "4ff64dac86e230c744b9b85f2e165dd7e41c868830850aa2fc2e27f8e10066b1",
+      "request_sha256": "fdeff06ffa0353562d0c027b8901220296feba0c9be024f1b5d470e990475ffd"
+    },
+    {
+      "id": "S10",
+      "start": "00:54",
+      "end": "01:00",
+      "seconds": "6",
+      "narration": "所以，一审判决只是程序中的一个节点，不是最后维持的法律结果。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42010,
+      "reference_asset_ids": [
+        "C07",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n一名成年旁听者在空旷法院走廊停步，远处两名律师继续向前；缓慢拉远，画面让出空间给后期时间轴字幕，无具体家属身份和情绪暗示。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "a503fd0dfb8d88a03bdb227570af4bda936bcc712ead8965406e26dbdca7cfb7",
+      "request_sha256": "b846ba27ee2b31e4d2d84d3f7f5963fe0f4e09a19d372f53026a4aa9ed36fbd9"
+    },
+    {
+      "id": "S11",
+      "start": "01:00",
+      "end": "01:06",
+      "seconds": "6",
+      "narration": "被告对一审裁决提出上诉，案件随后转入上诉法院，进入新阶段审理。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42011,
+      "reference_asset_ids": [
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C03-anonymous-defendant-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C05-fictional-appeal-panel-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C03角色锚点】成年男性被告示意，深色西装，只用背影、远景或侧后方，不出现可识别正脸，不作罪犯化妆或戏剧化表演。\n\n【C05角色锚点】三名虚构成年上诉法官的固定群像，东南亚外观，深色司法袍，作为抽象合议庭示意，不声称对应真实法官。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n被告背影与辩护律师从走廊进入另一间更宽阔的法庭；控方律师在另一侧整理无字文件，镜头平移展示法庭布局变化。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "e7998e72988d47d892480575a43dbac822b6296b9eb61fe01312643aed3cbb91",
+      "request_sha256": "94382af0943cf3bc88d946939c0cd8b5bd6ed87122bb38de7181712d2eef7d5e"
+    },
+    {
+      "id": "S12",
+      "start": "01:06",
+      "end": "01:12",
+      "seconds": "6",
+      "narration": "上诉法院法官重新审视谋杀定罪，并审查控辩双方提出的法律主张。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42012,
+      "reference_asset_ids": [
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C05-fictional-appeal-panel-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C05角色锚点】三名虚构成年上诉法官的固定群像，东南亚外观，深色司法袍，作为抽象合议庭示意，不声称对应真实法官。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n三名法官在合议庭高席并排入画，前景可见控辩律师各自起身陈述，书记员坐在侧边；慢速推近全场，不出现具体证据文件或可读法条。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "7b816a40512cee0c21bcc521c5fafd7d562870fdf912f8ab884eb5853d24117a",
+      "request_sha256": "8601ee5fe1d363de4546bba5f1bf9ecb22d193a7daf76a63a8956f605c011db5"
+    },
+    {
+      "id": "S13",
+      "start": "01:12",
+      "end": "01:18",
+      "seconds": "6",
+      "narration": "二零一九年九月，上诉法院一致裁定，准许被告提出的上诉。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42013,
+      "reference_asset_ids": [
+        "C05",
+        "C06",
+        "C07",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C05-fictional-appeal-panel-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C05角色锚点】三名虚构成年上诉法官的固定群像，东南亚外观，深色司法袍，作为抽象合议庭示意，不声称对应真实法官。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n上诉庭宽景，三位法官同框；控辩双方律师分别站在桌边，旁听席坐有匿名公众；镜头从侧后方缓慢平移，日期留给后期字幕。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "366dc05ee78100af44614e84eb8fe2fb193123a1a6250f4765e68facd370cc2d",
+      "request_sha256": "3e6454ba901dc6e35532575166926daac6c002850905508e256eba41e8bf0e61"
+    },
+    {
+      "id": "S14",
+      "start": "01:18",
+      "end": "01:24",
+      "seconds": "6",
+      "narration": "法院撤销原有谋杀定罪，先前依据该罪作出的死刑判决也撤销。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42014,
+      "reference_asset_ids": [
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C03-anonymous-defendant-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C05-fictional-appeal-panel-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C03角色锚点】成年男性被告示意，深色西装，只用背影、远景或侧后方，不出现可识别正脸，不作罪犯化妆或戏剧化表演。\n\n【C05角色锚点】三名虚构成年上诉法官的固定群像，东南亚外观，深色司法袍，作为抽象合议庭示意，不声称对应真实法官。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n法官席前景与被告、律师、旁听者同框；书记员合上无字文件夹，人物保持中性，镜头从法官席平稳摇向被告席，不表现庆祝或崩溃。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "876dad7c6f02b1db0de1369568763317c53d4f7e211b81ca5f4e2c819f337bfb",
+      "request_sha256": "714eb93d2baddfdad780d1d661995685e0e5afdcd3182c45f8d5b5321a3abf19"
+    },
+    {
+      "id": "S15",
+      "start": "01:24",
+      "end": "01:30",
+      "seconds": "6",
+      "narration": "但撤销谋杀定罪，不等于无罪释放；法院仍以另一罪名作出定罪。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42015,
+      "reference_asset_ids": [
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n控方律师与辩方律师在法庭两端分别收拾文件，书记员从两人之间经过；镜头由近及远保持对称，呈现法律结论仍然存在。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "582d2376833982b4f352576c9e28d9a1687081e097045ca1bccdcdde19e4376a",
+      "request_sha256": "b262c3f96cb7342dd93a9a5b2e99a7708a70361eb598970ef7954e281b943fdf"
+    },
+    {
+      "id": "S16",
+      "start": "01:30",
+      "end": "01:36",
+      "seconds": "6",
+      "narration": "上诉法院改按刑事法典第三百零四条甲项，判定不构成谋杀的致死罪。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42016,
+      "reference_asset_ids": [
+        "C05",
+        "C07"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C05-fictional-appeal-panel-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C05角色锚点】三名虚构成年上诉法官的固定群像，东南亚外观，深色司法袍，作为抽象合议庭示意，不声称对应真实法官。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n上诉庭的律师桌，辩方律师手指停在一页完全无字的纸边，三位法官在虚焦背景；镜头慢推至纸面后停住，法条编号由后期制作。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "b367e95626e5fc595971fb87ce955f909c6c6e4e666b0e1edef1000b766aaa70",
+      "request_sha256": "f16fbce43f28c6b4b1c724064f27f2977f9f961ddc738f88308642472e2bc9df"
+    },
+    {
+      "id": "S17",
+      "start": "01:36",
+      "end": "01:42",
+      "seconds": "6",
+      "narration": "法律术语保留原文，中文译名仍待熟悉马来西亚法律的人复核。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42017,
+      "reference_asset_ids": [
+        "C06",
+        "C08"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n一名虚构法律审阅者与字幕编辑坐在桌边，对照两张无字纸页和空白屏幕；镜头轻轻绕过两人肩后，不让屏幕生成文字。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "7c9ddf25a3baecb4b45cdc07d46228a5b25b10528645bc370fb1b860117f5307",
+      "request_sha256": "3391f2734e1c31249f4eb3f34b943226e664ae406f6199e98d484ff9d9a775bb"
+    },
+    {
+      "id": "S18",
+      "start": "01:42",
+      "end": "01:48",
+      "seconds": "6",
+      "narration": "不要把它简单译成谋杀罪，也不能直接套用其他国家的刑法概念。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42018,
+      "reference_asset_ids": [
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C04-fictional-trial-judge-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C05-fictional-appeal-panel-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C04角色锚点】虚构成年一审法官，东南亚外观，中性深色法袍，不出现徽章、国徽或真实肖像。\n\n【C05角色锚点】三名虚构成年上诉法官的固定群像，东南亚外观，深色司法袍，作为抽象合议庭示意，不声称对应真实法官。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n法庭里控辩律师各自站在桌边，法官与旁听者同处景深；镜头从一侧律师缓慢移到另一侧，构图保持平衡，字幕后期标明 `culpable homicide not amounting to murder`。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "780936384281c77c6b82adce1f462781f2b3b780ac9e03e15eb7aa1fda4ff2e1",
+      "request_sha256": "6495b82db4ea8aaf9a37c1a3fcd2edc1191dc0628991ccc69fc70494fba23473"
+    },
+    {
+      "id": "S19",
+      "start": "01:48",
+      "end": "01:54",
+      "seconds": "6",
+      "narration": "上诉法院判处二十二年监禁，刑期从被告被捕之日起开始计算。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42019,
+      "reference_asset_ids": [
+        "C03",
+        "C07",
+        "C08"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C03-anonymous-defendant-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C03角色锚点】成年男性被告示意，深色西装，只用背影、远景或侧后方，不出现可识别正脸，不作罪犯化妆或戏剧化表演。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n被告背影在律师陪同下从法庭侧门离场，远处书记员整理桌面；不出现手铐、监狱、制服或羁押动作；镜头以克制的长焦缓慢后拉。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "492eb6cac7329ced73febc407adcdd99ffe87b080e77b3573e96043ce8fe4d10",
+      "request_sha256": "4037df72d183bb320c0417d2c1e1a47ab10383f5f41072683b8e024fe02d4585"
+    },
+    {
+      "id": "S20",
+      "start": "01:54",
+      "end": "02:00",
+      "seconds": "6",
+      "narration": "但媒体对逮捕日期的记载相差一天，所以旁白不确认具体日期。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42020,
+      "reference_asset_ids": [
+        "C09"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C09-fictional-reporters-group-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C09角色锚点】三名虚构成年马来西亚记者群像，东南亚多元外观，素色服装，话筒无台标，不出现新闻文字或真实媒体标志。\n\n两位虚构记者在编辑台前分别查看无字纸稿与空白屏幕，第三位记者在后景核对资料；屏幕和纸面保持纯净，日期仅由后期字幕注明“报道有差异”。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "de92984e284f431612d8060873a143a928c0968f2c1a6bb3d58a140b7f01f63c",
+      "request_sha256": "1e694fb8fe368c6860d621d58bc7ea1cd8508927b443775fe990188ae6d25121"
+    },
+    {
+      "id": "S21",
+      "start": "02:00",
+      "end": "02:06",
+      "seconds": "6",
+      "narration": "控方随后表示将继续向联邦法院上诉，案件于是进入后续程序。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42021,
+      "reference_asset_ids": [
+        "C06",
+        "C08",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n控方律师与书记员在法院走廊短暂停留，律师把无字文件交给工作人员；远景中另一组律师走向法庭入口；动作只示意程序，不表示庭外真实对话。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "5d4435b9afe4dfebdd8294f09a55ef7880ea1f79cc1977c8136904bb0fd64f3d",
+      "request_sha256": "66f2892dc93af4f8418d4838c27fcbef2ff74cadcbeb340e88674bde3d29d09e"
+    },
+    {
+      "id": "S22",
+      "start": "02:06",
+      "end": "02:12",
+      "seconds": "6",
+      "narration": "二零二零年九月，联邦法院处理控方提出的这项后续上诉程序。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42022,
+      "reference_asset_ids": [
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C03-anonymous-defendant-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C05-fictional-appeal-panel-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C03角色锚点】成年男性被告示意，深色西装，只用背影、远景或侧后方，不出现可识别正脸，不作罪犯化妆或戏剧化表演。\n\n【C05角色锚点】三名虚构成年上诉法官的固定群像，东南亚外观，深色司法袍，作为抽象合议庭示意，不声称对应真实法官。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n泛化联邦法院庭审宽景，三名法官、控辩律师、被告背影及多名旁听者全部入画；镜头从入口平滑推进到中央过道，环境与前一审级明显区分但无真实标识。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "ed2a914b8dacc680819437a6255d9c91b32f608895238c79e531a2ebaa02e9e3",
+      "request_sha256": "8ea736443cbd5b6f7d29f84e48169fb74e1630b39a36acd13ec99730760c9d5e"
+    },
+    {
+      "id": "S23",
+      "start": "02:12",
+      "end": "02:18",
+      "seconds": "6",
+      "narration": "控方申请撤回上诉；联邦法院批准申请，后续上诉就此结束。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42023,
+      "reference_asset_ids": [
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C05-fictional-appeal-panel-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C05角色锚点】三名虚构成年上诉法官的固定群像，东南亚外观，深色司法袍，作为抽象合议庭示意，不声称对应真实法官。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n控方律师在法庭内站起，向法官席轻轻示意；法官席回应以一般程序性点头，辩方律师和旁听者在背景安静坐着；不表演真实台词。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "0c2be73ff7c21ddc6e06c08ceb697cac84c6bc571cfedf113efad5a6b82163ec",
+      "request_sha256": "8e130a53e9a3142f44739800fb34835d56b8f6a2400401a30f515e2d4933d04b"
+    },
+    {
+      "id": "S24",
+      "start": "02:18",
+      "end": "02:24",
+      "seconds": "6",
+      "narration": "现有公开报道没有交代完整撤诉理由，我们不替任何当事人补写。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42024,
+      "reference_asset_ids": [
+        "C01",
+        "C02"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C01-wu-yitian-fictional-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C02-anonymous-adult-relative-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C01角色锚点】15岁马来西亚华裔女孩，日常便服，中长黑发；只用背影、肩线、手部或远景，不出现清晰正脸；纯属虚构示意，不对应真实照片，只呈现平静生活与创作兴趣。\n\n【C02角色锚点】匿名成年旁听者/亲属示意，普通便装，侧影或背影，不指代真实家属，不呈现未经核实的具体情绪或证词。\n\n女孩的手在桌面整理色布与空白草图本，画面另一侧虚焦可见窗边成人身影安静经过；切换为单一连续镜头缓慢横移，不把家庭感受归于真实家属。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "e5b70785953f6f3e2c675f0f9dd40f6f23bdd15af59b17538f31e694d2b4b10b",
+      "request_sha256": "7cafc9c1c5c1fc80ce1d5247545eaf7e4e463dd2db437b22f5f0516b838ac64d"
+    },
+    {
+      "id": "S25",
+      "start": "02:24",
+      "end": "02:30",
+      "seconds": "6",
+      "narration": "因此，最后维持的是上诉法院的罪名改判，以及二十二年刑期。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42025,
+      "reference_asset_ids": [
+        "C06",
+        "C07",
+        "C09",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C09-fictional-reporters-group-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C09角色锚点】三名虚构成年马来西亚记者群像，东南亚多元外观，素色服装，话筒无台标，不出现新闻文字或真实媒体标志。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n法庭外的记者群像围在法院台阶下，记者彼此核对无字笔记；高处玻璃映出法庭内模糊的律师身影；不出现新闻台标或独家报道画面。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "e64f05a90d374ef9fa469cbce19a11dcc0f7dee21c709ca7235f2529805c2b48",
+      "request_sha256": "46bac8d69facc436b27bc0c6fc2cf4daef1a2cd32c3f2570a99264eda8f89548"
+    },
+    {
+      "id": "S26",
+      "start": "02:30",
+      "end": "02:36",
+      "seconds": "6",
+      "narration": "把三次程序连起来看：一审死刑，后来被上诉法院改判取代。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42026,
+      "reference_asset_ids": [
+        "C03",
+        "C05",
+        "C06",
+        "C07",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C03-anonymous-defendant-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C05-fictional-appeal-panel-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C03角色锚点】成年男性被告示意，深色西装，只用背影、远景或侧后方，不出现可识别正脸，不作罪犯化妆或戏剧化表演。\n\n【C05角色锚点】三名虚构成年上诉法官的固定群像，东南亚外观，深色司法袍，作为抽象合议庭示意，不声称对应真实法官。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n三组不同法庭以自然遮挡式转场连续呈现：一审法官席、上诉合议庭、联邦法院法官席；每个空间都有律师与旁听者，不闪切、不生成文字。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "af07402b26893e532a6aec4cf78a90aac772acf9756454ccc3c0bdda4f6299e5",
+      "request_sha256": "753bef6201fcfce7f18ba1c23a9175a7a9b61efe915830d539e48fb8bfe6a1e9"
+    },
+    {
+      "id": "S27",
+      "start": "02:36",
+      "end": "02:42",
+      "seconds": "6",
+      "narration": "最终定罪依据是第三百零四条甲项，而不是原先的谋杀罪名。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42027,
+      "reference_asset_ids": [
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C05-fictional-appeal-panel-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C08-fictional-court-clerk-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C05角色锚点】三名虚构成年上诉法官的固定群像，东南亚外观，深色司法袍，作为抽象合议庭示意，不声称对应真实法官。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C08角色锚点】虚构成年法院书记员/庭务人员，东南亚外观，朴素正式服装，无徽章，不对应真实工作人员。\n\n上诉法庭中，三名法官与控辩律师同框；画面焦点从法官席转到两名律师，再停在无字文件夹；后期字幕准确呈现法定术语与定罪结论。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "6a44dd03632d0620908b71e83091417b491ea837829467f2a15c9a7bf8a169a4",
+      "request_sha256": "0ca44b634733c00a282c004c8e433564040dce0b310ffcbfff4c4a37c30b2d8e"
+    },
+    {
+      "id": "S28",
+      "start": "02:42",
+      "end": "02:48",
+      "seconds": "6",
+      "narration": "裁决记录之外，十五岁的吴易甜不该只被概括成一个案件标签。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42028,
+      "reference_asset_ids": [
+        "C01"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C01-wu-yitian-fictional-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C01角色锚点】15岁马来西亚华裔女孩，日常便服，中长黑发；只用背影、肩线、手部或远景，不出现清晰正脸；纯属虚构示意，不对应真实照片，只呈现平静生活与创作兴趣。\n\n女孩在柔和逆光中从创作桌边起身，和桌上色布、空白草图本同处画面；只见侧后方轮廓，镜头缓慢跟随她走向窗边，不表现悲伤或死亡。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "4f8c04be1bfb2c4fc2247551f666dc90f11a03a5d4fae030cf4d9d6ea57b9af3",
+      "request_sha256": "7fab97a1f44d6c13357838e58608154c37d83086837e9c0c5177417a22ee4e03"
+    },
+    {
+      "id": "S29",
+      "start": "02:48",
+      "end": "02:54",
+      "seconds": "6",
+      "narration": "这里每个人物和场景都是虚构重现，不是现场影像，也不是证据。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42029,
+      "reference_asset_ids": [
+        "C01",
+        "C06",
+        "C07",
+        "C09",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C01-wu-yitian-fictional-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C06-fictional-prosecutor-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C07-fictional-defense-lawyer-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C09-fictional-reporters-group-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C01角色锚点】15岁马来西亚华裔女孩，日常便服，中长黑发；只用背影、肩线、手部或远景，不出现清晰正脸；纯属虚构示意，不对应真实照片，只呈现平静生活与创作兴趣。\n\n【C06角色锚点】虚构成年女性控方律师，东南亚外观，深色职业套装，克制专业，不对应真实律师。\n\n【C07角色锚点】虚构成年男性辩方律师，东南亚外观，灰色职业套装，克制专业，不对应真实律师。\n\n【C09角色锚点】三名虚构成年马来西亚记者群像，东南亚多元外观，素色服装，话筒无台标，不出现新闻文字或真实媒体标志。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n多名虚构角色在法院公共长廊里从镜头前后平静经过：律师、工作人员、旁听者、记者；女孩的远景背影在一束柔光中短暂出现后自然淡出，持续单镜运动。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "4142b4e62a9ab8d1d7355c2146f490fcb787cb65250b0aa27b058a837e1b4b13",
+      "request_sha256": "9c81c598f0e7bccc6874c6a7ae08720b9dd1e210b669e0f7808b83368f50e59a"
+    },
+    {
+      "id": "S30",
+      "start": "02:54",
+      "end": "03:00",
+      "seconds": "6",
+      "narration": "记住可以核对的事实，也请记得，她的人生远不止案件的结局。",
+      "model": "agnes-video-2.5-flash",
+      "size": "720P",
+      "aspect_ratio": "16:9",
+      "mode": "reference",
+      "n": 1,
+      "seed": 42030,
+      "reference_asset_ids": [
+        "C01",
+        "C02",
+        "C10"
+      ],
+      "reference_image_urls": [
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C01-wu-yitian-fictional-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C02-anonymous-adult-relative-reference.png",
+        "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/4b2ff590599ee17a384598c1b1a4c254cd9ce717/production/episode42/redesign-v2/assets/C10-fictional-public-observers-reference.png"
+      ],
+      "prompt": "原创、虚构、电影化写实3D动画情景重现，明确不是历史现场影像；2013至2020年马来西亚现代城市与泛化司法空间，低饱和青灰与暖褐色调，柔和自然光，真实连续的呼吸、转头、走动和纸张动作，缓慢推拉/横移/跟拍，16:9宽画幅，主体置于三分线，底部留出字幕安全区。所有人物均为虚构演员式形象，不还原真实肖像；吴易甜仅用不可辨认的背影、侧影、手部或远景呈现，不出现伤害、遇害过程、学校标识或真实遗物。画面不得出现可读文字、数字、商标、警徽、法院徽章或真实机构标志；不得自行补写本镜未列明的事实。所有场景、人物与程序动作均是示意重现，不能被理解为真实影像或证据。\n\n【C01角色锚点】15岁马来西亚华裔女孩，日常便服，中长黑发；只用背影、肩线、手部或远景，不出现清晰正脸；纯属虚构示意，不对应真实照片，只呈现平静生活与创作兴趣。\n\n【C02角色锚点】匿名成年旁听者/亲属示意，普通便装，侧影或背影，不指代真实家属，不呈现未经核实的具体情绪或证词。\n\n【C10角色锚点】不同年龄的虚构成年公众旁听者群像，以侧影/背影为主，不暗示其为真实家属或证人。\n\n女孩背影与成年人群像分处同一宽阔公共空间，众人各自安静离开，窗光落在空下来的创作桌上；镜头缓慢后退，片尾留白，后期烧录AI示意标识与片名。\n\n【NEGATIVE】真实人物肖像、可识别的当事人脸、明确姓名文字、字幕、标志、可读屏幕/文件、暴力动作、性暴力、血迹、伤口、遗体、凶器、拘押暴力、未成年人受伤、恐怖化表演、夸张哭喊、庆祝、刻板化、畸形手指、多余肢体、面部崩坏、闪烁、静态幻灯片、快切、变焦抽搐、新闻档案伪装、仿监控纪录片质感。",
+      "prompt_sha256": "0db296acd93ec916a532175a91870ac854a77c6e19ca1533b78329af03d1bda1",
+      "request_sha256": "9295c481bed75dc28f63ad041d5b9e82fec2ab8d5919f57c7251a6565c063878"
+    }
+  ]
+}
