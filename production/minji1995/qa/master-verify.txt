@@ -1,0 +1,69 @@
+{
+  "film": "交付/闵记旅馆灭门案_他潜逃二十二年成了作家_三分钟_带声音.mp4",
+  "container_seconds": 180.0,
+  "video": {
+    "codec": "h264",
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": "24/1",
+    "frames": 4320,
+    "seconds": 180.0
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "seconds": 180.0
+  },
+  "subtitle_cues": 30,
+  "cues_without_speech": [],
+  "max_lead_seconds": 0.08,
+  "failures": [],
+  "status": "PASS"
+}
+
+PASS：时长/帧数/音轨长度/字幕窗口/字幕与语音同步全部通过
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '交付/闵记旅馆灭门案_他潜逃二十二年成了作家_三分钟_带声音.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf58.24.100
+  Duration: 00:03:00.02, start: 0.000000, bitrate: 2642 kb/s
+    Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p, 1920x1080 [SAR 1:1 DAR 16:9], 2471 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+    Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 165 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+  Stream #0:1 -> #0:1 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf58.24.100
+    Stream #0:0(und): Video: wrapped_avframe, yuv420p, 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 24 fps, 24 tbn, 24 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc58.42.100 wrapped_avframe
+    Stream #0:1(und): Audio: pcm_s16le, 48000 Hz, stereo, s16, 1536 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+      encoder         : Lavc58.42.100 pcm_s16le
+frame=  309 fps=0.0 q=-0.0 size=N/A time=00:00:13.03 bitrate=N/A speed=  26x    frame=  642 fps=641 q=-0.0 size=N/A time=00:00:26.90 bitrate=N/A speed=26.9x    frame= 1012 fps=673 q=-0.0 size=N/A time=00:00:42.32 bitrate=N/A speed=28.2x    frame= 1389 fps=693 q=-0.0 size=N/A time=00:00:58.02 bitrate=N/A speed=  29x    frame= 1742 fps=696 q=-0.0 size=N/A time=00:01:12.74 bitrate=N/A speed=29.1x    frame= 2082 fps=692 q=-0.0 size=N/A time=00:01:26.91 bitrate=N/A speed=28.9x    frame= 2401 fps=684 q=-0.0 size=N/A time=00:01:40.20 bitrate=N/A speed=28.6x    frame= 2770 fps=691 q=-0.0 size=N/A time=00:01:55.58 bitrate=N/A speed=28.8x    frame= 3108 fps=689 q=-0.0 size=N/A time=00:02:09.66 bitrate=N/A speed=28.8x    frame= 3451 fps=689 q=-0.0 size=N/A time=00:02:23.95 bitrate=N/A speed=28.7x    frame= 3799 fps=689 q=-0.0 size=N/A time=00:02:38.44 bitrate=N/A speed=28.8x    frame= 4166 fps=693 q=-0.0 size=N/A time=00:02:53.73 bitrate=N/A speed=28.9x    frame= 4320 fps=692 q=-0.0 Lsize=N/A time=00:03:00.01 bitrate=N/A speed=28.8x    
+video:2261kB audio:33752kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+[Parsed_volumedetect_0 @ 0xa6eed00] n_samples: 17281024
+[Parsed_volumedetect_0 @ 0xa6eed00] mean_volume: -28.1 dB
+[Parsed_volumedetect_0 @ 0xa6eed00] max_volume: -7.0 dB
+[Parsed_volumedetect_0 @ 0xa6eed00] histogram_6db: 2
+[Parsed_volumedetect_0 @ 0xa6eed00] histogram_7db: 288
+[Parsed_volumedetect_0 @ 0xa6eed00] histogram_8db: 1502
+[Parsed_volumedetect_0 @ 0xa6eed00] histogram_9db: 2824
+[Parsed_volumedetect_0 @ 0xa6eed00] histogram_10db: 5838
+[Parsed_volumedetect_0 @ 0xa6eed00] histogram_11db: 10948
