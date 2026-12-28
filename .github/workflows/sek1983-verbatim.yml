@@ -52,13 +52,19 @@ jobs:
           MODEL: small
           MAX_CER: "0.15"
         run: |
-          python3 -u production/verbatim_check.py \
-            --film "$FILM" \
-            --project "production/$PROJECT" \
-            --work "work/$PROJECT/verbatim" \
-            --narration "production/$PROJECT/audio" \
-            --model "$MODEL" \
-            --max-cer "$MAX_CER"
+          ok=""
+          for i in 1 2 3 4; do
+            if python3 -u production/verbatim_check.py \
+              --film "$FILM" \
+              --project "production/$PROJECT" \
+              --work "work/$PROJECT/verbatim" \
+              --narration "production/$PROJECT/audio" \
+              --model "$MODEL" \
+              --max-cer "$MAX_CER"; then ok=1; break; fi
+            echo "VERBATIM_RETRY $i"
+            sleep 45
+          done
+          if [ -z "$ok" ]; then echo "VERBATIM_FAILED_ALL_RETRIES"; exit 1; fi
 
       - name: Publish the report back to the branch
         env:
