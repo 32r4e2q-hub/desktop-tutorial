@@ -155,6 +155,10 @@ jobs:
                  story['reference_designs']['scenes'] +
                  story['reference_designs']['props'])
           rev = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+          # 局部重画参考图时，未改动 PNG 必须保留原钉住 commit，
+          # 否则所有镜头的 image URL 都会变化，导致 11 个沿用镜头被误判重生成。
+          old_assets = (json.loads((ref / 'approvals.json').read_text(encoding='utf-8')).get('assets', {})
+                        if (ref / 'approvals.json').is_file() else {})
           assets = {}
           for aid in ids:
               p = ref / f'{aid}.png'
@@ -163,14 +167,17 @@ jobs:
               raw = p.read_bytes()
               w, h = struct.unpack('>II', raw[16:24])
               atype = 'character' if aid.startswith('C') else ('prop' if aid.startswith('S') else 'scene')
+              sha = hashlib.sha256(raw).hexdigest()
+              prev = old_assets.get(aid, {})
+              asset_rev = prev.get('revision') if prev.get('sha256') == sha and prev.get('revision') else rev
               assets[aid] = {
                   'status': 'approved',
                   'file': f'reference/{aid}.png',
-                  'sha256': hashlib.sha256(raw).hexdigest(),
+                  'sha256': sha,
                   'dimensions': [w, h],
                   'type': atype,
                   'note': (story.get('reference_designs', {}).get('note', '') or '')[:120],
-                  'revision': rev,
+                  'revision': asset_rev,
                   'approved_at': '2026-12-28',
               }
           (ref / 'approvals.json').write_text(
@@ -294,7 +301,7 @@ jobs:
           path: |
             work/sek1983/clips/
             work/sek1983/sources/
-            交付/新加坡连环杀人案_他潜逃二十二年成了作家_*
+            交付/新加坡连环杀人案_判死刑他笑了_*
             交付/第五十一期_新加坡连环杀人案_系列封面.*
             production/sek1983/results.json
             production/sek1983/qa/
