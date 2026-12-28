@@ -4,89 +4,17 @@
   "shots": {
     "S01": {
       "id": "S01",
-      "request_hash": "cdf8af07611c1cea83fed54a59e423e4466c25a33b96bfb6f6c7df835f942a8a",
-      "status": "completed",
+      "request_hash": "86bb12018a726eda81ee92daa0d117b4922f7cf9a678fde0328c8469f96d96fb",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:52:03Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】十九岁上下东亚男性的逆光剪影与单薄背影，八十年代深色短袖上衣或深色夹克，只见轮廓与肩线，不出现清晰正脸；虚构演员式形象，不还原任何真实人物肖像\n\n柚木法庭木门半开，一道十九岁少年的逆光剪影立在被告席栏杆后，门缝光切过单薄肩线，他微微扬起下巴；镜头门缝低视角缓推 真实连续运动贯穿全镜，镜头运镜：门缝低视角缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072301,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P01.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_7gPAs0aMft1rU4cAebfDP7wxRv6KsT2g",
-      "task_id": "task_7gPAs0aMft1rU4cAebfDP7wxRv6KsT2g",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_7gPAs0aMft1rU4cAebfDP7wxRv6KsT2g.mp4",
-      "bytes": 1400621,
-      "sha256": "55ab39cbc0fd87ffccb6f799518984b4ef2f6bcc31d62e21f383435dcba44a33",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1400621,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S01.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S02": {
       "id": "S02",
-      "request_hash": "4ba4a9bb14e8ef2a94843959b156cc817cbc54b971258a196250ccb1e6090a59",
-      "status": "completed",
+      "request_hash": "32045024a71712d1975d652f6a0bb1fc0ebecb26f5ba068c149694898189f1a0",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:51:51Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C07锚点】法庭木栏与一叠卷宗局部：一双年轻的手停在木栏边缘、指节收紧，只见手与纸边，不出现面部\n\n法庭长桌与一叠合拢卷宗，一双年轻的手轻扶木栏，百叶窗光条横切桌面，纸缘微微颤动，无人正脸；镜头微距横移 真实连续运动贯穿全镜，镜头运镜：微距横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072307,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C07.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P02.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_fV8UzsZGqL45UqL6TBLyYiUA6j5xB5Y4",
-      "task_id": "task_fV8UzsZGqL45UqL6TBLyYiUA6j5xB5Y4",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_fV8UzsZGqL45UqL6TBLyYiUA6j5xB5Y4.mp4",
-      "bytes": 1308404,
-      "sha256": "23a1c45929795b66bdc54f7145f510bc9def139f024add44cefe29ef7dbc4c05",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1308404,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S02.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S03": {
       "id": "S03",
@@ -135,45 +63,10 @@
     },
     "S04": {
       "id": "S04",
-      "request_hash": "9f529daed6642b7b56e011d27ad1dc672e09c21cefea8ebbc1349d35a14443af",
-      "status": "completed",
+      "request_hash": "9de10ee99c60bc17976549905a5d6f98308bf5b75c5c68b06a2045e8e9f394bb",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:53:05Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n安德鲁路一带殖民式洋房铁门与热带树影，黄昏雨气未散，廊下灯丝微亮，门外空无一人；镜头低角度缓慢横移 真实连续运动贯穿全镜，镜头运镜：低角度缓慢横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072304,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P04.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_EWxbyukar7b38OyIXprlQpctDI0zVKxC",
-      "task_id": "task_EWxbyukar7b38OyIXprlQpctDI0zVKxC",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_EWxbyukar7b38OyIXprlQpctDI0zVKxC.mp4",
-      "bytes": 1889511,
-      "sha256": "5505a0c1a2ff8a16404844dcb7a6cbe6f6dc8118047d22a9057fa81cca6fc947",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1889511,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S04.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S05": {
       "id": "S05",
@@ -312,46 +205,10 @@
     },
     "S08": {
       "id": "S08",
-      "request_hash": "31a736495ad75136fa4b307c48ea72e7f6e166517dc3658171d6ab956086d3bf",
-      "status": "completed",
+      "request_hash": "19844d03ad4fd0e47025c461d1abce31c811518d451fb1ccf55a51c303d1be96",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:53:16Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C05锚点】六十岁东亚男性银灰发际的西装背影，站在百叶窗与庭院光之间，手中拎素色公文包，面孔不可辨；虚构演员式形象\n\n殖民式洋房外廊与半掩铁门，一位银发西装背影走在门廊尽头，百叶窗把光切成横条，面孔不可辨；镜头长焦压缩缓摇 真实连续运动贯穿全镜，镜头运镜：长焦压缩缓摇；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072305,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C05.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P08.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_zxmAhvqLGZTa7w6gGpFJiR0jt8rPUF8v",
-      "task_id": "task_zxmAhvqLGZTa7w6gGpFJiR0jt8rPUF8v",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_zxmAhvqLGZTa7w6gGpFJiR0jt8rPUF8v.mp4",
-      "bytes": 2636549,
-      "sha256": "51c1d343688a2a33aa8e55aea73b660f8b15c8e3bc68f6bae3cb20647d735149",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2636549,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S08.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S09": {
       "id": "S09",
@@ -487,46 +344,10 @@
     },
     "S12": {
       "id": "S12",
-      "request_hash": "eac6f8d3eefcc39d4037ba629ed2f3e74d72b20c8a0614b3adf41a411548e47a",
-      "status": "completed",
+      "request_hash": "eec55926510153dc6610780eb1b199ba68ac6524d0d2c59f7518ab831626246c",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:55:29Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C02锚点】年轻男性的手与小臂局部，军绿色或深蓝袖口磨白，指尖停在铁柜门把、驾照封皮或旧木台边缘，只见手与物件，不出现面部\n\n旧木桌上一张褪色的无字双人合照轮廓与一本素色驾照封皮并排，一双手停在纸边没有触碰；镜头微距横移 真实连续运动贯穿全镜，镜头运镜：微距横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072302,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C02.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P12.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 1,
-      "video_id": "task_nxa6aOLzT1NbgIp2jelGL2agM2rOFjEc",
-      "task_id": "task_nxa6aOLzT1NbgIp2jelGL2agM2rOFjEc",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_nxa6aOLzT1NbgIp2jelGL2agM2rOFjEc.mp4",
-      "bytes": 1351050,
-      "sha256": "251053be8462722f6d2782d5e8657f64c5a5592424e43c35ff7330345c687346",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1351050,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S12.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S13": {
       "id": "S13",
@@ -664,587 +485,94 @@
     },
     "S16": {
       "id": "S16",
-      "request_hash": "06ad7101dafb0f0233beb3ecbef1266aead1f01fbb6218fac8ffa648829d9a7a",
-      "status": "completed",
+      "request_hash": "463efc216a887d0bd402822d380143576a14c0064cb1fdc75c738e42689c4849",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:54:41Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n安德鲁路洋房前院：半掩铁门与敞开的木门，廊下吊扇缓缓转动，热带阳光斜切石阶，画面中无人；镜头门缝低视角缓推 真实连续运动贯穿全镜，镜头运镜：门缝低视角缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072316,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P16.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 14,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 30.0,
-      "video_id": "task_MS8K2MMxToIaZc0M7bErmai5x8AjH5oN",
-      "task_id": "task_MS8K2MMxToIaZc0M7bErmai5x8AjH5oN",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_MS8K2MMxToIaZc0M7bErmai5x8AjH5oN.mp4",
-      "bytes": 2331218,
-      "sha256": "6fb659bd99ec74cbf2865f5ef855a87a4e12ea506b949f67f8143f10534ae19a",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2331218,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S16.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S17": {
       "id": "S17",
-      "request_hash": "2d61f985c3d57899845576d4ba45377538f1e8769c87e0113b5f53efddc523f5",
-      "status": "completed",
+      "request_hash": "4a6f7799bc39d6095e7ff41c3d6d81d1ef445bfccabc507f7ba1666e34874a77",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:54:53Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】十九岁上下东亚男性的逆光剪影与单薄背影，八十年代深色短袖上衣或深色夹克，只见轮廓与肩线，不出现清晰正脸；虚构演员式形象，不还原任何真实人物肖像\n\n洋房客厅门廊与藤椅，一道年轻单薄逆光剪影停在门框内，肩线紧绷，百叶窗光条落在地面，不出现正脸；镜头过肩浅景深 真实连续运动贯穿全镜，镜头运镜：过肩浅景深；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072301,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P17.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_xy4AGd4OofnLJf9ExcsW6NBhRPoKUsJJ",
-      "task_id": "task_xy4AGd4OofnLJf9ExcsW6NBhRPoKUsJJ",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_xy4AGd4OofnLJf9ExcsW6NBhRPoKUsJJ.mp4",
-      "bytes": 2067116,
-      "sha256": "3212c545b2b97defe947c2213572ef3d14f24e9fe04dac1a01ca69177ad1333a",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2067116,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S17.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S18": {
       "id": "S18",
-      "request_hash": "46713bfbe09173d1d9010388634734d2d6867b5fbacc18d4e253c368c991516d",
-      "status": "completed",
+      "request_hash": "daab1a0d83adb9a140f180a7d766748e4652a89f1fa3dc438a694c13c762966b",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:55:05Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C06锚点】八十年代一双儿童旱冰鞋与一本合上的无字练习簿静物特写，搁在门廊木凳或窗台，画面中不出现任何儿童或人脸\n\n门廊木凳上一双八十年代旱冰鞋与一本合上的无字练习簿，旁边是一部老式电话，话筒微微晃动，无人；镜头微距横移 真实连续运动贯穿全镜，镜头运镜：微距横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072306,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C06.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P18.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_EzhxCYQg9ejHx8wjzmQBySCEHyTe4A9a",
-      "task_id": "task_EzhxCYQg9ejHx8wjzmQBySCEHyTe4A9a",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_EzhxCYQg9ejHx8wjzmQBySCEHyTe4A9a.mp4",
-      "bytes": 1629304,
-      "sha256": "460a9146108afbb367c025159ea99507ce6d12dee786e0b883fd92c6d933eb2b",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1629304,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S18.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S19": {
       "id": "S19",
-      "request_hash": "ca469ebbc5319cb20cc5d5a2f01dca3abe2423d23b1da9384ef996f30cb0fdd8",
-      "status": "completed",
+      "request_hash": "4d25e5fa2fdfab826b859b7679b844bf30d39f466c9b5aad2437869efb266282",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:55:17Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C05锚点】六十岁东亚男性银灰发际的西装背影，站在百叶窗与庭院光之间，手中拎素色公文包，面孔不可辨；虚构演员式形象\n\n洋房后院石阶与百叶窗光影，一位银发西装背影从庭院走向屋内，手中公文包轻垂，面孔不可辨；镜头长焦缓慢前推 真实连续运动贯穿全镜，镜头运镜：长焦缓慢前推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072305,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C05.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P19.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_Ab7yP6gLNVdyKIqfZUS2okmapfviMJ3R",
-      "task_id": "task_Ab7yP6gLNVdyKIqfZUS2okmapfviMJ3R",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_Ab7yP6gLNVdyKIqfZUS2okmapfviMJ3R.mp4",
-      "bytes": 3169356,
-      "sha256": "1b63d779f4ec2e144908272face3a13f5cd79c12a8115761cd0c490d4e54eb64",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 3169356,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S19.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S20": {
       "id": "S20",
-      "request_hash": "1d92d8bc68161a85dd6295b0b3d24088331efdafe4067e4cce3976baa44f8cf4",
-      "status": "completed",
+      "request_hash": "1a92e453c00fdcc463a71a4b0f992b7ccd3f925487272f5b83f4f2d2569309f6",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:57:30Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n客厅五把空椅围成一圈，其中三把微微后拉开，地上散落一页空白纸，吊扇影子缓缓扫过椅背；镜头缓慢后拉，微升格 真实连续运动贯穿全镜，镜头运镜：缓慢后拉，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072320,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P20.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_6c70fvKLQYNYJImvSm54K1GCMrgcUatJ",
-      "task_id": "task_6c70fvKLQYNYJImvSm54K1GCMrgcUatJ",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_6c70fvKLQYNYJImvSm54K1GCMrgcUatJ.mp4",
-      "bytes": 2150477,
-      "sha256": "bcd30d1ff92e7711bac3ebf929d994f0e1b86e40817f1783c88ea6973022db83",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2150477,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S20.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S21": {
       "id": "S21",
-      "request_hash": "16ef39c9024d8416a28ed2cc597e96327ee1df0ca1b8697410b7ba7688c680d2",
-      "status": "completed",
+      "request_hash": "46125b3119aaac58be5c56b8c33d549b41718a8157bf3ffde1bde7fe5049923a",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:55:41Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C03锚点】十九岁上下东亚青年的侧影与背影，八十年代浅色衬衫，肩线紧绷，只见轮廓与半侧肩，不出现正脸；虚构演员式形象，不还原任何真实人物肖像\n\n走廊尽头一扇反锁的木门，一道年轻侧影背抵门板，肩线挡住门缝光，木门纹路清晰，面孔不可辨；镜头门缝低视角缓推 真实连续运动贯穿全镜，镜头运镜：门缝低视角缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072303,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C03.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P21.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_nV1w5yFB3x84OvEOj5qKVCqwJ4KqRsKZ",
-      "task_id": "task_nV1w5yFB3x84OvEOj5qKVCqwJ4KqRsKZ",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_nV1w5yFB3x84OvEOj5qKVCqwJ4KqRsKZ.mp4",
-      "bytes": 1788663,
-      "sha256": "ce71a336ded1b4edf0e9a1353de9de5f9d1fb6bafc876ecc2d1b637924394cfb",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1788663,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S21.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S22": {
       "id": "S22",
-      "request_hash": "be88b2db2d42d3290044b46448ddfa2d316fab1baa13148228facbc7d14056b6",
-      "status": "completed",
+      "request_hash": "fe9339c73689d844ebc465e469f7c63ab06ec0939b0f36b0d5dbb7a524d05639",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:55:52Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】十九岁上下东亚男性的逆光剪影与单薄背影，八十年代深色短袖上衣或深色夹克，只见轮廓与肩线，不出现清晰正脸；虚构演员式形象，不还原任何真实人物肖像\n\n【C03锚点】十九岁上下东亚青年的侧影与背影，八十年代浅色衬衫，肩线紧绷，只见轮廓与半侧肩，不出现正脸；虚构演员式形象，不还原任何真实人物肖像\n\n两道年轻逆光肩线在门缝两侧对峙，中间隔着一道强烈明暗分界，均不出现正脸，空中浮尘缓动；镜头侧面缓推 真实连续运动贯穿全镜，镜头运镜：侧面缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072322,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C03.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P22.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_DSlXFaxC92F9EmHOikANBpmHfyZKiNMh",
-      "task_id": "task_DSlXFaxC92F9EmHOikANBpmHfyZKiNMh",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_DSlXFaxC92F9EmHOikANBpmHfyZKiNMh.mp4",
-      "bytes": 1586176,
-      "sha256": "7f77c8057a8d5485ce4a1347929e1fdb27d400e638f8fa3151ba19ebff90153b",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1586176,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S22.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S23": {
       "id": "S23",
-      "request_hash": "72f47d0558edd949cbe8666e37bf03cfeb52331e82621f618dfbd39d89def0ac",
-      "status": "completed",
+      "request_hash": "e64db5b177d98fc1415324c5e1e6afbd31d9eda9c34d12dc85cd7e3ee700c3ed",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:56:06Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C02锚点】年轻男性的手与小臂局部，军绿色或深蓝袖口磨白，指尖停在铁柜门把、驾照封皮或旧木台边缘，只见手与物件，不出现面部\n\n玄关桌面几张素色纸币轮廓与一串车钥匙，年轻手拿起钥匙又停住，窗外车影掠过，不展示任何武器；镜头俯拍缓推 真实连续运动贯穿全镜，镜头运镜：俯拍缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072302,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C02.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P23.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_WUWlcm9KPFDhuQl6wQRvoPBVdhXsgsZi",
-      "task_id": "task_WUWlcm9KPFDhuQl6wQRvoPBVdhXsgsZi",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_WUWlcm9KPFDhuQl6wQRvoPBVdhXsgsZi.mp4",
-      "bytes": 2483939,
-      "sha256": "9e4a92348b7e197283b5c38688a709e4a75fc4603740b5a1482150643531f57a",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2483939,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S23.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S24": {
       "id": "S24",
-      "request_hash": "d2e69172c450b20a40b26fb41f7595ff7745647945d617d9945d503286783db1",
-      "status": "completed",
+      "request_hash": "107950dcd28c325e29f84cefa4a2fed17db1c68d6951c8c549b9ac03f506ee82",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:56:17Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C03锚点】十九岁上下东亚青年的侧影与背影，八十年代浅色衬衫，肩线紧绷，只见轮廓与半侧肩，不出现正脸；虚构演员式形象，不还原任何真实人物肖像\n\n一张手绘的无字路线草图与一张空白证件封皮被推到桌沿，一双年轻手停在纸边，窗玻璃映出模糊人影；镜头微距横移 真实连续运动贯穿全镜，镜头运镜：微距横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072303,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C03.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P24.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_EFEGZQYkaoXl8ZCTzjL1RHDNlfZtvBS1",
-      "task_id": "task_EFEGZQYkaoXl8ZCTzjL1RHDNlfZtvBS1",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_EFEGZQYkaoXl8ZCTzjL1RHDNlfZtvBS1.mp4",
-      "bytes": 1994543,
-      "sha256": "9ab58c756833295601485e72611386d4fd7a5abcce23b80f5266690067c41c2a",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1994543,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S24.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S25": {
       "id": "S25",
-      "request_hash": "574b576110b0c4069e0e2e21198c3b00e3ee9cde7537c1449ffb43dfe5012ddb",
-      "status": "completed",
+      "request_hash": "c206811a1e1ddcce9a0498cc2466347514e12318f7cd36df0bc23e2a9601c5ae",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:56:30Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C04锚点】中年东亚男性（刑警）的逆光背影，八十年代深蓝旧外套，肩背微挺，站在卷宗架或审讯桌前，只见肩线与一只抚过架沿的手，不出现正脸\n\n组屋走廊尽头，一盏走廊灯忽明忽暗，中年刑警逆光背影抬手叩门，门牌无字，墙皮斑驳；镜头长焦缓推 真实连续运动贯穿全镜，镜头运镜：长焦缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072304,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C04.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P25.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_CX099BYwxKoXXF4xLpGKX7ZRiNpJJthN",
-      "task_id": "task_CX099BYwxKoXXF4xLpGKX7ZRiNpJJthN",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_CX099BYwxKoXXF4xLpGKX7ZRiNpJJthN.mp4",
-      "bytes": 1773807,
-      "sha256": "7f9c2df43664dfe646fe2d136de59b78b7e736563081c756972173d272ac9054",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1773807,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S25.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S26": {
       "id": "S26",
-      "request_hash": "c0af3f6609c78c0b35dd5e62fe55d69f83a751cc4ae7c9baf36841ae7ba362fb",
-      "status": "completed",
+      "request_hash": "8267e3c0b7419bc9f10fcc2759cafb4d6a60714b6910617743106161564f471f",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:56:42Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C07锚点】法庭木栏与一叠卷宗局部：一双年轻的手停在木栏边缘、指节收紧，只见手与纸边，不出现面部\n\n法庭证人席木栏与一只握着卷宗边缘的手，百叶窗光掠过木纹，旁听席虚化，无人正脸；镜头侧光缓推 真实连续运动贯穿全镜，镜头运镜：侧光缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072307,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C07.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P26.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_2QafWdg3PtXZkt6idekc7TH3g8sPiOj6",
-      "task_id": "task_2QafWdg3PtXZkt6idekc7TH3g8sPiOj6",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_2QafWdg3PtXZkt6idekc7TH3g8sPiOj6.mp4",
-      "bytes": 2157769,
-      "sha256": "453c9bfab6e0a63e5c8927745ec4542915a95842001758c0eb91cbfa8063467c",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 2157769,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S26.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S27": {
       "id": "S27",
-      "request_hash": "6ff67c379778046c7920b511bb12533d6bd0533122eb7f638e3a044884c5cd76",
-      "status": "completed",
+      "request_hash": "b9645be06001273faffa1d81e7f2d09a753c28303abb2da542d98238e6b2332b",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:56:54Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】十九岁上下东亚男性的逆光剪影与单薄背影，八十年代深色短袖上衣或深色夹克，只见轮廓与肩线，不出现清晰正脸；虚构演员式形象，不还原任何真实人物肖像\n\n被告席栏杆后一道年轻逆光剪影，嘴角线条微扬但面孔不可辨，旁听席空荡虚化，热带雨光落在肩上；镜头长焦缓慢前推，微升格 真实连续运动贯穿全镜，镜头运镜：长焦缓慢前推，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072301,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C01.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P27.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_gMbrqlBy8NQzodydTouj6pSOgnX3CJ65",
-      "task_id": "task_gMbrqlBy8NQzodydTouj6pSOgnX3CJ65",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_gMbrqlBy8NQzodydTouj6pSOgnX3CJ65.mp4",
-      "bytes": 1667111,
-      "sha256": "7f693ab6163dd4d013819e7e4f229248db85be398f47d75fd35cedd5685bcb16",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1667111,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S27.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S28": {
       "id": "S28",
-      "request_hash": "1a6a477f1ae4c32704e1335ac9115585b430ccf18f5604a478c9f613e74f35d1",
-      "status": "completed",
+      "request_hash": "5b87642426cd81543fce83c4476f8877be47e3c143e614671590f5c328e5c38f",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T02:57:06Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C08锚点】柚木法庭高背椅与一道逆光肩线轮廓，百叶窗光影横切，只见轮廓，不出现正脸\n\n法庭高背椅与一叠装订卷宗，一道冷白侧光扫过纸缘，一双手停在木栏上收紧，画面中无人正脸；镜头俯拍缓推 真实连续运动贯穿全镜，镜头运镜：俯拍缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072308,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C08.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P28.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_0xfXeAI7Juql53j0bjfwYGhSV6lGdyZG",
-      "task_id": "task_0xfXeAI7Juql53j0bjfwYGhSV6lGdyZG",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_0xfXeAI7Juql53j0bjfwYGhSV6lGdyZG.mp4",
-      "bytes": 1889262,
-      "sha256": "ffd1a2a94cf46f4c4270870a2159c2db5cc3c9219904fb692c6a7d4465a35ee1",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1889262,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S28.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     },
     "S29": {
       "id": "S29",
@@ -1292,48 +620,10 @@
     },
     "S30": {
       "id": "S30",
-      "request_hash": "71408912b2561e8e5d8fb53a3f3b9bf6f6d38537b7819533c4362edcdd57e5fe",
-      "status": "completed",
+      "request_hash": "68ca6dde2479f327643dbf775943516b97b5e406c6ed8093125f59cb53e4d08d",
+      "status": "retrying_create",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T03:09:02Z",
-      "request_payload": {
-        "model": "agnes-video-2.5-flash",
-        "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C07锚点】法庭木栏与一叠卷宗局部：一双年轻的手停在木栏边缘、指节收紧，只见手与纸边，不出现面部\n\n一张被抚平的空白旧纸与一叠泛黄卷宗被一双年轻的手轻轻合拢，窗外天光渐暗，画面渐淡出黑屏；只见手与纸边；镜头极缓拉远后淡出 真实连续运动贯穿全镜，镜头运镜：极缓拉远后淡出；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
-        "seconds": "6",
-        "size": "720P",
-        "aspect_ratio": "16:9",
-        "mode": "reference",
-        "n": 1,
-        "seed": 1983072307,
-        "images": [
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C07.png",
-          "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P30.png"
-        ]
-      },
-      "error": null,
-      "create_attempts": 2,
-      "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0,
-      "video_id": "task_hJsZQF7Nh4V9ZTXHb5ETzyguCzvO3kmT",
-      "task_id": "task_hJsZQF7Nh4V9ZTXHb5ETzyguCzvO3kmT",
-      "requested_seconds": 6.0,
-      "requested_size": "720P",
-      "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_hJsZQF7Nh4V9ZTXHb5ETzyguCzvO3kmT.mp4",
-      "bytes": 1373284,
-      "sha256": "3f38cf5fbd8d4163189e96cfc5a7458d5003f73b502163e98521df76f50406b6",
-      "reported_size": "720P",
-      "reported_seconds": "6",
-      "inspection": {
-        "duration_seconds": 6.592,
-        "width": 1280,
-        "height": 720,
-        "fps": "24/1",
-        "bytes": 1373284,
-        "decoded_ok": true,
-        "contact_sheet": "production/sek1983/qa/S30.jpg",
-        "visual_review": "pending"
-      },
-      "visual_review": "pending"
+      "updated_at": "2026-12-28T07:08:17Z"
     }
   },
   "source_size": "720P",
@@ -1388,9 +678,891 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-28T07:08:15Z",
+  "updated_at": "2026-12-28T07:08:17Z",
   "run_id": "52244902646",
-  "previous_results": {},
+  "previous_results": {
+    "S01": [
+      {
+        "id": "S01",
+        "request_hash": "cdf8af07611c1cea83fed54a59e423e4466c25a33b96bfb6f6c7df835f942a8a",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:52:03Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】十九岁上下东亚男性的逆光剪影与单薄背影，八十年代深色短袖上衣或深色夹克，只见轮廓与肩线，不出现清晰正脸；虚构演员式形象，不还原任何真实人物肖像\n\n柚木法庭木门半开，一道十九岁少年的逆光剪影立在被告席栏杆后，门缝光切过单薄肩线，他微微扬起下巴；镜头门缝低视角缓推 真实连续运动贯穿全镜，镜头运镜：门缝低视角缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072301,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P01.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_7gPAs0aMft1rU4cAebfDP7wxRv6KsT2g",
+        "task_id": "task_7gPAs0aMft1rU4cAebfDP7wxRv6KsT2g",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_7gPAs0aMft1rU4cAebfDP7wxRv6KsT2g.mp4",
+        "bytes": 1400621,
+        "sha256": "55ab39cbc0fd87ffccb6f799518984b4ef2f6bcc31d62e21f383435dcba44a33",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1400621,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S01.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S02": [
+      {
+        "id": "S02",
+        "request_hash": "4ba4a9bb14e8ef2a94843959b156cc817cbc54b971258a196250ccb1e6090a59",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:51:51Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C07锚点】法庭木栏与一叠卷宗局部：一双年轻的手停在木栏边缘、指节收紧，只见手与纸边，不出现面部\n\n法庭长桌与一叠合拢卷宗，一双年轻的手轻扶木栏，百叶窗光条横切桌面，纸缘微微颤动，无人正脸；镜头微距横移 真实连续运动贯穿全镜，镜头运镜：微距横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072307,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C07.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P02.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_fV8UzsZGqL45UqL6TBLyYiUA6j5xB5Y4",
+        "task_id": "task_fV8UzsZGqL45UqL6TBLyYiUA6j5xB5Y4",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_fV8UzsZGqL45UqL6TBLyYiUA6j5xB5Y4.mp4",
+        "bytes": 1308404,
+        "sha256": "23a1c45929795b66bdc54f7145f510bc9def139f024add44cefe29ef7dbc4c05",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1308404,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S02.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S04": [
+      {
+        "id": "S04",
+        "request_hash": "9f529daed6642b7b56e011d27ad1dc672e09c21cefea8ebbc1349d35a14443af",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:53:05Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n安德鲁路一带殖民式洋房铁门与热带树影，黄昏雨气未散，廊下灯丝微亮，门外空无一人；镜头低角度缓慢横移 真实连续运动贯穿全镜，镜头运镜：低角度缓慢横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072304,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P04.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_EWxbyukar7b38OyIXprlQpctDI0zVKxC",
+        "task_id": "task_EWxbyukar7b38OyIXprlQpctDI0zVKxC",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_EWxbyukar7b38OyIXprlQpctDI0zVKxC.mp4",
+        "bytes": 1889511,
+        "sha256": "5505a0c1a2ff8a16404844dcb7a6cbe6f6dc8118047d22a9057fa81cca6fc947",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1889511,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S04.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S08": [
+      {
+        "id": "S08",
+        "request_hash": "31a736495ad75136fa4b307c48ea72e7f6e166517dc3658171d6ab956086d3bf",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:53:16Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C05锚点】六十岁东亚男性银灰发际的西装背影，站在百叶窗与庭院光之间，手中拎素色公文包，面孔不可辨；虚构演员式形象\n\n殖民式洋房外廊与半掩铁门，一位银发西装背影走在门廊尽头，百叶窗把光切成横条，面孔不可辨；镜头长焦压缩缓摇 真实连续运动贯穿全镜，镜头运镜：长焦压缩缓摇；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072305,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C05.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P08.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_zxmAhvqLGZTa7w6gGpFJiR0jt8rPUF8v",
+        "task_id": "task_zxmAhvqLGZTa7w6gGpFJiR0jt8rPUF8v",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_zxmAhvqLGZTa7w6gGpFJiR0jt8rPUF8v.mp4",
+        "bytes": 2636549,
+        "sha256": "51c1d343688a2a33aa8e55aea73b660f8b15c8e3bc68f6bae3cb20647d735149",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2636549,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S08.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S12": [
+      {
+        "id": "S12",
+        "request_hash": "eac6f8d3eefcc39d4037ba629ed2f3e74d72b20c8a0614b3adf41a411548e47a",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:55:29Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C02锚点】年轻男性的手与小臂局部，军绿色或深蓝袖口磨白，指尖停在铁柜门把、驾照封皮或旧木台边缘，只见手与物件，不出现面部\n\n旧木桌上一张褪色的无字双人合照轮廓与一本素色驾照封皮并排，一双手停在纸边没有触碰；镜头微距横移 真实连续运动贯穿全镜，镜头运镜：微距横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072302,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C02.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P12.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 1,
+        "video_id": "task_nxa6aOLzT1NbgIp2jelGL2agM2rOFjEc",
+        "task_id": "task_nxa6aOLzT1NbgIp2jelGL2agM2rOFjEc",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_nxa6aOLzT1NbgIp2jelGL2agM2rOFjEc.mp4",
+        "bytes": 1351050,
+        "sha256": "251053be8462722f6d2782d5e8657f64c5a5592424e43c35ff7330345c687346",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1351050,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S12.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S16": [
+      {
+        "id": "S16",
+        "request_hash": "06ad7101dafb0f0233beb3ecbef1266aead1f01fbb6218fac8ffa648829d9a7a",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:54:41Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n安德鲁路洋房前院：半掩铁门与敞开的木门，廊下吊扇缓缓转动，热带阳光斜切石阶，画面中无人；镜头门缝低视角缓推 真实连续运动贯穿全镜，镜头运镜：门缝低视角缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072316,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P16.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 14,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 30.0,
+        "video_id": "task_MS8K2MMxToIaZc0M7bErmai5x8AjH5oN",
+        "task_id": "task_MS8K2MMxToIaZc0M7bErmai5x8AjH5oN",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_MS8K2MMxToIaZc0M7bErmai5x8AjH5oN.mp4",
+        "bytes": 2331218,
+        "sha256": "6fb659bd99ec74cbf2865f5ef855a87a4e12ea506b949f67f8143f10534ae19a",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2331218,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S16.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S17": [
+      {
+        "id": "S17",
+        "request_hash": "2d61f985c3d57899845576d4ba45377538f1e8769c87e0113b5f53efddc523f5",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:54:53Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】十九岁上下东亚男性的逆光剪影与单薄背影，八十年代深色短袖上衣或深色夹克，只见轮廓与肩线，不出现清晰正脸；虚构演员式形象，不还原任何真实人物肖像\n\n洋房客厅门廊与藤椅，一道年轻单薄逆光剪影停在门框内，肩线紧绷，百叶窗光条落在地面，不出现正脸；镜头过肩浅景深 真实连续运动贯穿全镜，镜头运镜：过肩浅景深；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072301,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P17.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_xy4AGd4OofnLJf9ExcsW6NBhRPoKUsJJ",
+        "task_id": "task_xy4AGd4OofnLJf9ExcsW6NBhRPoKUsJJ",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_xy4AGd4OofnLJf9ExcsW6NBhRPoKUsJJ.mp4",
+        "bytes": 2067116,
+        "sha256": "3212c545b2b97defe947c2213572ef3d14f24e9fe04dac1a01ca69177ad1333a",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2067116,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S17.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S18": [
+      {
+        "id": "S18",
+        "request_hash": "46713bfbe09173d1d9010388634734d2d6867b5fbacc18d4e253c368c991516d",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:55:05Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C06锚点】八十年代一双儿童旱冰鞋与一本合上的无字练习簿静物特写，搁在门廊木凳或窗台，画面中不出现任何儿童或人脸\n\n门廊木凳上一双八十年代旱冰鞋与一本合上的无字练习簿，旁边是一部老式电话，话筒微微晃动，无人；镜头微距横移 真实连续运动贯穿全镜，镜头运镜：微距横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072306,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C06.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P18.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_EzhxCYQg9ejHx8wjzmQBySCEHyTe4A9a",
+        "task_id": "task_EzhxCYQg9ejHx8wjzmQBySCEHyTe4A9a",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_EzhxCYQg9ejHx8wjzmQBySCEHyTe4A9a.mp4",
+        "bytes": 1629304,
+        "sha256": "460a9146108afbb367c025159ea99507ce6d12dee786e0b883fd92c6d933eb2b",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1629304,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S18.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S19": [
+      {
+        "id": "S19",
+        "request_hash": "ca469ebbc5319cb20cc5d5a2f01dca3abe2423d23b1da9384ef996f30cb0fdd8",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:55:17Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C05锚点】六十岁东亚男性银灰发际的西装背影，站在百叶窗与庭院光之间，手中拎素色公文包，面孔不可辨；虚构演员式形象\n\n洋房后院石阶与百叶窗光影，一位银发西装背影从庭院走向屋内，手中公文包轻垂，面孔不可辨；镜头长焦缓慢前推 真实连续运动贯穿全镜，镜头运镜：长焦缓慢前推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072305,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C05.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P19.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_Ab7yP6gLNVdyKIqfZUS2okmapfviMJ3R",
+        "task_id": "task_Ab7yP6gLNVdyKIqfZUS2okmapfviMJ3R",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_Ab7yP6gLNVdyKIqfZUS2okmapfviMJ3R.mp4",
+        "bytes": 3169356,
+        "sha256": "1b63d779f4ec2e144908272face3a13f5cd79c12a8115761cd0c490d4e54eb64",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 3169356,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S19.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S20": [
+      {
+        "id": "S20",
+        "request_hash": "1d92d8bc68161a85dd6295b0b3d24088331efdafe4067e4cce3976baa44f8cf4",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:57:30Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n客厅五把空椅围成一圈，其中三把微微后拉开，地上散落一页空白纸，吊扇影子缓缓扫过椅背；镜头缓慢后拉，微升格 真实连续运动贯穿全镜，镜头运镜：缓慢后拉，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072320,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P20.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_6c70fvKLQYNYJImvSm54K1GCMrgcUatJ",
+        "task_id": "task_6c70fvKLQYNYJImvSm54K1GCMrgcUatJ",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_6c70fvKLQYNYJImvSm54K1GCMrgcUatJ.mp4",
+        "bytes": 2150477,
+        "sha256": "bcd30d1ff92e7711bac3ebf929d994f0e1b86e40817f1783c88ea6973022db83",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2150477,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S20.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S21": [
+      {
+        "id": "S21",
+        "request_hash": "16ef39c9024d8416a28ed2cc597e96327ee1df0ca1b8697410b7ba7688c680d2",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:55:41Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C03锚点】十九岁上下东亚青年的侧影与背影，八十年代浅色衬衫，肩线紧绷，只见轮廓与半侧肩，不出现正脸；虚构演员式形象，不还原任何真实人物肖像\n\n走廊尽头一扇反锁的木门，一道年轻侧影背抵门板，肩线挡住门缝光，木门纹路清晰，面孔不可辨；镜头门缝低视角缓推 真实连续运动贯穿全镜，镜头运镜：门缝低视角缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072303,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C03.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P21.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_nV1w5yFB3x84OvEOj5qKVCqwJ4KqRsKZ",
+        "task_id": "task_nV1w5yFB3x84OvEOj5qKVCqwJ4KqRsKZ",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_nV1w5yFB3x84OvEOj5qKVCqwJ4KqRsKZ.mp4",
+        "bytes": 1788663,
+        "sha256": "ce71a336ded1b4edf0e9a1353de9de5f9d1fb6bafc876ecc2d1b637924394cfb",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1788663,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S21.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S22": [
+      {
+        "id": "S22",
+        "request_hash": "be88b2db2d42d3290044b46448ddfa2d316fab1baa13148228facbc7d14056b6",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:55:52Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】十九岁上下东亚男性的逆光剪影与单薄背影，八十年代深色短袖上衣或深色夹克，只见轮廓与肩线，不出现清晰正脸；虚构演员式形象，不还原任何真实人物肖像\n\n【C03锚点】十九岁上下东亚青年的侧影与背影，八十年代浅色衬衫，肩线紧绷，只见轮廓与半侧肩，不出现正脸；虚构演员式形象，不还原任何真实人物肖像\n\n两道年轻逆光肩线在门缝两侧对峙，中间隔着一道强烈明暗分界，均不出现正脸，空中浮尘缓动；镜头侧面缓推 真实连续运动贯穿全镜，镜头运镜：侧面缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072322,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C03.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P22.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_DSlXFaxC92F9EmHOikANBpmHfyZKiNMh",
+        "task_id": "task_DSlXFaxC92F9EmHOikANBpmHfyZKiNMh",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_DSlXFaxC92F9EmHOikANBpmHfyZKiNMh.mp4",
+        "bytes": 1586176,
+        "sha256": "7f77c8057a8d5485ce4a1347929e1fdb27d400e638f8fa3151ba19ebff90153b",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1586176,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S22.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S23": [
+      {
+        "id": "S23",
+        "request_hash": "72f47d0558edd949cbe8666e37bf03cfeb52331e82621f618dfbd39d89def0ac",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:56:06Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C02锚点】年轻男性的手与小臂局部，军绿色或深蓝袖口磨白，指尖停在铁柜门把、驾照封皮或旧木台边缘，只见手与物件，不出现面部\n\n玄关桌面几张素色纸币轮廓与一串车钥匙，年轻手拿起钥匙又停住，窗外车影掠过，不展示任何武器；镜头俯拍缓推 真实连续运动贯穿全镜，镜头运镜：俯拍缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072302,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C02.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P23.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_WUWlcm9KPFDhuQl6wQRvoPBVdhXsgsZi",
+        "task_id": "task_WUWlcm9KPFDhuQl6wQRvoPBVdhXsgsZi",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_WUWlcm9KPFDhuQl6wQRvoPBVdhXsgsZi.mp4",
+        "bytes": 2483939,
+        "sha256": "9e4a92348b7e197283b5c38688a709e4a75fc4603740b5a1482150643531f57a",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2483939,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S23.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S24": [
+      {
+        "id": "S24",
+        "request_hash": "d2e69172c450b20a40b26fb41f7595ff7745647945d617d9945d503286783db1",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:56:17Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C03锚点】十九岁上下东亚青年的侧影与背影，八十年代浅色衬衫，肩线紧绷，只见轮廓与半侧肩，不出现正脸；虚构演员式形象，不还原任何真实人物肖像\n\n一张手绘的无字路线草图与一张空白证件封皮被推到桌沿，一双年轻手停在纸边，窗玻璃映出模糊人影；镜头微距横移 真实连续运动贯穿全镜，镜头运镜：微距横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072303,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C03.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P24.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_EFEGZQYkaoXl8ZCTzjL1RHDNlfZtvBS1",
+        "task_id": "task_EFEGZQYkaoXl8ZCTzjL1RHDNlfZtvBS1",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_EFEGZQYkaoXl8ZCTzjL1RHDNlfZtvBS1.mp4",
+        "bytes": 1994543,
+        "sha256": "9ab58c756833295601485e72611386d4fd7a5abcce23b80f5266690067c41c2a",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1994543,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S24.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S25": [
+      {
+        "id": "S25",
+        "request_hash": "574b576110b0c4069e0e2e21198c3b00e3ee9cde7537c1449ffb43dfe5012ddb",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:56:30Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C04锚点】中年东亚男性（刑警）的逆光背影，八十年代深蓝旧外套，肩背微挺，站在卷宗架或审讯桌前，只见肩线与一只抚过架沿的手，不出现正脸\n\n组屋走廊尽头，一盏走廊灯忽明忽暗，中年刑警逆光背影抬手叩门，门牌无字，墙皮斑驳；镜头长焦缓推 真实连续运动贯穿全镜，镜头运镜：长焦缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072304,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C04.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P25.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_CX099BYwxKoXXF4xLpGKX7ZRiNpJJthN",
+        "task_id": "task_CX099BYwxKoXXF4xLpGKX7ZRiNpJJthN",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_CX099BYwxKoXXF4xLpGKX7ZRiNpJJthN.mp4",
+        "bytes": 1773807,
+        "sha256": "7f9c2df43664dfe646fe2d136de59b78b7e736563081c756972173d272ac9054",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1773807,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S25.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S26": [
+      {
+        "id": "S26",
+        "request_hash": "c0af3f6609c78c0b35dd5e62fe55d69f83a751cc4ae7c9baf36841ae7ba362fb",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:56:42Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C07锚点】法庭木栏与一叠卷宗局部：一双年轻的手停在木栏边缘、指节收紧，只见手与纸边，不出现面部\n\n法庭证人席木栏与一只握着卷宗边缘的手，百叶窗光掠过木纹，旁听席虚化，无人正脸；镜头侧光缓推 真实连续运动贯穿全镜，镜头运镜：侧光缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072307,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C07.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P26.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_2QafWdg3PtXZkt6idekc7TH3g8sPiOj6",
+        "task_id": "task_2QafWdg3PtXZkt6idekc7TH3g8sPiOj6",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_2QafWdg3PtXZkt6idekc7TH3g8sPiOj6.mp4",
+        "bytes": 2157769,
+        "sha256": "453c9bfab6e0a63e5c8927745ec4542915a95842001758c0eb91cbfa8063467c",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 2157769,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S26.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S27": [
+      {
+        "id": "S27",
+        "request_hash": "6ff67c379778046c7920b511bb12533d6bd0533122eb7f638e3a044884c5cd76",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:56:54Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】十九岁上下东亚男性的逆光剪影与单薄背影，八十年代深色短袖上衣或深色夹克，只见轮廓与肩线，不出现清晰正脸；虚构演员式形象，不还原任何真实人物肖像\n\n被告席栏杆后一道年轻逆光剪影，嘴角线条微扬但面孔不可辨，旁听席空荡虚化，热带雨光落在肩上；镜头长焦缓慢前推，微升格 真实连续运动贯穿全镜，镜头运镜：长焦缓慢前推，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072301,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C01.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P27.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_gMbrqlBy8NQzodydTouj6pSOgnX3CJ65",
+        "task_id": "task_gMbrqlBy8NQzodydTouj6pSOgnX3CJ65",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_gMbrqlBy8NQzodydTouj6pSOgnX3CJ65.mp4",
+        "bytes": 1667111,
+        "sha256": "7f693ab6163dd4d013819e7e4f229248db85be398f47d75fd35cedd5685bcb16",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1667111,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S27.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S28": [
+      {
+        "id": "S28",
+        "request_hash": "1a6a477f1ae4c32704e1335ac9115585b430ccf18f5604a478c9f613e74f35d1",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T02:57:06Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C08锚点】柚木法庭高背椅与一道逆光肩线轮廓，百叶窗光影横切，只见轮廓，不出现正脸\n\n法庭高背椅与一叠装订卷宗，一道冷白侧光扫过纸缘，一双手停在木栏上收紧，画面中无人正脸；镜头俯拍缓推 真实连续运动贯穿全镜，镜头运镜：俯拍缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072308,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C08.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P28.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_0xfXeAI7Juql53j0bjfwYGhSV6lGdyZG",
+        "task_id": "task_0xfXeAI7Juql53j0bjfwYGhSV6lGdyZG",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_0xfXeAI7Juql53j0bjfwYGhSV6lGdyZG.mp4",
+        "bytes": 1889262,
+        "sha256": "ffd1a2a94cf46f4c4270870a2159c2db5cc3c9219904fb692c6a7d4465a35ee1",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1889262,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S28.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ],
+    "S30": [
+      {
+        "id": "S30",
+        "request_hash": "71408912b2561e8e5d8fb53a3f3b9bf6f6d38537b7819533c4362edcdd57e5fe",
+        "status": "completed",
+        "reused_existing_asset": false,
+        "updated_at": "2026-12-28T03:09:02Z",
+        "request_payload": {
+          "model": "agnes-video-2.5-flash",
+          "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C07锚点】法庭木栏与一叠卷宗局部：一双年轻的手停在木栏边缘、指节收紧，只见手与纸边，不出现面部\n\n一张被抚平的空白旧纸与一叠泛黄卷宗被一双年轻的手轻轻合拢，窗外天光渐暗，画面渐淡出黑屏；只见手与纸边；镜头极缓拉远后淡出 真实连续运动贯穿全镜，镜头运镜：极缓拉远后淡出；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+          "seconds": "6",
+          "size": "720P",
+          "aspect_ratio": "16:9",
+          "mode": "reference",
+          "n": 1,
+          "seed": 1983072307,
+          "images": [
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/C07.png",
+            "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/fe62f98ab6a7633f68739b8b6a8bf7f6078a7028/production/sek1983/reference/P30.png"
+          ]
+        },
+        "error": null,
+        "create_attempts": 2,
+        "capacity_error": "HTTP 429",
+        "applied_cooldown_seconds": 288.0,
+        "video_id": "task_hJsZQF7Nh4V9ZTXHb5ETzyguCzvO3kmT",
+        "task_id": "task_hJsZQF7Nh4V9ZTXHb5ETzyguCzvO3kmT",
+        "requested_seconds": 6.0,
+        "requested_size": "720P",
+        "video_url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_hJsZQF7Nh4V9ZTXHb5ETzyguCzvO3kmT.mp4",
+        "bytes": 1373284,
+        "sha256": "3f38cf5fbd8d4163189e96cfc5a7458d5003f73b502163e98521df76f50406b6",
+        "reported_size": "720P",
+        "reported_seconds": "6",
+        "inspection": {
+          "duration_seconds": 6.592,
+          "width": 1280,
+          "height": 720,
+          "fps": "24/1",
+          "bytes": 1373284,
+          "decoded_ok": true,
+          "contact_sheet": "production/sek1983/qa/S30.jpg",
+          "visual_review": "pending"
+        },
+        "visual_review": "pending"
+      }
+    ]
+  },
   "delivery": {
     "film": "work/sek1983/clips/新加坡连环杀人案_判死刑他笑了_三分钟_带声音.mp4",
     "duration_seconds": 180,
