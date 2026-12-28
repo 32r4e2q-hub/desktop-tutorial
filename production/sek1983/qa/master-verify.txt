@@ -19,7 +19,7 @@
   },
   "subtitle_cues": 30,
   "cues_without_speech": [],
-  "max_lead_seconds": 0.09,
+  "max_lead_seconds": 0.1,
   "failures": [],
   "status": "PASS"
 }
@@ -31,11 +31,11 @@ Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '交付/新加坡连环杀人案_判死�
     minor_version   : 512
     compatible_brands: isomiso2avc1mp41
     encoder         : Lavf58.24.100
-  Duration: 00:03:00.02, start: 0.000000, bitrate: 2658 kb/s
-    Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p, 1920x1080 [SAR 1:1 DAR 16:9], 2490 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
+  Duration: 00:03:00.02, start: 0.000000, bitrate: 2650 kb/s
+    Stream #0:0(und): Video: h264 (High) (avc1 / 0x31637661), yuv420p, 1920x1080 [SAR 1:1 DAR 16:9], 2462 kb/s, 24 fps, 24 tbr, 12288 tbn, 48 tbc (default)
     Metadata:
       handler_name    : VideoHandler
-    Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 162 kb/s (default)
+    Stream #0:1(und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 182 kb/s (default)
     Metadata:
       handler_name    : SoundHandler
 Stream mapping:
@@ -56,15 +56,14 @@ Output #0, null, to 'pipe:':
     Metadata:
       handler_name    : SoundHandler
       encoder         : Lavc58.42.100 pcm_s16le
-frame=  326 fps=0.0 q=-0.0 size=N/A time=00:00:13.73 bitrate=N/A speed=27.4x    frame=  650 fps=648 q=-0.0 size=N/A time=00:00:27.24 bitrate=N/A speed=27.2x    frame=  970 fps=644 q=-0.0 size=N/A time=00:00:40.57 bitrate=N/A speed=  27x    frame= 1295 fps=645 q=-0.0 size=N/A time=00:00:54.12 bitrate=N/A speed=26.9x    frame= 1642 fps=654 q=-0.0 size=N/A time=00:01:08.56 bitrate=N/A speed=27.3x    frame= 1932 fps=642 q=-0.0 size=N/A time=00:01:20.66 bitrate=N/A speed=26.8x    frame= 2238 fps=637 q=-0.0 size=N/A time=00:01:33.39 bitrate=N/A speed=26.6x    frame= 2548 fps=634 q=-0.0 size=N/A time=00:01:46.32 bitrate=N/A speed=26.5x    frame= 2828 fps=626 q=-0.0 size=N/A time=00:01:57.97 bitrate=N/A speed=26.1x    frame= 3167 fps=631 q=-0.0 size=N/A time=00:02:12.11 bitrate=N/A speed=26.3x    frame= 3458 fps=626 q=-0.0 size=N/A time=00:02:24.23 bitrate=N/A speed=26.1x    frame= 3782 fps=628 q=-0.0 size=N/A time=00:02:37.73 bitrate=N/A speed=26.2x    frame= 4114 fps=630 q=-0.0 size=N/A time=00:02:51.58 bitrate=N/A speed=26.3x    frame= 4320 fps=633 q=-0.0 Lsize=N/A time=00:03:00.01 bitrate=N/A speed=26.4x    
+frame=  202 fps=0.0 q=-0.0 size=N/A time=00:00:08.57 bitrate=N/A speed=17.1x    frame=  431 fps=427 q=-0.0 size=N/A time=00:00:18.11 bitrate=N/A speed=  18x    frame=  647 fps=429 q=-0.0 size=N/A time=00:00:27.11 bitrate=N/A speed=  18x    frame=  874 fps=435 q=-0.0 size=N/A time=00:00:36.56 bitrate=N/A speed=18.2x    frame= 1106 fps=440 q=-0.0 size=N/A time=00:00:46.25 bitrate=N/A speed=18.4x    frame= 1353 fps=449 q=-0.0 size=N/A time=00:00:56.53 bitrate=N/A speed=18.7x    frame= 1583 fps=450 q=-0.0 size=N/A time=00:01:06.11 bitrate=N/A speed=18.8x    frame= 1792 fps=446 q=-0.0 size=N/A time=00:01:14.81 bitrate=N/A speed=18.6x    frame= 1990 fps=440 q=-0.0 size=N/A time=00:01:23.07 bitrate=N/A speed=18.4x    frame= 2201 fps=438 q=-0.0 size=N/A time=00:01:31.86 bitrate=N/A speed=18.3x    frame= 2368 fps=429 q=-0.0 size=N/A time=00:01:38.83 bitrate=N/A speed=17.9x    frame= 2540 fps=422 q=-0.0 size=N/A time=00:01:45.98 bitrate=N/A speed=17.6x    frame= 2689 fps=412 q=-0.0 size=N/A time=00:01:52.19 bitrate=N/A speed=17.2x    frame= 2853 fps=406 q=-0.0 size=N/A time=00:01:59.04 bitrate=N/A speed=16.9x    frame= 3020 fps=401 q=-0.0 size=N/A time=00:02:05.99 bitrate=N/A speed=16.7x    frame= 3218 fps=401 q=-0.0 size=N/A time=00:02:14.22 bitrate=N/A speed=16.7x    frame= 3461 fps=406 q=-0.0 size=N/A time=00:02:24.36 bitrate=N/A speed=16.9x    frame= 3675 fps=407 q=-0.0 size=N/A time=00:02:33.28 bitrate=N/A speed=  17x    frame= 3896 fps=409 q=-0.0 size=N/A time=00:02:42.49 bitrate=N/A speed=  17x    frame= 4134 fps=412 q=-0.0 size=N/A time=00:02:52.41 bitrate=N/A speed=17.2x    frame= 4320 fps=415 q=-0.0 Lsize=N/A time=00:03:00.01 bitrate=N/A speed=17.3x    
 video:2261kB audio:33752kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
-[Parsed_volumedetect_0 @ 0x56e4340] n_samples: 17281024
-[Parsed_volumedetect_0 @ 0x56e4340] mean_volume: -29.0 dB
-[Parsed_volumedetect_0 @ 0x56e4340] max_volume: -6.3 dB
-[Parsed_volumedetect_0 @ 0x56e4340] histogram_6db: 62
-[Parsed_volumedetect_0 @ 0x56e4340] histogram_7db: 226
-[Parsed_volumedetect_0 @ 0x56e4340] histogram_8db: 782
-[Parsed_volumedetect_0 @ 0x56e4340] histogram_9db: 2070
-[Parsed_volumedetect_0 @ 0x56e4340] histogram_10db: 4388
-[Parsed_volumedetect_0 @ 0x56e4340] histogram_11db: 8470
-[Parsed_volumedetect_0 @ 0x56e4340] histogram_12db: 13696
+[Parsed_volumedetect_0 @ 0x3d79c600] n_samples: 17281024
+[Parsed_volumedetect_0 @ 0x3d79c600] mean_volume: -27.5 dB
+[Parsed_volumedetect_0 @ 0x3d79c600] max_volume: -6.4 dB
+[Parsed_volumedetect_0 @ 0x3d79c600] histogram_6db: 44
+[Parsed_volumedetect_0 @ 0x3d79c600] histogram_7db: 440
+[Parsed_volumedetect_0 @ 0x3d79c600] histogram_8db: 1532
+[Parsed_volumedetect_0 @ 0x3d79c600] histogram_9db: 4012
+[Parsed_volumedetect_0 @ 0x3d79c600] histogram_10db: 7026
+[Parsed_volumedetect_0 @ 0x3d79c600] histogram_11db: 11924
