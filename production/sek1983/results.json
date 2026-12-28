@@ -780,9 +780,9 @@
     "S22": {
       "id": "S22",
       "request_hash": "fe9339c73689d844ebc465e469f7c63ab06ec0939b0f36b0d5dbb7a524d05639",
-      "status": "rate_limited",
+      "status": "queued",
       "reused_existing_asset": false,
-      "updated_at": "2026-12-28T07:58:47Z",
+      "updated_at": "2026-12-28T08:03:37Z",
       "request_payload": {
         "model": "agnes-video-2.5-flash",
         "prompt": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；一九八三年新加坡：殖民式带廊洋房与半掩铁门、后院兰花苗圃与木架、老工厂车间木工作台、少年感化院高墙与铁栅、军营营房铁柜与登记簿、东海岸公园黄昏椰影与木栈道、实里达蓄水池雨后土路与热带灌木、组屋走廊声控灯、八十年代柚木法庭与百叶窗长廊、樟宜监狱厚重铁门；热带湿润空气、薄雾、骤雨玻璃、吊扇缓转、浮尘与树影；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给兰花苗圃记忆与线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，八十年代发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、雨丝、百叶窗光影缓移、吊扇转动），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（旱冰鞋、无字练习簿、素色封皮、老式电话、车钥匙、吊扇、雨后台阶），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。\n\n【C01锚点】十九岁上下东亚男性的逆光剪影与单薄背影，八十年代深色短袖上衣或深色夹克，只见轮廓与肩线，不出现清晰正脸；虚构演员式形象，不还原任何真实人物肖像\n\n洋房走廊三扇半掩木门，少年单薄背影沿走廊缓步走过，门缝里透出微光与家具轮廓、门把轻轻晃动，地上散落一只旧首饰盒，墙面挂钟指针缓动；镜头跟背影慢推，压抑的倾斜构图 真实连续运动贯穿全镜，镜头运镜：跟背影慢推，压抑的倾斜构图；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。\n\n【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，绳结，窒息过程，施暴动作，击打过程，绞刑架，绞索，步枪，枪械，弹药，刀具，木凳击打，任何武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
@@ -797,10 +797,14 @@
           "https://raw.githubusercontent.com/32r4e2q-hub/desktop-tutorial/b53f39b03b5bea4a9ca1f80e5a106d065db3e822/production/sek1983/reference/P22.png"
         ]
       },
-      "error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 08:03:35. (request id: 20261228075847506233416byBH537H) (code=rate_limit_exceeded)",
-      "create_attempts": 1,
+      "error": null,
+      "create_attempts": 2,
       "capacity_error": "HTTP 429",
-      "applied_cooldown_seconds": 288.0
+      "applied_cooldown_seconds": 288.0,
+      "video_id": "task_EO75yGwO7iAH8wd4A882xJpNfsqyGLyz",
+      "task_id": "task_EO75yGwO7iAH8wd4A882xJpNfsqyGLyz",
+      "requested_seconds": 6.0,
+      "requested_size": "720P"
     },
     "S23": {
       "id": "S23",
@@ -948,7 +952,7 @@
     "visual_review_required": true,
     "note": "A decoded clip and contact sheet are not a human visual sign-off."
   },
-  "updated_at": "2026-12-28T07:58:47Z",
+  "updated_at": "2026-12-28T08:03:37Z",
   "run_id": "52244902646",
   "previous_results": {
     "S01": [
@@ -1858,13 +1862,5 @@
         "sha256": "6fa0c9811805be1b1d19f88e098a1c718dd551a73d48b66fe3c3460551a8b978"
       }
     }
-  },
-  "provider_outage": {
-    "model": "agnes-video-2.5-flash",
-    "reason": "HTTP 429",
-    "last_error": "Could not create video task after 1 attempts; last problem: HTTP 429: You have used up today's video generation quota and are now limited to 1 request every 5 minutes. Try again after 08:03:35. (request id: 20261228075847506233416byBH537H) (code=rate_limit_exceeded)",
-    "create_attempts": 1,
-    "retry_interval_seconds": 288.0,
-    "last_seen": "2026-12-28T07:58:47Z"
   }
 }
