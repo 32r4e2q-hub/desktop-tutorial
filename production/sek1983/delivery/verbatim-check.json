@@ -1,7 +1,7 @@
 {
   "film": "新加坡连环杀人案_判死刑他笑了_三分钟_带声音.mp4",
-  "film_sha256": "4edfddd3f68e2ba05f467f4ec32422cb0b7b8c5ea07a64082d880c1cc3195162",
-  "film_bytes": 59651581,
+  "film_sha256": "37fc1ac6c82e57349c24e3294316f0db8ecc83db477948a84a90746849798cf8",
+  "film_bytes": 59623690,
   "project": "production/sek1983",
   "method": "faster-whisper small，无 initial_prompt；转写对象为最终成片按章节切出的音频",
   "max_cer_allowed": 0.15,
@@ -62,8 +62,8 @@
         "end": 60.0,
         "script_chars": 105,
         "heard_chars": 105,
-        "character_error_rate": 0.0857,
-        "match_coverage": 0.9143,
+        "character_error_rate": 0.0667,
+        "match_coverage": 0.9333,
         "verdict": "ok",
         "diff": [
           {
@@ -75,14 +75,8 @@
           {
             "at": 44,
             "kind": "replace",
-            "script": "木丰家",
-            "heard": "牧峰佳"
-          },
-          {
-            "at": 48,
-            "kind": "replace",
-            "script": "富裕",
-            "heard": "赋予"
+            "script": "木丰",
+            "heard": "牧峰"
           },
           {
             "at": 67,
@@ -95,9 +89,15 @@
             "kind": "replace",
             "script": "义",
             "heard": "一"
+          },
+          {
+            "at": 99,
+            "kind": "replace",
+            "script": "支",
+            "heard": "只"
           }
         ],
-        "transcript": "1981年,他被感化院派去给退休商人郑牧峰种兰花。还在郑家工厂打过工,洋房布局,他摸得清清楚楚。郑牧峰佳境赋予,为人慷慨,就这样成了他的目标。十三岁入邦,偷窃1979年被送进感化院四年。1982年入伍,他从一顺军营偷走一支M-16步枪。"
+        "transcript": "1981年,他被感化院派去给退休商人郑牧峰种兰花。还在郑家工厂打过工,洋房布局他摸得清清楚楚。郑牧峰家境富裕,为人慷慨,就这样成了他的目标。十三岁入邦,偷窃1979年被送进感化院四年。1982年入伍,他从一顺军营偷走一只M-16步枪。"
       },
       {
         "id": "N03",
@@ -105,10 +105,16 @@
         "end": 90.0,
         "script_chars": 102,
         "heard_chars": 102,
-        "character_error_rate": 0.0588,
-        "match_coverage": 0.9412,
+        "character_error_rate": 0.0784,
+        "match_coverage": 0.9216,
         "verdict": "ok",
         "diff": [
+          {
+            "at": 12,
+            "kind": "replace",
+            "script": "岸",
+            "heard": "暗"
+          },
           {
             "at": 30,
             "kind": "replace",
@@ -132,9 +138,15 @@
             "kind": "replace",
             "script": "悄",
             "heard": "巧"
+          },
+          {
+            "at": 82,
+            "kind": "replace",
+            "script": "起",
+            "heard": "几"
           }
         ],
-        "transcript": "1983年6月30日,东海岸公园,他先杀了两个人。42岁的庄家林耕生和32岁的女友王亚凤。两人遇害后,尸体被丢到十里达蓄水池的土路。他还拿走了林耕生的驾驶执照,随后巧然离开。這起雙屍案當年沒破,直到他被捕後,才自己供出來。"
+        "transcript": "1983年6月30日,东海暗公园,他先杀了两个人。42岁的庄家林耕生和32岁的女友王亚凤。两人遇害后,尸体被丢到十里达蓄水池的土路。他还拿走了林耕生的驾驶执照,随后巧然离开。这几双尸案当年没破,直到他被捕后,才自己供出来。"
       },
       {
         "id": "N04",
@@ -177,50 +189,50 @@
         "id": "N05",
         "start": 120.0,
         "end": 150.0,
-        "script_chars": 101,
-        "heard_chars": 101,
-        "character_error_rate": 0.1584,
-        "match_coverage": 0.8416,
-        "verdict": "needs_human_listen",
+        "script_chars": 109,
+        "heard_chars": 109,
+        "character_error_rate": 0.1009,
+        "match_coverage": 0.8991,
+        "verdict": "ok",
         "diff": [
           {
-            "at": 1,
+            "at": 5,
             "kind": "replace",
-            "script": "嫌钱",
-            "heard": "先遣"
+            "script": "着",
+            "heard": "著"
           },
           {
             "at": 7,
             "kind": "replace",
             "script": "木丰",
-            "heard": "牧峰"
+            "heard": "母风"
           },
           {
-            "at": 12,
+            "at": 49,
             "kind": "replace",
-            "script": "取现",
-            "heard": "曲线"
+            "script": "静",
+            "heard": "警"
           },
           {
-            "at": 19,
+            "at": 55,
             "kind": "replace",
-            "script": "新元",
-            "heard": "心愿"
+            "script": "护住",
+            "heard": "互助"
           },
           {
-            "at": 33,
+            "at": 64,
             "kind": "replace",
-            "script": "置",
-            "heard": "至"
+            "script": "薛",
+            "heard": "徐"
           },
           {
-            "at": 35,
+            "at": 67,
             "kind": "replace",
-            "script": "室",
-            "heard": "世"
+            "script": "喝",
+            "heard": "和"
           }
         ],
-        "transcript": "他先遣少,又押郑牧峰去银行曲线,得手约七千心愿。随后,他把父亲,母亲和女佣分至三世,痛下杀手。同伙听见一响,繁索房门,护住女孩和华文家教。需要求开门,甚至威胁连同伙一起杀,被当场拒绝。雪开车逃走,同伙把地图和身份证交给家教,让他报警。"
+        "transcript": "他嫌少,又押著鄭母風去銀行取錢,最後拿走約七千塊。隨後,他把父親、母親和女傭分別關進三間房下手殺害。同夥聽見動警,把房門反鎖,互助女孩和華文家教。徐金華和他開門,甚至威脅連他一起殺,同夥當場拒絕。雪晶华开车逃走,同伙把地图和证件交给家教,让他报警。"
       },
       {
         "id": "N06",
@@ -228,15 +240,21 @@
         "end": 180.0,
         "script_chars": 111,
         "heard_chars": 111,
-        "character_error_rate": 0.0811,
-        "match_coverage": 0.9189,
+        "character_error_rate": 0.0901,
+        "match_coverage": 0.9099,
         "verdict": "ok",
         "diff": [
           {
             "at": 0,
             "kind": "replace",
             "script": "凭",
-            "heard": "评"
+            "heard": "平"
+          },
+          {
+            "at": 22,
+            "kind": "replace",
+            "script": "证",
+            "heard": "正"
           },
           {
             "at": 82,
@@ -261,21 +279,13 @@
             "kind": "replace",
             "script": "另",
             "heard": "令"
-          },
-          {
-            "at": 99,
-            "kind": "replace",
-            "script": "供认",
-            "heard": "共任"
           }
         ],
-        "transcript": "评地图和身份证,警方七月二十九日在姐姐家抓到他。证人问他怕不怕,他笑着说,不怕,我已经杀了五个。他还说恨警察,想杀至少十五个警察,网传二十人无实据。一九八八年十二月九日,二十四岁的他被剿绝于张仪监狱。三项谋杀判剿刑令两起共任,十九岁五条命这算什么?"
+        "transcript": "平地图和身份证,警方七月二十九日在姐姐家抓到他。正人问他怕不怕,他笑着说,不怕,我已经杀了五个。他还说恨警察,想杀至少十五个警察,网传二十人无实据。一九八八年十二月九日,二十四岁的他被剿绝于张仪监狱。三项谋杀判剿刑令两起共任,十九岁五条命这算什么?"
       }
     ],
-    "max_cer": 0.1584,
-    "failing": [
-      "N05"
-    ]
+    "max_cer": 0.1009,
+    "failing": []
   },
   "narration_control": null,
   "note": "CER = 编辑距离 / 剧本字数。ASR 本身也会错，所以 'needs_human_listen' 的意思是\"这一段的差异需要人耳裁决\"，不等于\"配音一定错了\"；对照组（干净配音）字错率明显低于成片时，差异多半来自音乐干扰 ASR。"
