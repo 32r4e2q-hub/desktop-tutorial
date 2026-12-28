@@ -1337,7 +1337,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1384,11 +1384,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-28T03:09:04Z",
   "run_id": "52198722746",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/sek1983/clips/新加坡连环杀人案_判死刑他笑了_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/sek1983/clips/新加坡连环杀人案_判死刑他笑了_Cover.jpg",
+    "delivered": {
+      "新加坡连环杀人案_判死刑他笑了_三分钟_带声音.mp4": {
+        "bytes": 59827520,
+        "sha256": "264f47242dfdacca9a6efd77910c143a628f071f822cc2f497e97e6f29b7a381"
+      },
+      "新加坡连环杀人案_判死刑他笑了_Cover.jpg": {
+        "bytes": 171700,
+        "sha256": "ab58ac5a1012d8811a68a785fe439722b3340aaa13966563d470e1489bac66c6"
+      },
+      "新加坡连环杀人案_判死刑他笑了_Subtitles.srt": {
+        "bytes": 3834,
+        "sha256": "d8018ea57a304ed76b5c5ea8d3b968cc83a4496088cfc8b2457f6365dcee09b9"
+      },
+      "新加坡连环杀人案_判死刑他笑了_Technical_Report.json": {
+        "bytes": 11128,
+        "sha256": "6fa0c9811805be1b1d19f88e098a1c718dd551a73d48b66fe3c3460551a8b978"
+      }
+    }
+  }
 }
