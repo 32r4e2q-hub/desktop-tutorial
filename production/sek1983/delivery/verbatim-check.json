@@ -1,0 +1,202 @@
+{
+  "film": "新加坡连环杀人案_判死刑他笑了_三分钟_带声音.mp4",
+  "film_sha256": "264f47242dfdacca9a6efd77910c143a628f071f822cc2f497e97e6f29b7a381",
+  "film_bytes": 59827520,
+  "project": "production/sek1983",
+  "method": "faster-whisper small，无 initial_prompt；转写对象为最终成片按章节切出的音频",
+  "max_cer_allowed": 0.15,
+  "film_pass": {
+    "chapters": [
+      {
+        "id": "N01",
+        "start": 0.0,
+        "end": 30.0,
+        "script_chars": 74,
+        "heard_chars": 74,
+        "character_error_rate": 0.0541,
+        "match_coverage": 0.9459,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 17,
+            "kind": "replace",
+            "script": "谢",
+            "heard": "卸"
+          },
+          {
+            "at": 26,
+            "kind": "replace",
+            "script": "绞",
+            "heard": "搅"
+          },
+          {
+            "at": 28,
+            "kind": "replace",
+            "script": "架",
+            "heard": "价"
+          },
+          {
+            "at": 31,
+            "kind": "replace",
+            "script": "绞",
+            "heard": "搅"
+          }
+        ],
+        "transcript": "判死刑,他笑了,十九岁,五条人命。他用粤语卸过法官,说,早就想上搅刑价,还说,搅刑的滋味一定很刺激,这是新加坡至今唯一被认定的连环杀手,可他杀的第一对男女,警方压根没破案。"
+      },
+      {
+        "id": "N02",
+        "start": 30.0,
+        "end": 60.0,
+        "script_chars": 74,
+        "heard_chars": 75,
+        "character_error_rate": 0.0405,
+        "match_coverage": 0.973,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 47,
+            "kind": "replace",
+            "script": "帮",
+            "heard": "邦"
+          },
+          {
+            "at": 71,
+            "kind": "replace",
+            "script": "支",
+            "heard": "只"
+          },
+          {
+            "at": 74,
+            "kind": "insert",
+            "script": "",
+            "heard": "一"
+          }
+        ],
+        "transcript": "案发两年前,他被派去给一位富商种兰花,还在富商的工厂里,打过临时工。那栋带院子的洋房,他比谁都熟。十三岁入邦,偷窃,被送进少年感化院。出来后他入伍,从军营偷走了一只步枪。一,"
+      },
+      {
+        "id": "N03",
+        "start": 60.0,
+        "end": 90.0,
+        "script_chars": 79,
+        "heard_chars": 80,
+        "character_error_rate": 0.0759,
+        "match_coverage": 0.9367,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 23,
+            "kind": "replace",
+            "script": "庚申",
+            "heard": "耕生"
+          },
+          {
+            "at": 57,
+            "kind": "replace",
+            "script": "庚申",
+            "heard": "耕生"
+          },
+          {
+            "at": 67,
+            "kind": "replace",
+            "script": "尸",
+            "heard": "事"
+          },
+          {
+            "at": 79,
+            "kind": "insert",
+            "script": "",
+            "heard": "七"
+          }
+        ],
+        "transcript": "1983年6月30日,他先杀了两个人。42岁的林耕生和32岁的王亚凤。他在东海岸公园勒死两人,把尸体丢去水库。还拿走了林耕生的驾驶执照。这桩双事案,直到他被捕后才供出来。7."
+      },
+      {
+        "id": "N04",
+        "start": 90.0,
+        "end": 120.0,
+        "script_chars": 81,
+        "heard_chars": 81,
+        "character_error_rate": 0.0123,
+        "match_coverage": 0.9877,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 17,
+            "kind": "replace",
+            "script": "他",
+            "heard": "她"
+          }
+        ],
+        "transcript": "七月二十三日上午,那棟洋房的大門開著。她持槍闖進去,先扣住家裡的女傭。接著逼十歲的女兒,打電話把爸爸叫回來。六十一歲的父親走進屋,也成了人質。屋裡有五個人質,兩個同夥卻只放走了兩個。"
+      },
+      {
+        "id": "N05",
+        "start": 120.0,
+        "end": 150.0,
+        "script_chars": 75,
+        "heard_chars": 75,
+        "character_error_rate": 0.0667,
+        "match_coverage": 0.9333,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 6,
+            "kind": "replace",
+            "script": "锁",
+            "heard": "所"
+          },
+          {
+            "at": 37,
+            "kind": "replace",
+            "script": "新元",
+            "heard": "心员"
+          },
+          {
+            "at": 53,
+            "kind": "replace",
+            "script": "证",
+            "heard": "正"
+          },
+          {
+            "at": 59,
+            "kind": "replace",
+            "script": "她",
+            "heard": "他"
+          }
+        ],
+        "transcript": "同伙突然举枪,所门护住女孩和家教。他要求开门继续杀人,同伙当场拒绝。最后,他拿着七千心员,开走死者奔驰。同伙把地图和身份正塞给家教,让他报警。六天后,警察在姐姐家抓到了他。"
+      },
+      {
+        "id": "N06",
+        "start": 150.0,
+        "end": 180.0,
+        "script_chars": 75,
+        "heard_chars": 75,
+        "character_error_rate": 0.0667,
+        "match_coverage": 0.9333,
+        "verdict": "ok",
+        "diff": [
+          {
+            "at": 52,
+            "kind": "replace",
+            "script": "绞刑架",
+            "heard": "脚行驾"
+          },
+          {
+            "at": 73,
+            "kind": "replace",
+            "script": "什么",
+            "heard": "神吗"
+          }
+        ],
+        "transcript": "法庭上, 证人问他, 怕不怕杀人。他笑着说, 不怕, 我已经杀了五个。他甚至说, 还想杀至少十五个警察。1988年12月9日, 他上了脚行驾, 24岁。19岁五条命, 他到死都在笑。这算神吗?"
+      }
+    ],
+    "max_cer": 0.0759,
+    "failing": []
+  },
+  "narration_control": null,
+  "note": "CER = 编辑距离 / 剧本字数。ASR 本身也会错，所以 'needs_human_listen' 的意思是\"这一段的差异需要人耳裁决\"，不等于\"配音一定错了\"；对照组（干净配音）字错率明显低于成片时，差异多半来自音乐干扰 ASR。"
+}
