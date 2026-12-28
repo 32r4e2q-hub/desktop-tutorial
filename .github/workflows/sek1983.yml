@@ -277,7 +277,7 @@ jobs:
             fi
           elif [ "$mode" = "cover" ]; then
             python3 production/mystery-cover-template/generate_cover.py \
-              --episode 51 --line1 '十九岁五条命' --line2 '判死刑他笑了' \
+              --episode 51 --line1 '十九岁五条命' --line2 '判死刑他笑了' --force \
               --video '交付/新加坡连环杀人案_判死刑他笑了_三分钟_带声音.mp4' --time 15 --crop 0 64 1920 928 \
               --release-title '判死刑，他笑了：19岁连杀5人，还用粤语谢法官｜新加坡唯一连环杀手薛金华案' \
               --fact-basis 'production/sek1983/FACT_CHECK.md' \
