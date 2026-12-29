@@ -1336,7 +1336,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1383,11 +1383,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-29T02:27:12Z",
   "run_id": "52420680561",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/koh2000/clips/出租车司机的最后三位乘客_一把钥匙破案_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/koh2000/clips/出租车司机的最后三位乘客_一把钥匙破案_Cover.jpg",
+    "delivered": {
+      "出租车司机的最后三位乘客_一把钥匙破案_三分钟_带声音.mp4": {
+        "bytes": 60775677,
+        "sha256": "acdd7ac5852f36e58d2de766022c1d6b9a7ab07648c6675c0b45586de93d903c"
+      },
+      "出租车司机的最后三位乘客_一把钥匙破案_Cover.jpg": {
+        "bytes": 194209,
+        "sha256": "195e95a40ce5a2400a653e81f194283496cd3948e28f06754006dc125e7383fa"
+      },
+      "出租车司机的最后三位乘客_一把钥匙破案_Subtitles.srt": {
+        "bytes": 4180,
+        "sha256": "bd432d565d677c474a610f6dc80a81b5e001c222632f902ada3c7e13e5058182"
+      },
+      "出租车司机的最后三位乘客_一把钥匙破案_Technical_Report.json": {
+        "bytes": 11166,
+        "sha256": "4ef8746cf855f97b3060bcb9bd678f9dd9c98bdedb63e04209515a2d8f63f15e"
+      }
+    }
+  }
 }
