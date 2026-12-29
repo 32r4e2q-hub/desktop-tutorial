@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           # 锁定含源片的渲染 run；后续 verify/cover 运行的 artifact 不含 sources
-          run_id=52433223657
+          run_id=0
           echo "render run_id=$run_id"
           if [ -n "$run_id" ]; then
             art=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[0].name // empty')
@@ -54,7 +54,7 @@ jobs:
               cp -r "$RUNNER_TEMP/minji-art"/. .
             fi
           fi
-          cp 交付/出租车司机的最后三位乘客_他潜逃二十二年成了作家_Subtitles.srt 交付/出租车司机的最后三位乘客_一把钥匙破案_三分钟_带声音.srt
+          cp 交付/出租车司机的最后三位乘客_一把钥匙破案_Subtitles.srt 交付/出租车司机的最后三位乘客_一把钥匙破案_三分钟_带声音.srt
           ls work/koh2000/sources/S01.mp4 交付/出租车司机的最后三位乘客_一把钥匙破案_三分钟_带声音.srt
 
       - name: Run the source and final-film QC
