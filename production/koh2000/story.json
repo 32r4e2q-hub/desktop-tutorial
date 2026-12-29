@@ -1,0 +1,1726 @@
+{
+  "title": "出租车司机的最后三位乘客_一把钥匙破案",
+  "film_name": "出租车司机的最后三位乘客_一把钥匙破案_三分钟_带声音.mp4",
+  "target_duration": 180,
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "model": "agnes-video-2.5-flash",
+  "source_size": "720P",
+  "branch": "arena/ewha2002-desktop-tutorial",
+  "style_prefix": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；二零零零年新加坡热带城市：武吉巴督组屋区与多层停车场、栗树道两侧浓密树林与灌木、出租车车厢与无字车身、法医检验台与物证室、天桥与旧街巷、高等法院木质长廊、清晨住宅楼下与樟宜监狱外墙；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给清晨送女儿上学的记忆与钥匙线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，二零零零年东南亚发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、热带雨丝、树叶摇动、车灯闪烁），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（湿落叶、空纸杯、带金属环的旧钥匙、空白记录纸、雨后台阶、老式计价器轮廓），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。",
+  "negative_prompt": "【NEGATIVE】卡通，Q版，动漫，夸张表情，过度饱和，过曝，白色天空空镜，文字，水印，字幕，可读文字，真实姓名，车牌号码，真实肖像，新闻台标，电视剧剧照，演员面孔，血腥，伤口，遗体，尸体，血液，血迹，绑缚，手铐，绳结，窒息过程，施暴动作，暴力过程，刺刀，刀具，枪械，武器，工具特写，畸形手指，多余肢体，人物面部崩坏，婴儿或儿童清晰正脸，低清晰度，画面闪烁，风格突变，竖屏构图，黑边，静态图加推拉，幻灯片，拼版，伪招牌，网红脸，恐怖片海报感。",
+  "style_rumor_prefix": "【STYLE】电影级写实动画情景复原，明确标注为非真实历史影像；35mm胶片质感、浅景深、长焦压缩，黑色电影式的冷峻悬疑犯罪纪实氛围；二零零零年新加坡热带城市：武吉巴督组屋区与多层停车场、栗树道两侧浓密树林与灌木、出租车车厢与无字车身、法医检验台与物证室、天桥与旧街巷、高等法院木质长廊、清晨住宅楼下与樟宜监狱外墙；整体压暗（平均亮度约七成以下）、绝不过曝、低饱和，冷青与灰蓝双色打底，暖琥珀光只留给清晨送女儿上学的记忆与钥匙线索特写；胶片颗粒与暗角；真实人体比例与自然皮肤纹理，二零零零年东南亚发型与衣着，人物均为虚构演员式形象、不还原任何真实人物肖像；每个镜头内部两个动作节拍，真实连续运动（呼吸、眨眼、纸页翻动、浮尘、热带雨丝、树叶摇动、车灯闪烁），慢推、慢摇、跟背影、过肩、门缝低视角、压抑的倾斜构图，禁止甩镜与无意义旋转；16:9横屏宽银幕，主体置于三分线，底部六分之一留作字幕安全区；场景必须带生活痕迹（湿落叶、空纸杯、带金属环的旧钥匙、空白记录纸、雨后台阶、老式计价器轮廓），同一场景不重复超过两镜；所有文字一律后期烧录，AI源片禁止自绘文字。",
+  "characters": {
+    "KEY_RING": "【C01锚点】一把带金属环的旧钥匙静物特写，静静躺在深绿湿落叶与泥土边缘，冷白侧光勾出金属轮廓，只见钥匙与叶边，不出现任何文字、手铐或人物",
+    "DRIVER_BACK": "【C02锚点】中年东亚男性出租车司机的逆光背影与握方向盘的双手局部，浅色衬衫深色长裤，只见肩线与手，不出现正脸；虚构演员式形象",
+    "PASSENGERS_SILHOUETTE": "【C03锚点】三名成年男性乘客的模糊逆光剪影与肩线，站在出租车旁或车厢后座，只见轮廓、不出现清晰正脸；虚构演员式形象，不还原任何真实人物肖像",
+    "SCHOOLBOYS_BICYCLE": "【C04锚点】两名骑自行车的少年远去背影与车轮局部，只见背影与林荫道路，不出现儿童清晰正脸",
+    "FORENSIC_GLOVES": "【C05锚点】白色检验手套的双手与洁净金属托盘、空白记录纸局部，动作克制专注，只见手与物，不出现面部",
+    "INVESTIGATOR_BACK": "【C06锚点】东亚男性警探的逆光背影与翻动卷宗的手部局部，深蓝衬衫，只见肩线与手，不出现正脸；虚构演员式形象",
+    "CAB_INTERIOR": "【C07锚点】出租车后排与仪表台局部空镜（全部无可读文字、无车牌），方向盘与前座靠背，顶灯微光，画面中无人",
+    "SCHOOL_UNIFORM": "【C08锚点】一件叠好的小学生校服与一张无字旧照片背面静物特写，搁在木质桌角，画面中不出现任何人物面孔与可读文字"
+  },
+  "character_seeds": {
+    "KEY_RING": 2000080801,
+    "DRIVER_BACK": 2000080802,
+    "PASSENGERS_SILHOUETTE": 2000080803,
+    "SCHOOLBOYS_BICYCLE": 2000080804,
+    "FORENSIC_GLOVES": 2000080805,
+    "INVESTIGATOR_BACK": 2000080806,
+    "CAB_INTERIOR": 2000080807,
+    "SCHOOL_UNIFORM": 2000080808
+  },
+  "character_reference_ids": {
+    "KEY_RING": "C01",
+    "DRIVER_BACK": "C02",
+    "PASSENGERS_SILHOUETTE": "C03",
+    "SCHOOLBOYS_BICYCLE": "C04",
+    "FORENSIC_GLOVES": "C05",
+    "INVESTIGATOR_BACK": "C06",
+    "CAB_INTERIOR": "C07",
+    "SCHOOL_UNIFORM": "C08"
+  },
+  "narration_spec": {
+    "voice_id": "edge-yunjian",
+    "description": "悬疑纪录片向低沉普通话男声，克制压抑",
+    "language": "zh-CN",
+    "target_characters_per_second": 4.2,
+    "alignment": "一镜一句，一镜一条TTS与一条字幕；只在确有必要时加速，不慢放"
+  },
+  "chapters": [
+    {
+      "id": "N01",
+      "title": "三个乘客",
+      "start": 0,
+      "duration": 30,
+      "text": "三个乘客上了他的出租车，现场只留下一把钥匙。二零零零年八月八日，新加坡国庆日前一天。早上六点十分，他先送女儿上学，再开上出租车。上午十一点四十五分，三名男子在武吉巴督拦下他的车。他们说去找朋友家，车开进了栗树道的僻静树林。"
+    },
+    {
+      "id": "N02",
+      "title": "灌木丛",
+      "start": 30,
+      "duration": 30,
+      "text": "第二天清晨，三个骑车路过的孩子，在灌木丛里发现他。法医记录：胸部四处致命伤，每一处都足以致死。更反常的是，他身上没有一道防卫伤。法医推断，遇袭时他已经被控制，或失去知觉。而现场留下的，只有一把带金属环的钥匙。"
+    },
+    {
+      "id": "N03",
+      "title": "消失的出租车",
+      "start": 60,
+      "duration": 30,
+      "text": "他的出租车也不见了，牌照只剩一串编号。八月十日傍晚，车被遗弃在武吉巴督多层停车场。车内被清理过，没有目击者，线索几乎断了。案子悬了十八天，近乎陷入僵局。直到八月二十六日，另一声枪响，撕开了口子。"
+    },
+    {
+      "id": "N04",
+      "title": "第八把钥匙",
+      "start": 90,
+      "duration": 30,
+      "text": "一座天桥上，三十九岁的钱币兑换商被枪杀。警方从被抢走的手机，追到了其中两名嫌疑人。两个多月后的十月十五日，三人先后在三处落网。据公开资料，主谋住处搜出八副手铐，钥匙只有七把。现场遗落的那把，正好补上第八把。"
+    },
+    {
+      "id": "N05",
+      "title": "不是仇杀",
+      "start": 120,
+      "duration": 30,
+      "text": "他们根本不认识这位司机，也不是为仇杀人。三人原本想抢钱币兑换商，却缺一辆逃乘车。于是出租车成了工具，司机成了代价。二零零一年，新加坡高等法院裁定三人谋杀罪成。按当时法律，谋杀罪唯一的刑罚是死刑。"
+    },
+    {
+      "id": "N06",
+      "title": "留给父亲",
+      "start": 150,
+      "duration": 30,
+      "text": "二零零二年十月，三人在樟宜监狱被执行绞刑。而那个送女儿上学的早晨，再没能等来他回家。一把遗落的钥匙，让两个多月的悬案有了答案。三个人奔着一辆车去，却留下一名父亲。如果当时没有那把落下的钥匙，这案子还会破吗？"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "kind": "agnes",
+      "start": 0.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N01",
+      "narration": "三个乘客上了他的出租车，现场只留下一把钥匙。",
+      "prompt": "湿落叶与泥土边缘，一把带金属环的旧钥匙静卧在冷白侧光里，金属边缘反出一缕微光，远处出租车尾灯在雨雾中虚化；镜头微距极缓前推，微升格 真实连续运动贯穿全镜，镜头运镜：微距极缓前推，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "湿落叶与泥土边缘，一把带金属环的旧钥匙静卧在冷白侧光里，金属边缘反出一缕微光，远处出租车尾灯在雨雾中虚化；镜头微距极缓前推，微升格",
+      "characters": [
+        "KEY_RING"
+      ],
+      "seed": 2000080801,
+      "camera": "微距极缓前推，微升格",
+      "sound_design": "细雨落叶，金属轻响，一下低沉心跳",
+      "color_grade": "强明暗对比，冷青暗部对一束冷白光",
+      "reference_ids": "P01",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S02",
+      "kind": "agnes",
+      "start": 6.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N01",
+      "narration": "二零零零年八月八日，新加坡国庆日前一天。",
+      "prompt": "清晨的武吉巴督组屋区连廊与热带树影，旧出租车缓缓驶出楼下，一束晨光斜切过湿润路面，画面中无清晰人脸；镜头长焦缓慢横移 真实连续运动贯穿全镜，镜头运镜：长焦缓慢横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "清晨的武吉巴督组屋区连廊与热带树影，旧出租车缓缓驶出楼下，一束晨光斜切过湿润路面，画面中无清晰人脸；镜头长焦缓慢横移",
+      "characters": [],
+      "seed": 2000080802,
+      "camera": "长焦缓慢横移",
+      "sound_design": "远处鸟鸣，引擎低鸣，晨风",
+      "color_grade": "暖晨光对冷灰楼影",
+      "reference_ids": "P02",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S03",
+      "kind": "agnes",
+      "start": 12.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N01",
+      "narration": "早上六点十分，他先送女儿上学，再开上出租车。",
+      "prompt": "住宅楼下门廊，一件叠好的小学生校服与无字旧照片背面搁在木凳上，一道中年男性的逆光背影正要转身离开，只见肩线；镜头浅景深缓推，微升格 真实连续运动贯穿全镜，镜头运镜：浅景深缓推，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "住宅楼下门廊，一件叠好的小学生校服与无字旧照片背面搁在木凳上，一道中年男性的逆光背影正要转身离开，只见肩线；镜头浅景深缓推，微升格",
+      "characters": [
+        "SCHOOL_UNIFORM",
+        "DRIVER_BACK"
+      ],
+      "seed": 2000080803,
+      "camera": "浅景深缓推，微升格",
+      "sound_design": "书包拉链轻响，脚步下楼，晨风",
+      "color_grade": "暖琥珀晨光对室内冷暗",
+      "reference_ids": "P03",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S04",
+      "kind": "agnes",
+      "start": 18.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N01",
+      "narration": "上午十一点四十五分，三名男子在武吉巴督拦下他的车。",
+      "prompt": "午后组屋区路边，出租车靠边停住，三道模糊逆光剪影在车旁停留，只见轮廓与肩线，不出现清晰正脸；镜头过肩浅景深缓推 真实连续运动贯穿全镜，镜头运镜：过肩浅景深缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "午后组屋区路边，出租车靠边停住，三道模糊逆光剪影在车旁停留，只见轮廓与肩线，不出现清晰正脸；镜头过肩浅景深缓推",
+      "characters": [
+        "PASSENGERS_SILHOUETTE"
+      ],
+      "seed": 2000080804,
+      "camera": "过肩浅景深缓推",
+      "sound_design": "车门轻响，压低人语，远处车流",
+      "color_grade": "冷白日光对车厢暗部",
+      "reference_ids": "P04",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S05",
+      "kind": "agnes",
+      "start": 24.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N01",
+      "narration": "他们说去找朋友家，车开进了栗树道的僻静树林。",
+      "prompt": "栗树道两侧浓密热带树林，路面潮湿空旷，出租车尾灯渐远消失在树影间，枝叶在风中轻晃；镜头长焦缓慢后拉 真实连续运动贯穿全镜，镜头运镜：长焦缓慢后拉；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "栗树道两侧浓密热带树林，路面潮湿空旷，出租车尾灯渐远消失在树影间，枝叶在风中轻晃；镜头长焦缓慢后拉",
+      "characters": [],
+      "seed": 2000080805,
+      "camera": "长焦缓慢后拉",
+      "sound_design": "轮胎碾过湿叶，鸟群惊起，风声渐密",
+      "color_grade": "冷青压暗，高反差树影",
+      "reference_ids": "P05",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S06",
+      "kind": "agnes",
+      "start": 30.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N02",
+      "narration": "第二天清晨，三个骑车路过的孩子，在灌木丛里发现他。",
+      "prompt": "林荫道旁灌木边缘，两辆旧自行车斜停在路边，两名少年远去的背影与车轮渐渐清晰，只见背影不出现正脸；镜头低角度缓慢横移 真实连续运动贯穿全镜，镜头运镜：低角度缓慢横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "林荫道旁灌木边缘，两辆旧自行车斜停在路边，两名少年远去的背影与车轮渐渐清晰，只见背影不出现正脸；镜头低角度缓慢横移",
+      "characters": [
+        "SCHOOLBOYS_BICYCLE"
+      ],
+      "seed": 2000080806,
+      "camera": "低角度缓慢横移",
+      "sound_design": "车铃轻响，晨雾鸟鸣，枝叶摩擦",
+      "color_grade": "晨雾灰蓝，低饱和",
+      "reference_ids": "P06",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S07",
+      "kind": "agnes",
+      "start": 36.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N02",
+      "narration": "法医记录：胸部四处致命伤，每一处都足以致死。",
+      "prompt": "冷光检验台与一只洁净金属托盘，空白记录纸摊在台面，一双白色手套的手把笔轻轻放下，只见手与纸，画面干净无血；镜头俯拍极缓推近 真实连续运动贯穿全镜，镜头运镜：俯拍极缓推近；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "冷光检验台与一只洁净金属托盘，空白记录纸摊在台面，一双白色手套的手把笔轻轻放下，只见手与纸，画面干净无血；镜头俯拍极缓推近",
+      "characters": [
+        "FORENSIC_GLOVES"
+      ],
+      "seed": 2000080807,
+      "camera": "俯拍极缓推近",
+      "sound_design": "纸张落台，笔帽轻扣，极静",
+      "color_grade": "冷白无影光，暗部压深",
+      "reference_ids": "P07",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S08",
+      "kind": "agnes",
+      "start": 42.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N02",
+      "narration": "更反常的是，他身上没有一道防卫伤。",
+      "prompt": "检验室高窗光斜切在空白记录纸与一支静置的笔上，窗玻璃映出模糊人影，室内浮尘缓动，画面中无遗体与血迹；镜头侧光微距横移 真实连续运动贯穿全镜，镜头运镜：侧光微距横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "检验室高窗光斜切在空白记录纸与一支静置的笔上，窗玻璃映出模糊人影，室内浮尘缓动，画面中无遗体与血迹；镜头侧光微距横移",
+      "characters": [],
+      "seed": 2000080808,
+      "camera": "侧光微距横移",
+      "sound_design": "空调低鸣，纸页微响，留白",
+      "color_grade": "强明暗对比，冷白高窗光",
+      "reference_ids": "P08",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S09",
+      "kind": "agnes",
+      "start": 48.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N02",
+      "narration": "法医推断，遇袭时他已经被控制，或失去知觉。",
+      "prompt": "物证室金属架与一排无字透明封存盒，一束冷光落在空白标签上，一道警探逆光背影停在架前，只见肩线与一只抚过架沿的手；镜头过肩缓推 真实连续运动贯穿全镜，镜头运镜：过肩缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "物证室金属架与一排无字透明封存盒，一束冷光落在空白标签上，一道警探逆光背影停在架前，只见肩线与一只抚过架沿的手；镜头过肩缓推",
+      "characters": [
+        "INVESTIGATOR_BACK"
+      ],
+      "seed": 2000080809,
+      "camera": "过肩缓推",
+      "sound_design": "金属架轻响，压低呼吸，极静",
+      "color_grade": "冷青暗部，一束顶光",
+      "reference_ids": "P09",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S10",
+      "kind": "agnes",
+      "start": 54.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N02",
+      "narration": "而现场留下的，只有一把带金属环的钥匙。",
+      "prompt": "同一把带金属环钥匙的冷光微距特写，落叶与湿土在浅景深里虚化，水珠沿金属环缓缓滑落；镜头极缓推近，微升格 真实连续运动贯穿全镜，镜头运镜：极缓推近，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "同一把带金属环钥匙的冷光微距特写，落叶与湿土在浅景深里虚化，水珠沿金属环缓缓滑落；镜头极缓推近，微升格",
+      "characters": [
+        "KEY_RING"
+      ],
+      "seed": 2000080810,
+      "camera": "极缓推近，微升格",
+      "sound_design": "雨滴轻落，金属微响，心跳渐沉",
+      "color_grade": "冷白主光对深暗，暖琥珀一闪",
+      "reference_ids": "P10",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S11",
+      "kind": "agnes",
+      "start": 60.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N03",
+      "narration": "他的出租车也不见了，牌照只剩一串编号。",
+      "prompt": "出租车后排与仪表台空镜，计价器轮廓与后视镜在雨光里静默，所有面板均无可读文字，画面中无人；镜头固定长镜后极缓推近 真实连续运动贯穿全镜，镜头运镜：固定长镜极缓推近；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "出租车后排与仪表台空镜，计价器轮廓与后视镜在雨光里静默，所有面板均无可读文字，画面中无人；镜头固定长镜后极缓推近",
+      "characters": [
+        "CAB_INTERIOR"
+      ],
+      "seed": 2000080811,
+      "camera": "固定长镜极缓推近",
+      "sound_design": "雨打车顶，仪表轻响，留白",
+      "color_grade": "冷灰雨光对车厢暗部",
+      "reference_ids": "P11",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S12",
+      "kind": "agnes",
+      "start": 66.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N03",
+      "narration": "八月十日傍晚，车被遗弃在武吉巴督多层停车场。",
+      "prompt": "多层停车场 D 层空荡车位与水泥柱，远处一盏灯忽明忽暗，一辆无字出租车轮廓停在阴影里，画面中无人；镜头低角度缓慢横移 真实连续运动贯穿全镜，镜头运镜：低角度缓慢横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "多层停车场 D 层空荡车位与水泥柱，远处一盏灯忽明忽暗，一辆无字出租车轮廓停在阴影里，画面中无人；镜头低角度缓慢横移",
+      "characters": [],
+      "seed": 2000080812,
+      "camera": "低角度缓慢横移",
+      "sound_design": "远处车流回音，灯线电流声，风声",
+      "color_grade": "强明暗对比，冷白灯对浓重阴影",
+      "reference_ids": "P12",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S13",
+      "kind": "agnes",
+      "start": 72.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N03",
+      "narration": "车内被清理过，没有目击者，线索几乎断了。",
+      "prompt": "停车场出口空荡的坡道与湿地面，一束车灯扫过又熄灭，栏杆缓缓落回，画面中无人；镜头长焦缓摇后定格 真实连续运动贯穿全镜，镜头运镜：长焦缓摇后定格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "停车场出口空荡的坡道与湿地面，一束车灯扫过又熄灭，栏杆缓缓落回，画面中无人；镜头长焦缓摇后定格",
+      "characters": [],
+      "seed": 2000080813,
+      "camera": "长焦缓摇后定格",
+      "sound_design": "栏杆轻响，雨滴地面，远处车声渐远",
+      "color_grade": "冷蓝暮色，低饱和",
+      "reference_ids": "P13",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S14",
+      "kind": "agnes",
+      "start": 78.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N03",
+      "narration": "案子悬了十八天，近乎陷入僵局。",
+      "prompt": "警探办公桌上一叠装订卷宗与空白案卷袋，百叶窗光影缓慢移过纸面，一道逆光背影停在窗前，只见肩线；镜头侧面缓推 真实连续运动贯穿全镜，镜头运镜：侧面缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "警探办公桌上一叠装订卷宗与空白案卷袋，百叶窗光影缓慢移过纸面，一道逆光背影停在窗前，只见肩线；镜头侧面缓推",
+      "characters": [
+        "INVESTIGATOR_BACK"
+      ],
+      "seed": 2000080814,
+      "camera": "侧面缓推",
+      "sound_design": "纸页翻动，挂钟走针，压低呼吸",
+      "color_grade": "冷白侧光，暗角深",
+      "reference_ids": "P14",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S15",
+      "kind": "agnes",
+      "start": 84.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N03",
+      "narration": "直到八月二十六日，另一声枪响，撕开了口子。",
+      "prompt": "夜色中的天桥轮廓与湿滑台阶，一盏路灯在雨雾里晕开，桥下街灯拉出长影，画面中无人；镜头低角度急缓交替后定格 真实连续运动贯穿全镜，镜头运镜：低角度缓推后定格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "夜色中的天桥轮廓与湿滑台阶，一盏路灯在雨雾里晕开，桥下街灯拉出长影，画面中无人；镜头低角度急缓交替后定格",
+      "characters": [],
+      "seed": 2000080815,
+      "camera": "低角度缓推后定格",
+      "sound_design": "远处警笛若隐若现，雨声，一下闷响回音",
+      "color_grade": "冷青雨夜，强明暗对比",
+      "reference_ids": "P15",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S16",
+      "kind": "agnes",
+      "start": 90.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N04",
+      "narration": "一座天桥上，三十九岁的钱币兑换商被枪杀。",
+      "prompt": "天桥栏杆与湿地面上的一只素色旧公文包静物，路灯把影子拉长，画面中不出现遗体、血迹与人物面孔；镜头微距横移 真实连续运动贯穿全镜，镜头运镜：微距横移；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "天桥栏杆与湿地面上的一只素色旧公文包静物，路灯把影子拉长，画面中不出现遗体、血迹与人物面孔；镜头微距横移",
+      "characters": [],
+      "seed": 2000080816,
+      "camera": "微距横移",
+      "sound_design": "雨落栏杆，远处人声，极静",
+      "color_grade": "冷白路灯光对深暗桥面",
+      "reference_ids": "P16",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S17",
+      "kind": "agnes",
+      "start": 96.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N04",
+      "narration": "警方从被抢走的手机，追到了其中两名嫌疑人。",
+      "prompt": "检验台上一部屏幕熄灭的旧手机轮廓被置于洁净托盘中，一双白色手套的手停在托盘边缘没有触碰，只见手与物；镜头俯拍极缓推近 真实连续运动贯穿全镜，镜头运镜：俯拍极缓推近；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "检验台上一部屏幕熄灭的旧手机轮廓被置于洁净托盘中，一双白色手套的手停在托盘边缘没有触碰，只见手与物；镜头俯拍极缓推近",
+      "characters": [
+        "FORENSIC_GLOVES"
+      ],
+      "seed": 2000080817,
+      "camera": "俯拍极缓推近",
+      "sound_design": "托盘轻落，设备低鸣，压低呼吸",
+      "color_grade": "冷白无影光，金属微反光",
+      "reference_ids": "P17",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S18",
+      "kind": "agnes",
+      "start": 102.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N04",
+      "narration": "两个多月后的十月十五日，三人先后在三处落网。",
+      "prompt": "黎明前的组屋楼道，一盏声控灯亮起，三道模糊逆光背影分别出现在不同门边，只见轮廓不出现正脸；镜头门内低视角缓推 真实连续运动贯穿全镜，镜头运镜：门内低视角缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "黎明前的组屋楼道，一盏声控灯亮起，三道模糊逆光背影分别出现在不同门边，只见轮廓不出现正脸；镜头门内低视角缓推",
+      "characters": [
+        "PASSENGERS_SILHOUETTE"
+      ],
+      "seed": 2000080818,
+      "camera": "门内低视角缓推",
+      "sound_design": "声控灯轻响，脚步停顿，极静",
+      "color_grade": "强明暗对比，冷白灯对深暗",
+      "reference_ids": "P18",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S19",
+      "kind": "agnes",
+      "start": 108.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N04",
+      "narration": "据公开资料，主谋住处搜出八副手铐，钥匙只有七把。",
+      "prompt": "物证桌上分两列排开的空白封存盒轮廓与一串素色金属环静物，无可读标签、无约束器具；警探的手停在桌边逐一比对；镜头俯拍缓推 真实连续运动贯穿全镜，镜头运镜：俯拍缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "物证桌上分两列排开的空白封存盒轮廓与一串素色金属环静物，无可读标签、无约束器具；警探的手停在桌边逐一比对；镜头俯拍缓推",
+      "characters": [
+        "INVESTIGATOR_BACK"
+      ],
+      "seed": 2000080819,
+      "camera": "俯拍缓推",
+      "sound_design": "封存盒轻碰，纸页翻动，钟摆",
+      "color_grade": "冷白顶光，暗部极深",
+      "reference_ids": "P19",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S20",
+      "kind": "agnes",
+      "start": 114.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N04",
+      "narration": "现场遗落的那把，正好补上第八把。",
+      "prompt": "两只洁净托盘并排，一只盛着与首镜相同的带金属环钥匙，另一只盛着空白比对卡，冷白侧光把两盘分成明暗两半；镜头微距缓推，微升格 真实连续运动贯穿全镜，镜头运镜：微距缓推，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "两只洁净托盘并排，一只盛着与首镜相同的带金属环钥匙，另一只盛着空白比对卡，冷白侧光把两盘分成明暗两半；镜头微距缓推，微升格",
+      "characters": [
+        "KEY_RING"
+      ],
+      "seed": 2000080820,
+      "camera": "微距缓推，微升格",
+      "sound_design": "金属轻碰，一声极轻的吐气，留白",
+      "color_grade": "冷白高反差，一线暖琥珀",
+      "reference_ids": "P20",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S21",
+      "kind": "agnes",
+      "start": 120.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "他们根本不认识这位司机，也不是为仇杀人。",
+      "prompt": "两张素色卷宗并排摊在暗桌上，一张是空白人物轮廓页，一张是空白地点图，一束高窗光斜切过两页纸，画面中无人；镜头俯拍缓推 真实连续运动贯穿全镜，镜头运镜：俯拍缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "两张素色卷宗并排摊在暗桌上，一张是空白人物轮廓页，一张是空白地点图，一束高窗光斜切过两页纸，画面中无人；镜头俯拍缓推",
+      "characters": [],
+      "seed": 2000080821,
+      "camera": "俯拍缓推",
+      "sound_design": "纸页微响，钟摆，压低的呼吸",
+      "color_grade": "冷白高窗光对暗桌",
+      "reference_ids": "P21",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S22",
+      "kind": "agnes",
+      "start": 126.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "三人原本想抢钱币兑换商，却缺一辆逃乘车。",
+      "prompt": "夜间街角旧地图与一只空钱包轮廓搁在木桌上，地图无可读文字，一道逆光背影俯身指向空白处，只见肩线与手；镜头过肩浅景深缓推 真实连续运动贯穿全镜，镜头运镜：过肩浅景深缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "夜间街角旧地图与一只空钱包轮廓搁在木桌上，地图无可读文字，一道逆光背影俯身指向空白处，只见肩线与手；镜头过肩浅景深缓推",
+      "characters": [
+        "PASSENGERS_SILHOUETTE"
+      ],
+      "seed": 2000080822,
+      "camera": "过肩浅景深缓推",
+      "sound_design": "地图纸摩擦，远处车流，压低人语",
+      "color_grade": "台灯暖黄对冷青街影",
+      "reference_ids": "P22",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S23",
+      "kind": "agnes",
+      "start": 132.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "于是出租车成了工具，司机成了代价。",
+      "prompt": "雨夜车窗内景，方向盘与前座靠背在路灯下明暗分明，车窗外流动的树影掠过玻璃，画面中无人；镜头缓慢横移，微升格 真实连续运动贯穿全镜，镜头运镜：缓慢横移，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "雨夜车窗内景，方向盘与前座靠背在路灯下明暗分明，车窗外流动的树影掠过玻璃，画面中无人；镜头缓慢横移，微升格",
+      "characters": [
+        "CAB_INTERIOR"
+      ],
+      "seed": 2000080823,
+      "camera": "缓慢横移，微升格",
+      "sound_design": "雨刮轻摆，引擎怠速，一声轻叹",
+      "color_grade": "冷青雨光对暖黄路灯",
+      "reference_ids": "P23",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S24",
+      "kind": "agnes",
+      "start": 138.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "二零零一年，新加坡高等法院裁定三人谋杀罪成。",
+      "prompt": "高等法院木质长廊与高背椅，百叶窗把光切成横条，三道模糊逆光背影分坐长桌两侧，只见轮廓不出现正脸；镜头侧面缓推 真实连续运动贯穿全镜，镜头运镜：侧面缓推；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "高等法院木质长廊与高背椅，百叶窗把光切成横条，三道模糊逆光背影分坐长桌两侧，只见轮廓不出现正脸；镜头侧面缓推",
+      "characters": [
+        "PASSENGERS_SILHOUETTE"
+      ],
+      "seed": 2000080824,
+      "camera": "侧面缓推",
+      "sound_design": "木槌轻响回音，压低的私语",
+      "color_grade": "冷白侧光，暗角深",
+      "reference_ids": "P24",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S25",
+      "kind": "agnes",
+      "start": 144.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N05",
+      "narration": "按当时法律，谋杀罪唯一的刑罚是死刑。",
+      "prompt": "法院走廊尽头厚重的木门缓缓合拢，一束高窗冷光收窄成细线，长椅上留着一份合拢的卷宗，画面中无人；镜头长焦缓拉 真实连续运动贯穿全镜，镜头运镜：长焦缓拉；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "法院走廊尽头厚重的木门缓缓合拢，一束高窗冷光收窄成细线，长椅上留着一份合拢的卷宗，画面中无人；镜头长焦缓拉",
+      "characters": [],
+      "seed": 2000080825,
+      "camera": "长焦缓拉",
+      "sound_design": "木门合拢，脚步声渐远，留白",
+      "color_grade": "冷灰高窗光，强明暗对比",
+      "reference_ids": "P25",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S26",
+      "kind": "agnes",
+      "start": 150.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N06",
+      "narration": "二零零二年十月，三人在樟宜监狱被执行绞刑。",
+      "prompt": "黎明前樟宜监狱高墙与铁门轮廓，冷白路灯下湿地面映出细长光影，画面中无人；镜头长焦固定后极缓拉远 真实连续运动贯穿全镜，镜头运镜：长焦固定后极缓拉远；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "黎明前樟宜监狱高墙与铁门轮廓，冷白路灯下湿地面映出细长光影，画面中无人；镜头长焦固定后极缓拉远",
+      "characters": [],
+      "seed": 2000080826,
+      "camera": "长焦固定后极缓拉远",
+      "sound_design": "远处鸟鸣，铁门轻响，极静",
+      "color_grade": "冷灰黎明对深暗墙面",
+      "reference_ids": "P26",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S27",
+      "kind": "agnes",
+      "start": 156.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N06",
+      "narration": "而那个送女儿上学的早晨，再没能等来他回家。",
+      "prompt": "清晨住宅楼下门廊，叠好的小学生校服与无字旧照片背面静静搁在木凳上，一束暖晨光落在衣角，画面中无人；镜头浅景深缓推，微升格 真实连续运动贯穿全镜，镜头运镜：浅景深缓推，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "清晨住宅楼下门廊，叠好的小学生校服与无字旧照片背面静静搁在木凳上，一束暖晨光落在衣角，画面中无人；镜头浅景深缓推，微升格",
+      "characters": [
+        "SCHOOL_UNIFORM"
+      ],
+      "seed": 2000080827,
+      "camera": "浅景深缓推，微升格",
+      "sound_design": "晨风，远处上课铃，留白",
+      "color_grade": "暖琥珀晨光对冷暗门廊",
+      "reference_ids": "P27",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S28",
+      "kind": "agnes",
+      "start": 162.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N06",
+      "narration": "一把遗落的钥匙，让两个多月的悬案有了答案。",
+      "prompt": "物证室窗边，带金属环的钥匙静静躺在洁净托盘里，暮色渐暗，一道警探逆光背影在窗前转身，只见肩线；镜头过肩缓推，微升格 真实连续运动贯穿全镜，镜头运镜：过肩缓推，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "物证室窗边，带金属环的钥匙静静躺在洁净托盘里，暮色渐暗，一道警探逆光背影在窗前转身，只见肩线；镜头过肩缓推，微升格",
+      "characters": [
+        "KEY_RING",
+        "INVESTIGATOR_BACK"
+      ],
+      "seed": 2000080828,
+      "camera": "过肩缓推，微升格",
+      "sound_design": "指尖轻触托盘边缘，晚风，留白",
+      "color_grade": "暮色暖橙对冷青暗部",
+      "reference_ids": "P28",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S29",
+      "kind": "agnes",
+      "start": 168.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N06",
+      "narration": "三个人奔着一辆车去，却留下一名父亲。",
+      "prompt": "清晨空荡的出租车停靠在湿路边，前座靠背上留着一件叠好的浅色衬衫，车窗映出树影与天光，画面中无人；镜头极缓拉远，微升格 真实连续运动贯穿全镜，镜头运镜：极缓拉远，微升格；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "清晨空荡的出租车停靠在湿路边，前座靠背上留着一件叠好的浅色衬衫，车窗映出树影与天光，画面中无人；镜头极缓拉远，微升格",
+      "characters": [
+        "CAB_INTERIOR"
+      ],
+      "seed": 2000080829,
+      "camera": "极缓拉远，微升格",
+      "sound_design": "晨风，车门未关的轻响，极静",
+      "color_grade": "暖晨光对冷青车厢",
+      "reference_ids": "P29",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    },
+    {
+      "id": "S30",
+      "kind": "agnes",
+      "start": 174.0,
+      "duration": 6,
+      "seconds": 6,
+      "aspect": "16:9",
+      "source_size": "720P",
+      "narration_id": "N06",
+      "narration": "如果当时没有那把落下的钥匙，这案子还会破吗？",
+      "prompt": "带金属环的钥匙特写被一双布满细纹的手轻轻合拢在掌心，窗外天光渐暗，画面渐淡出黑屏；只见手与钥匙，不出现面部；镜头极缓拉远后淡出 真实连续运动贯穿全镜，镜头运镜：极缓拉远后淡出；构图保持16:9横屏，主体置于三分线，底部字幕安全区保持低干扰；不要任何文字、标签、时间戳或招牌。",
+      "purpose": "带金属环的钥匙特写被一双布满细纹的手轻轻合拢在掌心，窗外天光渐暗，画面渐淡出黑屏；只见手与钥匙，不出现面部；镜头极缓拉远后淡出",
+      "characters": [
+        "KEY_RING"
+      ],
+      "seed": 2000080830,
+      "camera": "极缓拉远后淡出",
+      "sound_design": "纸面轻响，风声，留白",
+      "color_grade": "暖黄金属反光渐褪转黑",
+      "reference_ids": "P30",
+      "transition_in": "按本片冷青悬疑色调执行的短促电影转场，不改变事实内容",
+      "transition_out": "以悬念句与短暂停顿收束，环境保持微动"
+    }
+  ],
+  "reference_images": [
+    {
+      "id": "C01",
+      "status": "approved",
+      "file": "reference/C01.png",
+      "sha256": "64a78a66ea295910142d107af083b47da3cdf662a5eea0abe6881211ccd3eeaf",
+      "dimensions": [
+        736,
+        1312
+      ],
+      "type": "character",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "C02",
+      "status": "approved",
+      "file": "reference/C02.png",
+      "sha256": "d98cec0a83647b0b7082b0f34884681cfc4107c13f639c09a440277fe2e42806",
+      "dimensions": [
+        736,
+        1312
+      ],
+      "type": "character",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "C03",
+      "status": "approved",
+      "file": "reference/C03.png",
+      "sha256": "cf11cea5bc9883d6420e983e7a1382460ac701e66c9aa6805fac0028aea5b885",
+      "dimensions": [
+        736,
+        1312
+      ],
+      "type": "character",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "C04",
+      "status": "approved",
+      "file": "reference/C04.png",
+      "sha256": "71b78164d2069e33fee23eda5ae8d4bc9f6eab1c6ea0e86ca01ab784139870b9",
+      "dimensions": [
+        736,
+        1312
+      ],
+      "type": "character",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "C05",
+      "status": "approved",
+      "file": "reference/C05.png",
+      "sha256": "709da62cf818ca8153eb377b397fbe3b113671609aed4c5d1d03e9e0a64eeb22",
+      "dimensions": [
+        736,
+        1312
+      ],
+      "type": "character",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "C06",
+      "status": "approved",
+      "file": "reference/C06.png",
+      "sha256": "71e958a499523de4f921a23efa60de43d171d6524b8c4d5a74c7af74565c91e8",
+      "dimensions": [
+        736,
+        1312
+      ],
+      "type": "character",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "C07",
+      "status": "approved",
+      "file": "reference/C07.png",
+      "sha256": "ac318f00e3ba5057227c7aedf589aa624624a976c74dcefe46cceb6678296782",
+      "dimensions": [
+        736,
+        1312
+      ],
+      "type": "character",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "C08",
+      "status": "approved",
+      "file": "reference/C08.png",
+      "sha256": "a392a6568e271108ac6e52961307d8a9ee4ae49cf2a01e4a6efb6950ff4d7d85",
+      "dimensions": [
+        736,
+        1312
+      ],
+      "type": "character",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P01",
+      "status": "approved",
+      "file": "reference/P01.png",
+      "sha256": "4fe5e4a64a1cb500c7f48ab74c07725007b9752d895f9378bf2a458a9574a5d8",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P02",
+      "status": "approved",
+      "file": "reference/P02.png",
+      "sha256": "0563009c0fedf49c7bc1fc88d2d8459940c3779548f176bf9afe874aedf01a5d",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P03",
+      "status": "approved",
+      "file": "reference/P03.png",
+      "sha256": "fb8720bab84946bd692ef42eceff9e0f9751a458ea91a3940e15379ea2bcacd4",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P04",
+      "status": "approved",
+      "file": "reference/P04.png",
+      "sha256": "83c648ca3f824a47c31e41a7ef60bd83486c8efecd21bef8d8dddb0a74f189d0",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P05",
+      "status": "approved",
+      "file": "reference/P05.png",
+      "sha256": "92e6187ecf52ba0974c28e4a9c54be2605bcbcaf0b9e0fb02bb53688db9e849a",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P06",
+      "status": "approved",
+      "file": "reference/P06.png",
+      "sha256": "5e59b621e01352689933009957e91b5a3504ab2e8940c8c0837c9b70e736f10a",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P07",
+      "status": "approved",
+      "file": "reference/P07.png",
+      "sha256": "949a0448e839faa38b1910c1b84dfb68c063b6e439b59265efa9f41b6c372004",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P08",
+      "status": "approved",
+      "file": "reference/P08.png",
+      "sha256": "c1601398206da4ac2490825da8c152f4a094ba54c4e360b0b02886db14fa329b",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P09",
+      "status": "approved",
+      "file": "reference/P09.png",
+      "sha256": "483ca18ee00d5092589be1f1dc60e3d6dad29409b11c892d2b7c872cf83e2fe7",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P10",
+      "status": "approved",
+      "file": "reference/P10.png",
+      "sha256": "7b7af270dafd9be5c094b905ffc9c52aac71b175ffef1770063ecbf43913153b",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P11",
+      "status": "approved",
+      "file": "reference/P11.png",
+      "sha256": "dc3cfca8eaaaa1d964a6177eb712baee01635adb4dc598990200dbaab7ee8ba8",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P12",
+      "status": "approved",
+      "file": "reference/P12.png",
+      "sha256": "87331c0b3c288a3f3ad44087ce64a8b2d8d45a518b8bb5a3928c3377a2a9f9fe",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P13",
+      "status": "approved",
+      "file": "reference/P13.png",
+      "sha256": "dc3e43f5252c7a86f3ee58cfa4333f66f42930fe0f6250299180ddc813f70960",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P14",
+      "status": "approved",
+      "file": "reference/P14.png",
+      "sha256": "b145a8057642a78c68d13f6668177b078292f31069ef923638b4d71b461f4910",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P15",
+      "status": "approved",
+      "file": "reference/P15.png",
+      "sha256": "6b6b83493b10b1defe05cd0e51fbf37dadd53835c781a220273aee151d7e195d",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P16",
+      "status": "approved",
+      "file": "reference/P16.png",
+      "sha256": "bb429de70c557c6803b9eb40750c16e363e7ee3146ff08073f3485f7d954ea78",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P17",
+      "status": "approved",
+      "file": "reference/P17.png",
+      "sha256": "24370d75d6a24911fe53bc38a7f1a0b0f3ce54dcbe83f5322a3e36bf3ab86310",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P18",
+      "status": "approved",
+      "file": "reference/P18.png",
+      "sha256": "c2a39b50b603ed208cc51493d84230cefe0156b98857ae94dd10fa867dec6f82",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P19",
+      "status": "approved",
+      "file": "reference/P19.png",
+      "sha256": "c4d7629b346774370eacf806a7d3b34d7546fdd9dcbdf081b7315a7cd938167f",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P20",
+      "status": "approved",
+      "file": "reference/P20.png",
+      "sha256": "ef883b75bf7dd00c6ab1819ead88946309205de1d2fd225232dd50babf667c38",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P21",
+      "status": "approved",
+      "file": "reference/P21.png",
+      "sha256": "e8408ddf2457cd056d1f57641e96530aa864e301cb1708250a77c8d1226c1d32",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P22",
+      "status": "approved",
+      "file": "reference/P22.png",
+      "sha256": "2dd2aeec6f1688eb97af54d99d58e8f6fbfb7aebca65e317ffe510c3a8ba6db2",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P23",
+      "status": "approved",
+      "file": "reference/P23.png",
+      "sha256": "9f2c8cd82055ff1803c5c6aa731cc0aed7b3a1cab16a12c541de315d81150dcc",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P24",
+      "status": "approved",
+      "file": "reference/P24.png",
+      "sha256": "b1af1f9992f4c3a2f24fd9ce17e0dbaead130f432e7e0cebb310dc41dd58f52a",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P25",
+      "status": "approved",
+      "file": "reference/P25.png",
+      "sha256": "88901cc4d63b2358baa01ff5751dddd34b8e481c250e05aa415eaefb84c9f7f0",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P26",
+      "status": "approved",
+      "file": "reference/P26.png",
+      "sha256": "b4b529b05dc226a261d9521cbba7c757fa54205bf948e8bf9982ff7a09f070d2",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P27",
+      "status": "approved",
+      "file": "reference/P27.png",
+      "sha256": "944f003172f959a1f22a1c1512925b245084e1044fb420087df39ee0daf49f72",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P28",
+      "status": "approved",
+      "file": "reference/P28.png",
+      "sha256": "8a8f10c1f310e47a95782cb02f2fdebf7822d1942370097db5c30694121e809f",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P29",
+      "status": "approved",
+      "file": "reference/P29.png",
+      "sha256": "57f6fef7fd137aef1799189c3e4f8624b9d4cb74e170333c44ac7e43c2942ee4",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    },
+    {
+      "id": "P30",
+      "status": "approved",
+      "file": "reference/P30.png",
+      "sha256": "48a1aae027e654f12efbad0985883812a326578b280881ccaf77421ebd5af6fd",
+      "dimensions": [
+        1312,
+        736
+      ],
+      "type": "scene",
+      "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 bu",
+      "revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+      "approved_at": "2026-12-29"
+    }
+  ],
+  "reference_revision": "b65b59fa1f78b555f6597b205607a20c5355c2df",
+  "reference_designs": {
+    "characters": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08"
+    ],
+    "scenes": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08",
+      "P09",
+      "P10",
+      "P11",
+      "P12",
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30"
+    ],
+    "props": [],
+    "note": "参考图需人工审核后写入 reference/approvals.json（含 sha256/dimensions）。未批准前 generate.py --validate 会报错，属于设计：先定造型与场景，再烧视频额度。各图设计说明见 build_reference.py 的 CHARACTER_PROMPTS / SCENE_PROMPTS。"
+  },
+  "presentation": {
+    "onscreen_label": "AI动画情景重现 · 非真实影像",
+    "highlight_phrases": [
+      "一把钥匙",
+      "三个乘客",
+      "女儿",
+      "四处致命伤",
+      "没有防卫伤",
+      "八副手铐",
+      "七把钥匙",
+      "不是仇杀",
+      "逃乘车",
+      "共同意图",
+      "死刑",
+      "樟宜监狱",
+      "一名父亲"
+    ],
+    "hooks": [
+      {
+        "id": "H1",
+        "start": 0.0,
+        "end": 2.0,
+        "text": "只留下一把钥匙",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H2",
+        "start": 12.0,
+        "end": 14.0,
+        "text": "送女儿上学",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H3",
+        "start": 24.0,
+        "end": 26.0,
+        "text": "去朋友家",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H4",
+        "start": 30.0,
+        "end": 32.0,
+        "text": "三个骑车孩子",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H5",
+        "start": 42.0,
+        "end": 44.0,
+        "text": "没有防卫伤",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H6",
+        "start": 54.0,
+        "end": 56.0,
+        "text": "现场一把钥匙",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H7",
+        "start": 66.0,
+        "end": 68.0,
+        "text": "车被丢在停车场",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H8",
+        "start": 84.0,
+        "end": 86.0,
+        "text": "十八天后的枪声",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H9",
+        "start": 96.0,
+        "end": 98.0,
+        "text": "一部被抢手机",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H10",
+        "start": 108.0,
+        "end": 110.0,
+        "text": "八副手铐七把钥匙",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H11",
+        "start": 120.0,
+        "end": 122.0,
+        "text": "不是仇杀",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H12",
+        "start": 132.0,
+        "end": 134.0,
+        "text": "出租车只是工具",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H13",
+        "start": 144.0,
+        "end": 146.0,
+        "text": "唯一刑罚",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H14",
+        "start": 150.0,
+        "end": 152.0,
+        "text": "樟宜监狱",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "H15",
+        "start": 162.0,
+        "end": 164.0,
+        "text": "一把钥匙",
+        "style": "big_white_black_outline"
+      },
+      {
+        "id": "CTA",
+        "start": 174.0,
+        "end": 176.0,
+        "text": "还会破吗",
+        "style": "big_white_black_outline"
+      }
+    ],
+    "explainers": [
+      {
+        "start": 2.1,
+        "end": 5.9,
+        "text": "现场唯一物证·带金属环钥匙",
+        "color": "gold"
+      },
+      {
+        "start": 6.1,
+        "end": 11.9,
+        "text": "2000年8月8日·国庆日前一天",
+        "color": "gold"
+      },
+      {
+        "start": 14.1,
+        "end": 17.9,
+        "text": "06:10离家·TIBS出租车",
+        "color": "gold"
+      },
+      {
+        "start": 18.1,
+        "end": 23.9,
+        "text": "11:45·武吉巴督第六大道",
+        "color": "gold"
+      },
+      {
+        "start": 26.1,
+        "end": 29.9,
+        "text": "Chestnut Avenue·路边灌木",
+        "color": "gold"
+      },
+      {
+        "start": 32.1,
+        "end": 35.9,
+        "text": "8月9日上午·家属前夜报案",
+        "color": "gold"
+      },
+      {
+        "start": 36.1,
+        "end": 41.9,
+        "text": "法医证词·胸部四处致命刺伤",
+        "color": "gold"
+      },
+      {
+        "start": 44.1,
+        "end": 47.9,
+        "text": "法医：无防卫伤",
+        "color": "gold"
+      },
+      {
+        "start": 48.1,
+        "end": 53.9,
+        "text": "死亡时间：发现前12至24小时",
+        "color": "gold"
+      },
+      {
+        "start": 56.1,
+        "end": 59.9,
+        "text": "带金属环·唯一现场物证",
+        "color": "gold"
+      },
+      {
+        "start": 60.1,
+        "end": 65.9,
+        "text": "车牌 SHB 540C·去向不明",
+        "color": "gold"
+      },
+      {
+        "start": 68.1,
+        "end": 71.9,
+        "text": "8月10日16:55·628A座D层",
+        "color": "gold"
+      },
+      {
+        "start": 72.1,
+        "end": 77.9,
+        "text": "车内被清理·无目击者",
+        "color": "gold"
+      },
+      {
+        "start": 78.1,
+        "end": 83.9,
+        "text": "悬案十八天·线索中断",
+        "color": "gold"
+      },
+      {
+        "start": 86.1,
+        "end": 89.9,
+        "text": "8月26日·另一起命案",
+        "color": "gold"
+      },
+      {
+        "start": 90.1,
+        "end": 95.9,
+        "text": "Jalan Kukoh天桥·死者39岁",
+        "color": "gold"
+      },
+      {
+        "start": 98.1,
+        "end": 101.9,
+        "text": "赃物手机锁定两名嫌疑人",
+        "color": "gold"
+      },
+      {
+        "start": 102.1,
+        "end": 107.9,
+        "text": "10月15日·STAR行动队三处抓捕",
+        "color": "gold"
+      },
+      {
+        "start": 110.1,
+        "end": 113.9,
+        "text": "判决书：起获3副＋5副手铐",
+        "color": "gold"
+      },
+      {
+        "start": 114.1,
+        "end": 119.9,
+        "text": "判决书：成分/结构/尺寸一致",
+        "color": "gold"
+      },
+      {
+        "start": 122.1,
+        "end": 125.9,
+        "text": "无私人恩怨·预谋抢劫",
+        "color": "gold"
+      },
+      {
+        "start": 126.1,
+        "end": 131.9,
+        "text": "原目标：钱币兑换商／银行取款人",
+        "color": "gold"
+      },
+      {
+        "start": 134.1,
+        "end": 137.9,
+        "text": "判决书第34条·共同意图",
+        "color": "gold"
+      },
+      {
+        "start": 138.1,
+        "end": 143.9,
+        "text": "刑法第302条＋第34条",
+        "color": "gold"
+      },
+      {
+        "start": 146.1,
+        "end": 149.9,
+        "text": "当时谋杀罪唯一法定刑罚",
+        "color": "gold"
+      },
+      {
+        "start": 152.1,
+        "end": 155.9,
+        "text": "2002年10月25日",
+        "color": "gold"
+      },
+      {
+        "start": 156.1,
+        "end": 161.9,
+        "text": "06:10出门·三个孩子的父亲",
+        "color": "gold"
+      },
+      {
+        "start": 164.1,
+        "end": 167.9,
+        "text": "证据闭环·首尾相扣",
+        "color": "gold"
+      },
+      {
+        "start": 168.1,
+        "end": 173.9,
+        "text": "42岁·出租车司机许业荣",
+        "color": "gold"
+      }
+    ],
+    "end_title": "新加坡 · 栗树道出租车司机案",
+    "end_subtitle": "2000 – 一把钥匙的闭环",
+    "title_start": 176.2,
+    "title_end": 179.6,
+    "cover_text": "三个乘客上车，只留下一把钥匙",
+    "cover_concept": "封面只用本片已生成视频截图；禁止用参考图或另造图冒充本期视频帧。",
+    "publish_title": "送女儿上学后，三个乘客上了他的车｜一把钥匙破了新加坡悬案",
+    "hashtags": [
+      "#真实案件",
+      "#案件解说",
+      "#新加坡",
+      "#出租车司机",
+      "#抖音精选",
+      "#迷案解码人"
+    ],
+    "caption_policy": {
+      "regular": "白字黑边，底部居中安全区（MarginV=62），逐镜与旁白逐句同步；关键词金色高亮并放大",
+      "hook": "白字黑边，大号字幕，居中偏下（MarginV=275），每条停留2秒，不挡主体；每6–12秒一次信息重击",
+      "explainer": "金色小字，画面中间偏下（MarginV=200），只补充可核实事实，帮助读者看懂",
+      "end_title": "只在最后一镜由后期添加标题文字，AI源片禁止自绘文字"
+    }
+  },
+  "sfx_only": true,
+  "fact_check": {
+    "status": "一手基准：新加坡高等法院判决书 [2001] SGHC 357；英文/中文维基与中文自媒体交叉；失实命名与口径差异已在 FACT_CHECK.md 逐条标注",
+    "as_of": "2026-12-29",
+    "legal_note": "三人依新加坡《刑事法典》第302条连同第34条（共同意图）被判谋杀罪成；当时谋杀罪唯一法定刑罚为死刑，2002年10月25日于樟宜监狱执行绞刑。",
+    "sources": [
+      {
+        "publisher": "新加坡高等法院判决书 [2001] SGHC 357",
+        "date": "2001-11-28",
+        "url": "https://www.elitigation.sg/gd/gd/2001_SGHC_357",
+        "supports": "日期、地点、被害人、三名被告、法医结论、现场钥匙、起获证物、定罪与法条"
+      },
+      {
+        "publisher": "英文维基百科 Murder of Koh Ngiap Yong",
+        "date": "2026",
+        "url": "https://en.wikipedia.org/wiki/Murder_of_Koh_Ngiap_Yong",
+        "supports": "案情脉络、八副手铐七把钥匙、关联命案、执行日期"
+      },
+      {
+        "publisher": "中文维基百科 新加坡死刑制度",
+        "date": "2026",
+        "url": "https://zh.wikipedia.org/wiki/新加坡死刑制度",
+        "supports": "三人于2002年10月25日正法、两起命案合案口径"
+      },
+      {
+        "publisher": "奇闻观察室（今日头条转载）",
+        "date": "2025-03-12",
+        "url": "https://www.toutiao.com/article/7480869517615170060/",
+        "supports": "中文叙事线索；其「裕廊狂斩案」名称与「2001年9月5日宣判」口径不采纳为权威"
+      }
+    ],
+    "editorial_cautions": [
+      "「裕廊狂斩案」为失实自媒体命名，案发地不在裕廊、凶器非砍刀；片中不用该名称。",
+      "不展示遗体、伤口、血迹、刺击/施暴过程、手铐约束过程、枪械、刺刀或任何武器。",
+      "「八副手铐七把钥匙」加「据公开资料」限定；判决书仅明确三副＋五副手铐与现场钥匙吻合。",
+      "判决日期口径差异（2001-09-05 宣判 vs 2001-11-28 判决理由书）只写年份。",
+      "不用绝对化用语；不诱导点赞关注转发；全片常驻AI动画情景重现标识。"
+    ]
+  },
+  "production_rules": [
+    "全片1920x1080、16:9、24fps、180秒，30段连续运动视频；源片720P，后期高质量放大到1080P。",
+    "所有Agnes提示词由generate.py自动组合：STYLE在最前，角色锚点逐字插入，NEGATIVE在末尾；文字全部禁止AI自绘，由后期烧录。",
+    "镜头每5条抽查一次人物脸和服装漂移；出现漂移则以同一批准参考图只重生成对应镜头。",
+    "全片无BGM；旁白与字幕逐句锁定，音效/环境声只做轻量辅助，不盖住解说。",
+    "针对抖音2s跳出与完播偏低：首帧反常事实＋钥匙强反差微距，每6秒一个信息点、每12秒一次大字钩子、每镜事实注释。",
+    "符合抖音精选计划优质内容标准：1080P全高清、普通话配音、逐句字幕、开篇点题、AI显著标识、无血腥引人不适、无诱导互动。"
+  ]
+}
