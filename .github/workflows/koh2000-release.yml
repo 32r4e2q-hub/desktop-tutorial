@@ -1,0 +1,21 @@
+name: koh2000 release asset
+on:
+  push:
+    branches: [arena/ewha2002-desktop-tutorial]
+    paths:
+      - production/koh2000/RELEASE_REQUEST
+permissions:
+  contents: write
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download MP4 via GitHub API and publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/%E4%BA%A4%E4%BB%98%2F%E5%87%BA%E7%A7%9F%E8%BD%A6%E5%8F%B8%E6%9C%BA%E7%9A%84%E6%9C%80%E5%90%8E%E4%B8%89%E4%BD%8D%E4%B9%98%E5%AE%A2_%E4%B8%80%E6%8A%8A%E9%92%A5%E5%8C%99%E7%A0%B4%E6%A1%88_%E4%B8%89%E5%88%86%E9%92%9F_%E5%B8%A6%E5%A3%B0%E9%9F%B3.mp4?ref=$GITHUB_SHA" > ep51_koh2000.mp4
+          ls -lh ep51_koh2000.mp4
+          gh release delete ep51-koh2000-mp4 --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release create ep51-koh2000-mp4 ep51_koh2000.mp4 --repo "$GITHUB_REPOSITORY" --title "第51期 出租车司机的最后三位乘客｜三分钟成片 MP4" --notes "180秒 1080P 横版成片，手机可直接下载" --target "$GITHUB_SHA"
