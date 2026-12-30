@@ -231,10 +231,10 @@ jobs:
           elif [ "$mode" = "qc" ]; then
             python3 production/teo2007/build_story.py
             python3 production/teo2007/make_contact_sheet.py || true
-            git add -f -- production/teo2007/qa/sheets/ 2>/dev/null || true
+            git add -f -- production/teo2007/ 2>/dev/null || true
             if ! git diff --cached --quiet; then
               git -c user.name=github-actions -c user.email=actions@github.com \
-                commit -m "teo2007: QC contact sheets" || true
+                commit -m "teo2007: derived story docs and QC sheets" || true
               push_branch || true
             fi
           elif [ "$mode" = "verify" ]; then
