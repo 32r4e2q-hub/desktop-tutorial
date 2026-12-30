@@ -1,0 +1,25 @@
+name: teo2007 release asset
+on:
+  push:
+    branches: [arena/ewha2002-desktop-tutorial]
+    paths:
+      - production/teo2007/RELEASE_REQUEST
+permissions:
+  contents: write
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download MP4 and cover via GitHub API and publish release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/%E4%BA%A4%E4%BB%98%2F%E5%BC%A0%E7%8E%AE%E5%87%8C%E5%A4%B1%E8%B8%AA%E6%A1%88_%E7%94%B5%E6%A2%AF%E5%8F%AA%E8%BF%9B%E4%B8%8D%E5%87%BA%E5%8D%81%E4%B8%89%E5%B9%B4%E5%90%8E%E4%B8%80%E5%8F%B0%E7%94%B5%E8%84%91%E7%BF%BB%E6%A1%88_%E4%B8%89%E5%88%86%E9%92%9F_%E5%B8%A6%E5%A3%B0%E9%9F%B3.mp4?ref=$GITHUB_SHA" > ep53_teo2007.mp4
+          ls -lh ep53_teo2007.mp4
+          gh release delete ep53-teo2007-mp4 --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release create ep53-teo2007-mp4 ep53_teo2007.mp4 --repo "$GITHUB_REPOSITORY" --title "第53期 张玮凌失踪案｜三分钟成片 MP4" --notes "180秒 1080P 横版成片，手机可直接下载" --target "$GITHUB_SHA"
+          if gh api "repos/$GITHUB_REPOSITORY/contents/%E4%BA%A4%E4%BB%98%2F%E7%AC%AC%E4%BA%94%E5%8D%81%E4%B8%89%E6%9C%9F_%E5%BC%A0%E7%8E%AE%E5%87%8C%E5%A4%B1%E8%B8%AA%E6%A1%88_%E7%B3%BB%E5%88%97%E5%B0%81%E9%9D%A2.png?ref=$GITHUB_SHA" >/dev/null 2>&1; then
+            gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/%E4%BA%A4%E4%BB%98%2F%E7%AC%AC%E4%BA%94%E5%8D%81%E4%B8%89%E6%9C%9F_%E5%BC%A0%E7%8E%AE%E5%87%8C%E5%A4%B1%E8%B8%AA%E6%A1%88_%E7%B3%BB%E5%88%97%E5%B0%81%E9%9D%A2.png?ref=$GITHUB_SHA" > ep53_teo2007_cover.png
+            gh release upload ep53-teo2007-mp4 ep53_teo2007_cover.png --repo "$GITHUB_REPOSITORY" --clobber
+          fi
