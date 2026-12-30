@@ -8,7 +8,7 @@ permissions:
   contents: write
 jobs:
   publish-release:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
     steps:
       - name: Download MP4 and cover via GitHub API and publish release assets
         env:
