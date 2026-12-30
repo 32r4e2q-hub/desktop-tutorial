@@ -1338,7 +1338,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "sources_ready_pending_render",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1385,11 +1385,37 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-30T07:05:30Z",
   "run_id": "52687911927",
-  "previous_results": {}
+  "previous_results": {},
+  "delivery": {
+    "film": "work/teo2007/clips/张玮凌失踪案_电梯只进不出十三年后一台电脑翻案_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/teo2007/clips/张玮凌失踪案_电梯只进不出十三年后一台电脑翻案_Cover.jpg",
+    "delivered": {
+      "张玮凌失踪案_电梯只进不出十三年后一台电脑翻案_三分钟_带声音.mp4": {
+        "bytes": 59625132,
+        "sha256": "748cf79999afeb619ccf3a5d8f22c75c65c32d977f821deef4a5f1057c5581d4"
+      },
+      "张玮凌失踪案_电梯只进不出十三年后一台电脑翻案_Cover.jpg": {
+        "bytes": 174905,
+        "sha256": "6abe571f2618965c7d945a99765a0db54045fe366c9134e68f343ee62235b618"
+      },
+      "张玮凌失踪案_电梯只进不出十三年后一台电脑翻案_Subtitles.srt": {
+        "bytes": 3800,
+        "sha256": "0f3a139b0fa1572e88f37c36bdddaebba006603a0c78e9de17c40b9ffb38bbae"
+      },
+      "张玮凌失踪案_电梯只进不出十三年后一台电脑翻案_Technical_Report.json": {
+        "bytes": 11199,
+        "sha256": "733f2e7b3108ee645a15103d27e93309b4ab36b7066b3f5b9802bafd1cb6c271"
+      }
+    }
+  }
 }
