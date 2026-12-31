@@ -3549,8 +3549,8 @@
     "cover": "work/perth2010/clips/珀斯完美犯罪_他借了别人的护照却败给一张交警照片_Cover.jpg",
     "delivered": {
       "珀斯完美犯罪_他借了别人的护照却败给一张交警照片_三分钟_带声音.mp4": {
-        "bytes": 57361683,
-        "sha256": "9bb154dde9e5297e37cfc5d3bfe9b60425a55dd8e5a4d80b90434e612b73a053"
+        "bytes": 93175598,
+        "sha256": "028005edb1a334862d4c227c5a144934f572e6a80068e4b124620f4a994d3ac2"
       },
       "珀斯完美犯罪_他借了别人的护照却败给一张交警照片_Cover.jpg": {
         "bytes": 238192,
@@ -3565,5 +3565,25 @@
         "sha256": "ca14be2170b0f32103c7b8aa2b7be7426afbca267f81a389916d44c3abb1e598"
       }
     }
+  },
+  "film_finish": {
+    "status": "FILM_FINISH_PASS",
+    "filter": "noise=alls=2.4:allf=t+u,vignette=angle=PI/7,eq=contrast=0.985:brightness=0.004:saturation=0.93,colorbalance=rs=-0.008:gs=-0.003:bs=0.007:rm=-0.006:bm=0.005",
+    "before": {
+      "bytes": 57361683,
+      "sha256": "9bb154dde9e5297e37cfc5d3bfe9b60425a55dd8e5a4d80b90434e612b73a053"
+    },
+    "after": {
+      "bytes": 93175598,
+      "sha256": "028005edb1a334862d4c227c5a144934f572e6a80068e4b124620f4a994d3ac2",
+      "duration_seconds": 180.0,
+      "frames": 4320,
+      "width": 1920,
+      "height": 1080,
+      "fps": "24/1",
+      "audio_sample_rate": 48000
+    },
+    "qc_rechecked": true,
+    "human_visual_signoff_required": true
   }
 }
