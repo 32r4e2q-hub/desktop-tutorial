@@ -312,7 +312,7 @@ jobs:
               --release-title '他三周前就回国了，澳洲交警却在案发时拍到了他｜2010年珀斯孙丹案，一张照片拆穿「完美犯罪」' \
               --fact-basis 'production/perth2010/FACT_CHECK.md' \
               --output '交付/第54期_珀斯完美犯罪_系列封面.png'
-            git add -f -- '交付/第54期_珀斯完美犯罪_系列封面.png' '交付/第五十四期_珀斯完美犯罪_系列封面.json'
+            git add -f -- '交付/第54期_珀斯完美犯罪_系列封面.png' '交付/第54期_珀斯完美犯罪_系列封面.json'
             if ! git diff --cached --quiet; then
               git commit -m "perth2010: 第54期竖版系列封面"
               push_branch
