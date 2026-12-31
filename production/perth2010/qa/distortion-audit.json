@@ -1,5 +1,5 @@
 {
-  "round": 3,
+  "round": 1,
   "strictness": "STRICT",
   "detectors": {
     "hog_available": false,
@@ -24,13 +24,22 @@
     "human_aspect_min": 0.22,
     "human_aspect_max": 0.85,
     "flow_p95_max": 60.0,
-    "flow_mean_max": 22.0
+    "flow_mean_max": 22.0,
+    "scene_cut_ncc_min": 0.5
   },
   "sample_times_seconds": "fps=1，逐秒抽 6 帧（0–6 秒段）",
   "total_shots": 30,
-  "passed": 30,
-  "failed_ids": [],
-  "retry_ids": [],
+  "passed": 27,
+  "failed_ids": [
+    "S16",
+    "S20",
+    "S24"
+  ],
+  "retry_ids": [
+    "S16",
+    "S20",
+    "S24"
+  ],
   "deferred_ids": [],
   "escalated_ids": [],
   "retry_counts": {
@@ -40,7 +49,10 @@
     "S13": 2,
     "S26": 3,
     "S27": 5,
-    "S30": 2
+    "S30": 2,
+    "S16": 1,
+    "S20": 1,
+    "S24": 1
   },
   "shots": [
     {
@@ -86,6 +98,14 @@
           2.07,
           1.23
         ],
+        "scene_ncc": [
+          0.932,
+          0.94,
+          0.894,
+          0.914,
+          0.995
+        ],
+        "scene_ncc_min": 0.894,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0296,
@@ -145,6 +165,14 @@
           5.72,
           4.41
         ],
+        "scene_ncc": [
+          0.987,
+          0.99,
+          0.991,
+          0.985,
+          0.988
+        ],
+        "scene_ncc_min": 0.985,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0307,
@@ -204,6 +232,14 @@
           7.21,
           7.66
         ],
+        "scene_ncc": [
+          0.954,
+          0.947,
+          0.953,
+          0.945,
+          0.949
+        ],
+        "scene_ncc_min": 0.945,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0032,
@@ -263,6 +299,14 @@
           6.8,
           6.03
         ],
+        "scene_ncc": [
+          0.936,
+          0.926,
+          0.905,
+          0.93,
+          0.97
+        ],
+        "scene_ncc_min": 0.905,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0134,
@@ -322,6 +366,14 @@
           3.64,
           3.39
         ],
+        "scene_ncc": [
+          0.989,
+          0.997,
+          0.985,
+          0.977,
+          0.977
+        ],
+        "scene_ncc_min": 0.977,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0443,
@@ -381,6 +433,14 @@
           7.04,
           8.34
         ],
+        "scene_ncc": [
+          0.962,
+          0.959,
+          0.95,
+          0.914,
+          0.872
+        ],
+        "scene_ncc_min": 0.872,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0037,
@@ -440,6 +500,14 @@
           9.9,
           7.27
         ],
+        "scene_ncc": [
+          0.911,
+          0.862,
+          0.783,
+          0.856,
+          0.928
+        ],
+        "scene_ncc_min": 0.783,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0946,
@@ -499,6 +567,14 @@
           2.9,
           2.47
         ],
+        "scene_ncc": [
+          0.938,
+          0.939,
+          0.965,
+          0.941,
+          0.957
+        ],
+        "scene_ncc_min": 0.938,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0339,
@@ -558,6 +634,14 @@
           0.43,
           0.31
         ],
+        "scene_ncc": [
+          0.918,
+          0.974,
+          0.987,
+          0.997,
+          0.999
+        ],
+        "scene_ncc_min": 0.918,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0048,
@@ -617,6 +701,14 @@
           11.4,
           11.14
         ],
+        "scene_ncc": [
+          0.979,
+          0.977,
+          0.968,
+          0.967,
+          0.976
+        ],
+        "scene_ncc_min": 0.967,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0,
@@ -676,6 +768,14 @@
           10.62,
           7.93
         ],
+        "scene_ncc": [
+          0.706,
+          0.916,
+          0.919,
+          0.745,
+          0.735
+        ],
+        "scene_ncc_min": 0.706,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.1394,
@@ -735,6 +835,14 @@
           4.42,
           3.41
         ],
+        "scene_ncc": [
+          0.906,
+          0.945,
+          0.932,
+          0.977,
+          0.982
+        ],
+        "scene_ncc_min": 0.906,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.011,
@@ -794,6 +902,14 @@
           12.49,
           8.59
         ],
+        "scene_ncc": [
+          0.865,
+          0.806,
+          0.986,
+          0.851,
+          0.961
+        ],
+        "scene_ncc_min": 0.806,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.1073,
@@ -853,6 +969,14 @@
           7.61,
           8.39
         ],
+        "scene_ncc": [
+          0.958,
+          0.968,
+          0.983,
+          0.957,
+          0.958
+        ],
+        "scene_ncc_min": 0.957,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0368,
@@ -912,6 +1036,14 @@
           6.01,
           6.18
         ],
+        "scene_ncc": [
+          0.901,
+          0.899,
+          0.917,
+          0.913,
+          0.864
+        ],
+        "scene_ncc_min": 0.864,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0,
@@ -930,8 +1062,10 @@
     },
     {
       "id": "S16",
-      "passed": true,
-      "failures": [],
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
       "metrics": {
         "laplacian_vars": [
           251.5,
@@ -971,6 +1105,14 @@
           3.23,
           3.34
         ],
+        "scene_ncc": [
+          0.761,
+          0.901,
+          0.14,
+          0.95,
+          0.953
+        ],
+        "scene_ncc_min": 0.14,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0029,
@@ -1030,6 +1172,14 @@
           4.81,
           4.69
         ],
+        "scene_ncc": [
+          0.783,
+          0.917,
+          0.953,
+          0.972,
+          0.983
+        ],
+        "scene_ncc_min": 0.783,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0139,
@@ -1089,6 +1239,14 @@
           5.11,
           4.49
         ],
+        "scene_ncc": [
+          0.965,
+          0.98,
+          0.946,
+          0.949,
+          0.968
+        ],
+        "scene_ncc_min": 0.946,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0013,
@@ -1148,6 +1306,14 @@
           17.25,
           14.15
         ],
+        "scene_ncc": [
+          0.9,
+          0.86,
+          0.781,
+          0.777,
+          0.692
+        ],
+        "scene_ncc_min": 0.692,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0013,
@@ -1166,8 +1332,10 @@
     },
     {
       "id": "S20",
-      "passed": true,
-      "failures": [],
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
       "metrics": {
         "laplacian_vars": [
           269.7,
@@ -1207,6 +1375,14 @@
           2.96,
           2.81
         ],
+        "scene_ncc": [
+          0.964,
+          0.954,
+          0.06,
+          0.971,
+          0.966
+        ],
+        "scene_ncc_min": 0.06,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.003,
@@ -1266,6 +1442,14 @@
           5.92,
           6.11
         ],
+        "scene_ncc": [
+          0.984,
+          0.979,
+          0.97,
+          0.971,
+          0.959
+        ],
+        "scene_ncc_min": 0.959,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0134,
@@ -1325,6 +1509,14 @@
           2.96,
           2.36
         ],
+        "scene_ncc": [
+          0.99,
+          0.985,
+          0.977,
+          0.975,
+          0.984
+        ],
+        "scene_ncc_min": 0.975,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.062,
@@ -1384,6 +1576,14 @@
           2.76,
           2.83
         ],
+        "scene_ncc": [
+          0.989,
+          0.99,
+          0.989,
+          0.993,
+          0.994
+        ],
+        "scene_ncc_min": 0.989,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0052,
@@ -1402,8 +1602,10 @@
     },
     {
       "id": "S24",
-      "passed": true,
-      "failures": [],
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
       "metrics": {
         "laplacian_vars": [
           258.5,
@@ -1443,6 +1645,14 @@
           6.06,
           5.47
         ],
+        "scene_ncc": [
+          0.852,
+          0.818,
+          0.292,
+          0.906,
+          0.945
+        ],
+        "scene_ncc_min": 0.292,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0046,
@@ -1502,6 +1712,14 @@
           3.99,
           3.61
         ],
+        "scene_ncc": [
+          0.975,
+          0.968,
+          0.961,
+          0.947,
+          0.952
+        ],
+        "scene_ncc_min": 0.947,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0238,
@@ -1561,6 +1779,14 @@
           12.5,
           11.55
         ],
+        "scene_ncc": [
+          0.842,
+          0.737,
+          0.775,
+          0.735,
+          0.745
+        ],
+        "scene_ncc_min": 0.735,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.009,
@@ -1620,6 +1846,14 @@
           5.43,
           5.65
         ],
+        "scene_ncc": [
+          0.93,
+          0.928,
+          0.975,
+          0.976,
+          0.966
+        ],
+        "scene_ncc_min": 0.928,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0906,
@@ -1679,6 +1913,14 @@
           5.08,
           3.02
         ],
+        "scene_ncc": [
+          0.905,
+          0.907,
+          0.884,
+          0.902,
+          0.928
+        ],
+        "scene_ncc_min": 0.884,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0078,
@@ -1738,6 +1980,14 @@
           6.48,
           2.59
         ],
+        "scene_ncc": [
+          0.948,
+          0.96,
+          0.858,
+          0.959,
+          0.995
+        ],
+        "scene_ncc_min": 0.858,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.0796,
@@ -1797,6 +2047,14 @@
           9.93,
           3.81
         ],
+        "scene_ncc": [
+          0.774,
+          0.876,
+          0.791,
+          0.913,
+          0.907
+        ],
+        "scene_ncc_min": 0.774,
         "front_face_hits": 0,
         "skin_area_ratios": [
           0.1667,
