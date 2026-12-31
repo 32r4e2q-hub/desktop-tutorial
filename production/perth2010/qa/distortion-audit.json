@@ -1,5 +1,5 @@
 {
-  "round": 2,
+  "round": 3,
   "strictness": "STRICT",
   "detectors": {
     "hog_available": false,
@@ -28,13 +28,9 @@
   },
   "sample_times_seconds": "fps=1，逐秒抽 6 帧（0–6 秒段）",
   "total_shots": 30,
-  "passed": 29,
-  "failed_ids": [
-    "S27"
-  ],
-  "retry_ids": [
-    "S27"
-  ],
+  "passed": 30,
+  "failed_ids": [],
+  "retry_ids": [],
   "deferred_ids": [],
   "escalated_ids": [],
   "retry_counts": {
@@ -1583,62 +1579,60 @@
     },
     {
       "id": "S27",
-      "passed": false,
-      "failures": [
-        "overexposure"
-      ],
+      "passed": true,
+      "failures": [],
       "metrics": {
         "laplacian_vars": [
-          686.7,
-          653.7,
-          642.0,
-          626.2,
-          572.6,
-          543.9
+          586.8,
+          571.7,
+          582.9,
+          588.1,
+          665.5,
+          743.0
         ],
-        "min_laplacian_var": 543.9,
-        "max_laplacian_var": 686.7,
+        "min_laplacian_var": 571.7,
+        "max_laplacian_var": 743.0,
         "frame_diffs": [
-          10.59,
-          9.34,
-          9.39,
-          9.18,
-          10.06
+          16.38,
+          18.53,
+          14.69,
+          14.96,
+          17.11
         ],
         "luma_jumps": [
-          0.44,
-          2.18,
-          2.5,
-          2.66,
-          0.08
+          0.32,
+          8.92,
+          2.63,
+          0.34,
+          6.73
         ],
         "flow_p95": [
-          10.82,
-          8.32,
-          8.75,
-          10.15,
-          21.87
+          16.91,
+          13.79,
+          18.29,
+          16.54,
+          18.24
         ],
         "flow_mean": [
-          2.95,
-          2.95,
-          3.8,
-          4.58,
-          7.08
+          4.18,
+          4.37,
+          5.27,
+          5.43,
+          5.65
         ],
         "front_face_hits": 0,
         "skin_area_ratios": [
-          0.092,
-          0.0855,
-          0.0961,
-          0.1039,
-          0.1135,
-          0.1161
+          0.0906,
+          0.0485,
+          0.1096,
+          0.1238,
+          0.1286,
+          0.137
         ],
         "skin_blob_issues": 0,
         "human_ratio_issues": 0,
         "oversat_frames": 0,
-        "overexposed_frames": 6,
+        "overexposed_frames": 0,
         "wax_skin_frames": 0
       }
     },
