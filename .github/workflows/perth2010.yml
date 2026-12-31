@@ -205,7 +205,7 @@ jobs:
             fi
             # ---- STRICT distortion audit + automatic shot-level redo loop ----
             set +e
-            for round in 1 2 3; do
+            for round in 1 2 3 4 5; do
               python3 production/perth2010/distortion_audit.py --round "$round"
               audit_rc=$?
               git add -f -- production/perth2010/qa/distortion-audit.json production/perth2010/qa/distortion-audit.md production/perth2010/qa/auto_retry_seeds.json production/perth2010/qa/auto_retry_variants.json 2>/dev/null || true
@@ -231,7 +231,7 @@ jobs:
               python3 production/perth2010/build_story.py
               python3 production/perth2010/generate.py --clips-only --payload "{\"only\":\"$failed\"}" --publish
               if [ "$?" -ne 0 ]; then exit 1; fi
-              if [ "$round" = "3" ]; then
+              if [ "$round" = "5" ]; then
                 echo "DISTORTION_AUDIT_ROUNDS_EXHAUSTED"
                 exit 1
               fi
