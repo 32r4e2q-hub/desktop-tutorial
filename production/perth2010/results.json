@@ -1343,7 +1343,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "selected_sources_ready",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1390,9 +1390,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2026-12-31T06:07:10Z",
   "run_id": "52911864560",
@@ -3539,5 +3539,31 @@
         "visual_review": "pending"
       }
     ]
+  },
+  "delivery": {
+    "film": "work/perth2010/clips/珀斯完美犯罪_他借了别人的护照却败给一张交警照片_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/perth2010/clips/珀斯完美犯罪_他借了别人的护照却败给一张交警照片_Cover.jpg",
+    "delivered": {
+      "珀斯完美犯罪_他借了别人的护照却败给一张交警照片_三分钟_带声音.mp4": {
+        "bytes": 57333443,
+        "sha256": "87fd52301b168cea5072ae9254af568d76327fdadb0e7a5ba85cf5037f0e5744"
+      },
+      "珀斯完美犯罪_他借了别人的护照却败给一张交警照片_Cover.jpg": {
+        "bytes": 242454,
+        "sha256": "95445e023fe00ec3d6aaae3f56909ea142fb64c58cafed0c91ef1142c52b427b"
+      },
+      "珀斯完美犯罪_他借了别人的护照却败给一张交警照片_Subtitles.srt": {
+        "bytes": 4035,
+        "sha256": "abd8f933711e6595532a4a69cc8153fa8a30cb6b0f83784f52d90988cee4327b"
+      },
+      "珀斯完美犯罪_他借了别人的护照却败给一张交警照片_Technical_Report.json": {
+        "bytes": 11220,
+        "sha256": "22e921ded71ff9ed32c9d4590a4943234298a691f7fb2e795731dc8ed72a5201"
+      }
+    }
   }
 }
