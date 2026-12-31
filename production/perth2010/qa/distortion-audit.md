@@ -1,12 +1,10 @@
-# 第54期严格畸变审查 · 第2轮（STRICT）
+# 第54期严格畸变审查 · 第3轮（STRICT）
 
-通过 **27/30**；不合格 3 镜（自动重做 3，超限升级 0）。
+通过 **29/30**；不合格 1 镜（自动重做 0，超限升级 1）。
 
 ## 不合格明细
 
-- **S26**：flicker_frame_diff, overexposure
 - **S27**：overexposure
-- **S30**：overexposure
 
 ## 审查项
 

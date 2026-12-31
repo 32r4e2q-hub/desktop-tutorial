@@ -1,5 +1,5 @@
 {
-  "round": 2,
+  "round": 3,
   "strictness": "STRICT",
   "detectors": {
     "hog_available": false,
@@ -28,19 +28,15 @@
   },
   "sample_times_seconds": "fps=1，逐秒抽 6 帧（0–6 秒段）",
   "total_shots": 30,
-  "passed": 27,
+  "passed": 29,
   "failed_ids": [
-    "S26",
-    "S27",
-    "S30"
+    "S27"
   ],
-  "retry_ids": [
-    "S26",
-    "S27",
-    "S30"
-  ],
+  "retry_ids": [],
   "deferred_ids": [],
-  "escalated_ids": [],
+  "escalated_ids": [
+    "S27"
+  ],
   "retry_counts": {
     "S15": 2,
     "S07": 1,
@@ -1528,63 +1524,60 @@
     },
     {
       "id": "S26",
-      "passed": false,
-      "failures": [
-        "flicker_frame_diff",
-        "overexposure"
-      ],
+      "passed": true,
+      "failures": [],
       "metrics": {
         "laplacian_vars": [
-          757.5,
-          763.5,
-          630.9,
-          458.3,
-          527.6,
-          555.8
+          613.4,
+          291.9,
+          209.6,
+          174.6,
+          173.7,
+          407.5
         ],
-        "min_laplacian_var": 458.3,
-        "max_laplacian_var": 763.5,
+        "min_laplacian_var": 173.7,
+        "max_laplacian_var": 613.4,
         "frame_diffs": [
-          29.95,
-          25.6,
-          70.68,
-          20.59,
-          16.82
+          22.5,
+          25.09,
+          21.8,
+          22.71,
+          34.65
         ],
         "luma_jumps": [
-          22.32,
-          7.74,
-          19.77,
-          0.23,
-          1.47
+          0.24,
+          1.43,
+          0.18,
+          2.68,
+          21.93
         ],
         "flow_p95": [
-          18.9,
-          18.24,
-          47.93,
-          34.48,
-          27.54
+          30.1,
+          37.29,
+          35.22,
+          35.74,
+          31.52
         ],
         "flow_mean": [
-          4.87,
-          5.09,
-          15.35,
-          9.56,
-          7.66
+          9.7,
+          12.62,
+          11.69,
+          12.5,
+          11.55
         ],
         "front_face_hits": 0,
         "skin_area_ratios": [
-          0.008,
-          0.0398,
-          0.0349,
-          0.0054,
-          0.0108,
-          0.0119
+          0.009,
+          0.0116,
+          0.0121,
+          0.0154,
+          0.0121,
+          0.0565
         ],
         "skin_blob_issues": 0,
         "human_ratio_issues": 0,
         "oversat_frames": 0,
-        "overexposed_frames": 3,
+        "overexposed_frames": 0,
         "wax_skin_frames": 0
       }
     },
@@ -1596,51 +1589,51 @@
       ],
       "metrics": {
         "laplacian_vars": [
-          791.4,
-          761.7,
-          751.2,
-          710.4,
-          680.7,
-          686.0
+          525.9,
+          481.8,
+          416.6,
+          615.6,
+          600.4,
+          593.2
         ],
-        "min_laplacian_var": 680.7,
-        "max_laplacian_var": 791.4,
+        "min_laplacian_var": 416.6,
+        "max_laplacian_var": 615.6,
         "frame_diffs": [
-          12.86,
-          12.2,
-          9.68,
-          10.49,
-          10.22
+          16.26,
+          16.79,
+          49.71,
+          13.62,
+          13.11
         ],
         "luma_jumps": [
-          1.9,
-          1.29,
-          2.18,
-          3.36,
-          3.65
+          5.05,
+          6.87,
+          34.7,
+          4.64,
+          5.67
         ],
         "flow_p95": [
-          9.93,
-          13.45,
-          10.78,
-          68.7,
-          13.29
+          21.61,
+          15.84,
+          42.58,
+          25.02,
+          40.2
         ],
         "flow_mean": [
-          3.57,
-          3.97,
-          4.99,
-          10.71,
-          5.83
+          6.0,
+          4.88,
+          16.77,
+          7.32,
+          7.97
         ],
         "front_face_hits": 0,
         "skin_area_ratios": [
-          0.0916,
-          0.095,
-          0.1031,
-          0.1138,
-          0.1289,
-          0.1387
+          0.0135,
+          0.0164,
+          0.0098,
+          0.0592,
+          0.0832,
+          0.1045
         ],
         "skin_blob_issues": 0,
         "human_ratio_issues": 0,
@@ -1769,62 +1762,60 @@
     },
     {
       "id": "S30",
-      "passed": false,
-      "failures": [
-        "overexposure"
-      ],
+      "passed": true,
+      "failures": [],
       "metrics": {
         "laplacian_vars": [
-          805.8,
-          652.9,
-          551.7,
-          488.8,
-          493.6,
-          355.1
+          454.2,
+          232.3,
+          244.8,
+          297.6,
+          449.0,
+          289.6
         ],
-        "min_laplacian_var": 355.1,
-        "max_laplacian_var": 805.8,
+        "min_laplacian_var": 232.3,
+        "max_laplacian_var": 454.2,
         "frame_diffs": [
-          13.47,
-          12.99,
-          15.23,
-          9.55,
-          20.47
+          33.51,
+          25.67,
+          30.12,
+          23.17,
+          25.58
         ],
         "luma_jumps": [
-          0.36,
-          2.97,
-          4.89,
-          0.1,
-          19.69
+          10.72,
+          3.63,
+          7.44,
+          2.02,
+          22.19
         ],
         "flow_p95": [
-          10.69,
-          11.78,
-          22.45,
-          10.11,
-          5.51
+          41.65,
+          30.76,
+          39.55,
+          28.51,
+          10.7
         ],
         "flow_mean": [
-          2.75,
-          2.83,
-          5.06,
-          3.2,
-          1.72
+          13.11,
+          10.77,
+          12.05,
+          9.93,
+          3.81
         ],
         "front_face_hits": 0,
         "skin_area_ratios": [
-          0.0464,
-          0.0604,
-          0.0821,
-          0.0779,
-          0.073,
-          0.0029
+          0.1667,
+          0.0507,
+          0.0244,
+          0.0658,
+          0.055,
+          0.0048
         ],
-        "skin_blob_issues": 0,
+        "skin_blob_issues": 1,
         "human_ratio_issues": 0,
         "oversat_frames": 0,
-        "overexposed_frames": 6,
+        "overexposed_frames": 0,
         "wax_skin_frames": 0
       }
     }
