@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           # 锁定含源片的渲染 run；后续 verify/cover 运行的 artifact 不含 sources
-          run_id=0  # 渲染完成后锁定实际 run_id
+          run_id=52916844927  # 锁定含源片与字幕边车的成功渲染 run
           echo "render run_id=$run_id"
           if [ -n "$run_id" ]; then
             art=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[0].name // empty')
@@ -58,7 +58,10 @@ jobs:
           ls work/perth2010/sources/S01.mp4 交付/珀斯完美犯罪_他借了别人的护照却败给一张交警照片_三分钟_带声音.srt
 
       - name: Run the source and final-film QC
-        run: python3 production/perth2010/qc.py
+        run: >-
+          python3 production/perth2010/qc.py
+          --sources work/perth2010/sources
+          --film '交付/珀斯完美犯罪_他借了别人的护照却败给一张交警照片_三分钟_带声音.mp4'
 
       - name: Commit the QC report back to the branch
         run: |
