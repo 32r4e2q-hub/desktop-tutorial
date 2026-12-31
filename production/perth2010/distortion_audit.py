@@ -300,8 +300,13 @@ def main() -> int:
     QA.mkdir(parents=True, exist_ok=True)
     story = json.loads((HERE / "story.json").read_text(encoding="utf-8"))
     seed_file = QA / "auto_retry_seeds.json"
+    variant_file = QA / "auto_retry_variants.json"
     prev = json.loads(seed_file.read_text(encoding="utf-8")) if seed_file.is_file() else {}
+    prev_variants = json.loads(variant_file.read_text(encoding="utf-8")) if variant_file.is_file() else {}
     counts = dict(prev.get("counts", {}))
+    # 保留已生效镜头的 seed/variant，避免回灌参数丢失导致 story.json 与既有资产失配
+    seeds: dict[str, int] = {str(k): int(v) for k, v in prev.get("seeds", {}).items()}
+    variants: dict[str, str] = {str(k): str(v) for k, v in prev_variants.get("variants", {}).items()}
 
     hog = build_hog()
     face_cascade = build_face_cascade()
@@ -324,8 +329,6 @@ def main() -> int:
     retry_ids = [r["id"] for r in eligible[:MAX_RETRIES_PER_ROUND]]
     deferred_ids = [r["id"] for r in eligible[MAX_RETRIES_PER_ROUND:]]
 
-    seeds: dict[str, int] = {}
-    variants: dict[str, str] = {}
     by_id = {r["id"]: r for r in results}
     for idx, sid in enumerate(retry_ids, 1):
         shot = next(s for s in story["shots"] if s["id"] == sid)
