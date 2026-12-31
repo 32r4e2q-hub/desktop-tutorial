@@ -208,7 +208,7 @@ jobs:
             for round in 1 2 3; do
               python3 production/perth2010/distortion_audit.py --round "$round"
               audit_rc=$?
-              git add -f -- production/perth2010/qa/distortion-audit.json production/perth2010/qa/distortion-audit.md production/perth2010/qa/auto_retry_seeds.json production/perth2010/qa/auto_retry_variants.json
+              git add -f -- production/perth2010/qa/distortion-audit.json production/perth2010/qa/distortion-audit.md production/perth2010/qa/auto_retry_seeds.json production/perth2010/qa/auto_retry_variants.json 2>/dev/null || true
               if ! git diff --cached --quiet; then
                 git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
                   commit -m "perth2010: strict distortion audit round $round" || true
