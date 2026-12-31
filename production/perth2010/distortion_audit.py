@@ -36,8 +36,8 @@ QA = HERE / "qa"
 
 SAMPLE_TIMES = "fps=1，逐秒抽 6 帧（0–6 秒段）"
 W, H = 480, 270
-MAX_ROUNDS = 3
-MAX_RETRIES_PER_SHOT = 3
+MAX_ROUNDS = 5
+MAX_RETRIES_PER_SHOT = 5
 # 每轮最多重做 10 镜，按失败项数量降序，控制 Agnes 额度与 429 风险
 MAX_RETRIES_PER_ROUND = 10
 
@@ -68,6 +68,38 @@ VARIANT_BASE = (
     "皮肤保留真实毛孔与瑕疵但不得磨皮，低饱和不过曝，无闪烁与画面突变，"
     "不出现清晰正脸，不出现任何文字与武器。"
 )
+
+# 定向修正：按实际失败项追加针对性提示词，而不是只换随机种子
+VARIANT_FIXES = {
+    "overexposure": (
+        "定向修正过曝：大幅压低顶光与整体曝光，改暗调实用光源，"
+        "纸张与光盘改为泛灰旧纸与哑光浅灰盘面，保留高光层次与暗部细节，"
+        "高亮像素面积严格受控，绝不允许大片死白。"
+    ),
+    "ai_oversaturation": "定向修正过饱和：再降一档饱和度，以冷灰蓝纪实色调为主，禁止艳丽色块。",
+    "flicker": "定向修正闪烁：锁定光源与色温，取消任何频闪灯与快速明暗切换，保持连续稳定曝光。",
+    "frame_jump": "定向修正帧间突变：运镜与主体动作均放慢并连贯，禁止突然切光或瞬移。",
+    "clear_front_face_forbidden": "定向修正正脸：人物只保留背影、肩线或手部局部，绝对不出现可辨识正脸。",
+    "skin_blob_anatomy_distortion": "定向修正解剖异常：手部与肢体完全自然，禁止多余手指、融合与扭曲拉长。",
+    "human_proportion_distortion": "定向修正人体比例：严格真实人体比例，透视自然无拉伸。",
+    "ai_plastic_too_smooth": "定向修正塑料感：增加真实颗粒、细纹与微瑕疵，不要磨皮与光滑CG质感。",
+    "wax_skin_no_texture": "定向修正蜡像肤质：保留毛孔、细纹与真实油光，绝不做平滑处理。",
+    "temporal_morph_or_abrupt_motion": "定向修正时间性形变：运动平滑连续，禁止形变抖动与跳帧。",
+    "freeze": "定向修正静止：加入真实连续微动（呼吸、纸页、光影变化），避免画面凝滞。",
+}
+
+
+def variant_for(failures: list[str], round_no: int, attempt: int) -> str:
+    fixes = []
+    for key, text in VARIANT_FIXES.items():
+        if any(key in f for f in failures):
+            fixes.append(text)
+    if not fixes:
+        fixes.append("定向修正：重新取景并微偏移构图，保持同一事实内容。")
+    return (
+        f"{VARIANT_BASE} {' '.join(fixes)} "
+        f"（严格畸变审查第{round_no}轮·定向修正第{attempt}次）"
+    )
 
 
 def extract_frames(path: Path) -> list[np.ndarray]:
@@ -294,14 +326,13 @@ def main() -> int:
 
     seeds: dict[str, int] = {}
     variants: dict[str, str] = {}
+    by_id = {r["id"]: r for r in results}
     for idx, sid in enumerate(retry_ids, 1):
         shot = next(s for s in story["shots"] if s["id"] == sid)
         base_seed = int(shot["seed"])
         counts[sid] = int(counts.get(sid, 0)) + 1
         seeds[sid] = base_seed + 10007 * args.round + 131 * counts[sid] + idx
-        variants[sid] = (
-            f"{VARIANT_BASE}（严格畸变审查第{args.round}轮·修正尝试第{counts[sid]}次·构图微偏移）"
-        )
+        variants[sid] = variant_for(by_id[sid]["failures"], args.round, counts[sid])
 
     report = {
         "round": args.round,
