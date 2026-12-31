@@ -59,16 +59,16 @@ def main() -> int:
     before_bytes = FINAL.stat().st_size
     tmp = FINAL.with_suffix(".film_finish.mp4")
 
+    # 音频原样拷贝，保证 48kHz 与旁白字节完全不变
     cmd = [
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
         "-i", str(FINAL),
         "-vf", FILM_GRADE,
-        "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-r", "24", "-frames:v", "4320",
+        "-c:a", "copy",
         "-movflags", "+faststart", str(tmp),
     ]
-    # 音频原样拷贝，保证 48kHz 与旁白字节完全不变
-    cmd[cmd.index("-an"):cmd.index("-an") + 2] = ["-c:a", "copy"]
     subprocess.run(cmd, check=True)
 
     meta = probe(tmp)
