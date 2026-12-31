@@ -1,0 +1,88 @@
+OK S01 32112B :: 他案发三周前就回国了，可澳洲交警拍到了他
+OK S02 29088B :: 二零一零年九月三十日傍晚，珀斯巴尔加区。
+OK S03 32544B :: 二十七岁的孙丹和母亲康洁申，刚把车停进车
+OK S04 31968B :: 她正准备去接两岁的女儿，却在车旁遭遇伏击
+OK S05 36000B :: 警方赶到时，现场只剩一段邻居监控和一道侧
+OK S06 29664B :: 最可疑的人，是分居才五个月的丈夫赵诺。
+OK S07 32256B :: 可他的出入境记录显示，案发时人远在沈阳。
+OK S08 33264B :: 孙丹提起离婚，法院通知冻结他在澳洲的财产
+OK S09 30816B :: 家中搜出潜水装备，目击者却说他披着长发。
+OK S10 29808B :: 警方一度把调查方向，指向当地一名渔民。
+OK S11 33984B :: 可案发前三周，他在悉尼报纸登过招司机的广
+OK S12 34272B :: 广告要求：一个人开车，从悉尼横穿澳洲到珀
+OK S13 31392B :: 人明明在中国，为什么要在澳洲找长途司机？
+OK S14 25776B :: 转机来自高速交警的一张例行照片。
+OK S15 28080B :: 照片里的乘客，和赵诺几乎一模一样。
+OK S16 35856B :: 九月十日，他持本人护照回国，向伴郎岳某借
+OK S17 32976B :: 九月二十三日，他顶着岳某的护照从悉尼入境
+OK S18 35280B :: 九月二十四日，受雇司机载他横穿澳洲抵达珀
+OK S19 34272B :: 九月二十八日，他用假身份买下一辆二手白色
+OK S20 33552B :: 案发前两天，他悄悄住回自己那套空着的豪宅
+OK S21 31536B :: 九月三十日傍晚，他化装后守在孙丹家门外。
+OK S22 37728B :: 康洁申下车的一瞬，先是一记未中的突袭，随
+OK S23 30384B :: 孙丹当场身亡，母亲重伤后长期昏迷。
+OK S24 31536B :: 他连夜让司机送回悉尼，三日离境回中国。
+OK S25 35136B :: 次日警察上门，他母亲却说儿子已在中国两周
+OK S26 32832B :: 中澳没有引渡条约，证据与承诺来回走了五年
+OK S27 34272B :: 上海警方在零口供下重采证人，织起十一册案
+OK S28 34416B :: 二零一五年十二月，上海一中院一审判处无期
+OK S29 33264B :: 他拼命保住的财产，最终拍卖成女儿的成长基
+OK S30 36288B :: 一张交警照片拆穿的完美犯罪，还漏掉了哪一
+Wrote manifest for 30 shot-locked clips; max atempo=1.048x
+RESTORE S01 from Agnes receipt
+RESTORE S02 from Agnes receipt
+RESTORE S03 from Agnes receipt
+RESTORE S04 from Agnes receipt
+RESTORE S05 from Agnes receipt
+RESTORE S06 from Agnes receipt
+RESTORE S07 from Agnes receipt
+RESTORE S08 from Agnes receipt
+RESTORE S09 from Agnes receipt
+RESTORE S10 from Agnes receipt
+RESTORE S11 from Agnes receipt
+RESTORE S12 from Agnes receipt
+RESTORE S13 from Agnes receipt
+RESTORE S14 from Agnes receipt
+RESTORE S15 from Agnes receipt
+RESTORE S16 from Agnes receipt
+RESTORE S17 from Agnes receipt
+RESTORE S18 from Agnes receipt
+RESTORE S19 from Agnes receipt
+RESTORE S20 from Agnes receipt
+RESTORE S21 from Agnes receipt
+RESTORE S22 from Agnes receipt
+RESTORE S23 from Agnes receipt
+RESTORE S24 from Agnes receipt
+RESTORE S25 from Agnes receipt
+RESTORE S26 from Agnes receipt
+RESTORE S27 from Agnes receipt
+RESTORE S28 from Agnes receipt
+RESTORE S29 from Agnes receipt
+RESTORE S30 from Agnes receipt
+Wrote 30 deterministic non-musical SFX clips to /home/runner/work/desktop-tutorial/desktop-tutorial/work/perth2010/edit/sfx
+Traceback (most recent call last):
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/perth2010/render.py", line 384, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/perth2010/render.py", line 198, in main
+    raise RuntimeError(f"{sid}: request hash differs from the approved storyboard")
+RuntimeError: S27: request hash differs from the approved storyboard
+Traceback (most recent call last):
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/perth2010/generate.py", line 1179, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/runner/work/desktop-tutorial/desktop-tutorial/production/perth2010/generate.py", line 753, in main
+    subprocess.run([
+    ~~~~~~~~~~~~~~^^
+        sys.executable, str(HERE / "render.py"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "--sources", str(sources), "--work", str(ROOT / "work" / "perth2010" / "edit"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "--output", str(output),
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ], cwd=ROOT, check=True)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/home/runner/work/desktop-tutorial/desktop-tutorial/production/perth2010/render.py', '--sources', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/perth2010/sources', '--work', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/perth2010/edit', '--output', '/home/runner/work/desktop-tutorial/desktop-tutorial/work/perth2010/clips/珀斯完美犯罪_他借了别人的护照却败给一张交警照片_三分钟_带声音.mp4']' returned non-zero exit status 1.
