@@ -8,7 +8,8 @@
   3. 清晰正脸（本片禁止清晰正脸与真人肖像对应）
   4. 人体比例、肤色连通域异常（多余肢体/融合手指/拉长形变）
   5. 相邻帧光流突变（时间性形变/闪烁）
-  6. 接触表存在性
+  6. 镜头内硬切（相邻秒帧结构相关度过低 = 中途换景/换机位，违反单镜连续）
+  7. 接触表存在性
 
 任一硬项失败即判该镜不合格，写出 qa/auto_retry_seeds.json 与
 qa/auto_retry_variants.json；build_story.py 读取后改变该镜 seed 与提示词强化约束，
@@ -61,6 +62,8 @@ THRESHOLDS = {
     "human_aspect_max": 0.85,
     "flow_p95_max": 60.0,
     "flow_mean_max": 22.0,
+    # 1fps 相邻帧灰度结构相关度（去均值归一化）：正常单镜 ≥0.69，硬切 ≤0.30
+    "scene_cut_ncc_min": 0.50,
 }
 
 VARIANT_BASE = (
@@ -86,6 +89,11 @@ VARIANT_FIXES = {
     "wax_skin_no_texture": "定向修正蜡像肤质：保留毛孔、细纹与真实油光，绝不做平滑处理。",
     "temporal_morph_or_abrupt_motion": "定向修正时间性形变：运动平滑连续，禁止形变抖动与跳帧。",
     "freeze": "定向修正静止：加入真实连续微动（呼吸、纸页、光影变化），避免画面凝滞。",
+    "internal_scene_cut": (
+        "定向修正镜头内硬切：全片必须是同一场景、同一机位、同一光线条件下的连续单镜头，"
+        "从第一帧到最后一帧不得出现剪辑点、换景、换机位、跳轴或前后两段不同场景拼接；"
+        "人物动作与运镜一气呵成，首尾保持同一空间关系与同一主体。"
+    ),
 }
 
 
@@ -206,6 +214,20 @@ def audit_shot(sid: str, story_shot: dict, hog,
         failures.append("flicker_frame_diff")
     if max(f[0] for f in flows) > THRESHOLDS["flow_p95_max"] and max(f[1] for f in flows) > THRESHOLDS["flow_mean_max"]:
         failures.append("temporal_morph_or_abrupt_motion")
+
+    # 镜头内硬切检测：相邻秒帧去均值结构相关度。单镜连续镜头 ≥0.69，硬切 ≤0.30。
+    prepped = [cv2.GaussianBlur(cv2.resize(g, (64, 36), interpolation=cv2.INTER_AREA).astype(np.float32),
+                                (5, 5), 0) for g in grays]
+    scene_ncc = []
+    for a, b in zip(prepped, prepped[1:]):
+        a0 = a - float(a.mean())
+        b0 = b - float(b.mean())
+        denom = float(np.sqrt((a0 * a0).sum()) * np.sqrt((b0 * b0).sum())) + 1e-6
+        scene_ncc.append(round(float((a0 * b0).sum() / denom), 3))
+    metrics["scene_ncc"] = scene_ncc
+    metrics["scene_ncc_min"] = min(scene_ncc) if scene_ncc else 1.0
+    if scene_ncc and min(scene_ncc) < THRESHOLDS["scene_cut_ncc_min"]:
+        failures.append("internal_scene_cut")
 
     run = 0
     for d in diffs:
@@ -369,7 +391,7 @@ def main() -> int:
         lines.append("全部镜头通过严格审查（仍需人工视觉签收）。")
     lines += ["", "## 审查项", "",
               "白屏/黑屏、亮度闪烁、静止、帧间突变、过饱和、过曝、AI塑料磨皮感、"
-              "清晰正脸、肤色连通域异常、人体比例、光流时间性形变、接触表。"]
+              "清晰正脸、肤色连通域异常、人体比例、光流时间性形变、镜头内硬切（结构相关度）、接触表。"]
     (QA / "distortion-audit.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     (QA / "auto_retry_seeds.json").write_text(
