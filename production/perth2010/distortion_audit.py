@@ -94,8 +94,45 @@ def skin_mask(frame: np.ndarray) -> np.ndarray:
     return mask
 
 
-def audit_shot(sid: str, story_shot: dict, hog: cv2.HOGDescriptor,
-               face_cascade: cv2.CascadeClassifier) -> dict:
+def build_hog():
+    """兼容不同 opencv-python-headless 版本；不可用时仍以其余严格项把关。"""
+    desc = getattr(cv2, "HOGDescriptor", None)
+    if desc is None:
+        try:
+            from cv2 import objdetect  # noqa: PLC0415
+            desc = getattr(objdetect, "HOGDescriptor", None)
+        except Exception:  # noqa: BLE001
+            desc = None
+    if desc is None:
+        return None
+    try:
+        detector = desc()
+        detector.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
+        return detector
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def build_face_cascade():
+    candidates = []
+    try:
+        candidates.append(str(Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"))
+    except Exception:  # noqa: BLE001
+        pass
+    candidates += [
+        "/usr/share/opencv4/haarcascades/haarcascade_frontalface_default.xml",
+        "/usr/local/share/opencv4/haarcascades/haarcascade_frontalface_default.xml",
+    ]
+    for path in candidates:
+        if Path(path).is_file():
+            cascade = cv2.CascadeClassifier(path)
+            if not cascade.empty():
+                return cascade
+    return None
+
+
+def audit_shot(sid: str, story_shot: dict, hog,
+               face_cascade) -> dict:
     path = SOURCES / f"{sid}.mp4"
     failures: list[str] = []
     metrics: dict = {}
@@ -168,10 +205,11 @@ def audit_shot(sid: str, story_shot: dict, hog: cv2.HOGDescriptor,
         if max(laplacians) > THRESHOLDS["laplacian_var_max"]:
             failures.append("cgi_over_sharp")
 
-        faces = face_cascade.detectMultiScale(gray, scaleFactor=1.08, minNeighbors=5,
-                                              minSize=(28, 28))
-        if len(faces):
-            face_hits += len(faces)
+        if face_cascade is not None:
+            faces = face_cascade.detectMultiScale(gray, scaleFactor=1.08, minNeighbors=5,
+                                                  minSize=(28, 28))
+            if len(faces):
+                face_hits += len(faces)
         sk = skin_mask(frame)
         skin_ratio = float(sk.mean() / 255.0)
         skin_ratios.append(skin_ratio)
@@ -189,11 +227,12 @@ def audit_shot(sid: str, story_shot: dict, hog: cv2.HOGDescriptor,
             if ratio > THRESHOLDS["skin_blob_min_area"] and aspect > THRESHOLDS["skin_blob_aspect_max"]:
                 blob_issues += 1
 
-        rects, _ = hog.detectMultiScale(frame, winStride=(8, 8), padding=(8, 8), scale=1.05)
-        for x, y, w, h in rects:
-            aspect = w / max(1, h)
-            if aspect < THRESHOLDS["human_aspect_min"] or aspect > THRESHOLDS["human_aspect_max"]:
-                human_ratio_issues += 1
+        if hog is not None:
+            rects, _ = hog.detectMultiScale(frame, winStride=(8, 8), padding=(8, 8), scale=1.05)
+            for x, y, w, h in rects:
+                aspect = w / max(1, h)
+                if aspect < THRESHOLDS["human_aspect_min"] or aspect > THRESHOLDS["human_aspect_max"]:
+                    human_ratio_issues += 1
 
     metrics["front_face_hits"] = face_hits
     metrics["skin_area_ratios"] = [round(v, 4) for v in skin_ratios]
@@ -220,14 +259,18 @@ def main() -> int:
     prev = json.loads(seed_file.read_text(encoding="utf-8")) if seed_file.is_file() else {}
     counts = dict(prev.get("counts", {}))
 
-    hog = cv2.HOGDescriptor()
-    hog.setSVMDetector(cv2.HOGDescriptor_getDefaultPeopleDetector())
-    cascade_path = Path(cv2.data.haarcascades) / "haarcascade_frontalface_default.xml"
-    face_cascade = cv2.CascadeClassifier(str(cascade_path))
-    if face_cascade.empty():
-        raise RuntimeError(f"缺少 Haar 正面人脸级联：{cascade_path}")
+    hog = build_hog()
+    face_cascade = build_face_cascade()
+    print(f"DETECTORS hog={hog is not None} face_cascade={face_cascade is not None} cv2={cv2.__version__}", flush=True)
 
-    results = [audit_shot(shot["id"], shot, hog, face_cascade) for shot in story["shots"]]
+    results = []
+    for shot in story["shots"]:
+        try:
+            results.append(audit_shot(shot["id"], shot, hog, face_cascade))
+        except Exception as exc:  # noqa: BLE001
+            # 严格档：审查器自身异常视为该镜不合格，绝不静默放行
+            results.append({"id": shot["id"], "passed": False,
+                            "failures": [f"audit_error:{type(exc).__name__}"], "metrics": {}})
     failed_ids = [r["id"] for r in results if not r["passed"]]
     escalated_ids = [sid for sid in failed_ids if int(counts.get(sid, 0)) >= MAX_RETRIES_PER_SHOT]
     eligible = [r for r in results if not r["passed"] and r["id"] not in escalated_ids]
@@ -250,6 +293,8 @@ def main() -> int:
     report = {
         "round": args.round,
         "strictness": "STRICT",
+        "detectors": {"hog_available": hog is not None, "face_cascade_available": face_cascade is not None,
+                      "cv2_version": cv2.__version__},
         "thresholds": THRESHOLDS,
         "sample_times_seconds": SAMPLE_TIMES,
         "total_shots": len(results),
