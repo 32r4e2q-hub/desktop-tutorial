@@ -2,8 +2,8 @@
 """为每一镜生成高分辨率联系表，供人工视觉审核。
 
 沿用仓库成熟做法：用 results.json 里已存的 video_url 把源片取回本地（不重新生成、
-不消耗额度），每个镜头抽 4 帧拼成 1920x1080 的 2x2 大图，落到 qa/sheets/ 下，
-再由 workflow 提交回分支。
+不消耗额度），每个镜头抽 6 帧拼成 1920x1080 的 3x2 大图，落到 qa/sheets/ 下，
+再由 workflow 提交回分支。6 帧均匀覆盖全镜，镜头中途硬切/换景可直接看出来。
 """
 from __future__ import annotations
 
@@ -23,8 +23,8 @@ import agnes_video as agnes  # noqa: E402
 SOURCES = REPO / "work" / "perth2010" / "sources"
 OUT = ROOT / "qa" / "sheets"
 
-MARKS_PCT = [0.12, 0.37, 0.62, 0.87]
-TILE_W = 960
+MARKS_PCT = [0.08, 0.25, 0.42, 0.58, 0.75, 0.92]
+TILE_W = 640
 
 
 def run(cmd: list[str]) -> None:
@@ -56,7 +56,8 @@ def sheet_for(clip: Path, dest: Path) -> None:
             "ffmpeg", "-nostdin", "-y", "-loglevel", "error",
             "-i", str(pad_dir / "f0.png"), "-i", str(pad_dir / "f1.png"),
             "-i", str(pad_dir / "f2.png"), "-i", str(pad_dir / "f3.png"),
-            "-filter_complex", "[0][1]hstack[t];[2][3]hstack[b];[t][b]vstack",
+            "-i", str(pad_dir / "f4.png"), "-i", str(pad_dir / "f5.png"),
+            "-filter_complex", "[0][1][2]hstack=inputs=3[t];[3][4][5]hstack=inputs=3[b];[t][b]vstack",
             str(dest),
         ])
 
