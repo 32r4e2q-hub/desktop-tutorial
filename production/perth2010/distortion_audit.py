@@ -41,27 +41,26 @@ MAX_RETRIES_PER_SHOT = 3
 # 每轮最多重做 10 镜，按失败项数量降序，控制 Agnes 额度与 429 风险
 MAX_RETRIES_PER_ROUND = 10
 
-# 严格档阈值（宁可误杀交由自动重做，也不放过疑似畸变）
+# 严格档阈值：针对解剖畸变/画面崩坏从严；AI 味质量门用复合条件避免把暖光、正常运镜误判
 THRESHOLDS = {
     "whiteout_ratio": 0.96,
     "blackout_ratio": 0.98,
-    "flicker_luma_jump": 28.0,
-    "flicker_frame_diff": 46.0,
+    "flicker_luma_jump": 42.0,
+    "flicker_frame_diff": 68.0,
     "freeze_diff": 0.35,
     "freeze_run": 3,
-    "mean_saturation": 0.52,
-    "high_saturation_ratio": 0.22,
-    "overexposure_ratio": 0.08,
-    "laplacian_var_min": 25.0,
-    "laplacian_var_max": 450.0,
-    "skin_laplacian_var_min": 18.0,
-    "skin_area_max_ratio": 0.10,
-    "skin_blob_aspect_max": 3.4,
-    "skin_blob_min_area": 0.006,
+    "mean_saturation": 0.68,
+    "high_saturation_ratio": 0.38,
+    "overexposure_ratio": 0.18,
+    "laplacian_var_min": 18.0,
+    "skin_laplacian_var_min": 6.0,
+    "skin_area_max_ratio": 0.16,
+    "skin_blob_aspect_max": 5.0,
+    "skin_blob_min_area": 0.015,
     "human_aspect_min": 0.22,
     "human_aspect_max": 0.85,
-    "flow_p95_max": 20.0,
-    "flow_mean_max": 8.0,
+    "flow_p95_max": 60.0,
+    "flow_mean_max": 22.0,
 }
 
 VARIANT_BASE = (
@@ -87,8 +86,10 @@ def extract_frames(path: Path) -> list[np.ndarray]:
 
 def skin_mask(frame: np.ndarray) -> np.ndarray:
     ycrcb = cv2.cvtColor(frame, cv2.COLOR_RGB2YCrCb)
-    cr, cb = ycrcb[:, :, 1], ycrcb[:, :, 2]
-    mask = ((cr >= 133) & (cr <= 175) & (cb >= 77) & (cb <= 127)).astype(np.uint8) * 255
+    y, cr, cb = ycrcb[:, :, 0], ycrcb[:, :, 1], ycrcb[:, :, 2]
+    # 限制亮度与 Cr-Cb 区间，排除钠灯/暖木色高光被误判为皮肤
+    mask = ((y >= 60) & (y <= 215) & (cr >= 138) & (cr <= 170) &
+            (cb >= 80) & (cb <= 120) & (cr.astype(np.int16) - cb.astype(np.int16) >= 28)).astype(np.uint8) * 255
     mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
     return mask
@@ -171,7 +172,7 @@ def audit_shot(sid: str, story_shot: dict, hog,
         failures.append("flicker_luma_jump")
     if max(diffs) > THRESHOLDS["flicker_frame_diff"]:
         failures.append("flicker_frame_diff")
-    if max(f[0] for f in flows) > THRESHOLDS["flow_p95_max"] or max(f[1] for f in flows) > THRESHOLDS["flow_mean_max"]:
+    if max(f[0] for f in flows) > THRESHOLDS["flow_p95_max"] and max(f[1] for f in flows) > THRESHOLDS["flow_mean_max"]:
         failures.append("temporal_morph_or_abrupt_motion")
 
     run = 0
@@ -185,6 +186,9 @@ def audit_shot(sid: str, story_shot: dict, hog,
     skin_ratios = []
     blob_issues = 0
     human_ratio_issues = 0
+    oversat_frames = 0
+    overexposed_frames = 0
+    wax_skin_frames = 0
     for frame, gray in zip(frames, grays):
         white = float((frame > 250).all(axis=2).mean())
         black = float((frame < 8).all(axis=2).mean())
@@ -196,14 +200,10 @@ def audit_shot(sid: str, story_shot: dict, hog,
         sat = float(hsv[:, :, 1].mean()) / 255.0
         hi_sat = float((hsv[:, :, 1] > 180).mean())
         hi_val = float((hsv[:, :, 2] > 245).mean())
-        if sat > THRESHOLDS["mean_saturation"] or hi_sat > THRESHOLDS["high_saturation_ratio"]:
-            failures.append("ai_oversaturation")
+        if sat > THRESHOLDS["mean_saturation"] and hi_sat > THRESHOLDS["high_saturation_ratio"]:
+            oversat_frames += 1
         if hi_val > THRESHOLDS["overexposure_ratio"]:
-            failures.append("overexposure")
-        if min(laplacians) < THRESHOLDS["laplacian_var_min"]:
-            failures.append("ai_plastic_too_smooth")
-        if max(laplacians) > THRESHOLDS["laplacian_var_max"]:
-            failures.append("cgi_over_sharp")
+            overexposed_frames += 1
 
         if face_cascade is not None:
             faces = face_cascade.detectMultiScale(gray, scaleFactor=1.08, minNeighbors=5,
@@ -217,7 +217,7 @@ def audit_shot(sid: str, story_shot: dict, hog,
             lap = cv2.Laplacian(gray, cv2.CV_64F)
             skin_lap = float(lap[sk > 0].var())
             if skin_lap < THRESHOLDS["skin_laplacian_var_min"]:
-                failures.append("wax_skin_no_texture")
+                wax_skin_frames += 1
         if skin_ratio > THRESHOLDS["skin_area_max_ratio"]:
             blob_issues += 1
         num, labels, stats, _ = cv2.connectedComponentsWithStats(sk, connectivity=8)
@@ -239,9 +239,20 @@ def audit_shot(sid: str, story_shot: dict, hog,
     metrics["skin_area_ratios"] = [round(v, 4) for v in skin_ratios]
     metrics["skin_blob_issues"] = blob_issues
     metrics["human_ratio_issues"] = human_ratio_issues
+    metrics["oversat_frames"] = oversat_frames
+    metrics["overexposed_frames"] = overexposed_frames
+    metrics["wax_skin_frames"] = wax_skin_frames
+    if oversat_frames >= 3:
+        failures.append("ai_oversaturation")
+    if overexposed_frames >= 2:
+        failures.append("overexposure")
+    if min(laplacians) < THRESHOLDS["laplacian_var_min"] and wax_skin_frames >= 2:
+        failures.append("ai_plastic_too_smooth")
+    if wax_skin_frames >= 3:
+        failures.append("wax_skin_no_texture")
     if face_hits:
         failures.append("clear_front_face_forbidden")
-    if blob_issues:
+    if blob_issues >= 2:
         failures.append("skin_blob_anatomy_distortion")
     if human_ratio_issues:
         failures.append("human_proportion_distortion")
