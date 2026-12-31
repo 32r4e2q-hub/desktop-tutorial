@@ -1,0 +1,406 @@
+{
+  "round": 1,
+  "strictness": "STRICT",
+  "detectors": {
+    "hog_available": false,
+    "face_cascade_available": false,
+    "cv2_version": "5.1.0"
+  },
+  "thresholds": {
+    "whiteout_ratio": 0.96,
+    "blackout_ratio": 0.98,
+    "flicker_luma_jump": 28.0,
+    "flicker_frame_diff": 46.0,
+    "freeze_diff": 0.35,
+    "freeze_run": 3,
+    "mean_saturation": 0.52,
+    "high_saturation_ratio": 0.22,
+    "overexposure_ratio": 0.08,
+    "laplacian_var_min": 25.0,
+    "laplacian_var_max": 450.0,
+    "skin_laplacian_var_min": 18.0,
+    "skin_area_max_ratio": 0.1,
+    "skin_blob_aspect_max": 3.4,
+    "skin_blob_min_area": 0.006,
+    "human_aspect_min": 0.22,
+    "human_aspect_max": 0.85,
+    "flow_p95_max": 20.0,
+    "flow_mean_max": 8.0
+  },
+  "sample_times_seconds": "fps=1，逐秒抽 6 帧（0–6 秒段）",
+  "total_shots": 30,
+  "passed": 0,
+  "failed_ids": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30"
+  ],
+  "retry_ids": [
+    "S09",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S10"
+  ],
+  "deferred_ids": [
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30"
+  ],
+  "escalated_ids": [],
+  "retry_counts": {
+    "S09": 1,
+    "S01": 1,
+    "S02": 1,
+    "S03": 1,
+    "S04": 1,
+    "S05": 1,
+    "S06": 1,
+    "S07": 1,
+    "S08": 1,
+    "S10": 1
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S02",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S03",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S04",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S05",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S06",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S07",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S08",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S09",
+      "passed": false,
+      "failures": [
+        "ai_oversaturation",
+        "temporal_morph_or_abrupt_motion"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          149.4,
+          156.2,
+          151.9,
+          134.7,
+          138.1,
+          138.0
+        ],
+        "min_laplacian_var": 134.7,
+        "max_laplacian_var": 156.2,
+        "frame_diffs": [
+          14.72,
+          10.57,
+          5.48,
+          2.33,
+          1.55
+        ],
+        "luma_jumps": [
+          0.6,
+          0.71,
+          0.27,
+          0.27,
+          0.1
+        ],
+        "flow_p95": [
+          18.5,
+          8.16,
+          15.09,
+          2.57,
+          2.34
+        ],
+        "flow_mean": [
+          8.34,
+          4.27,
+          2.34,
+          0.43,
+          0.31
+        ],
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0245,
+          0.0246,
+          0.0252,
+          0.0179,
+          0.0191,
+          0.0193
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0
+      }
+    },
+    {
+      "id": "S10",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S11",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S12",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S13",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S14",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S15",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S16",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S17",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S18",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S19",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S20",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S21",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S22",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S23",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S24",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S25",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S26",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S27",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S28",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S29",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "S30",
+      "passed": false,
+      "failures": [
+        "audit_error:error"
+      ],
+      "metrics": {}
+    }
+  ],
+  "limitation": "自动几何/纹理/光流审查用于严格筛选疑似畸变，不能替代人工逐镜完整播放签核。"
+}
