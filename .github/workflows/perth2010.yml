@@ -265,6 +265,8 @@ jobs:
               exit "$status"
             fi
             exit 0
+          elif [ "$mode" = "finish" ]; then
+            python3 production/perth2010/film_finish.py
           elif [ "$mode" = "qc" ]; then
             python3 production/perth2010/build_story.py
             python3 production/perth2010/make_contact_sheet.py || true
