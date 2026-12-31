@@ -214,7 +214,8 @@ def audit_shot(sid: str, story_shot: dict, hog,
         skin_ratio = float(sk.mean() / 255.0)
         skin_ratios.append(skin_ratio)
         if skin_ratio > 0.03:
-            skin_lap = float(cv2.Laplacian(gray, cv2.CV_64F, mask=sk).var())
+            lap = cv2.Laplacian(gray, cv2.CV_64F)
+            skin_lap = float(lap[sk > 0].var())
             if skin_lap < THRESHOLDS["skin_laplacian_var_min"]:
                 failures.append("wax_skin_no_texture")
         if skin_ratio > THRESHOLDS["skin_area_max_ratio"]:
@@ -270,7 +271,8 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001
             # 严格档：审查器自身异常视为该镜不合格，绝不静默放行
             results.append({"id": shot["id"], "passed": False,
-                            "failures": [f"audit_error:{type(exc).__name__}"], "metrics": {}})
+                            "failures": [f"audit_error:{type(exc).__name__}:{str(exc)[:160]}"],
+                            "metrics": {}})
     failed_ids = [r["id"] for r in results if not r["passed"]]
     escalated_ids = [sid for sid in failed_ids if int(counts.get(sid, 0)) >= MAX_RETRIES_PER_SHOT]
     eligible = [r for r in results if not r["passed"] and r["id"] not in escalated_ids]
