@@ -1,0 +1,2115 @@
+{
+  "round": 1,
+  "strictness": "STRICT",
+  "detectors": {
+    "hog_available": false,
+    "face_cascade_available": false,
+    "cv2_version": "5.1.0"
+  },
+  "thresholds": {
+    "whiteout_ratio": 0.96,
+    "blackout_ratio": 0.98,
+    "flicker_luma_jump": 42.0,
+    "flicker_frame_diff": 68.0,
+    "freeze_diff": 0.35,
+    "freeze_run": 3,
+    "mean_saturation": 0.68,
+    "high_saturation_ratio": 0.38,
+    "overexposure_ratio": 0.18,
+    "laplacian_var_min": 18.0,
+    "skin_laplacian_var_min": 6.0,
+    "skin_area_max_ratio": 0.16,
+    "skin_blob_aspect_max": 5.0,
+    "skin_blob_min_area": 0.015,
+    "human_aspect_min": 0.22,
+    "human_aspect_max": 0.85,
+    "flow_p95_max": 60.0,
+    "flow_mean_max": 22.0,
+    "scene_cut_ncc_min": 0.5
+  },
+  "sample_times_seconds": "fps=1，逐秒抽 6 帧（0–6 秒段）",
+  "total_shots": 30,
+  "passed": 18,
+  "failed_ids": [
+    "S04",
+    "S05",
+    "S06",
+    "S08",
+    "S12",
+    "S17",
+    "S19",
+    "S21",
+    "S23",
+    "S25",
+    "S26",
+    "S30"
+  ],
+  "retry_ids": [
+    "S30",
+    "S04",
+    "S05",
+    "S06",
+    "S08",
+    "S12",
+    "S17",
+    "S19",
+    "S21",
+    "S23"
+  ],
+  "deferred_ids": [
+    "S25",
+    "S26"
+  ],
+  "escalated_ids": [],
+  "retry_counts": {
+    "S30": 1,
+    "S04": 1,
+    "S05": 1,
+    "S06": 1,
+    "S08": 1,
+    "S12": 1,
+    "S17": 1,
+    "S19": 1,
+    "S21": 1,
+    "S23": 1
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          1015.2,
+          927.3,
+          802.0,
+          607.5,
+          545.0,
+          540.1
+        ],
+        "min_laplacian_var": 540.1,
+        "max_laplacian_var": 1015.2,
+        "frame_diffs": [
+          13.74,
+          17.36,
+          15.54,
+          14.99,
+          18.21
+        ],
+        "luma_jumps": [
+          1.37,
+          1.37,
+          1.2,
+          3.19,
+          4.37
+        ],
+        "flow_p95": [
+          12.16,
+          18.66,
+          22.23,
+          19.91,
+          20.22
+        ],
+        "flow_mean": [
+          3.19,
+          5.22,
+          4.79,
+          4.81,
+          5.84
+        ],
+        "scene_ncc": [
+          0.98,
+          0.953,
+          0.968,
+          0.98,
+          0.965
+        ],
+        "scene_ncc_min": 0.953,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.06,
+          0.0728,
+          0.0796,
+          0.0881,
+          0.1021,
+          0.1109
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S02",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          310.6,
+          439.1,
+          660.2,
+          776.2,
+          818.9,
+          800.6
+        ],
+        "min_laplacian_var": 310.6,
+        "max_laplacian_var": 818.9,
+        "frame_diffs": [
+          14.25,
+          16.75,
+          12.64,
+          13.33,
+          18.54
+        ],
+        "luma_jumps": [
+          5.38,
+          4.0,
+          2.16,
+          0.91,
+          1.34
+        ],
+        "flow_p95": [
+          50.8,
+          38.76,
+          7.88,
+          9.19,
+          48.07
+        ],
+        "flow_mean": [
+          8.49,
+          8.97,
+          2.57,
+          3.06,
+          8.91
+        ],
+        "scene_ncc": [
+          0.876,
+          0.873,
+          0.971,
+          0.969,
+          0.896
+        ],
+        "scene_ncc_min": 0.873,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0265,
+          0.0419,
+          0.067,
+          0.0741,
+          0.0836,
+          0.0664
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S03",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          365.4,
+          350.9,
+          307.6,
+          304.9,
+          314.9,
+          298.1
+        ],
+        "min_laplacian_var": 298.1,
+        "max_laplacian_var": 365.4,
+        "frame_diffs": [
+          11.54,
+          15.29,
+          12.88,
+          14.96,
+          15.4
+        ],
+        "luma_jumps": [
+          0.43,
+          2.2,
+          1.46,
+          1.9,
+          0.22
+        ],
+        "flow_p95": [
+          8.68,
+          21.98,
+          10.16,
+          28.59,
+          17.74
+        ],
+        "flow_mean": [
+          2.66,
+          5.52,
+          2.99,
+          5.39,
+          5.37
+        ],
+        "scene_ncc": [
+          0.911,
+          0.822,
+          0.907,
+          0.867,
+          0.887
+        ],
+        "scene_ncc_min": 0.822,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0401,
+          0.0432,
+          0.0453,
+          0.0462,
+          0.0483,
+          0.0448
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S04",
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          133.0,
+          156.4,
+          146.4,
+          520.0,
+          606.1,
+          597.7
+        ],
+        "min_laplacian_var": 133.0,
+        "max_laplacian_var": 606.1,
+        "frame_diffs": [
+          17.04,
+          9.96,
+          39.0,
+          24.49,
+          16.45
+        ],
+        "luma_jumps": [
+          7.24,
+          1.51,
+          15.55,
+          2.54,
+          0.87
+        ],
+        "flow_p95": [
+          19.67,
+          11.58,
+          32.33,
+          31.19,
+          12.24
+        ],
+        "flow_mean": [
+          5.42,
+          3.37,
+          12.38,
+          9.14,
+          4.5
+        ],
+        "scene_ncc": [
+          0.64,
+          0.943,
+          0.376,
+          0.836,
+          0.964
+        ],
+        "scene_ncc_min": 0.376,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0142,
+          0.0228,
+          0.0267,
+          0.0467,
+          0.073,
+          0.0789
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S05",
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          874.6,
+          940.8,
+          1055.9,
+          1107.3,
+          1057.0,
+          1085.2
+        ],
+        "min_laplacian_var": 874.6,
+        "max_laplacian_var": 1107.3,
+        "frame_diffs": [
+          16.09,
+          13.14,
+          23.29,
+          28.82,
+          22.71
+        ],
+        "luma_jumps": [
+          1.53,
+          1.61,
+          1.64,
+          0.63,
+          3.41
+        ],
+        "flow_p95": [
+          23.1,
+          6.94,
+          41.96,
+          40.64,
+          34.88
+        ],
+        "flow_mean": [
+          8.4,
+          3.66,
+          23.54,
+          15.77,
+          14.47
+        ],
+        "scene_ncc": [
+          0.922,
+          0.98,
+          0.746,
+          0.494,
+          0.779
+        ],
+        "scene_ncc_min": 0.494,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.1274,
+          0.1362,
+          0.1395,
+          0.1354,
+          0.1447,
+          0.1659
+        ],
+        "skin_blob_issues": 1,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S06",
+      "passed": false,
+      "failures": [
+        "skin_blob_anatomy_distortion"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          797.4,
+          831.2,
+          810.9,
+          805.5,
+          840.4,
+          852.0
+        ],
+        "min_laplacian_var": 797.4,
+        "max_laplacian_var": 852.0,
+        "frame_diffs": [
+          25.66,
+          21.94,
+          29.29,
+          29.95,
+          21.26
+        ],
+        "luma_jumps": [
+          4.38,
+          0.27,
+          4.76,
+          6.57,
+          0.67
+        ],
+        "flow_p95": [
+          19.2,
+          19.83,
+          28.66,
+          21.31,
+          21.94
+        ],
+        "flow_mean": [
+          10.06,
+          10.44,
+          12.85,
+          10.19,
+          9.88
+        ],
+        "scene_ncc": [
+          0.886,
+          0.94,
+          0.829,
+          0.848,
+          0.945
+        ],
+        "scene_ncc_min": 0.829,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.1557,
+          0.1553,
+          0.1587,
+          0.1607,
+          0.1577,
+          0.1406
+        ],
+        "skin_blob_issues": 2,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S07",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          1141.6,
+          1070.5,
+          979.1,
+          901.0,
+          791.3,
+          696.8
+        ],
+        "min_laplacian_var": 696.8,
+        "max_laplacian_var": 1141.6,
+        "frame_diffs": [
+          11.89,
+          12.42,
+          12.78,
+          12.87,
+          12.76
+        ],
+        "luma_jumps": [
+          1.36,
+          1.17,
+          1.42,
+          1.11,
+          1.47
+        ],
+        "flow_p95": [
+          5.93,
+          6.05,
+          6.72,
+          7.42,
+          7.87
+        ],
+        "flow_mean": [
+          2.27,
+          2.47,
+          2.75,
+          2.93,
+          3.09
+        ],
+        "scene_ncc": [
+          0.989,
+          0.991,
+          0.99,
+          0.987,
+          0.987
+        ],
+        "scene_ncc_min": 0.987,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.02,
+          0.0218,
+          0.0224,
+          0.0247,
+          0.0257,
+          0.028
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S08",
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          141.5,
+          195.5,
+          212.1,
+          345.3,
+          403.2,
+          429.1
+        ],
+        "min_laplacian_var": 141.5,
+        "max_laplacian_var": 429.1,
+        "frame_diffs": [
+          24.57,
+          13.05,
+          54.2,
+          13.29,
+          12.3
+        ],
+        "luma_jumps": [
+          5.62,
+          2.47,
+          15.14,
+          0.38,
+          0.79
+        ],
+        "flow_p95": [
+          25.45,
+          13.21,
+          27.64,
+          12.43,
+          10.95
+        ],
+        "flow_mean": [
+          8.68,
+          5.36,
+          11.77,
+          4.57,
+          4.59
+        ],
+        "scene_ncc": [
+          0.798,
+          0.98,
+          -0.03,
+          0.925,
+          0.962
+        ],
+        "scene_ncc_min": -0.03,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0078,
+          0.0152,
+          0.0174,
+          0.0128,
+          0.0139,
+          0.0149
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S09",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          278.1,
+          223.8,
+          128.2,
+          195.8,
+          291.8,
+          310.4
+        ],
+        "min_laplacian_var": 128.2,
+        "max_laplacian_var": 310.4,
+        "frame_diffs": [
+          19.94,
+          18.21,
+          15.61,
+          16.1,
+          18.37
+        ],
+        "luma_jumps": [
+          1.17,
+          0.8,
+          2.11,
+          3.44,
+          0.54
+        ],
+        "flow_p95": [
+          21.67,
+          28.63,
+          17.02,
+          16.65,
+          17.09
+        ],
+        "flow_mean": [
+          5.85,
+          8.33,
+          5.95,
+          6.32,
+          6.66
+        ],
+        "scene_ncc": [
+          0.624,
+          0.688,
+          0.751,
+          0.842,
+          0.772
+        ],
+        "scene_ncc_min": 0.624,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0107,
+          0.0136,
+          0.0052,
+          0.003,
+          0.0073,
+          0.0075
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S10",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          616.1,
+          703.0,
+          638.6,
+          615.6,
+          627.5,
+          594.4
+        ],
+        "min_laplacian_var": 594.4,
+        "max_laplacian_var": 703.0,
+        "frame_diffs": [
+          20.92,
+          20.64,
+          19.41,
+          18.56,
+          15.18
+        ],
+        "luma_jumps": [
+          2.98,
+          0.58,
+          0.76,
+          1.36,
+          2.19
+        ],
+        "flow_p95": [
+          31.13,
+          30.93,
+          33.24,
+          33.56,
+          29.95
+        ],
+        "flow_mean": [
+          10.46,
+          12.45,
+          12.88,
+          11.7,
+          9.83
+        ],
+        "scene_ncc": [
+          0.684,
+          0.737,
+          0.733,
+          0.729,
+          0.84
+        ],
+        "scene_ncc_min": 0.684,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0085,
+          0.0175,
+          0.0174,
+          0.0143,
+          0.0122,
+          0.0033
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S11",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          726.9,
+          737.1,
+          721.0,
+          752.6,
+          713.2,
+          666.2
+        ],
+        "min_laplacian_var": 666.2,
+        "max_laplacian_var": 752.6,
+        "frame_diffs": [
+          25.79,
+          27.9,
+          29.16,
+          31.03,
+          31.79
+        ],
+        "luma_jumps": [
+          4.16,
+          4.42,
+          5.93,
+          8.68,
+          12.53
+        ],
+        "flow_p95": [
+          18.04,
+          19.14,
+          21.1,
+          26.63,
+          31.4
+        ],
+        "flow_mean": [
+          7.33,
+          8.52,
+          9.15,
+          11.36,
+          12.53
+        ],
+        "scene_ncc": [
+          0.94,
+          0.928,
+          0.928,
+          0.916,
+          0.909
+        ],
+        "scene_ncc_min": 0.909,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0532,
+          0.0577,
+          0.0633,
+          0.0725,
+          0.0871,
+          0.1051
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S12",
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          263.5,
+          276.7,
+          263.4,
+          427.0,
+          415.8,
+          493.8
+        ],
+        "min_laplacian_var": 263.4,
+        "max_laplacian_var": 493.8,
+        "frame_diffs": [
+          11.3,
+          10.96,
+          40.97,
+          13.25,
+          13.64
+        ],
+        "luma_jumps": [
+          4.88,
+          3.61,
+          7.52,
+          0.81,
+          3.02
+        ],
+        "flow_p95": [
+          13.22,
+          13.38,
+          26.77,
+          43.47,
+          11.42
+        ],
+        "flow_mean": [
+          2.91,
+          3.18,
+          9.54,
+          7.08,
+          4.02
+        ],
+        "scene_ncc": [
+          0.964,
+          0.969,
+          0.371,
+          0.92,
+          0.945
+        ],
+        "scene_ncc_min": 0.371,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0094,
+          0.0114,
+          0.0144,
+          0.0109,
+          0.0171,
+          0.0191
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S13",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          349.8,
+          360.7,
+          423.7,
+          409.5,
+          404.6,
+          353.0
+        ],
+        "min_laplacian_var": 349.8,
+        "max_laplacian_var": 423.7,
+        "frame_diffs": [
+          9.14,
+          10.79,
+          10.21,
+          7.46,
+          11.39
+        ],
+        "luma_jumps": [
+          0.31,
+          0.26,
+          0.84,
+          0.82,
+          0.73
+        ],
+        "flow_p95": [
+          10.53,
+          20.31,
+          21.55,
+          7.39,
+          40.79
+        ],
+        "flow_mean": [
+          4.94,
+          7.61,
+          7.79,
+          3.78,
+          11.23
+        ],
+        "scene_ncc": [
+          0.94,
+          0.849,
+          0.865,
+          0.988,
+          0.711
+        ],
+        "scene_ncc_min": 0.711,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0264,
+          0.0294,
+          0.0232,
+          0.021,
+          0.02,
+          0.0198
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S14",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          304.1,
+          274.1,
+          314.5,
+          292.2,
+          246.2,
+          209.3
+        ],
+        "min_laplacian_var": 209.3,
+        "max_laplacian_var": 314.5,
+        "frame_diffs": [
+          24.48,
+          34.36,
+          35.02,
+          36.33,
+          28.48
+        ],
+        "luma_jumps": [
+          1.04,
+          7.33,
+          1.44,
+          1.06,
+          7.07
+        ],
+        "flow_p95": [
+          29.47,
+          40.38,
+          40.65,
+          43.25,
+          35.92
+        ],
+        "flow_mean": [
+          10.56,
+          19.0,
+          15.91,
+          15.27,
+          11.94
+        ],
+        "scene_ncc": [
+          0.834,
+          0.669,
+          0.63,
+          0.685,
+          0.832
+        ],
+        "scene_ncc_min": 0.63,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0299,
+          0.062,
+          0.0884,
+          0.0855,
+          0.0623,
+          0.0632
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S15",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          574.7,
+          558.4,
+          499.0,
+          422.1,
+          418.1,
+          380.1
+        ],
+        "min_laplacian_var": 380.1,
+        "max_laplacian_var": 574.7,
+        "frame_diffs": [
+          14.31,
+          15.13,
+          18.31,
+          16.92,
+          15.7
+        ],
+        "luma_jumps": [
+          2.33,
+          0.26,
+          3.06,
+          1.04,
+          0.11
+        ],
+        "flow_p95": [
+          9.51,
+          9.7,
+          10.87,
+          15.07,
+          16.18
+        ],
+        "flow_mean": [
+          3.11,
+          3.32,
+          3.92,
+          4.79,
+          5.16
+        ],
+        "scene_ncc": [
+          0.972,
+          0.958,
+          0.874,
+          0.909,
+          0.937
+        ],
+        "scene_ncc_min": 0.874,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0202,
+          0.0212,
+          0.0304,
+          0.0231,
+          0.0268,
+          0.0314
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S16",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          719.0,
+          743.1,
+          777.5,
+          833.7,
+          795.3,
+          765.0
+        ],
+        "min_laplacian_var": 719.0,
+        "max_laplacian_var": 833.7,
+        "frame_diffs": [
+          8.89,
+          9.45,
+          9.82,
+          10.78,
+          10.57
+        ],
+        "luma_jumps": [
+          1.21,
+          1.31,
+          0.6,
+          0.12,
+          1.09
+        ],
+        "flow_p95": [
+          5.58,
+          7.18,
+          7.5,
+          9.1,
+          9.18
+        ],
+        "flow_mean": [
+          1.45,
+          2.05,
+          1.99,
+          2.5,
+          1.78
+        ],
+        "scene_ncc": [
+          0.971,
+          0.966,
+          0.965,
+          0.956,
+          0.958
+        ],
+        "scene_ncc_min": 0.956,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0029,
+          0.0031,
+          0.0031,
+          0.004,
+          0.0044,
+          0.0055
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S17",
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          897.2,
+          901.3,
+          725.0,
+          666.4,
+          658.7,
+          582.7
+        ],
+        "min_laplacian_var": 582.7,
+        "max_laplacian_var": 901.3,
+        "frame_diffs": [
+          12.63,
+          14.08,
+          45.18,
+          27.68,
+          21.1
+        ],
+        "luma_jumps": [
+          0.84,
+          0.73,
+          12.31,
+          1.47,
+          2.32
+        ],
+        "flow_p95": [
+          9.09,
+          9.29,
+          31.47,
+          33.45,
+          27.1
+        ],
+        "flow_mean": [
+          3.16,
+          3.68,
+          14.79,
+          15.62,
+          13.05
+        ],
+        "scene_ncc": [
+          0.947,
+          0.929,
+          -0.048,
+          0.723,
+          0.863
+        ],
+        "scene_ncc_min": -0.048,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0108,
+          0.0135,
+          0.0123,
+          0.0119,
+          0.0127,
+          0.0102
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S18",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          576.1,
+          560.2,
+          585.9,
+          559.2,
+          567.2,
+          576.7
+        ],
+        "min_laplacian_var": 559.2,
+        "max_laplacian_var": 585.9,
+        "frame_diffs": [
+          10.33,
+          10.68,
+          10.29,
+          10.3,
+          11.61
+        ],
+        "luma_jumps": [
+          0.68,
+          0.74,
+          0.6,
+          0.21,
+          0.17
+        ],
+        "flow_p95": [
+          9.08,
+          9.34,
+          9.27,
+          8.11,
+          9.59
+        ],
+        "flow_mean": [
+          3.35,
+          3.45,
+          3.27,
+          3.04,
+          3.53
+        ],
+        "scene_ncc": [
+          0.983,
+          0.984,
+          0.985,
+          0.985,
+          0.969
+        ],
+        "scene_ncc_min": 0.969,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0196,
+          0.0198,
+          0.0206,
+          0.0205,
+          0.0205,
+          0.0206
+        ],
+        "skin_blob_issues": 1,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S19",
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          112.9,
+          153.4,
+          170.7,
+          119.8,
+          58.5,
+          63.4
+        ],
+        "min_laplacian_var": 58.5,
+        "max_laplacian_var": 170.7,
+        "frame_diffs": [
+          22.03,
+          4.26,
+          42.71,
+          8.89,
+          6.86
+        ],
+        "luma_jumps": [
+          7.24,
+          0.28,
+          22.05,
+          6.07,
+          2.3
+        ],
+        "flow_p95": [
+          26.25,
+          6.8,
+          72.33,
+          17.64,
+          11.46
+        ],
+        "flow_mean": [
+          5.13,
+          1.14,
+          14.7,
+          3.28,
+          1.81
+        ],
+        "scene_ncc": [
+          0.575,
+          0.995,
+          0.205,
+          0.876,
+          0.914
+        ],
+        "scene_ncc_min": 0.205,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0365,
+          0.0491,
+          0.049,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 2,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S20",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          885.7,
+          996.5,
+          1101.5,
+          1125.3,
+          1074.8,
+          985.1
+        ],
+        "min_laplacian_var": 885.7,
+        "max_laplacian_var": 1125.3,
+        "frame_diffs": [
+          25.08,
+          28.88,
+          32.64,
+          29.43,
+          30.89
+        ],
+        "luma_jumps": [
+          0.91,
+          2.49,
+          1.43,
+          1.84,
+          4.88
+        ],
+        "flow_p95": [
+          15.97,
+          20.63,
+          28.57,
+          20.06,
+          26.43
+        ],
+        "flow_mean": [
+          6.26,
+          9.8,
+          10.83,
+          7.6,
+          8.99
+        ],
+        "scene_ncc": [
+          0.894,
+          0.844,
+          0.737,
+          0.829,
+          0.79
+        ],
+        "scene_ncc_min": 0.737,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0232,
+          0.0199,
+          0.0291,
+          0.0164,
+          0.0309,
+          0.0248
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S21",
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          251.9,
+          185.4,
+          66.0,
+          1119.0,
+          975.7,
+          768.1
+        ],
+        "min_laplacian_var": 66.0,
+        "max_laplacian_var": 1119.0,
+        "frame_diffs": [
+          21.1,
+          32.77,
+          61.1,
+          19.65,
+          23.19
+        ],
+        "luma_jumps": [
+          8.65,
+          22.32,
+          22.47,
+          1.9,
+          5.32
+        ],
+        "flow_p95": [
+          21.17,
+          33.73,
+          44.87,
+          17.03,
+          29.38
+        ],
+        "flow_mean": [
+          6.97,
+          9.49,
+          14.42,
+          5.31,
+          8.11
+        ],
+        "scene_ncc": [
+          0.881,
+          0.844,
+          0.389,
+          0.919,
+          0.888
+        ],
+        "scene_ncc_min": 0.389,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0185,
+          0.0186,
+          0.0062,
+          0.023,
+          0.0236,
+          0.0257
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S22",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          288.1,
+          293.8,
+          310.1,
+          269.0,
+          202.1,
+          216.3
+        ],
+        "min_laplacian_var": 202.1,
+        "max_laplacian_var": 310.1,
+        "frame_diffs": [
+          17.56,
+          16.86,
+          16.86,
+          18.1,
+          20.33
+        ],
+        "luma_jumps": [
+          1.56,
+          3.95,
+          2.8,
+          2.96,
+          0.1
+        ],
+        "flow_p95": [
+          32.03,
+          16.31,
+          23.56,
+          26.54,
+          30.9
+        ],
+        "flow_mean": [
+          8.25,
+          5.98,
+          7.87,
+          7.91,
+          9.88
+        ],
+        "scene_ncc": [
+          0.81,
+          0.892,
+          0.914,
+          0.901,
+          0.844
+        ],
+        "scene_ncc_min": 0.81,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0006,
+          0.0013,
+          0.0019,
+          0.0026,
+          0.0043,
+          0.0056
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S23",
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          2320.8,
+          1267.0,
+          1450.8,
+          1392.5,
+          1300.4,
+          1104.7
+        ],
+        "min_laplacian_var": 1104.7,
+        "max_laplacian_var": 2320.8,
+        "frame_diffs": [
+          26.56,
+          27.79,
+          27.82,
+          26.11,
+          23.56
+        ],
+        "luma_jumps": [
+          0.52,
+          4.16,
+          0.95,
+          0.27,
+          0.83
+        ],
+        "flow_p95": [
+          28.52,
+          32.08,
+          48.05,
+          33.84,
+          32.17
+        ],
+        "flow_mean": [
+          10.21,
+          11.13,
+          17.4,
+          13.88,
+          13.28
+        ],
+        "scene_ncc": [
+          0.366,
+          0.561,
+          0.624,
+          0.761,
+          0.872
+        ],
+        "scene_ncc_min": 0.366,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0104,
+          0.0171,
+          0.0233,
+          0.0208,
+          0.0193,
+          0.0174
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S24",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          345.4,
+          363.4,
+          392.6,
+          405.6,
+          553.3,
+          771.0
+        ],
+        "min_laplacian_var": 345.4,
+        "max_laplacian_var": 771.0,
+        "frame_diffs": [
+          9.56,
+          11.51,
+          11.13,
+          12.17,
+          14.45
+        ],
+        "luma_jumps": [
+          4.3,
+          5.15,
+          0.88,
+          2.3,
+          5.05
+        ],
+        "flow_p95": [
+          7.07,
+          8.67,
+          6.35,
+          7.02,
+          6.77
+        ],
+        "flow_mean": [
+          1.63,
+          1.9,
+          1.71,
+          1.97,
+          1.86
+        ],
+        "scene_ncc": [
+          0.854,
+          0.88,
+          0.864,
+          0.913,
+          0.892
+        ],
+        "scene_ncc_min": 0.854,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0088,
+          0.0232,
+          0.0404,
+          0.0382,
+          0.0536,
+          0.0965
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S25",
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          310.5,
+          321.0,
+          324.2,
+          741.6,
+          718.0,
+          670.9
+        ],
+        "min_laplacian_var": 310.5,
+        "max_laplacian_var": 741.6,
+        "frame_diffs": [
+          16.36,
+          18.1,
+          41.03,
+          13.14,
+          12.04
+        ],
+        "luma_jumps": [
+          0.44,
+          2.77,
+          12.06,
+          0.76,
+          0.34
+        ],
+        "flow_p95": [
+          21.9,
+          19.95,
+          44.0,
+          10.55,
+          5.59
+        ],
+        "flow_mean": [
+          6.76,
+          6.9,
+          15.64,
+          2.38,
+          1.8
+        ],
+        "scene_ncc": [
+          0.889,
+          0.868,
+          0.233,
+          0.93,
+          0.949
+        ],
+        "scene_ncc_min": 0.233,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0067,
+          0.0118,
+          0.0189,
+          0.0204,
+          0.0176,
+          0.0159
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S26",
+      "passed": false,
+      "failures": [
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          314.8,
+          249.9,
+          274.0,
+          727.9,
+          727.9,
+          742.9
+        ],
+        "min_laplacian_var": 249.9,
+        "max_laplacian_var": 742.9,
+        "frame_diffs": [
+          16.46,
+          16.85,
+          46.5,
+          20.95,
+          21.01
+        ],
+        "luma_jumps": [
+          2.75,
+          3.4,
+          6.8,
+          1.03,
+          2.78
+        ],
+        "flow_p95": [
+          16.82,
+          17.26,
+          24.38,
+          11.2,
+          19.4
+        ],
+        "flow_mean": [
+          5.19,
+          5.6,
+          9.14,
+          3.52,
+          5.14
+        ],
+        "scene_ncc": [
+          0.937,
+          0.94,
+          0.087,
+          0.927,
+          0.942
+        ],
+        "scene_ncc_min": 0.087,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0156,
+          0.013,
+          0.0231,
+          0.0502,
+          0.0057,
+          0.0176
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S27",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          262.7,
+          228.8,
+          236.1,
+          271.0,
+          334.2,
+          325.1
+        ],
+        "min_laplacian_var": 228.8,
+        "max_laplacian_var": 334.2,
+        "frame_diffs": [
+          19.78,
+          25.57,
+          47.14,
+          10.65,
+          4.32
+        ],
+        "luma_jumps": [
+          6.82,
+          14.55,
+          23.08,
+          0.16,
+          0.07
+        ],
+        "flow_p95": [
+          26.56,
+          29.15,
+          31.79,
+          23.42,
+          9.16
+        ],
+        "flow_mean": [
+          8.3,
+          8.64,
+          10.1,
+          4.93,
+          1.35
+        ],
+        "scene_ncc": [
+          0.881,
+          0.881,
+          0.551,
+          0.915,
+          0.993
+        ],
+        "scene_ncc_min": 0.551,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0159,
+          0.0214,
+          0.0291,
+          0.0289,
+          0.0427,
+          0.045
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S28",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          429.6,
+          484.3,
+          407.8,
+          402.8,
+          385.5,
+          368.1
+        ],
+        "min_laplacian_var": 368.1,
+        "max_laplacian_var": 484.3,
+        "frame_diffs": [
+          15.14,
+          14.71,
+          8.99,
+          10.29,
+          10.06
+        ],
+        "luma_jumps": [
+          9.71,
+          6.94,
+          1.42,
+          1.58,
+          0.7
+        ],
+        "flow_p95": [
+          6.37,
+          7.73,
+          6.41,
+          6.78,
+          6.84
+        ],
+        "flow_mean": [
+          2.43,
+          2.92,
+          2.15,
+          2.34,
+          2.31
+        ],
+        "scene_ncc": [
+          0.903,
+          0.895,
+          0.99,
+          0.98,
+          0.983
+        ],
+        "scene_ncc_min": 0.895,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0066,
+          0.008,
+          0.0079,
+          0.0085,
+          0.0089,
+          0.0103
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S29",
+      "passed": true,
+      "failures": [],
+      "metrics": {
+        "laplacian_vars": [
+          436.4,
+          468.4,
+          458.3,
+          502.2,
+          568.3,
+          585.9
+        ],
+        "min_laplacian_var": 436.4,
+        "max_laplacian_var": 585.9,
+        "frame_diffs": [
+          5.43,
+          6.62,
+          9.54,
+          10.32,
+          8.84
+        ],
+        "luma_jumps": [
+          0.39,
+          0.57,
+          2.81,
+          3.1,
+          2.57
+        ],
+        "flow_p95": [
+          5.52,
+          5.86,
+          8.71,
+          7.91,
+          7.38
+        ],
+        "flow_mean": [
+          1.33,
+          1.42,
+          2.11,
+          1.97,
+          1.83
+        ],
+        "scene_ncc": [
+          0.978,
+          0.966,
+          0.889,
+          0.958,
+          0.981
+        ],
+        "scene_ncc_min": 0.889,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0455,
+          0.0474,
+          0.0472,
+          0.0618,
+          0.0755,
+          0.0923
+        ],
+        "skin_blob_issues": 0,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    },
+    {
+      "id": "S30",
+      "passed": false,
+      "failures": [
+        "flicker_frame_diff",
+        "flicker_luma_jump",
+        "internal_scene_cut"
+      ],
+      "metrics": {
+        "laplacian_vars": [
+          148.6,
+          136.3,
+          318.3,
+          100.5,
+          169.2,
+          93.8
+        ],
+        "min_laplacian_var": 93.8,
+        "max_laplacian_var": 318.3,
+        "frame_diffs": [
+          10.74,
+          30.79,
+          28.06,
+          73.75,
+          60.66
+        ],
+        "luma_jumps": [
+          0.65,
+          13.72,
+          7.59,
+          70.52,
+          53.36
+        ],
+        "flow_p95": [
+          11.71,
+          27.44,
+          24.88,
+          31.67,
+          43.96
+        ],
+        "flow_mean": [
+          4.11,
+          9.72,
+          7.94,
+          11.81,
+          16.69
+        ],
+        "scene_ncc": [
+          0.909,
+          0.222,
+          0.249,
+          0.492,
+          0.57
+        ],
+        "scene_ncc_min": 0.222,
+        "front_face_hits": 0,
+        "skin_area_ratios": [
+          0.0008,
+          0.0006,
+          0.0012,
+          0.0006,
+          0.4072,
+          0.093
+        ],
+        "skin_blob_issues": 1,
+        "human_ratio_issues": 0,
+        "oversat_frames": 0,
+        "overexposed_frames": 0,
+        "wax_skin_frames": 0
+      }
+    }
+  ],
+  "limitation": "自动几何/纹理/光流审查用于严格筛选疑似畸变，不能替代人工逐镜完整播放签核。"
+}
