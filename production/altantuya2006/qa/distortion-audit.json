@@ -1,5 +1,5 @@
 {
-  "round": 1,
+  "round": 2,
   "strictness": "STRICT",
   "detectors": {
     "hog_available": false,
@@ -29,13 +29,9 @@
   },
   "sample_times_seconds": "fps=1，逐秒抽 6 帧（0–6 秒段）",
   "total_shots": 30,
-  "passed": 29,
-  "failed_ids": [
-    "S25"
-  ],
-  "retry_ids": [
-    "S25"
-  ],
+  "passed": 30,
+  "failed_ids": [],
+  "retry_ids": [],
   "deferred_ids": [],
   "escalated_ids": [],
   "retry_counts": {
@@ -1663,66 +1659,63 @@
     },
     {
       "id": "S25",
-      "passed": false,
-      "failures": [
-        "flicker_luma_jump",
-        "internal_scene_cut"
-      ],
+      "passed": true,
+      "failures": [],
       "metrics": {
         "laplacian_vars": [
-          199.5,
-          232.6,
-          210.2,
-          758.2,
-          696.0,
-          605.3
+          935.0,
+          883.7,
+          754.8,
+          688.3,
+          605.8,
+          581.5
         ],
-        "min_laplacian_var": 199.5,
-        "max_laplacian_var": 758.2,
+        "min_laplacian_var": 581.5,
+        "max_laplacian_var": 935.0,
         "frame_diffs": [
-          22.59,
-          25.34,
-          63.63,
-          11.7,
-          11.66
+          12.43,
+          11.25,
+          10.07,
+          10.4,
+          9.98
         ],
         "luma_jumps": [
-          8.95,
-          7.76,
-          49.38,
-          2.59,
-          0.48
+          3.3,
+          0.53,
+          0.19,
+          0.46,
+          0.65
         ],
         "flow_p95": [
-          33.53,
-          32.05,
-          39.08,
-          8.02,
-          7.76
+          10.35,
+          7.87,
+          6.68,
+          7.68,
+          7.69
         ],
         "flow_mean": [
-          8.52,
-          8.19,
-          12.23,
-          1.85,
-          1.99
+          2.21,
+          2.01,
+          1.79,
+          2.15,
+          2.17
         ],
         "scene_ncc": [
-          0.885,
-          0.852,
-          0.226,
-          0.933,
-          0.925
+          0.889,
+          0.952,
+          0.97,
+          0.95,
+          0.971
         ],
-        "scene_ncc_min": 0.226,
+        "scene_ncc_min": 0.889,
         "front_face_hits": 0,
         "skin_area_ratios": [
-          0.0385,
-          0.0541,
-          0.0759,
-          0.0139,
-          0.0172,
-          0.0154
+          0.0146,
+          0.0235,
+          0.0188,
+          0.02,
+          0.0185,
+          0.0194
         ],
         "skin_blob_issues": 0,
         "human_ratio_issues": 0,
