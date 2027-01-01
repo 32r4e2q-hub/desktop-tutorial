@@ -1338,7 +1338,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "selected_sources_ready",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1385,9 +1385,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2027-01-01T06:35:24Z",
   "run_id": "53100660015",
@@ -2579,5 +2579,31 @@
         "visual_review": "pending"
       }
     ]
+  },
+  "delivery": {
+    "film": "work/altantuya2006/clips/蒙古女郎炸尸案_388块碎骨却一滴血都没有_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/altantuya2006/clips/蒙古女郎炸尸案_388块碎骨却一滴血都没有_Cover.jpg",
+    "delivered": {
+      "蒙古女郎炸尸案_388块碎骨却一滴血都没有_三分钟_带声音.mp4": {
+        "bytes": 59377272,
+        "sha256": "58534fa9f4cd88c09557781efe978c84a3d33821bdfb44eb3cc0b4a6110c1d09"
+      },
+      "蒙古女郎炸尸案_388块碎骨却一滴血都没有_Cover.jpg": {
+        "bytes": 202526,
+        "sha256": "ff8f9996cd213be0a76dbf4d6933f3be579350513042fa361eb4e2677f139aa4"
+      },
+      "蒙古女郎炸尸案_388块碎骨却一滴血都没有_Subtitles.srt": {
+        "bytes": 4180,
+        "sha256": "b7a8814fbb2dbe124172bd9c08377f92f6f8a8199f74a86935499be2da26f01e"
+      },
+      "蒙古女郎炸尸案_388块碎骨却一滴血都没有_Technical_Report.json": {
+        "bytes": 11195,
+        "sha256": "25a7ee821229fc91a43e0a27c582a63d6f7b1abdf1c76a1106a7ee52e747b2c1"
+      }
+    }
   }
 }
