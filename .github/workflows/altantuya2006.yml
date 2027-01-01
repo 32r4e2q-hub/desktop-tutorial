@@ -247,6 +247,13 @@ jobs:
             set -e
             exit 0
           elif [ "$mode" = "render" ]; then
+            python3 production/altantuya2006/build_story.py
+            git add -f -- production/altantuya2006/story.json production/altantuya2006/screenplay.md production/altantuya2006/抖音脚本.md
+            if ! git diff --cached --quiet; then
+              git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -m "altantuya2006: sync derived story docs before render" || true
+              push_branch || true
+            fi
             log_file="$RUNNER_TEMP/altantuya2006-render.log"
             set +e
             python3 production/altantuya2006/make_vo.py 2>&1 | tee "$log_file"; status=${PIPESTATUS[0]}
