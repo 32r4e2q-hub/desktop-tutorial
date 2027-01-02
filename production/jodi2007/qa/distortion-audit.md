@@ -1,12 +1,11 @@
-# 第56期严格畸变审查 · 第3轮（STRICT）
+# 第56期严格畸变审查 · 第4轮（STRICT）
 
-通过 **27/30**；不合格 3 镜（自动重做 3，超限升级 0）。
+通过 **28/30**；不合格 2 镜（自动重做 2，超限升级 0）。
 
 ## 不合格明细
 
 - **S25**：internal_scene_cut, skin_blob_anatomy_distortion
-- **S28**：internal_scene_cut
-- **S30**：ai_oversaturation
+- **S30**：ai_oversaturation, internal_scene_cut
 
 ## 审查项
 
