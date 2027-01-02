@@ -1,20 +1,12 @@
-# 第56期严格畸变审查 · 第1轮（STRICT）
+# 第56期严格畸变审查 · 第2轮（STRICT）
 
-通过 **17/30**；不合格 13 镜（自动重做 10，超限升级 0）。
+通过 **25/30**；不合格 5 镜（自动重做 5，超限升级 0）。
 
 ## 不合格明细
 
 - **S03**：internal_scene_cut
-- **S05**：internal_scene_cut
-- **S07**：internal_scene_cut
-- **S08**：internal_scene_cut
-- **S10**：internal_scene_cut
-- **S11**：internal_scene_cut
-- **S16**：internal_scene_cut, skin_blob_anatomy_distortion
-- **S17**：internal_scene_cut
-- **S21**：flicker_frame_diff, internal_scene_cut
+- **S16**：skin_blob_anatomy_distortion
 - **S25**：internal_scene_cut
-- **S26**：flicker_frame_diff, flicker_luma_jump, internal_scene_cut
 - **S28**：internal_scene_cut
 - **S30**：ai_oversaturation
 
