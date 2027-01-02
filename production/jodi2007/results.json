@@ -1337,7 +1337,7 @@
     }
   },
   "source_size": "720P",
-  "phase": "selected_sources_ready",
+  "phase": "first_cut_ready",
   "required_generated_shots": [
     "S01",
     "S02",
@@ -1384,9 +1384,9 @@
     "capacity_retries_unbounded": true
   },
   "review": {
-    "status": "pending",
+    "status": "technical_pass_visual_review_pending",
     "visual_review_required": true,
-    "note": "A decoded clip and contact sheet are not a human visual sign-off."
+    "note": "Technical and sampled-frame checks passed; full-motion human signoff remains required."
   },
   "updated_at": "2027-01-02T08:01:57Z",
   "run_id": "53250154160",
@@ -2356,5 +2356,31 @@
         "visual_review": "pending"
       }
     ]
+  },
+  "delivery": {
+    "film": "work/jodi2007/clips/乔迪案_九岁被偷窥的十年_三分钟_带声音.mp4",
+    "duration_seconds": 180,
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "cover": "work/jodi2007/clips/乔迪案_九岁被偷窥的十年_Cover.jpg",
+    "delivered": {
+      "乔迪案_九岁被偷窥的十年_三分钟_带声音.mp4": {
+        "bytes": 55651036,
+        "sha256": "33bd60919b4e25a688b975edb986b167815b0528a84f1ec407cb2b47fe12edb2"
+      },
+      "乔迪案_九岁被偷窥的十年_Cover.jpg": {
+        "bytes": 214162,
+        "sha256": "5843465d82ecaa50f170db49854c55c281fb1a637ddea74e2ed82fe278963f6a"
+      },
+      "乔迪案_九岁被偷窥的十年_Subtitles.srt": {
+        "bytes": 4036,
+        "sha256": "44b4eb8374552b353ce2e47c41e86c129e207d06b7cc62e7415daf7e5fd88ff5"
+      },
+      "乔迪案_九岁被偷窥的十年_Technical_Report.json": {
+        "bytes": 11101,
+        "sha256": "a97b118ef718a94aaad73636faeba92f66b0675533e1f36ecccb9d4de16c1172"
+      }
+    }
   }
 }
