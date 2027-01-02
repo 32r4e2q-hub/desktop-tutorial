@@ -2366,8 +2366,8 @@
     "cover": "work/jodi2007/clips/乔迪案_九岁被偷窥的十年_Cover.jpg",
     "delivered": {
       "乔迪案_九岁被偷窥的十年_三分钟_带声音.mp4": {
-        "bytes": 55651036,
-        "sha256": "33bd60919b4e25a688b975edb986b167815b0528a84f1ec407cb2b47fe12edb2"
+        "bytes": 92364719,
+        "sha256": "d9bb47163fdf2735982ac19477a9ded62e16192898bdee2550cf7309b95c9564"
       },
       "乔迪案_九岁被偷窥的十年_Cover.jpg": {
         "bytes": 214162,
@@ -2382,5 +2382,45 @@
         "sha256": "a97b118ef718a94aaad73636faeba92f66b0675533e1f36ecccb9d4de16c1172"
       }
     }
+  },
+  "film_finish": {
+    "status": "FILM_FINISH_PASS",
+    "filter": "noise=alls=2.4:allf=t+u,vignette=angle=PI/7,eq=contrast=0.985:brightness=0.004:saturation=0.93,colorbalance=rs=-0.008:gs=-0.003:bs=0.007:rm=-0.006:bm=0.005",
+    "before": {
+      "bytes": 55651036,
+      "sha256": "33bd60919b4e25a688b975edb986b167815b0528a84f1ec407cb2b47fe12edb2"
+    },
+    "after": {
+      "bytes": 92364719,
+      "sha256": "d9bb47163fdf2735982ac19477a9ded62e16192898bdee2550cf7309b95c9564",
+      "duration_seconds": 180.0,
+      "frames": 4320,
+      "width": 1920,
+      "height": 1080,
+      "fps": "24/1",
+      "audio_sample_rate": 48000
+    },
+    "bgm": {
+      "status": "ORIGINAL_BGM_MIXED",
+      "source": "production/jodi2007/make_bgm.py",
+      "sha256": "c43ea6596cc7e71926849b780f4d71a6db3c94011e4d2e2c7afe55c745b070ef",
+      "policy": "原创程序化D小调悬疑配乐，解说期间自动闪避，无第三方版权音频",
+      "duck_gain_speech": 0.24,
+      "duck_gain_gap": 0.6,
+      "target_rms_dbfs": -33.0,
+      "mix_note": "amix=2 默认归一化后 volume=2.0 补偿，旁白电平保持不变"
+    },
+    "qc_rechecked": true,
+    "human_visual_signoff_required": true
+  },
+  "bgm_finish": {
+    "status": "ORIGINAL_BGM_MIXED",
+    "source": "production/jodi2007/make_bgm.py",
+    "sha256": "c43ea6596cc7e71926849b780f4d71a6db3c94011e4d2e2c7afe55c745b070ef",
+    "policy": "原创程序化D小调悬疑配乐，解说期间自动闪避，无第三方版权音频",
+    "duck_gain_speech": 0.24,
+    "duck_gain_gap": 0.6,
+    "target_rms_dbfs": -33.0,
+    "mix_note": "amix=2 默认归一化后 volume=2.0 补偿，旁白电平保持不变"
   }
 }
