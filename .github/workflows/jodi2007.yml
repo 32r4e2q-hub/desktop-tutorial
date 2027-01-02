@@ -103,6 +103,7 @@ jobs:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           PAYLOAD_INPUT: ${{ inputs.payload }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           payload="${PAYLOAD_INPUT:-}"
@@ -282,6 +283,16 @@ jobs:
             fi
             exit 0
           elif [ "$mode" = "finish" ]; then
+            # 还原含 30 条源片的渲染产物，供 film_finish.py 内 qc.py 完整复检
+            run_id=53269737173
+            art="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/artifacts" --jq '.artifacts[0].name // empty')"
+            echo "finish sources from run=$run_id artifact=$art"
+            if [ -n "$art" ]; then
+              gh run download "$run_id" -R "$GITHUB_REPOSITORY" -n "$art" -D "$RUNNER_TEMP/jodi2007-finish-art"
+              mkdir -p work/jodi2007/sources
+              cp "$RUNNER_TEMP/jodi2007-finish-art"/work/jodi2007/sources/*.mp4 work/jodi2007/sources/
+              ls work/jodi2007/sources/S01.mp4 work/jodi2007/sources/S30.mp4
+            fi
             python3 production/jodi2007/make_bgm.py --output work/jodi2007/bgm.wav
             python3 production/jodi2007/film_finish.py
           elif [ "$mode" = "qc" ]; then
