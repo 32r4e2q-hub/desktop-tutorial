@@ -1,0 +1,25 @@
+name: jodi2007 release asset
+on:
+  push:
+    branches: [arena/ewha2002-desktop-tutorial]
+    paths:
+      - production/jodi2007/RELEASE_REQUEST
+permissions:
+  contents: write
+jobs:
+  publish-release:
+    runs-on: ${{ vars.RUNNER_LABEL || 'ubuntu-latest' }}
+    steps:
+      - name: Download MP4 and cover via GitHub API and publish release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/delivery/ep56_jodi2007.mp4?ref=$GITHUB_SHA" > ep56_jodi2007.mp4
+          ls -lh ep56_jodi2007.mp4
+          gh release delete ep56-jodi2007-mp4 --repo "$GITHUB_REPOSITORY" --yes || true
+          gh release create ep56-jodi2007-mp4 ep56_jodi2007.mp4 --repo "$GITHUB_REPOSITORY" --title "第56期 乔迪案｜三分钟成片 MP4" --notes "第56期 180秒 1080P 横版成片，手机可直接下载" --target "$GITHUB_SHA"
+          if gh api "repos/$GITHUB_REPOSITORY/contents/delivery/ep56_jodi2007_cover.png?ref=$GITHUB_SHA" >/dev/null 2>&1; then
+            gh api -H "Accept: application/vnd.github.raw" "repos/$GITHUB_REPOSITORY/contents/delivery/ep56_jodi2007_cover.png?ref=$GITHUB_SHA" > ep56_jodi2007_cover.png
+            gh release upload ep56-jodi2007-mp4 ep56_jodi2007_cover.png --repo "$GITHUB_REPOSITORY" --clobber
+          fi
