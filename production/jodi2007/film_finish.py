@@ -63,23 +63,39 @@ def main() -> int:
     bgm_sha = digest(BGM)
     tmp = FINAL.with_suffix(".film_finish.mp4")
 
+    # 本 runner 的 ffmpeg 4.1 在「视频滤镜＋音频混流」单步编码时会静默截断末尾约 2s 音频
+    # （与 render.py 中记录的同款坑一致），因此拆成三步：纯视频胶片化 → 独立 180s 音频总线 → 无损封装。
+    graded = FINAL.with_name(FINAL.stem + ".graded.mp4")
+    audio_bus = FINAL.with_name(FINAL.stem + ".audio-bus.m4a")
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-threads", "2",
+        "-i", str(FINAL), "-an", "-vf", FILM_GRADE,
+        "-t", "180", "-frames:v", "4320", "-r", "24", "-vsync", "cfr",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(graded),
+    ], check=True)
+
     # 旁白+轻量音效（母版）与原创配乐混音；amix 在本 runner 的 ffmpeg 4.1 默认除以 2，
     # 因此 volume=2.0 补偿，保证旁白电平不变，BGM 按 make_bgm.py 的自动闪避包络垫底。
-    cmd = [
+    subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-        "-i", str(FINAL),
-        "-i", str(BGM),
+        "-i", str(FINAL), "-i", str(BGM),
         "-filter_complex",
         "[1:a]aresample=48000,apad,atrim=duration=180[bgm];"
-        "[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=0,volume=2.0[aout]",
-        "-map", "0:v", "-map", "[aout]",
-        "-vf", FILM_GRADE,
-        "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-        "-pix_fmt", "yuv420p", "-r", "24", "-frames:v", "4320",
+        "[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=0,volume=2.0,"
+        "apad,atrim=duration=180[aout]",
+        "-map", "[aout]", "-vn",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+        "-t", "180", str(audio_bus),
+    ], check=True)
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+        "-i", str(graded), "-i", str(audio_bus),
+        "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-t", "180",
         "-movflags", "+faststart", str(tmp),
-    ]
-    subprocess.run(cmd, check=True)
+    ], check=True)
+    graded.unlink(missing_ok=True)
+    audio_bus.unlink(missing_ok=True)
 
     meta = probe(tmp)
     video = next(s for s in meta["streams"] if s.get("codec_type") == "video")
@@ -90,8 +106,9 @@ def main() -> int:
         raise RuntimeError(f"胶片化后视频规格漂移：{duration}s {video['width']}x{video['height']} {video.get('avg_frame_rate')}")
     if int(audio.get("sample_rate", 0)) != 48_000:
         raise RuntimeError("混音后音频采样率不是 48000 Hz")
-    if abs(float(audio.get("duration") or 0.0) - 180.0) > 0.06:
-        raise RuntimeError("混音后音频流时长不是 180.000s")
+    audio_seconds = float(audio.get("duration") or 0.0)
+    if abs(audio_seconds - 180.0) > 0.06:
+        raise RuntimeError(f"混音后音频流时长是 {audio_seconds:.3f}s，应为 180.000s")
 
     # qc.py 要求成片同名的 .srt 边车；先准备临时边车再复检
     tmp_srt = tmp.with_suffix(".srt")
